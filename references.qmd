@@ -1,4 +1,4 @@
-# References {#sec-references}
+# Ашигласан материал {#sec-references}
 
 ::: {#refs}
 :::

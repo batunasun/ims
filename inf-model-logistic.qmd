@@ -1,4 +1,4 @@
-# Inference for logistic regression {#sec-inf-model-logistic}
+# Логистик регрессийн статистик дүгнэлт {#sec-inf-model-logistic}
 
 ```{r}
 #| include: false
@@ -6,8 +6,8 @@ source("_common.R")
 ```
 
 ::: {.chapterintro data-latex=""}
-Combining ideas from [Chapter -@sec-model-logistic] on logistic regression, [Chapter -@sec-foundations-mathematical] on inference with mathematical models, and [Chapter -@sec-inf-model-slr] and [Chapter -@sec-inf-model-mlr] which apply inferential techniques to the linear model, we wrap up the book by considering inferential methods applied to a logistic regression model.
-Additionally, we use cross-validation as a method for independent assessment of the logistic regression model.
+[Chapter -@sec-model-logistic]-т үзсэн логистик регресс, [Chapter -@sec-foundations-mathematical]-т үзсэн математик загвараар дүгнэлт хийх арга, мөн [Chapter -@sec-inf-model-slr] болон [Chapter -@sec-inf-model-mlr]-т шугаман загварт хэрэглэсэн дүгнэлтийн аргуудыг нэгтгэнэ. Ингээд статистик дүгнэлтийн аргыг логистик регрессийн загварт хэрэглэж номоо дуусгана.
+Мөн хөндлөн баталгаажуулалтаар логистик регрессийн загварыг бие даан үнэлнэ.
 :::
 
 ```{r}
@@ -15,15 +15,15 @@ Additionally, we use cross-validation as a method for independent assessment of 
 terms_chp_26 <- c("inference on logistic regression")
 ```
 
-As with multiple linear regression, the inference aspect for logistic regression will focus on interpretation of coefficients and relationships between explanatory variables.
-Both p-values and cross-validation will be used for assessing a logistic regression model.
+Олон хувьсагчтай шугаман регрессийн адил логистик регрессийн статистик дүгнэлтэд коэффициентүүд болон тайлбарлагч хувьсагчдын хоорондын хамаарлыг тайлбарлахад анхаарна.
+Логистик регрессийн загварыг p-утга болон хөндлөн баталгаажуулалтаар үнэлнэ.
 
-Consider the `email` data which describes email characteristics which can be used to predict whether a particular incoming email is spam (unsolicited bulk email).
-Without reading every incoming message, it might be nice to have an automated way to identify spam emails.
-Which of the variables describing each email are important for predicting the status of the email?
+Ирсэн цахим шуудан спам (хүсээгүй олноор илгээсэн шуудан) мөн эсэхийг таамаглахад ашиглаж болох шинжүүдийг бүртгэсэн `email` өгөгдлийг авч үзье.
+Ирсэн зурвас бүрийг уншихгүйгээр спамыг автоматаар илрүүлэх арга хэрэгтэй байж болно.
+Цахим шуудангийн шинжийг дүрслэх аль хувьсагч нь тухайн шуудан спам эсэхийг таамаглахад чухал вэ?
 
 ::: {.data data-latex=""}
-The [`email`](http://openintrostat.github.io/openintro/reference/email.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`email`](http://openintrostat.github.io/openintro/reference/email.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 :::
 
 ```{r}
@@ -65,23 +65,23 @@ email_variables |>
   column_spec(2, width = "30em")
 ```
 
-## Model diagnostics
+## Загварын оношилгоо
 
-Before looking at the hypothesis tests associated with the coefficients (turns out they are very similar to those in linear regression!), it is valuable to understand the technical conditions that underlie the inference applied to the logistic regression model.
-Generally, as you've seen in the logistic regression modeling examples, it is imperative that the response variable is binary.
-Additionally, the key technical condition for logistic regression has to do with the relationship between the predictor variables ($x_i$ values) and the probability the outcome will be a success.
-It turns out, the relationship is a specific functional form called a logit function, where ${\rm logit}(p) = \log_e(\frac{p}{1-p}).$ The function may feel complicated, and memorizing the formula of the logit is not necessary for understanding logistic regression.
-What you do need to remember is that the probability of the outcome being a success is a function of a linear combination of the explanatory variables.
+Коэффициентүүдийн таамаглалын сорилыг үзэхээс өмнө логистик регрессийн статистик дүгнэлтийн техникийн нөхцөлүүдийг ойлгох хэрэгтэй. Сорилууд нь шугаман регрессийнхтэй тун төстэй.
+Логистик регрессийн жишээнүүдээс харсанчлан хариу хувьсагч хоёр утгатай байх шаардлагатай.
+Логистик регрессийн гол техникийн нөхцөл нь таамаглагч хувьсагчид ($x_i$ утгууд) ба үр дүн амжилт байх магадлалын хамааралтай холбоотой.
+Энэ хамаарлыг логит функц гэж нэрлэдэг бөгөөд ${\rm logit}(p) = \log_e(\frac{p}{1-p}).$ Логитын томьёо нарийн санагдаж болох ч логистик регрессийг ойлгохын тулд түүнийг цээжлэх шаардлагагүй.
+Үр дүн амжилт байх магадлал нь тайлбарлагч хувьсагчдын шугаман хослолын функц гэдгийг санах хэрэгтэй.
 
 ::: {.important data-latex=""}
-**Logistic regression conditions.**
+**Логистик регрессийн нөхцөлүүд.**
 
-\index{technical conditions logistic regression}
+\index{логистик регрессийн техникийн нөхцөлүүд}
 
-There are two key conditions for fitting a logistic regression model:
+Логистик регрессийн загвар тохируулах хоёр гол нөхцөл бий.
 
-1.  Each outcome $Y_i$ is independent of the other outcomes.
-2.  Each predictor $x_i$ is linearly related to logit$(p_i)$ if all other predictors are held constant.
+1.  Үр дүн бүр $Y_i$ нь бусад үр дүнгээс үл хамаарна.
+2.  Таамаглагч бүр $x_i$ нь бусад таамаглагчийг тогтмол байлгахад логит$(p_i)$-тай шугаман хамааралтай.
 :::
 
 ```{r}
@@ -89,11 +89,11 @@ There are two key conditions for fitting a logistic regression model:
 terms_chp_26 <- c(terms_chp_26, "technical conditions")
 ```
 
-The first logistic regression model condition --- independence of the outcomes --- is reasonable if we can assume that the emails that arrive in an inbox within a few months are independent of each other with respect to whether they're spam or not.
+Хэдэн сарын турш нэг шуудангийн хайрцагт ирсэн цахим шуудангуудын спам эсэх нь хоорондоо хамааралгүй гэж үзэж болох бол эхний нөхцөл буюу үр дүнгийн үл хамаарах байдал үндэслэлтэй.
 
-The second condition of the logistic regression model is not easily checked without a fairly sizable amount of data.
-Luckily, we have `r nrow(email)` emails in the dataset!
-Let's first visualize these data by plotting the true classification of the emails against the model's fitted probabilities, as shown in @fig-spam-predict.
+Хангалттай олон өгөгдөлгүй бол логистик регрессийн загварын хоёр дахь нөхцөлийг шалгахад амаргүй.
+Аз болоход өгөгдлийн багцад `r nrow(email)` цахим шуудан бий.
+Эхлээд @fig-spam-predict зурагт үзүүлснээр цахим шуудангийн жинхэнэ ангиллыг загвараар үнэлсэн магадлалтай нь харьцуулж дүрсэлье.
 
 ```{r}
 #| label: fig-spam-predict
@@ -129,18 +129,18 @@ ggplot(spam_pred, aes(x = .pred_1, y = spam)) +
   scale_y_discrete(labels = c("Not spam (0)", "Spam (1)"))
 ```
 
-We'd like to assess the quality of the model.
-For example, we might ask: if we look at emails that we modeled as having 10% chance of being spam, do we find out 10% of them actually are spam?
-We can check this for groups of the data by constructing a plot as follows:
+Загварын чанарыг үнэлэх хэрэгтэй.
+Жишээлбэл, спам байх магадлал 10% гэж загварын таамагласан шуудангийн 10% нь үнэхээр спам мөн үү?
+Үүнийг өгөгдлийн бүлэг тус бүрд дараах графикаар шалгаж болно.
 
-1.  Bucket the observations into groups based on their predicted probabilities.
-2.  Compute the average predicted probability for each group.
-3.  Compute the observed probability for each group, along with a 95% confidence interval for the true probability of success for those individuals.
-4.  Plot the observed probabilities (with 95% confidence intervals) against the average predicted probabilities for each group.
+1.  Ажиглалтуудыг таамагласан магадлалаар нь бүлэглэ.
+2.  Бүлэг бүрийн таамагласан магадлалын дунджийг тооц.
+3.  Бүлэг бүрийн ажиглагдсан магадлал болон тухайн бүлгийн жинхэнэ амжилтын магадлалын 95%-ийн итгэлцлийн интервалыг тооц.
+4.  Бүлэг бүрийн ажиглагдсан магадлалыг (95%-ийн итгэлцлийн интервалтай нь) таамагласан магадлалын дундажтай харьцуулж дүрсэл.
 
-If the model does a good job describing the data, the plotted points should fall close to the line $y = x$, since the predicted probabilities should be similar to the observed probabilities.
-We can use the confidence intervals to roughly gauge whether anything might be amiss.
-Such a plot is shown in @fig-logisticModelBucketDiag.
+Загвар өгөгдлийг сайн дүрсэлж байвал таамагласан ба ажиглагдсан магадлал ойролцоо тул цэгүүд $y = x$ шулууны ойролцоо оршино.
+Итгэлцлийн интервалыг ашиглан мэдэгдэхүйц зөрүү байгаа эсэхийг тоймлон үнэлж болно.
+Ийм графикийг @fig-logisticModelBucketDiag зурагт үзүүлжээ.
 
 ```{r}
 #| label: fig-logisticModelBucketDiag
@@ -258,16 +258,16 @@ par(par_og) # restore original par
 ```
 
 
-A plot like @fig-logisticModelBucketDiag helps to better understand the deviations.
-Additional diagnostics may be created that are similar to those featured in @sec-tech-cond-linmod.
-For instance, we could compute residuals as the observed outcome minus the expected outcome ($e_i = Y_i - \hat{p}_i$), and then we could create plots of these residuals against each predictor.
+@fig-logisticModelBucketDiag зурагтай адил график нь хазайлтыг илүү сайн ойлгоход тусална.
+@sec-tech-cond-linmod хэсэгт үзүүлсэнтэй төстэй нэмэлт оношилгоо хийж болно.
+Жишээлбэл, үлдэгдлийг ажиглагдсан үр дүнгээс хүлээгдэж буй үр дүнг хасаж ($e_i = Y_i - \hat{p}_i$) тооцоод таамаглагч бүртэй харьцуулж дүрсэлж болно.
 
-\index{logistic regression}
+\index{логистик регресс}
 
-## Multiple logistic regression output from software {#sec-inf-log-reg-soft}
+## Олон хувьсагчтай логистик регрессийн программын үр дүн {#sec-inf-log-reg-soft}
 
-As you learned in @sec-model-mlr, optimization can be used to find the coefficient estimates for the logistic model.
-The unknown population model can be written as:
+@sec-model-mlr хэсэгт үзсэнчлэн логистик загварын коэффициентүүдийг оновчлолын аргаар үнэлж болно.
+Эх олонлогийн үл мэдэгдэх загварыг дараах байдлаар бичнэ.
 
 $$
 \begin{aligned}
@@ -278,7 +278,7 @@ $$
 \end{aligned}
 $$
 
-The estimated equation for the regression model may be written as a model with four predictor variables, where $\hat{p}$ is the estimated probability of being a spam email message:
+Регрессийн загварын үнэлсэн тэгшитгэлийг дөрвөн таамаглагчтайгаар бичиж болно. Энд $\hat{p}$ нь цахим шуудан спам байх магадлалын үнэлгээ юм.
 
 $$
 \begin{aligned}
@@ -317,56 +317,56 @@ glm(
   column_spec(2:5, width = "5em")
 ```
 
-Not only does @tbl-emaillogmodel provide the estimates for the coefficients, it also provides information on the inference analysis (i.e., hypothesis testing) which is the focus of this chapter.
+@tbl-emaillogmodel хүснэгтэд коэффициентүүдийн үнэлгээ болон энэ бүлгийн гол сэдэв болох статистик дүгнэлтийн шинжилгээний (таамаглал шалгах) мэдээлэл бий.
 
-As in @sec-inf-model-mlr, with **multiple predictors**\index{variable!multiple predictors}\index{multiple predictors}, each hypothesis test (for each of the explanatory variables) is conditioned on each of the other variables remaining in the model.
+@sec-inf-model-mlr хэсгийн адил **олон таамаглагчтай**\index{хувьсагч!олон таамаглагч}\index{олон таамаглагч} үед тайлбарлагч хувьсагч бүрийн таамаглалын сорилыг бусад хувьсагч загварт орсон нөхцөлд хийнэ.
 
 ```{r}
 #| include: false
 terms_chp_26 <- c(terms_chp_26, "multiple predictors")
 ```
 
-> if multiple predictors $H_0: \beta_i = 0$ given other variables in the model
+> Олон таамаглагчтай бол бусад хувьсагч загварт орсон нөхцөлд $H_0: \beta_i = 0$
 
-Using the example above and focusing on each of the variable p-values (here we won't discuss the p-value associated with the intercept), we can write out the four different hypotheses (associated with the p-value corresponding to each of the coefficients / rows in @tbl-emaillogmodel):
+Дээрх жишээний хувьсагч бүрийн p-утгыг авч үзээд (огтлолцлын p-утгыг энд хэлэлцэхгүй) дараах дөрвөн таамаглалыг бичнэ. Таамаглал бүр @tbl-emaillogmodel хүснэгтийн нэг мөр дэх коэффициентийн p-утгад харгалзана.
 
--   $H_0: \beta_1 = 0$ given `cc`, `dollar`, and `urgent_subj` are included in the model
--   $H_0: \beta_2 = 0$ given `to_multiple`, `dollar`, and `urgent_subj` are included in the model
--   $H_0: \beta_3 = 0$ given `to_multiple`, `cc`, and `urgent_subj` are included in the model
--   $H_0: \beta_4 = 0$ given `to_multiple`, `cc`, and `dollar` are included in the model
+-   $H_0: \beta_1 = 0$, загварт `cc`, `dollar` болон `urgent_subj` орсон нөхцөлд
+-   $H_0: \beta_2 = 0$, загварт `to_multiple`, `dollar` болон `urgent_subj` орсон нөхцөлд
+-   $H_0: \beta_3 = 0$, загварт `to_multiple`, `cc` болон `urgent_subj` орсон нөхцөлд
+-   $H_0: \beta_4 = 0$, загварт `to_multiple`, `cc` болон `dollar` орсон нөхцөлд
 
-The very low p-values from the software output tell us that three of the variables (that is, not `cc`) act as statistically discernible predictors in the model at the discernibility level of 0.05, despite the inclusion of any of the other variables.
-Consider the p-value on $H_0: \beta_1 = 0$.
-The low p-value says that it would be extremely unlikely to observe data that yield a coefficient on `to_multiple` at least as far from 0 as -1.91 (i.e., $|b_1| > 1.91$) if the true relationship between `to_multiple` and `spam` was non-existent (i.e., if $\beta_1 = 0$) **and** the model also included `cc` and `dollar` and `urgent_subj`.
-Note also that the coefficient on `dollar` has a small associated p-value, but the magnitude of the coefficient is also seemingly small (0.07).
-It turns out that in units of standard errors (0.02 here), 0.07 is actually quite far from zero, it's all about context!
-The p-values on the remaining variables are interpreted similarly.
-From the initial output (p-values) in @tbl-emaillogmodel, it seems as though `to_multiple`, `dollar`, and `urgent_subj` are important variables for modeling whether an email is `spam`.
-We remind you that although p-values provide some information about the importance of each of the predictors in the model, there are many, arguably more important, aspects to consider when choosing the best model.
+Программын гаргасан маш бага p-утгууд бусад хувьсагчийг загварт оруулсан ч гурван хувьсагч 0.05 ач холбогдлын түвшинд статистикийн хувьд ялгарах таамаглагчид болохыг харуулна. Харин `cc` энэ түвшинд ялгарахгүй байна.
+$H_0: \beta_1 = 0$ таамаглалын p-утгыг авч үзье.
+Бага p-утга нь `to_multiple`-ийн коэффициент 0-ээс -1.91-тэй тэнцүү буюу түүнээс хол (өөрөөр хэлбэл $|b_1| > 1.91$) гарах өгөгдөл ажиглагдах магадлал маш бага гэсэн үг. Энэ дүгнэлт нь `to_multiple` ба `spam` хооронд жинхэнэ хамааралгүй (өөрөөр хэлбэл $\beta_1 = 0$), **мөн** загварт `cc`, `dollar`, `urgent_subj` орсон нөхцөлд хүчинтэй.
+`dollar`-ийн коэффициентийн p-утга бага боловч коэффициентийн хэмжээ ч бага мэт харагдана (0.07).
+Гэвч стандарт алдаагаар (энд 0.02) хэмжвэл 0.07 нь тэгээс нэлээд хол. Утгын ач холбогдол тухайн нөхцөлөөс хамаарна.
+Үлдсэн хувьсагчдын p-утгыг мөн адил тайлбарлана.
+@tbl-emaillogmodel хүснэгтийн эхний үр дүнгээс (p-утгуудаас) үзэхэд `to_multiple`, `dollar` болон `urgent_subj` нь цахим шуудан `spam` мөн эсэхийг загварчлахад чухал хувьсагчид бололтой.
+p-утга нь таамаглагч тус бүрийн ач холбогдлын талаар мэдээлэл өгдөг. Гэхдээ хамгийн сайн загварыг сонгохдоо үүнээс ч чухал байж болох бусад олон талыг харгалзана.
 
-As with linear regression (see @sec-inf-mult-reg-collin), existence of predictors that are correlated with each other can affect both the coefficient estimates and the associated p-values.
-However, investigating multicollinearity in a logistic regression model is saved for a text which provides more detail about logistic regression.
-Next, as a model building alternative (or enhancement) to p-values, we revisit cross-validation within the context of predicting status for each of the individual emails.
+Шугаман регрессийн адил (@sec-inf-mult-reg-collin хэсгийг үзнэ үү) хоорондоо корреляцтай таамаглагчид коэффициентүүдийн үнэлгээ болон харгалзах p-утгад нөлөөлж болно.
+Логистик регрессийн загварын олон шугаман хамаарлыг логистик регрессийг дэлгэрүүлэн үзэх номд авч үзнэ.
+Дараа нь загвар сонгохдоо p-утгыг орлуулах эсвэл нөхөх арга болгон цахим шуудан бүрийн ангиллыг таамаглах жишээн дээр хөндлөн баталгаажуулалтад эргэн оръё.
 
-## Cross-validation for prediction error {#sec-inf-log-reg-cv}
+## Таамаглалын алдааг хөндлөн баталгаажуулалтаар үнэлэх {#sec-inf-log-reg-cv}
 
-The p-value is a probability measure under a setting of no relationship.
-That p-value provides information about the degree of the relationship (e.g., above we measure the relationship between `spam` and `to_multiple` using a p-value), but the p-value does not measure how well the model will predict the individual emails (e.g., the accuracy of the model).
-Depending on the goal of the research project, you might be inclined to focus on variable importance (through p-values) or you might be inclined to focus on prediction accuracy (through cross-validation).
+p-утга нь хамааралгүй гэсэн нөхцөлд тооцдог магадлал юм.
+p-утга нь хамаарлын талаар мэдээлэл өгнө. Жишээлбэл, дээр `spam` ба `to_multiple` хоорондын хамаарлыг p-утгаар авч үзсэн. Харин цахим шуудан бүрийг загвар хэр зөв ангилах буюу загварын таамаглалын нарийвчлалыг p-утга хэмжихгүй.
+Судалгааны зорилгоосоо шалтгаалан хувьсагчийн ач холбогдлыг p-утгаар эсвэл таамаглалын нарийвчлалыг хөндлөн баталгаажуулалтаар үнэлж болно.
 
-Here we present a method for using **cross-validation**\index{cross-validation} **accuracy**\index{accuracy} to determine which variables (if any) should be used in a model which predicts whether an email is spam.
-A full treatment of cross-validation and logistic regression models is beyond the scope of this text.
-Using $k$-fold cross-validation, we can build $k$ different models which are used to predict the observations in each of the $k$ holdout samples.
-As with linear regression (see @sec-inf-mult-reg-cv), we compare a smaller logistic regression model to a larger logistic regression model.
-The smaller model uses only the `to_multiple` variable, see the complete dataset (not cross-validated) model output in @tbl-emaillogmodel1.
-The logistic regression model can be written as follows, where $\hat{p}$ is the estimated probability of being a spam email message.
+Энд цахим шуудан спам эсэхийг таамаглах загварт ямар хувьсагч оруулахыг **хөндлөн баталгаажуулалтын**\index{хөндлөн баталгаажуулалт} **ангиллын нарийвчлалаар**\index{ангиллын нарийвчлал} тогтоох аргыг танилцуулна.
+Хөндлөн баталгаажуулалт болон логистик регрессийн загварыг бүрэн авч үзэх нь энэ номын хүрээнээс гадуур юм.
+$k$ хэсэгтэй хөндлөн баталгаажуулалтаар $k$ өөр загвар байгуулж, тусад нь үлдээсэн $k$ түүвэр бүрийн ажиглалтыг таамаглаж болно.
+Шугаман регрессийн адил (@sec-inf-mult-reg-cv хэсгийг үзнэ үү) жижиг ба том логистик регрессийн загварыг харьцуулна.
+Жижиг загварт зөвхөн `to_multiple` хувьсагчийг ашиглана. Бүх өгөгдөлд тохируулсан (хөндлөн баталгаажуулаагүй) загварын үр дүнг @tbl-emaillogmodel1 хүснэгтээс харна уу.
+Логистик регрессийн загварыг дараах байдлаар бичнэ. Энд $\hat{p}$ нь цахим шуудан спам байх магадлалын үнэлгээ юм.
 
 ```{r}
 #| include: false
 terms_chp_26 <- c(terms_chp_26, "cross-validation", "accuracy")
 ```
 
-**The smaller model:**
+**Жижиг загвар:**
 
 \vspace{-5mm}
 
@@ -396,8 +396,8 @@ glm(spam ~ to_multiple, data = email, family = "binomial") |>
   column_spec(2:5, width = "5em")
 ```
 
-For each cross-validated model, the coefficients change slightly, and the model is used to make independent predictions on the holdout sample.
-The model from the first cross-validation sample is given in @fig-emailCV1 and can be compared to the coefficients in @tbl-emaillogmodel1.
+Хөндлөн баталгаажуулалтаар байгуулсан загвар бүрийн коэффициент бага зэрэг өөрчлөгдөх бөгөөд тусад нь үлдээсэн түүвэрт бие даасан таамаглал хийхэд тухайн загварыг ашиглана.
+Хөндлөн баталгаажуулалтын эхний түүврээс авсан загварыг @fig-emailCV1 зурагт үзүүлжээ. Үүнийг @tbl-emaillogmodel1 хүснэгтийн коэффициентүүдтэй харьцуулж болно.
 
 ```{r}
 #| label: fig-emailCV1
@@ -521,19 +521,19 @@ logCV1 |>
   )
 ```
 
-Because the `email` dataset has a ratio of roughly 90% non-spam and 10% spam emails, a model which randomly guessed all non-spam would have an overall accuracy of 90%!
-Clearly, we would like to capture the information with the spam emails, so our interest is in the percent of spam emails which are identified as spam (see @tbl-email-spam).
-Additionally, in the logistic regression model, we use a 10% cutoff to predict whether the email is spam.
-Fortunately, we have done a great job of predicting!
-However, the trade-off was that most of the non-spam emails are now predicted to be spam which is not acceptable for a prediction algorithm.
-Adding more variables to the model may help with both the spam and non-spam predictions.
+`email` өгөгдлийн багцад шуудангийн ойролцоогоор 90% нь спам биш, 10% нь спам тул бүгдийг нь спам биш гэж таамагласан загварын нийт ангиллын нарийвчлал 90% гарна.
+Спамыг илрүүлэх нь зорилго учраас спам шуудангийн хэдэн хувийг спам гэж зөв ангилсныг сонирхоно (@tbl-email-spam хүснэгтийг үзнэ үү).
+Мөн логистик регрессийн загварт цахим шууданг спам гэж ангилах босго магадлалыг 10% гэж авна.
+Спамыг таних таамаглал сайн гарлаа.
+Үүний зэрэгцээ спам биш шуудангийн ихэнхийг спам гэж ангилсан нь таамаглах алгоритмын хувьд хүлээн зөвшөөрөхийн аргагүй.
+Загварт хувьсагч нэмснээр спам болон спам биш шууданг хоёуланг нь илүү сайн ангилж магадгүй.
 
-The larger model uses `to_multiple`, `attach`, `winner`, `format`, `re_subj`, `exclaim_mess`, and `number` as the set of seven predictor variables, see the complete dataset (not cross-validated) model output in @tbl-emaillogmodel2.
-The logistic regression model can be written as follows, where $\hat{p}$ is the estimated probability of being a spam email message.
+Том загварт `to_multiple`, `attach`, `winner`, `format`, `re_subj`, `exclaim_mess` болон `number` гэсэн долоон таамаглагчийг ашиглана. Бүх өгөгдөлд тохируулсан (хөндлөн баталгаажуулаагүй) загварын үр дүнг @tbl-emaillogmodel2 хүснэгтээс харна уу.
+Логистик регрессийн загварыг дараах байдлаар бичнэ. Энд $\hat{p}$ нь цахим шуудан спам байх магадлалын үнэлгээ юм.
 
 \vspace{5mm}
 
-**The larger model:**
+**Том загвар:**
 
 $$
 \begin{aligned}
@@ -762,34 +762,34 @@ logCV2 |>
   )
 ```
 
-Somewhat expected, the larger model (see @tbl-email-spam2) was able to capture more nuance in the emails which lead to better predictions.
-However, it is not true that adding variables will always lead to better predictions, as correlated or noise variables may dampen the signal from the set of variables that truly predict the status.
-We encourage you to learn more about multiple variable models and cross-validation in your future exploration of statistical topics.
+Таамагласанчлан, том загвар (@tbl-email-spam2 хүснэгтийг үзнэ үү) цахим шуудангийн шинжийг илүү нарийн тусгаснаар ангиллын таамаглалыг сайжруулжээ.
+Гэхдээ хувьсагч нэмэх бүрд таамаглал сайжрах албагүй. Корреляцтай эсвэл хэрэгтэй мэдээлэлгүй хувьсагчид ангиллыг үнэхээр таамагладаг хувьсагчдын дохиог бүдгэрүүлж болдог.
+Статистикийг цааш судлахдаа олон хувьсагчтай загвар болон хөндлөн баталгаажуулалтыг гүнзгийрүүлэн үзээрэй.
 
 \clearpage
 
-## Chapter review {#sec-chp27-review}
+## Бүлгийн тойм {#sec-chp27-review}
 
-### Summary
+### Хураангуй
 
-Throughout the text, we have presented a modern view to introduction to statistics.
-Earlier, we presented graphical techniques which communicated relationships across multiple variables.
-We also used modeling to formalize the relationships.
-In @sec-inf-model-logistic we considered inferential claims on models which include many variables used to predict the probability of the outcome being a success.
-We continue to emphasize the importance of experimental design in making conclusions about research claims.
-In particular, recall that variability can come from different sources (e.g., random sampling vs. random allocation, see @fig-randsampValloc).
+Энэ номд статистикийн удиртгалыг орчин үеийн хандлагаар танилцууллаа.
+Эхэнд олон хувьсагчийн хоорондын хамаарлыг харуулах график аргуудыг үзсэн.
+Мөн хамаарлыг загвараар албан ёсоор илэрхийлсэн.
+@sec-inf-model-logistic хэсэгт үр дүн амжилт байх магадлалыг олон хувьсагчаар таамаглах загвараас статистик дүгнэлт хэрхэн хийхийг авч үзсэн.
+Судалгааны таамаглалын талаар дүгнэлт хийхэд туршилтын зохиомж чухал хэвээр байна.
+Хувьсамтгай чанар санамсаргүй түүвэрлэлт, санамсаргүй хуваарилалт зэрэг өөр өөр эх үүсвэрээс гарч болдгийг санаарай (@fig-randsampValloc зургийг үзнэ үү).
 
-As you might guess, this text has only scratched the surface of the world of statistical analyses that can be applied to different datasets.
-In particular, to do justice to the topic, the linear models and generalized linear models we have introduced can each be covered with their own course or book.
-Hierarchical models, alternative methods for fitting parameters (e.g., Ridge Regression or LASSO), and advanced computational methods applied to multivariable models (e.g., permuting the response variable? one explanatory variable? all the explanatory variables?) are all beyond the scope of this book.
-However, your successful understanding of the ideas we have covered has set you up perfectly to move on to a higher level of statistical modeling and inference.
-Enjoy!
+Энэ номд өөр өөр өгөгдлийн багцад хэрэглэж болох статистик шинжилгээний үндсэн ойлголтуудаас л үзлээ.
+Тухайлбал, бидний танилцуулсан шугаман загвар болон ерөнхийлсөн шугаман загвар тус бүрийг бие даасан хичээл эсвэл номоор дэлгэрүүлж болно.
+Шаталсан загвар, параметр тохируулах бусад арга (жишээлбэл, риж регресс эсвэл LASSO), олон хувьсагчтай загварт хэрэглэдэг ахисан шатны тооцооллын аргууд (хариу хувьсагчийг сэлгэх үү, нэг тайлбарлагчийг сэлгэх үү, эсвэл бүгдийг нь сэлгэх үү гэх мэт) энэ номын хүрээнээс гадуур юм.
+Энд үзсэн ойлголтуудыг эзэмшсэнээр статистик загварчлал, дүгнэлтийн ахисан шатанд шилжихэд бэлэн боллоо.
+Цаашдын судалгаанд тань амжилт хүсье!
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-26.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-26 хүснэгтэд үзүүлэв.
+Зарим нэр томьёоны утга тодорхойгүй байвал номын өмнөх хэсгээс тодорхойлолтыг нь дахин хараарай.
+Тэдгээрийг **тод үсгээр** тэмдэглэсэн тул олоход хялбар.
 
 ```{r}
 #| label: tbl-terms-chp-26
@@ -800,9 +800,9 @@ make_terms_table(terms_chp_26)
 
 \clearpage
 
-## Exercises {#sec-chp26-exercises}
+## Дасгалууд {#sec-chp26-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-26].
+Сондгой дугаартай дасгалуудын хариуг [Appendix -@sec-exercise-solutions-26]-аас харна уу.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_26-ex-inf-model-logistic.qmd >}}

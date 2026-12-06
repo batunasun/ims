@@ -1,4 +1,4 @@
-# Inference for linear regression with a single predictor {#sec-inf-model-slr}
+# Нэг таамаглагчтай шугаман регрессийн статистик дүгнэлт {#sec-inf-model-slr}
 
 ```{r}
 #| include: false
@@ -6,23 +6,23 @@
 source("_common.R")
 ```
 
-\chaptermark{Inference for regression with a single predictor}
+\chaptermark{Нэг таамаглагчтай регрессийн статистик дүгнэлт}
 
 \vspace{-3mm}
 
 ::: {.chapterintro data-latex=""}
-We now bring together ideas of inferential analyses with the descriptive models seen in [Chapter -@sec-model-slr].
-In particular, we will use the least squares regression line to test whether there is a relationship between two continuous variables.
-Additionally, we will build confidence intervals which quantify the slope of the linear regression line.
-The setting is now focused on predicting a numeric response variable (for linear models) or a binary response variable (for logistic models), we continue to ask questions about the variability of the model from sample to sample.
-The sampling variability will inform the conclusions about the population that can be drawn.
+Одоо статистик дүгнэлтийн аргуудыг [Chapter -@sec-model-slr]-т үзсэн дүрслэх загваруудтай нэгтгэнэ.
+Тухайлбал, хоёр тасралтгүй хувьсагчийн хооронд хамаарал байгаа эсэхийг хамгийн бага квадратын регрессийн шулуунаар шалгана.
+Мөн шугаман регрессийн шулууны налалтын итгэлцлийн интервалыг байгуулна.
+Одоо бид тоон хариу хувьсагчийг (шугаман загварт) эсвэл хоёр утгатай хариу хувьсагчийг (логистик загварт) таамаглахад анхаарч, загвар түүвэр бүрд хэрхэн өөрчлөгдөхийг үргэлжлүүлэн судална.
+Түүврийн хувьсамтгай чанар нь эх олонлогийн талаар ямар дүгнэлт хийж болохыг тодорхойлоход тусална.
 
-Many of the inferential ideas are remarkably similar to those covered in previous chapters.
-The technical conditions for linear models are typically assessed graphically, although independence of observations continues to be of utmost importance.
+Статистик дүгнэлтийн олон ойлголт өмнөх бүлгүүдэд үзсэнтэй тун төстэй.
+Шугаман загварын техникийн нөхцөлүүдийг ихэвчлэн графикаар үнэлдэг бөгөөд ажиглалтуудын үл хамаарах байдал онцгой чухал хэвээр байна.
 
-We encourage the reader to think broadly about the models at hand without putting too much dependence on the exact p-values that are reported from the statistical software.
-Inference on models with multiple explanatory variables can suffer from data snooping which results in false positive claims.
-We provide some guidance and hope the reader will further their statistical learning after working through the material in this text.
+Статистикийн программын гаргасан p-утгад хэт найдалгүйгээр загваруудаа өргөн хүрээнд авч үзэхийг уншигчдад зөвлөе.
+Олон тайлбарлагч хувьсагчтай загварт өгөгдлийг дахин дахин шинжиж, таарсан үр дүнг сонгон мэдээлбэл хуурамч эерэг дүгнэлт гарч болно.
+Бид зарим чиглэл өгнө. Энэ номыг судалсны дараа статистикийн мэдлэгээ цааш гүнзгийрүүлнэ гэж найдаж байна.
 :::
 
 ```{r}
@@ -32,22 +32,22 @@ terms_chp_24 <- c("inference with single predictor regression")
 
 \vspace{-7mm}
 
-## Case study: Sandwich store
+## Тохиолдлын судалгаа: Сэндвичийн дэлгүүр
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-We start the chapter with a hypothetical example describing the linear relationship between dollars spent advertising for a chain sandwich restaurant and monthly revenue.
-The hypothetical example serves the purpose of illustrating how a linear model varies from sample to sample.
-Because we have made up the example and the data (and the entire population), we can take many many samples from the population to visualize the variability.
-Note that in real life, we always have exactly one sample (that is, one dataset), and through the inference process, we imagine what might have happened had we taken a different sample.
-The change from sample to sample leads to an understanding of how the single observed dataset is different from the population of values, which is typically the fundamental goal of inference.
+Энэ бүлгийг сэндвичийн сүлжээ рестораны зар сурталчилгааны зардал болон сарын орлого хоорондын шугаман хамаарлыг дүрсэлсэн зохиомол жишээгээр эхэлье.
+Энэхүү жишээгээр шугаман загвар түүвэр бүрд хэрхэн өөрчлөгддөгийг харуулна.
+Жишээ, өгөгдөл, бүр эх олонлогийг ч зохиосон тул эх олонлогоос олон удаа түүвэр авч, хувьсамтгай чанарыг дүрсэлж болно.
+Бодит амьдралд бидэнд ганцхан түүвэр буюу нэг өгөгдлийн багц байдаг бөгөөд дүгнэлт хийхдээ өөр түүвэр авсан бол юу болох байсныг төсөөлдөг.
+Түүвэр хоорондын ялгааг судалснаар ажиглагдсан ганц өгөгдлийн багц эх олонлогийн утгуудаас хэрхэн ялгаатайг ойлгоно. Энэ нь статистик дүгнэлтийн үндсэн зорилго байдаг.
 
 \clearpage
 
-Consider the following hypothetical population of all of the sandwich stores of a particular chain seen in @fig-sandpop.
-In this made-up world, the CEO actually has all the relevant data, which is why they can plot it here.
-The CEO is omniscient and can write down the population model which describes the true population relationship between the advertising dollars and revenue.
-There appears to be a linear relationship between advertising dollars and revenue (both in \$1,000).
+@fig-sandpop зурагт үзүүлсэн нэг сүлжээний бүх сэндвичийн дэлгүүрээс бүрдэх зохиомол эх олонлогийг авч үзье.
+Энэ зохиомол жишээнд гүйцэтгэх захирал холбогдох бүх өгөгдлийг мэдэх тул графикаар үзүүлж чадна.
+Захирал эх олонлогийн бүх утгыг мэддэг учраас зар сурталчилгааны зардал ба орлогын бодит хамаарлыг дүрслэх эх олонлогийн загварыг бичиж чадна.
+Зар сурталчилгааны зардал ба орлогын хооронд шугаман хамаарал ажиглагдаж байна (хоёуланг нь \$1,000-аар хэмжсэн).
 
 ```{r}
 #| label: fig-sandpop
@@ -78,22 +78,22 @@ ggplot(sandwich, aes(x = ad, y = rev)) +
   coord_cartesian(ylim = c(0, 65))
 ```
 
-You may remember from @sec-model-slr that the population model is: $$y = \beta_0 + \beta_1 x + \varepsilon.$$
+@sec-model-slr хэсгээс эх олонлогийн загварыг санаж байгаа байх: $$y = \beta_0 + \beta_1 x + \varepsilon.$$
 
-Again, the omniscient CEO (with the full population information) can write down the true population model as: $$\texttt{expected revenue} = 11.23 + 4.8 \times \texttt{advertising}.$$
+Эх олонлогийн бүх мэдээллийг мэддэг захирал бодит загварыг ингэж бичнэ: $$\texttt{expected revenue} = 11.23 + 4.8 \times \texttt{advertising}.$$
 
-### Variability of the statistic
+### Статистикийн хувьсамтгай чанар
 
-Unfortunately, in our scenario, the CEO is not willing to part with the full set of data, but they will allow potential franchise buyers to see a small sample of the data in order to help the potential buyer decide whether set up a new franchise.
-The CEO is willing to give each potential franchise buyer a random sample of data from 20 stores.
+Энэ жишээнд захирал өгөгдлийг бүрэн өгөх хүсэлгүй ч франчайз худалдан авахаар сонирхож буй хүмүүст шинэ салбар нээх эсэхээ шийдэхэд нь туслахаар бага хэмжээний түүвэр үзүүлнэ.
+Захирал боломжит худалдан авагч бүрд санамсаргүй сонгосон 20 дэлгүүрийн өгөгдлийг өгнө.
 
-As with any numerical characteristic which describes a subset of the population, the estimated slope of a sample will vary from sample to sample.
-Consider the linear model which describes revenue (in \$1,000) based on advertising dollars (in \$1,000).
+Эх олонлогийн дэд хэсгийг тодорхойлох аливаа тоон үзүүлэлтийн адил налалтын үнэлгээ түүвэр бүрд өөр байна.
+Зар сурталчилгааны зардлаар (\$1,000-ын нэгжээр) орлогыг (\$1,000-ын нэгжээр) дүрслэх шугаман загварыг авч үзье.
 
-The least squares regression model uses the data to find a sample linear fit: $$\hat{y} = b_0 + b_1 x.$$
+Хамгийн бага квадратын регрессийн загвар түүврийн өгөгдөлд дараах шулууныг тохируулна: $$\hat{y} = b_0 + b_1 x.$$
 
-Two random samples of 20 stores shows different least squares regression lines in @fig-sand-samp-1 and @fig-sand-samp-2, depending on which observations are selected.
-Both trends are similar to those seen in @fig-sandpop, which describes the population.
+@fig-sand-samp-1 болон @fig-sand-samp-2 зурагт тус бүр 20 дэлгүүртэй санамсаргүй хоёр түүврээс өөр өөр ажиглалт сонгогдсоноор хамгийн бага квадратын регрессийн шулуунууд ялгаатай гарсныг харуулжээ.
+Хоёр хандлага хоёулаа эх олонлогийг дүрсэлсэн @fig-sandpop зургийн хандлагатай төстэй.
 
 ```{r}
 set.seed(470)
@@ -169,10 +169,10 @@ ggplot(sandwich3, aes(x = ad, y = rev)) +
 
 \vspace{-5mm}
 
-@fig-sand-samp12 shows the two samples and the least squares regressions from @fig-sand-samp on the same plot.
-We can see that the two lines are different.
-That is, there is **variability** in the regression line from sample to sample.
-The concept of the sampling variability is something you've seen before, but in this lesson, you will focus on the variability of the line often measured through the variability of a single statistic: **the slope of the line**.
+@fig-sand-samp12 зурагт @fig-sand-samp зургийн хоёр түүвэр болон хамгийн бага квадратын регрессийн шулуунуудыг нэг графикт үзүүлжээ.
+Хоёр шулуун ялгаатай байгааг харж болно.
+Өөрөөр хэлбэл, регрессийн шулуун түүвэр хооронд **хувьсамтгай** байна.
+Түүврийн хувьсамтгай чанарын тухай өмнө үзсэн. Энэ удаа шулууны хувьсамтгай чанарыг ихэвчлэн хэмждэг нэг статистикт, тухайлбал **шулууны налалтад** анхаарна.
 
 ```{r}
 #| include: false
@@ -235,7 +235,7 @@ ggplot() +
   coord_cartesian(ylim = c(0, 65))
 ```
 
-@fig-slopes shows least squares lines fit to many more random samples of 20 from the population.
+@fig-slopes зурагт эх олонлогоос авсан, тус бүр 20 ажиглалттай олон санамсаргүй түүвэрт тохируулсан хамгийн бага квадратын шулуунуудыг үзүүлжээ.
 
 \vspace{-5mm}
 
@@ -282,11 +282,11 @@ ggplot() +
 
 \clearpage
 
-You might notice in @fig-slopes that the $\hat{y}$ values given by the lines are much more consistent in the middle of the dataset than at the ends.
-The reason is that the data itself anchors the lines in such a way that the line must pass through the center of the data cloud.
-The effect of the fan-shaped lines is that predicted revenue for advertising close to \$4,000 will be much more precise than the revenue predictions made for \$1,000 or \$7,000 of advertising.
+@fig-slopes зурагт шулуунуудаас олсон $\hat{y}$ утгууд өгөгдлийн төв орчимд захын хэсгүүдээс хавьгүй ойр байгааг анзаарч болно.
+Учир нь шулуун бүр өгөгдлийн цэгэн үүлний төвийг дайрах ёстой.
+Шулуунууд ийнхүү дэвүүр шиг тархсан тул зар сурталчилгааны зардал \$4,000 орчим байхад орлогын таамаглал нь зардал \$1,000 эсвэл \$7,000 байх үеийнхээс илүү нарийвчлалтай байна.
 
-The distribution of slopes (for samples of size $n=20$) can be seen in @fig-sand20lm.
+$n=20$ хэмжээтэй түүврүүдийн налалтын тархалтыг @fig-sand20lm зурагт харуулжээ.
 
 ```{r}
 #| label: fig-sand20lm
@@ -312,34 +312,34 @@ ggplot(sandwich_many_lm, aes(x = estimate)) +
   )
 ```
 
-Recall, the example described in this introduction is hypothetical.
-That is, we created an entire population in order to demonstrate how the slope of a line would vary from sample to sample.
-The tools in this textbook are designed to evaluate only one single sample of data.
-With actual studies, we do not have repeated samples, so we are not able to use repeated samples to visualize the variability in slopes.
-We have seen variability in samples throughout this text, so it should not come as a surprise that different samples will produce different linear models.
-However, it is nice to visually consider the linear models produced by different slopes.
-Additionally, as with measuring the variability of previous statistics (e.g., $\overline{X}_1 - \overline{X}_2$ or $\hat{p}_1 - \hat{p}_2$), the histogram of the sample statistics can provide information related to inferential considerations.
+Энэ танилцуулгын жишээ зохиомол гэдгийг санаарай.
+Шулууны налалт түүвэр бүрд хэрхэн өөрчлөгдөхийг харуулахын тулд бид эх олонлогийг бүхэлд нь зохиосон.
+Энэ сурах бичгийн аргууд ганц түүврийн өгөгдлийг шинжлэхэд зориулагдсан.
+Бодит судалгаанд олон давтан түүвэр байдаггүй тул налалтын хувьсамтгай чанарыг түүврийн давталтаар дүрслэх боломжгүй.
+Номын турш түүврүүдийн хувьсамтгай чанарыг үзсэн тул өөр өөр түүврээс өөр өөр шугаман загвар гардаг нь гайхмаар зүйл биш.
+Гэхдээ өөр өөр налалттай шугаман загваруудыг графикаар харьцуулж харах нь тустай.
+Өмнө үзсэн статистикуудын (жишээлбэл, $\overline{X}_1 - \overline{X}_2$ эсвэл $\hat{p}_1 - \hat{p}_2$) хувьсамтгай чанарыг хэмжихтэй адил түүврийн статистикуудын гистограмм нь дүгнэлт хийхэд хэрэгтэй мэдээлэл өгдөг.
 
-In the following sections, the distribution (i.e., histogram) of $b_1$ (the estimated slope coefficient) will be constructed in the same three ways that, by now, may be familiar to you.
-First (in @sec-randslope), the distribution of $b_1$ when $\beta_1 = 0$ is constructed by randomizing (permuting) the response variable.
-Next (in @sec-bootbeta1), we can bootstrap the data by taking random samples of size $n$ from the original dataset.
-And last (in @sec-mathslope), we use mathematical tools to describe the variability using the $t$-distribution that was first encountered in @sec-one-mean-math.
+Дараах хэсгүүдэд $b_1$ буюу налалтын коэффициентийн үнэлгээний тархалтыг (гистограммыг) танил болсон гурван аргаар байгуулна.
+Эхлээд (@sec-randslope хэсэгт) $b_1$-ийн тархалтыг $\beta_1 = 0$ байх нөхцөлд хариу хувьсагчийн утгуудыг санамсаргүйгээр сэлгэж байгуулна.
+Дараа нь (@sec-bootbeta1 хэсэгт) анхны өгөгдлийн багцаас $n$ хэмжээтэй санамсаргүй түүврүүд авч, бутстрэп хэрэглэнэ.
+Эцэст нь (@sec-mathslope хэсэгт) хувьсамтгай чанарыг $t$-тархалтаар математик аргаар тодорхойлно. Энэ тархалттай @sec-one-mean-math хэсэгт анх танилцсан.
 
 \clearpage
 
-## Randomization test for the slope {#sec-randslope}
+## Налалтыг шалгах санамсаргүй сэлгэлтийн сорил {#sec-randslope}
 
-\index{randomization test for the slope}
+\index{налалтыг шалгах санамсаргүй сэлгэлтийн сорил}
 
-Consider data on 100 randomly selected births gathered originally from the US Department of Health and Human Services.
-Some of the variables are plotted in @fig-babyweight.
+АНУ-ын Эрүүл мэнд, нийгмийн үйлчилгээний яамны цуглуулсан мэдээллээс санамсаргүй сонгосон 100 төрөлтийн өгөгдлийг авч үзье.
+Зарим хувьсагчийг @fig-babyweight зурагт дүрсэлжээ.
 
-The scientific research interest at hand will be in determining the linear relationship between weight of baby at birth (in lbs) and number of weeks of gestation.
-The dataset is quite rich and deserves exploring, but for this example, we will focus only on the weight of the baby.
+Судалгааны зорилго нь нярайн төрөх үеийн жин (фунт) ба жирэмсний хугацаа (долоо хоног) хоорондын шугаман хамаарлыг тогтоох явдал юм.
+Өгөгдлийн багц өргөн хүрээтэй бөгөөд цааш судалж болох ч энэ жишээнд зөвхөн нярайн жинд анхаарна.
 
 ::: {.data data-latex=""}
-The [`births14`](http://openintrostat.github.io/openintro/reference/births14.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
-We will work with a random sample of 100 observations from these data.
+[`births14`](http://openintrostat.github.io/openintro/reference/births14.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
+Эдгээр өгөгдлөөс санамсаргүй сонгосон 100 ажиглалттай түүвэр ашиглана.
 :::
 
 ```{r}
@@ -383,24 +383,24 @@ p_weeks <- ggplot(births14_100) +
 p_gained + p_mage + p_visits + p_weeks + plot_layout(ncol = 2)
 ```
 
-As you have seen previously, statistical inference typically relies on setting a null hypothesis which is hoped to be subsequently rejected.
-In the linear model setting, we might hope to have a linear relationship between `weeks` and `weight` in settings where `weeks` gestation is known and `weight` of baby needs to be predicted.
+Өмнө үзсэнчлэн статистик дүгнэлтэд ихэвчлэн тэг таамаглал дэвшүүлж, түүнийг няцаах хангалттай нотолгоо байгаа эсэхийг шалгадаг.
+Шугаман загварт жирэмсний хугацаа `weeks` мэдэгдэж, нярайн жин `weight`-ийг таамаглах хэрэгтэй үед `weeks` ба `weight` хооронд шугаман хамаарал байж магадгүй гэж үзнэ.
 
-The relevant hypotheses for the linear model setting can be written in terms of the population slope parameter.
-Here the population refers to a larger population of births in the US.
+Шугаман загварын холбогдох таамаглалуудыг эх олонлогийн налалтын параметрээр илэрхийлж болно.
+Энд эх олонлог гэдэг нь АНУ дахь төрөлтүүдийн илүү өргөн олонлог юм.
 
--   $H_0: \beta_1= 0$, there is no linear relationship between `weight` and `weeks`.
--   $H_A: \beta_1 \ne 0$, there is some linear relationship between `weight` and `weeks`.
+-   $H_0: \beta_1= 0$ буюу `weight` ба `weeks` хооронд шугаман хамаарал байхгүй.
+-   $H_A: \beta_1 \ne 0$ буюу `weight` ба `weeks` хооронд шугаман хамаарал бий.
 
-Recall that for the randomization test, we permute one variable to eliminate any existing relationship between the variables.
-That is, we set the null hypothesis to be true, and we measure the natural variability in the data due to sampling but **not** due to variables being correlated.
-@fig-permweightScatter-1 shows the observed data and @fig-permweightScatter-2 shows one permutation of the `weight` variable.
-The careful observer can see that each of the observed values for `weight` (and for `weeks`) exist in both the original data plot as well as the permuted `weight` plot, but the `weight` and `weeks` gestation are no longer matched for a given birth.
-That is, each `weight` value is randomly assigned to a new `weeks` gestation.
+Санамсаргүй сэлгэлтийн сорилд хувьсагчдын хоорондын хамаарлыг арилгахын тулд нэг хувьсагчийн утгуудын байрыг сэлгэдгийг санаарай.
+Өөрөөр хэлбэл, тэг таамаглал үнэн байх нөхцөлийг бүрдүүлж, хувьсагчдын корреляцаас **бус**, зөвхөн түүвэрлэлтээс үүдэх байгалийн хувьсамтгай чанарыг хэмжинэ.
+@fig-permweightScatter-1 зурагт ажиглагдсан өгөгдлийг, @fig-permweightScatter-2 зурагт `weight` хувьсагчийг нэг удаа сэлгэсэн үр дүнг үзүүлжээ.
+Анхааралтай ажиглавал `weight` (мөн `weeks`)-ийн утга бүр анхны графикт ч, `weight`-ийг сэлгэсэн графикт ч байгаа боловч тухайн төрөлтийн `weight` ба `weeks`-ийн анхны хослол алдагджээ.
+Өөрөөр хэлбэл, `weight`-ийн утга бүрийг жирэмсний хугацааны `weeks` утгатай санамсаргүйгээр шинээр хослуулжээ.
 
-By repeatedly permuting the response variable, any pattern in the linear model that is observed is due only to random chance (and not an underlying relationship).
-The randomization test compares the slopes calculated from the permuted response variable with the observed slope.
-If the observed slope is inconsistent with the slopes from permuting, we can conclude that there is some underlying relationship (and that the slope is not merely due to random chance).
+Хариу хувьсагчийн утгуудын байрыг давтан сэлгэхэд шугаман загварт ажиглагдах аливаа зүй тогтол зөвхөн санамсаргүй тохиолдлоос үүснэ.
+Санамсаргүй сэлгэлтийн сорилоор хариу хувьсагчийг сэлгэж тооцсон налалтуудыг ажиглагдсан налалттай харьцуулна.
+Ажиглагдсан налалт сэлгэлтээс гарсан налалтуудтай нийцэхгүй бол налалт дан санамсаргүй тохиолдлоос үүсээгүй, цаана нь хамаарал байна гэж дүгнэж болно.
 
 ```{r}
 #| label: fig-permweightScatter
@@ -438,11 +438,11 @@ ggplot(births14_100) +
   )
 ```
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-We will continue to use the births data to investigate the linear relationship between `weight` and `weeks` gestation.
-Note that the least squares model (see @sec-model-slr) describing the relationship is given in @tbl-ls-births.
-The columns in @tbl-ls-births are further described in @sec-mathslope.
+Нярайн жин `weight` болон жирэмсний хугацаа `weeks` хоорондын шугаман хамаарлыг судлахдаа төрөлтийн өгөгдлөө үргэлжлүүлэн ашиглана.
+Хамаарлыг дүрслэх хамгийн бага квадратын загварыг (@sec-model-slr хэсгийг үзнэ үү) @tbl-ls-births хүснэгтэд өгсөн.
+@tbl-ls-births хүснэгтийн багануудыг @sec-mathslope хэсэгт дэлгэрүүлэн тайлбарлана.
 
 ```{r}
 #| label: tbl-ls-births
@@ -462,11 +462,11 @@ lm(weight ~ weeks, data = births14_100) |>
   column_spec(2:5, width = "5em")
 ```
 
-### Variability of the statistic
+### Статистикийн хувьсамтгай чанар
 
-After permuting the data, the least squares estimate of the line can be computed.
-Repeated permutations and slope calculations describe the variability in the line (i.e., in the slope) due only to the natural variability and not due to a relationship between `weight` and `weeks` gestation.
-@fig-permweekslm shows two different permutations of `weight` and the resulting linear models.
+Өгөгдлийг сэлгэсний дараа шулууны хамгийн бага квадратын үнэлгээг тооцож болно.
+Утгуудыг давтан сэлгэж, налалтыг тооцсоноор `weight` болон жирэмсний хугацаа `weeks` хоорондын хамаарлаас үл шалтгаалах, зөвхөн байгалийн хувьсамтгай чанараас үүсэх налалтын өөрчлөлтийг дүрсэлнэ.
+@fig-permweekslm зурагт `weight`-ийг хоёр өөрөөр сэлгэсэн хувилбар болон тэдгээрээс гарсан шугаман загварыг үзүүлжээ.
 
 ```{r}
 #| label: fig-permweekslm
@@ -504,10 +504,10 @@ ggplot(births14_100, aes(x = weeks, y = sample(weight))) +
   )
 ```
 
-As you can see, sometimes the slope of the permuted data is positive, sometimes it is negative.
-Because the randomization happens under the condition of no underlying relationship (because the response variable is completely mixed with the explanatory variable), we expect to see the center of the randomized slope distribution to be zero.
+Сэлгэсэн өгөгдлийн налалт заримдаа эерэг, заримдаа сөрөг гарч байгааг харж болно.
+Хариу хувьсагчийн утгыг тайлбарлагч хувьсагчийн утгатай санамсаргүйгээр хослуулснаар анхны хамаарал арилдаг. Иймээс сэлгэлтээс гарсан налалтын тархалтын төв тэг байна гэж үзнэ.
 
-### Observed statistic vs. null statistics
+### Ажиглагдсан статистикийг тэг таамаглалын үеийн статистикуудтай харьцуулах нь
 
 ```{r}
 #| label: fig-nulldistBirths
@@ -538,32 +538,32 @@ ggplot(data = perm_slope, aes(x = stat)) +
 
 \vspace{-2mm}
 
-As we can see from @fig-nulldistBirths, a slope estimate as extreme as the observed slope estimate (the red line) never happened in many repeated permutations of the `weight` variable.
-That is, if indeed there were no linear relationship between `weight` and `weeks`, the natural variability of the slopes would produce estimates between approximately -0.15 and +0.15.
-We reject the null hypothesis.
-Therefore, we believe that the slope observed on the original data is not just due to natural variability and indeed, there is a linear relationship between `weight` of baby and `weeks` gestation for births in the US.
+@fig-nulldistBirths зургаас харахад `weight` хувьсагчийг олон дахин сэлгэхэд ажиглагдсан налалтын үнэлгээ (улаан шулуун) шиг туйлын утга нэг ч удаа гараагүй.
+Хэрэв `weight` болон `weeks` хооронд үнэхээр шугаман хамаарал байхгүй бол налалтын байгалийн хувьсамтгай чанараас шалтгаалан үнэлгээ ойролцоогоор -0.15-аас +0.15-ын хооронд гарна.
+Бид тэг таамаглалыг няцаана.
+Иймээс анхны өгөгдлийн налалт дан байгалийн хувьсамтгай чанараас үүсээгүй бөгөөд АНУ дахь төрөлтүүдийн хувьд нярайн жин `weight` болон жирэмсний хугацаа `weeks` хооронд шугаман хамааралтай гэж үзнэ.
 
 \vspace{-2mm}
 
-## Bootstrap confidence interval for the slope {#sec-bootbeta1}
+## Налалтын бутстрэп итгэлцлийн интервал {#sec-bootbeta1}
 
-\index{bootstrap CI for the slope}
+\index{налалтын бутстрэп итгэлцлийн интервал}
 
-As we have seen in previous chapters, we can use bootstrapping to estimate the sampling distribution of the statistic of interest (here, the slope) without the null assumption of no relationship (which was the condition in the randomization test).
-Because interest is now in creating a CI, there is no null hypothesis, so there won't be any reason to permute either of the variables.
+Өмнөх бүлгүүдэд үзсэнчлэн бутстрэп ашиглаж, санамсаргүй сэлгэлтийн сорилын үеийнх шиг хамааралгүй гэсэн таамаглал тавилгүйгээр сонирхож буй статистикийн (энд налалтын) түүврийн тархалтыг үнэлж болно.
+Энэ удаа итгэлцлийн интервал байгуулах зорилготой тул тэг таамаглал дэвшүүлэхгүй, аль ч хувьсагчийн утгыг сэлгэх шаардлагагүй.
 
 ```{r}
 #| include: false
 terms_chp_24 <- c(terms_chp_24, "bootstrap CI for the slope")
 ```
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-Returning to the births data, we may want to consider the relationship between `mage` (mother's age) and `weight`.
-Is `mage` a good predictor of `weight`?
-And if so, what is the relationship?
-That is, what is the slope that models average `weight` of baby as a function of `mage` (mother's age)?
-The linear model regressing `weight` on `mage` is provided in @tbl-ls-births-mage.
+Төрөлтийн өгөгдөлдөө эргэн орж, `mage` (эхийн нас) болон `weight` хоорондын хамаарлыг авч үзье.
+`mage` нь `weight`-ийн сайн таамаглагч мөн үү?
+Мөн сайн таамаглагч бол хамаарал нь ямар вэ?
+Өөрөөр хэлбэл, нярайн дундаж жин `weight`-ийг `mage` (эхийн нас)-аар загварчлах шулууны налалт хэд вэ?
+`weight`-ийг `mage`-аар тайлбарлах шугаман регрессийн загварыг @tbl-ls-births-mage хүснэгтэд үзүүлжээ.
 
 ```{r}
 #| echo: false
@@ -619,13 +619,13 @@ lm(weight ~ mage, data = births14_100) |>
   column_spec(2:5, width = "5em")
 ```
 
-### Variability of the statistic
+### Статистикийн хувьсамтгай чанар
 
-Because the focus here is *not* on a null distribution, we sample with replacement $n = 100$ observations from the original dataset.
-Recall that with bootstrapping the resample always has the same number of observations as the original dataset in order to mimic the process of taking a sample from the population.
-When sampling in the linear model case, consider each observation to be a single dot.
-If the dot is resampled, both the `weight` and the `mage` measurement are observed.
-The measurements are linked to the dot (i.e., to the birth in the sample).
+Энд тэг таамаглалын тархалтыг *судлахгүй* учраас анхны өгөгдлийн багцаас $n = 100$ ажиглалтыг буцаалттайгаар сонгоно.
+Бутстрэп нь эх олонлогоос түүвэр авах үйл явцыг дуурайлгадаг учир давтан түүвэр бүр анхны өгөгдлийн багцтай ижил тооны ажиглалттай байдгийг санаарай.
+Шугаман загварт түүвэр авахдаа ажиглалт бүрийг нэг цэг гэж үзнэ.
+Тухайн цэг дахин сонгогдвол `weight` болон `mage` хэмжилт хоёулаа хамт сонгогдоно.
+Хэмжилтүүд нэг цэгтэй буюу түүвэр дэх нэг төрөлттэй холбоотой.
 
 ```{r}
 #| label: fig-birth2BS
@@ -693,11 +693,11 @@ ggplot(births5) +
   geom_point(x = 39, y = 9, pch = 1, size = 8)
 ```
 
-@fig-birth2BS-1 shows the original data as compared with a single bootstrap sample in @fig-birth2BS-2, resulting in (slightly) different linear models.
-The red circles represent points in the original data which were not included in the bootstrap sample.
-The blue circles represent a point that was repeatedly resampled (and is therefore darker) in the bootstrap sample.
-The green circles represent a particular structure to the data which is observed in both the original and bootstrap samples.
-By repeatedly resampling, we can see dozens of bootstrapped slopes on the same plot in @fig-birthBS.
+@fig-birth2BS-1 зурагт анхны өгөгдлийг, @fig-birth2BS-2 зурагт бутстрэпийн нэг түүврийг үзүүлжээ. Тэдгээрийн шугаман загвар бага зэрэг ялгаатай байна.
+Улаан дугуй нь анхны өгөгдөлд байсан ч бутстрэпийн түүвэрт ороогүй цэгүүдийг заана.
+Цэнхэр дугуй нь бутстрэпийн түүвэрт олон удаа сонгогдсон тул бараан харагдах цэгийг заана.
+Ногоон дугуй нь анхны болон бутстрэпийн түүврийн аль алинд ажиглагдах өгөгдлийн тодорхой зүй тогтлыг заана.
+Давтан түүвэрлэснээр бутстрэпийн хэдэн арван налалтыг @fig-birthBS зурагт нэг график дээр харуулж болно.
 
 ```{r}
 #| label: fig-birthBS
@@ -721,10 +721,10 @@ ggplot(births_many_BS, aes(x = mage, y = weight, group = replicate)) +
   )
 ```
 
-Recall that in order to create a confidence interval for the slope, we need to find the range of values that the statistic (here the slope) takes on from different bootstrap samples.
-@fig-mageBSslopes is a histogram of the relevant bootstrapped slopes.
-We can see that a 95% bootstrap percentile interval for the true population slope is given by (-0.01, 0.081).
-We are 95% confident that for the model describing the population of births, predicting weight of baby from mother's age, a one unit increase in `mage` (in years) is associated with an increase in predicted average baby `weight` of between -0.01 and 0.081 pounds. Notice that the CI contains zero, so the true relationship *might* be null!
+Налалтын итгэлцлийн интервалыг байгуулахын тулд статистик (энд налалт) өөр өөр бутстрэп түүвэрт ямар утгууд авахыг тогтоох хэрэгтэйг санаарай.
+@fig-mageBSslopes нь бутстрэпээр олсон налалтуудын гистограмм юм.
+Эх олонлогийн жинхэнэ налалтын 95%-ийн бутстрэп перцентилийн интервал (-0.01, 0.081) байна.
+Төрөлтийн эх олонлогийг дүрслэх загварт эхийн нас `mage` нэг жилээр нэмэгдэхэд таамагласан нярайн дундаж жин `weight` -0.01-ээс 0.081 фунтээр нэмэгдэнэ гэдэгт бид 95%-ийн итгэлтэй байна. Интервал тэгийг агуулж байгаа тул жинхэнэ хамаарал байхгүй байж *болно*.
 
 ```{r}
 #| label: fig-mageBSslopes
@@ -790,46 +790,46 @@ ggplot(births_many_lm_BS, aes(x = estimate)) +
 
 
 ::: {.workedexample data-latex=""}
-Using @fig-mageBSslopes, calculate the bootstrap estimate for the standard error of the slope.
-Using the bootstrap standard error, find a 95% bootstrap SE confidence interval for the true population slope, and interpret the interval in context.
+@fig-mageBSslopes зургийг ашиглан налалтын стандарт алдааг бутстрэп аргаар үнэл.
+Бутстрэпийн стандарт алдааг ашиглан эх олонлогийн жинхэнэ налалтын 95%-ийн итгэлцлийн интервал байгуулж, үр дүнг тухайн жишээнд тайлбарла.
 
 ------------------------------------------------------------------------
 
-Notice that most of the bootstrapped slopes fall between -0.01 and +0.08 (a range of 0.09).
-Using the empirical rule (that with bell-shaped distributions, most observations are within two standard errors of the center), the standard error of the slopes is approximately 0.0225.
-The critical value for a 95% confidence interval is $z^\star = 1.96$ which leads to a confidence interval of $b_1 \pm 1.96 \cdot SE \rightarrow 0.036 \pm 1.96 \cdot 0.0225 \rightarrow (-0.0081, 0.0801).$ The bootstrap SE confidence interval is almost identical to the bootstrap percentile interval.
-In context, we are 95% confident that for the model describing the population of births, predicting weight of baby from mother's age, a one unit increase in `mage` (in years) is associated with an increase in predicted average baby `weight` of between -0.0081 and 0.0801 pounds.
+Бутстрэпийн ихэнх налалт -0.01-ээс +0.08-ын хооронд (0.09 өргөнтэй завсарт) байгааг анзаараарай.
+Эмпирик дүрмээр хонх хэлбэртэй тархалтын ихэнх ажиглалт төвөөсөө хоёр стандарт алдааны дотор оршдог тул налалтын стандарт алдаа ойролцоогоор 0.0225 байна.
+95%-ийн итгэлцлийн интервалын критик утга $z^\star = 1.96$ тул итгэлцлийн интервал $b_1 \pm 1.96 \cdot SE \rightarrow 0.036 \pm 1.96 \cdot 0.0225 \rightarrow (-0.0081, 0.0801).$ болно. Стандарт алдаагаар байгуулсан бутстрэп интервал перцентилийн бутстрэп интервалтай бараг ижил байна.
+Төрөлтийн эх олонлогийн загвараар эхийн нас `mage` нэг жилээр нэмэгдэхэд нярайн таамагласан дундаж жин `weight` -0.0081-ээс 0.0801 фунтээр нэмэгдэнэ гэдэгт 95%-ийн итгэлтэй байна.
 :::
 
-## Mathematical model for testing the slope {#sec-mathslope}
+## Налалтыг шалгах математик загвар {#sec-mathslope}
 
-When certain technical conditions apply, it is convenient to use mathematical approximations to test and estimate the slope parameter.
-The approximations will build on the t-distribution which was described in @sec-inference-one-mean.
-The mathematical model is often correct and is usually easy to implement computationally.
-The validity of the technical conditions will be considered in detail in @sec-tech-cond-linmod.
+Техникийн тодорхой нөхцөлүүд хангагдсан үед налалтын параметрийг шалгаж, үнэлэхэд математик ойролцоолол хэрэглэхэд хялбар байдаг.
+Уг ойролцоолол @sec-inference-one-mean хэсэгт тайлбарласан t-тархалтад тулгуурлана.
+Математик загвар ихэнхдээ тохиромжтой бөгөөд тооцоолоход хялбар байдаг.
+Техникийн нөхцөлүүд хангагдсан эсэхийг @sec-tech-cond-linmod хэсэгт дэлгэрэнгүй авч үзнэ.
 
-In this section, we discuss uncertainty in the estimates of the slope and y-intercept for a regression line.
-Just as we identified standard errors for point estimates in previous chapters, we start by discussing standard errors for the slope and y-intercept estimates.
+Энэ хэсэгт регрессийн шулууны налалт болон y тэнхлэгтэй огтлолцох утгын үнэлгээний тодорхойгүй байдлыг авч үзнэ.
+Өмнөх бүлгүүдэд цэгэн үнэлгээний стандарт алдааг тодорхойлсны адил налалт ба y тэнхлэгтэй огтлолцох утгын үнэлгээний стандарт алдаанаас эхэлье.
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-**Midterm elections and unemployment**
+**Завсрын сонгууль ба ажилгүйдэл**
 
-Elections for members of the United States House of Representatives occur every two years, coinciding every four years with the U.S.
-Presidential election.
-The set of House elections occurring during the middle of a Presidential term are called midterm elections.
-In America's two-party system (the vast majority of House members through history have been either Republicans or Democrats), one political theory suggests the higher the unemployment rate, the worse the President's party will do in the midterm elections.
-In 2020 there were 232 Democrats, 198 Republicans, and 1 Libertarian in the House.
+АНУ-ын Төлөөлөгчдийн танхимын гишүүдийн сонгууль хоёр жил тутам болдог бөгөөд дөрвөн жил тутам АНУ-ын
+ерөнхийлөгчийн сонгуультай давхацдаг.
+Ерөнхийлөгчийн бүрэн эрхийн хугацааны дундуур болдог Төлөөлөгчдийн танхимын сонгуулийг завсрын сонгууль гэдэг.
+АНУ-ын хоёр намын тогтолцоонд түүхийн турш Төлөөлөгчдийн танхимын гишүүдийн дийлэнх нь Бүгд найрамдах эсвэл Ардчилсан намынхан байсан. Улс төрийн нэг онолоор ажилгүйдлийн түвшин өндөр байх тусам ерөнхийлөгчийн нам завсрын сонгуульд муу үр дүн үзүүлдэг.
+2020 онд Төлөөлөгчдийн танхимд Ардчилсан намын 232, Бүгд найрамдах намын 198, Либертари намын 1 гишүүн байв.
 
-To assess the validity of the claim related to unemployment and voting patterns, we can compile historical data and look for a connection.
-We consider every midterm election from 1898 to 2018, with the exception of the elections during the Great Depression.
-The House of Representatives is made up of 435 voting members.
+Ажилгүйдэл ба сонгуулийн дүнгийн талаарх уг таамаг үндэслэлтэй эсэхийг үнэлэхийн тулд түүхэн өгөгдлийг нэгтгэж, хоорондын холбоог судална.
+Их хямралын үеийн сонгуулиудаас бусад 1898–2018 оны бүх завсрын сонгуулийг авч үзнэ.
+Төлөөлөгчдийн танхим санал өгөх эрхтэй 435 гишүүнтэй.
 
 ::: {.data data-latex=""}
-The [`midterms_house`](http://openintrostat.github.io/openintro/reference/midterms_house.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`midterms_house`](http://openintrostat.github.io/openintro/reference/midterms_house.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 :::
 
-@fig-unemploymentAndChangeInHouse shows these data and the least-squares regression line:
+@fig-unemploymentAndChangeInHouse зурагт эдгээр өгөгдөл болон хамгийн бага квадратын регрессийн шулууныг үзүүлжээ.
 
 $$
 \begin{aligned}
@@ -838,10 +838,10 @@ $$
 \end{aligned}
 $$
 
-We consider the percent change in the number of seats of the President's party (e.g., percent change in the number of seats for Republicans in 2018) against the unemployment rate.
+Ерөнхийлөгчийн намын суудлын тооны хувийн өөрчлөлтийг (жишээлбэл, 2018 оны Бүгд найрамдах намын суудлын тооны хувийн өөрчлөлтийг) ажилгүйдлийн түвшинтэй харьцуулна.
 
-Examining the data, there are no clear deviations from linearity or substantial outliers (see @sec-resids for a discussion on using residuals to visualize how well a linear model fits the data).
-While the data are collected sequentially, a separate analysis was used to check for any apparent correlation between successive observations; no such correlation was found.
+Өгөгдлийг шинжихэд шугаман хандлагаас илт хазайлт болон ихээхэн алслагдсан утга ажиглагдахгүй байна. Шугаман загвар өгөгдөлд хэр нийцэж буйг үлдэгдлээр дүрслэх талаар @sec-resids хэсгийг үзнэ үү.
+Өгөгдлийг цаг хугацааны дарааллаар цуглуулсан тул дараалсан ажиглалтуудын корреляцыг тусад нь шалгахад илэрхий корреляц илрээгүй.
 
 ```{r}
 #| label: fig-unemploymentAndChangeInHouse
@@ -904,42 +904,42 @@ midterms_house_with_labels |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-The data for the Great Depression (1934 and 1938) were removed because the unemployment rate was 21% and 18%, respectively.
-Do you agree that they should be removed for this investigation?
-Why or why not?[^24-inf-model-slr-1]
+Их хямралын 1934, 1938 оны өгөгдлийг хассан. Учир нь тухайн жилүүдийн ажилгүйдлийн түвшин харгалзан 21%, 18% байжээ.
+Энэ судалгаанд тэдгээрийг хасах нь зөв гэж та үзэж байна уу?
+Яагаад?[^24-inf-model-slr-1]
 :::
 
-[^24-inf-model-slr-1]: The answer to this question relies on the idea that statistical data analysis is somewhat of an art.
-    That is, in many situations, there is no "right" answer.
-    As you do more and more analyses on your own, you will come to recognize the nuanced understanding which is needed for a particular dataset.
-    In terms of the Great Depression, we will provide two contrasting considerations.
-    Each of these points would have very high leverage on any least-squares regression line, and years with such high unemployment may not help us understand what would happen in other years where the unemployment is only modestly high.
-    On the other hand, the Depression years are exceptional cases, and we would be discarding important information if we exclude them from a final analysis.
+[^24-inf-model-slr-1]: Энэ асуултад хариулахад өгөгдлийн статистик шинжилгээнд судлаачийн дүгнэлт чухал байдгийг харгалзах хэрэгтэй.
+    Олон тохиолдолд ганц «зөв» хариулт гэж байдаггүй.
+    Бие даан олон шинжилгээ хийхийн хэрээр өгөгдлийн багц бүрийн онцлогийг хэрхэн нарийн авч үзэхээ ойлгоно.
+    Их хямралын өгөгдлийн тухай хоёр талаас нь бодож үзье.
+    Эдгээр цэг тус бүр хамгийн бага квадратын регрессийн шулуунд маш их хөшүүрэгтэй. Ажилгүйдэл хэт өндөр байсан жилүүд ажилгүйдэл арай бага байсан бусад жилд юу болохыг ойлгоход туслахгүй байж болно.
+    Гэхдээ Их хямралын жилүүд онцгой тохиолдлууд учраас эцсийн шинжилгээнээс хасвал чухал мэдээлэл алдана.
 
-There is a negative slope in the line shown in @fig-unemploymentAndChangeInHouse.
-However, this slope (and the y-intercept) are only estimates of the parameter values.
-We might wonder, is this convincing evidence that the "true" linear model has a negative slope?
-That is, do the data provide strong evidence that the political theory is accurate, where the unemployment rate is a useful predictor of the midterm election?
-We can frame this investigation into a statistical hypothesis test:
+@fig-unemploymentAndChangeInHouse зурагт үзүүлсэн шулуун сөрөг налалттай байна.
+Гэхдээ налалт болон y тэнхлэгтэй огтлолцох утга нь параметрүүдийн үнэлгээ юм.
+«Жинхэнэ» шугаман загвар сөрөг налалттай гэхэд энэ нь хангалттай нотолгоо мөн үү?
+Өөрөөр хэлбэл, ажилгүйдлийн түвшнээр завсрын сонгуулийн үр дүнг таамаглаж болно гэсэн улс төрийн онолыг өгөгдөл хүчтэй дэмжиж байна уу?
+Уг асуултыг статистик таамаглалын сорилоор шалгаж болно.
 
--   $H_0$: $\beta_1 = 0$. The true linear model has slope zero.
--   $H_A$: $\beta_1 \neq 0$. The true linear model has a slope different than zero. The unemployment is predictive of whether the President's party wins or loses seats in the House of Representatives.
+-   $H_0$: $\beta_1 = 0$. Жинхэнэ шугаман загварын налалт тэг.
+-   $H_A$: $\beta_1 \neq 0$. Жинхэнэ шугаман загварын налалт тэгээс ялгаатай. Ажилгүйдлийн түвшнээр ерөнхийлөгчийн нам Төлөөлөгчдийн танхимд суудал нэмэх эсвэл алдахыг таамаглаж болно.
 
-We would reject $H_0$ in favor of $H_A$ if the data provide strong evidence that the true slope parameter is different than zero.
-To assess the hypotheses, we identify a standard error for the estimate, compute an appropriate test statistic, and identify the p-value.
+Жинхэнэ налалтын параметр тэгээс ялгаатайг өгөгдөл хүчтэй нотолбол $H_0$-ийг няцааж, $H_A$-ийг дэмжинэ.
+Таамаглалуудыг үнэлэхдээ үнэлгээний стандарт алдааг олж, тохирох сорилын статистикийг тооцоод p-утгыг тодорхойлно.
 
 \clearpage
 
-### Variability of the statistic
+### Статистикийн хувьсамтгай чанар
 
-Just like other point estimates we have seen before, we can compute a standard error and test statistic for $b_1$.
-We will generally label the test statistic using a $T$, since it follows the $t$-distribution.
+Өмнө үзсэн бусад цэгэн үнэлгээний адил $b_1$-ийн стандарт алдаа болон сорилын статистикийг тооцож болно.
+Сорилын статистик $T$ гэж тэмдэглэгдэнэ. Учир нь энэ нь $t$-тархалтыг дагана.
 
-\index{T score!slope}
+\index{T оноо!налалт}
 
-We will rely on statistical software to compute the standard error and leave the explanation of how this standard error is determined to a second or third statistics course.
-@tbl-midtermUnempRegTable shows software output for the least squares regression line in @fig-unemploymentAndChangeInHouse.
-The row labeled `unemp` includes all relevant information about the slope estimate (i.e., the coefficient of the unemployment variable, the related SE, the T statistic, and the corresponding p-value).
+Стандарт алдааг статистикийн программаар тооцно. Хэрхэн гаргаж авдгийг статистикийн дараагийн шатны хичээлд үзнэ.
+@tbl-midtermUnempRegTable хүснэгтэд @fig-unemploymentAndChangeInHouse зурагт дүрсэлсэн хамгийн бага квадратын регрессийн шулууны программын үр дүнг үзүүлжээ.
+`unemp` гэсэн мөрд налалтын үнэлгээний бүх мэдээлэл бий. Үүнд ажилгүйдлийн хувьсагчийн коэффициент, түүний стандарт алдаа, T статистик болон харгалзах p-утга орно.
 
 ```{r}
 #| include: false
@@ -968,60 +968,60 @@ lm(house_change ~ unemp, d[th, ]) |>
 ```
 
 ::: {.workedexample data-latex=""}
-What do the first and second columns of @tbl-midtermUnempRegTable represent?
+@tbl-midtermUnempRegTable хүснэгтийн эхний болон хоёр дахь багана юуг илэрхийлж байна вэ?
 
 ------------------------------------------------------------------------
 
-The entries in the first column represent the least squares estimates, $b_0$ and $b_1$, and the values in the second column correspond to the standard errors of each estimate.
-Using the estimates, we could write the equation for the least square regression line as
+Эхний баганад хамгийн бага квадратын үнэлгээ $b_0$ ба $b_1$, хоёр дахь баганад үнэлгээ тус бүрийн стандарт алдаа байна.
+Эдгээр үнэлгээгээр хамгийн бага квадратын регрессийн шулууны тэгшитгэлийг бичиж болно.
 
 $$ \hat{y} = -7.36 - 0.89 x $$
 
-where $\hat{y}$ in this case represents the predicted change in the number of seats for the president's party, and $x$ represents the unemployment rate.
+Энд $\hat{y}$ нь ерөнхийлөгчийн намын суудлын тооны таамагласан өөрчлөлт, $x$ нь ажилгүйдлийн түвшнийг илэрхийлнэ.
 :::
 
-We previously used a $t$-test statistic for hypothesis testing in the context of numerical data.
-Regression is very similar.
-In the hypotheses we consider, the null value for the slope is 0, so we can compute the test statistic using the T score formula:
+Өмнө нь тоон өгөгдөлд таамаглал шалгахдаа $t$-сорилын статистик ашигласан.
+Регресст мөн адил арга хэрэглэнэ.
+Бидний авч үзэж буй таамаглалуудад налалтын тэг таамаглалын утга 0 учраас T онооны томьёогоор сорилын статистикийг тооцож болно.
 
 $$
 T \ = \ \frac{\text{estimate} - \text{null value}}{\text{SE}} = \ \frac{-0.89 - 0}{0.835} = \ -1.07
 $$
 
-The T score we calculated corresponds to the third column of @tbl-midtermUnempRegTable.
+Бидний тооцсон T оноо @tbl-midtermUnempRegTable хүснэгтийн гурав дахь баганатай тохирно.
 
 ::: {.workedexample data-latex=""}
-Use @tbl-midtermUnempRegTable to determine the p-value for the hypothesis test.
+@tbl-midtermUnempRegTable хүснэгтийг ашиглан таамаглалын сорилын p-утгыг ол.
 
 ------------------------------------------------------------------------
 
-The last column of the table gives the p-value for the two-sided hypothesis test for the coefficient of the unemployment rate 0.2961. That is, the data do not provide convincing evidence that a higher unemployment rate has any correspondence with smaller or larger losses for the President's party in the House of Representatives in midterm elections. If there was no linear relationship between the two variables (i.e., if $\beta_1 = 0)$, then we would expect to see linear models as or more extreme that the observed model roughly 30% of the time.
+Сүүлийн баганад ажилгүйдлийн түвшний коэффициентийг шалгах хоёр талт сорилын p-утга 0.2961 гэж өгчээ. Өөрөөр хэлбэл, ажилгүйдлийн түвшин өндөр байх нь завсрын сонгуулиар ерөнхийлөгчийн нам Төлөөлөгчдийн танхимд олон эсвэл цөөн суудал алдахтай холбоотой гэх хангалттай нотолгоо өгөгдөлд алга. Хоёр хувьсагч шугаман хамааралгүй бол (өөрөөр хэлбэл $\beta_1 = 0)$ бол) ажиглагдсан загвартай адил буюу түүнээс туйлын загвар ойролцоогоор 30%-д гарна гэж үзнэ.
 :::
 
 \clearpage
 
-### Observed statistic vs. null statistics
+### Ажиглагдсан статистикийг тэг таамаглалын үеийн статистикуудтай харьцуулах нь
 
-As the final step in a mathematical hypothesis test for the slope, we use the information provided to make a conclusion about whether the data could have come from a population where the true slope was zero (i.e., $\beta_1 = 0$).
-Before evaluating the formal hypothesis claim, sometimes it is important to check your intuition.
-Based on everything we have seen in the examples above describing the variability of a line from sample to sample, ask yourself if the linear relationship given by the data could have come from a population in which the slope was truly zero.
+Налалтын математик таамаглалын сорилын эцэст өгөгдөл жинхэнэ налалт нь тэг (өөрөөр хэлбэл $\beta_1 = 0$) эх олонлогоос гарсан байж болох эсэхийг өгөгдсөн мэдээлэлд тулгуурлан дүгнэнэ.
+Таамаглалыг албан ёсоор үнэлэхээсээ өмнө анхны төсөөллөө нягтлах нь заримдаа чухал.
+Дээрх жишээнүүдэд шулуун түүвэр бүрд хэрхэн өөрчлөгдөхийг үзлээ. Өгөгдлөөс гарсан шугаман хамаарал жинхэнэ налалт нь тэг эх олонлогоос гарсан байж болох эсэхийг бодоорой.
 
 ::: {.workedexample data-latex=""}
-Examine @fig-elmhurstScatterWLine, which relates the Elmhurst College aid and student family income.
-Are you convinced that the slope is discernibly different from zero?
-That is, do you think a formal hypothesis test would reject the claim that the true slope of the line should be zero?
+Элмхөрст коллежийн тусламж болон оюутны гэр бүлийн орлогын хамаарлыг харуулсан @fig-elmhurstScatterWLine зургийг шинжил.
+Налалт тэгээс мэдэгдэхүйц ялгаатай гэдэгт та итгэлтэй байна уу?
+Өөрөөр хэлбэл, шулууны жинхэнэ налалт тэг гэсэн таамаглалыг албан ёсны сорилоор няцаах болов уу?
 
 ------------------------------------------------------------------------
 
-While the relationship between the variables is not perfect, there is an evident decreasing trend in the data.
-Such a distinct trend suggests that the hypothesis test will reject the null claim that the slope is zero.
+Хувьсагчдын хамаарал төгс биш боловч өгөгдөлд буурах хандлага тодорхой харагдаж байна.
+Ийм тод хандлагаас үзэхэд налалт тэг гэсэн таамаглалыг сорил няцаах төлөвтэй байна.
 :::
 
 ::: {.data data-latex=""}
-The [`elmhurst`](http://openintrostat.github.io/openintro/reference/elmhurst.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`elmhurst`](http://openintrostat.github.io/openintro/reference/elmhurst.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 :::
 
-The tools in this section help you go beyond a visual interpretation of the linear relationship toward a formal mathematical claim about whether the slope estimate is meaningfully different from 0 to suggest that the true population slope is different from 0.
+Энэ хэсгийн аргуудаар шугаман хамаарлыг графикаар үнэлэхийн зэрэгцээ налалтын үнэлгээ 0-ээс хангалттай ялгаатай, улмаар эх олонлогийн жинхэнэ налалт 0-ээс ялгаатай эсэхийг математикаар дүгнэнэ.
 
 ```{r}
 #| label: tbl-rOutputForIncomeAidLSRLineInInferenceSection
@@ -1050,54 +1050,54 @@ elmhurst |>
 \vspace{-5mm}
 
 ::: {.guidedpractice data-latex=""}
-@tbl-rOutputForIncomeAidLSRLineInInferenceSection shows statistical software output from fitting the least squares regression line shown in @fig-elmhurstScatterWLine.
-Use the output to formally evaluate the following hypotheses.[^24-inf-model-slr-2]
+@tbl-rOutputForIncomeAidLSRLineInInferenceSection хүснэгтэд @fig-elmhurstScatterWLine зурагт үзүүлсэн хамгийн бага квадратын регрессийн шулууныг тохируулсан статистикийн программын үр дүн байна.
+Үр дүнг ашиглан дараах таамаглалуудыг албан ёсоор шалга.[^24-inf-model-slr-2]
 
--   $H_0$: The true coefficient for family income is zero.
--   $H_A$: The true coefficient for family income is not zero.
+-   $H_0$: Гэр бүлийн орлогын бодит коэффициент тэг.
+-   $H_A$: Гэр бүлийн орлогын бодит коэффициент тэгээс ялгаатай.
 :::
 
-[^24-inf-model-slr-2]: We look in the second row corresponding to the family income variable.
-    We see the point estimate of the slope of the line is -0.0431, the standard error of this estimate is 0.0108, and the $t$-test statistic is $T = -3.98$.
-    The p-value corresponds exactly to the two-sided test we are interested in: 0.0002.
-    The p-value is so small that we reject the null hypothesis and conclude that family income and financial aid at Elmhurst College for freshman entering in the year 2011 are negatively correlated and the true slope parameter is indeed less than 0, just as we believed in our analysis of @fig-elmhurstScatterWLine.
+[^24-inf-model-slr-2]: Гэр бүлийн орлогын хувьсагчид харгалзах хоёр дахь мөрийг харна.
+    Шулууны налалтын цэгэн үнэлгээ -0.0431, уг үнэлгээний стандарт алдаа 0.0108, $t$-сорилын статистик $T = -3.98$ байна.
+    Бидний сонирхож буй хоёр талт сорилын p-утга 0.0002 байна.
+    p-утга маш бага тул тэг таамаглалыг няцаана. @fig-elmhurstScatterWLine зургийг шинжихдээ таамагласанчлан, 2011 онд Элмхөрст коллежид элссэн нэгдүгээр дамжааны оюутнуудын гэр бүлийн орлого ба санхүүгийн тусламж сөрөг корреляцтай бөгөөд жинхэнэ налалтын параметр 0-ээс бага гэж дүгнэнэ.
 
 \vspace{-5mm}
 
 ::: {.important data-latex=""}
-**Inference for regression.**
+**Регрессийн статистик дүгнэлт.**
 
-We usually rely on statistical software to identify point estimates, standard errors, test statistics, and p-values in practice.
-However, be aware that software will not generally check whether the method is appropriate, meaning we must still verify conditions are met.
-See @sec-tech-cond-linmod.
+Практикт цэгэн үнэлгээ, стандарт алдаа, сорилын статистик болон p-утгыг ихэвчлэн статистикийн программаар олдог.
+Программ тухайн арга тохиромжтой эсэхийг ихэвчлэн шалгадаггүй учраас нөхцөлүүд хангагдсан эсэхийг бид өөрсдөө нягтална.
+@sec-tech-cond-linmod хэсгийг үзнэ үү.
 :::
 
 \clearpage
 
-## Mathematical model, interval for the slope
+## Налалтын интервалын математик загвар
 
-Similar to how we can conduct a hypothesis test for a model coefficient using regression output, we can also construct confidence intervals for the slope and intercept coefficients.
+Регрессийн үр дүнгээр загварын коэффициентийн таамаглалыг шалгадагтай адил налалт болон огтлолцлын коэффициентийн итгэлцлийн интервалыг байгуулж болно.
 
 ::: {.important data-latex=""}
-**Confidence intervals for coefficients.**
+**Коэффициентүүдийн итгэлцлийн интервал.**
 
-Confidence intervals for model coefficients (e.g., the intercept or the slope) can be computed using the $t$-distribution:
+Загварын коэффициентүүдийн (жишээлбэл, огтлолцол эсвэл налалтын) итгэлцлийн интервалыг $t$-тархалтаар тооцож болно.
 
 $$ b_i \ \pm\ t_{df}^{\star} \times SE_{b_{i}} $$
 
-where $t_{df}^{\star}$ is the appropriate $t^{\star}$ cutoff corresponding to the confidence level with the model's degrees of freedom, $df = n - 2$.
+Энд $t_{df}^{\star}$ нь итгэлцлийн түвшинд тохирох $t^{\star}$ критик утга бөгөөд загварын чөлөөний зэрэг $df = n - 2$ байна.
 :::
 
 ::: {.workedexample data-latex=""}
-Compute the 95% confidence interval for the coefficient using the regression output from @tbl-rOutputForIncomeAidLSRLineInInferenceSection.
+@tbl-rOutputForIncomeAidLSRLineInInferenceSection хүснэгтэд буй регрессийн үр дүнг ашиглан коэффициентийн 95%-ийн итгэлцлийн интервалыг тооц.
 
 ------------------------------------------------------------------------
 
-The point estimate is -0.0431 and the standard error is $SE = 0.0108$.
-When constructing a confidence interval for a model coefficient, we generally use a $t$-distribution.
-The degrees of freedom for the distribution are noted in the regression output, $df = 48$, allowing us to identify $t_{48}^{\star} = 2.01$ for use in the confidence interval.
+Цэгэн үнэлгээ -0.0431, стандарт алдаа $SE = 0.0108$ байна.
+Загварын коэффициентийн итгэлцлийн интервалыг байгуулахдаа ихэвчлэн $t$-тархалтыг ашигладаг.
+Регрессийн үр дүнд тархалтын чөлөөний зэргийг $df = 48$ гэж өгсөн тул итгэлцлийн интервалд хэрэглэх $t_{48}^{\star} = 2.01$ утгыг олно.
 
-We can now construct the confidence interval in the usual way:
+Одоо итгэлцлийн интервалыг ердийн аргаар байгуулж болно.
 
 $$
 \begin{aligned}
@@ -1107,43 +1107,43 @@ $$
 \end{aligned}
 $$
 
-We are 95% confident that for an additional one unit (i.e., $1000 increase) in family income, the university's gift aid is predicted to decrease on average by \$21.40 to \$64.80.
+Гэр бүлийн орлого нэг нэгжээр (өөрөөр хэлбэл $1000-аар) нэмэгдэхэд их сургуулийн буцалтгүй тусламж дунджаар \$21.40-өөс \$64.80-аар буурна гэдэгт бид 95%-ийн итгэлтэй байна.
 :::
 
-On the topic of intervals in this book, we have focused exclusively on confidence intervals for model parameters.
-However, there are other types of intervals that may be of interest (and are outside the scope of this book), including prediction intervals for a response value and confidence intervals for a mean response value in the context of regression.
+Энэ номд интервалын тухай ярихдаа загварын параметрийн итгэлцлийн интервалд төвлөрсөн.
+Регресст хариу хувьсагчийн утгын таамаглалын интервал, хариу хувьсагчийн дунджийн итгэлцлийн интервал зэрэг өөр интервал ч хэрэг болдог бөгөөд тэдгээрийг энэ номд авч үзэхгүй.
 
 \clearpage
 
-## Checking model conditions {#sec-tech-cond-linmod}
+## Загварын нөхцөлүүдийг шалгах нь {#sec-tech-cond-linmod}
 
-\index{technical conditions linear regression}
+\index{шугаман регрессийн техникийн нөхцөлүүд}
 
-In the previous sections, we used randomization and bootstrapping to perform inference when the mathematical model was not valid due to violations of the technical conditions.
-In this section, we'll provide details for when the mathematical model is appropriate and a discussion of technical conditions needed for the randomization and bootstrapping procedures.
-Recall from @sec-resids that residual plots can be used to visualize how well a linear model fits the data.
+Өмнөх хэсгүүдэд техникийн нөхцөлүүд зөрчигдөж, математик загварыг хэрэглэх боломжгүй үед санамсаргүй сэлгэлт болон бутстрэпээр дүгнэлт хийсэн.
+Энэ хэсэгт математик загварыг хэзээ хэрэглэх, мөн санамсаргүй сэлгэлт ба бутстрэпэд ямар техникийн нөхцөл шаардлагатайг авч үзнэ.
+Шугаман загвар өгөгдөлд хэр сайн тохирч байгааг үлдэгдлийн графикаар дүрсэлж болдгийг @sec-resids хэсгээс санаарай.
 
 ```{r}
 #| include: false
 terms_chp_24 <- c(terms_chp_24, "technical conditions linear regression")
 ```
 
-### What are the technical conditions for the mathematical model?
+### Математик загварын техникийн нөхцөлүүд юу вэ?
 
-When fitting a least squares line, we generally require the following:
+Хамгийн бага квадратын шулууныг тохируулахад ерөнхийдөө дараах нөхцөлүүд шаардлагатай.
 
--   **Linearity.** The data should show a linear trend.
-    If there is a nonlinear trend (e.g., first panel of @fig-whatCanGoWrongWithLinearModel) an advanced regression method from another book or later course should be applied.
+-   **Шугаман байдал.** Өгөгдөл шугаман хандлагатай байх ёстой.
+    Шугаман бус хандлага илэрвэл (жишээлбэл, @fig-whatCanGoWrongWithLinearModel зургийн эхний самбар) өөр ном эсвэл дараагийн шатны хичээлд үзэх ахисан түвшний регрессийн аргыг хэрэглэнэ.
 
--   **Independent observations.** Be cautious about applying regression to data that are sequential observations in time such as a stock price each day.
-    Such data may have an underlying structure that should be considered in a different type of model and analysis.
-    An example of a dataset where successive observations are not independent is shown in the fourth panel of @fig-whatCanGoWrongWithLinearModel.
-    There are also other instances where correlations within the data are important, which is further discussed in @sec-inf-model-mlr.
+-   **Үл хамаарах ажиглалтууд.** Хувьцааны өдөр тутмын үнэ зэрэг цаг хугацааны дараалалтай ажиглалтад регресс хэрэглэхдээ болгоомжтой ханд.
+    Ийм өгөгдөл өөр төрлийн загвар, шинжилгээнд харгалзах дотоод бүтэцтэй байж болно.
+    Дараалсан ажиглалтууд нь үл хамаарах нөхцөлийг хангадаггүй өгөгдлийн жишээг @fig-whatCanGoWrongWithLinearModel зургийн дөрөв дэх самбарт үзүүлжээ.
+    Өгөгдөл доторх корреляц чухал өөр тохиолдлуудыг @sec-inf-model-mlr хэсэгт дэлгэрүүлнэ.
 
--   **Nearly normal residuals.** Generally, the residuals should be nearly normal.
-    When this condition is found to be unreasonable, it is often because of outliers or concerns about influential points, which we'll talk about more in @sec-outliers-in-regression.
-    An example of a residual that would be potentially concerning is shown in the second panel of @fig-whatCanGoWrongWithLinearModel, where one observation is clearly much further from the regression line than the others. Outliers should be treated extremely carefully. Do not automatically remove an outlier if it truly belongs in the dataset. However, be honest about its impact on the analysis. A strategy for dealing with outliers is to present two analyses: one with the outlier and one without the outlier.
-Additionally, a type of violation of normality happens when the positive residuals are smaller in magnitude than the negative residuals (or vice versa). That is, when the residuals are not symmetrically distributed around the line $y=0.$ 
+-   **Ойролцоогоор хэвийн тархалттай үлдэгдэл.** Үлдэгдлүүд ерөнхийдөө хэвийн тархалттай ойролцоо байна.
+    Энэ нөхцөл хангагдахгүй байх нь ихэвчлэн алслагдсан утга эсвэл загварт хүчтэй нөлөөлөх цэгтэй холбоотой. Үүнийг @sec-outliers-in-regression хэсэгт дэлгэрүүлнэ.
+    @fig-whatCanGoWrongWithLinearModel зургийн хоёр дахь самбарт нэг ажиглалт регрессийн шулуунаас бусдаасаа мэдэгдэхүйц хол байрлаж, анхаарах шаардлагатай үлдэгдлийн жишээ болж байна. Алслагдсан утгатай маш болгоомжтой харьц. Тухайн утга өгөгдлийн багцад зүй ёсоор багтаж байвал шууд хасалгүй, шинжилгээнд хэрхэн нөлөөлснийг тодорхой тайлбарла. Нэг арга нь алслагдсан утгыг оруулсан болон хассан хоёр шинжилгээг зэрэг танилцуулах юм.
+Эерэг үлдэгдлийн абсолют утгууд сөрөг үлдэгдлийнхээс бага (эсвэл эсрэгээр) байвал хэвийн тархалтын нөхцөл зөрчигдөнө. Өөрөөр хэлбэл, үлдэгдлүүд $y=0.$ шулууны эргэн тойронд тэгш хэмтэй тархаагүй байна.
 
 ```{r}
 #| label: fig-whatCanGoWrongWithLinearModel
@@ -1314,107 +1314,107 @@ makeTubeAdv(x, y, col = IMSCOL["lgray", "f2"])
 #par(par_og) # restore original par
 ```
 
--   **Constant or equal variability.** The variability of points around the least squares line remains roughly constant.
-    An example of non-constant variability is shown in the third panel of @fig-whatCanGoWrongWithLinearModel, which represents the most common pattern observed when this condition fails: the variability of $y$ is larger when $x$ is larger.
+-   **Тогтмол буюу ижил хувьсамтгай чанар.** Хамгийн бага квадратын шулууны эргэн тойрон дахь цэгүүдийн тархалт ойролцоогоор тогтмол байна.
+    @fig-whatCanGoWrongWithLinearModel зургийн гурав дахь самбарт тогтмол бус хувьсамтгай чанарын жишээ бий. Тэнд энэ нөхцөл зөрчигдөхөд хамгийн түгээмэл ажиглагддаг зүй тогтол харагдана. $y$-ийн хувьсамтгай чанар $x$ ихсэхэд нэмэгдэнэ.
 
 ::: {.guidedpractice data-latex=""}
-Should we have concerns about applying least squares regression to the Elmhurst data in @fig-elmhurstScatterW2Lines?[^24-inf-model-slr-3]
+@fig-elmhurstScatterW2Lines зурагт үзүүлсэн Элмхөрстийн өгөгдөлд хамгийн бага квадратын регресс хэрэглэхэд анхаарах зүйл байна уу?[^24-inf-model-slr-3]
 :::
 
-[^24-inf-model-slr-3]: The trend appears to be linear, the data fall around the line with no obvious outliers, the variance is roughly constant.
-    The data do not come from a time series or other obvious violation to independence.
-    Least squares regression can be applied to these data.
+[^24-inf-model-slr-3]: Хандлага шугаман харагдаж, өгөгдөл шулууны эргэн тойронд илэрхий алслагдсан утгагүй тархжээ. Дисперс ойролцоогоор тогтмол байна.
+    Өгөгдөл хугацааны цуваанаас гараагүй бөгөөд ажиглалтууд үл хамаарах нөхцөл зөрчигдсөн өөр шинж алга.
+    Эдгээр өгөгдөлд хамгийн бага квадратын регресс хэрэглэж болно.
 
-The technical conditions are often remembered using the **LINE** mnemonic.
-The linearity, normality, and equality of variance conditions usually can be assessed through residual plots, as seen in @fig-whatCanGoWrongWithLinearModel.
-A careful consideration of the experimental design should be undertaken to confirm that the observed values are indeed independent.
+Техникийн нөхцөлүүдийг **LINE** гэсэн товчлолоор цээжилдэг.
+Шугаман байдал, хэвийн тархалт болон дисперсийн тэнцүү байдлыг ихэвчлэн үлдэгдлийн графикаар үнэлнэ. Жишээг @fig-whatCanGoWrongWithLinearModel зургаас харна уу.
+Ажиглагдсан утгууд үнэхээр үл хамаарах эсэхийг батлахын тулд туршилтын зохиомжийг сайтар нягтална.
 
--   L: **linear** model
--   I: **independent** observations
--   N: points are **normally** distributed around the line
--   E: **equal** variability around the line for all values of the explanatory variable
+-   L: **шугаман** (linear) загвар
+-   I: **үл хамаарах** (independent) ажиглалтууд
+-   N: цэгүүд шулууны эргэн тойронд **хэвийн** (normally) тархалттай
+-   E: тайлбарлагч хувьсагчийн бүх утгад шулууны эргэн тойрон дахь хувьсамтгай чанар **ижил** (equal)
 
-### Why do we need technical conditions?
+### Техникийн нөхцөлүүд яагаад хэрэгтэй вэ?
 
-As with other inferential techniques we have covered in this text, if the technical conditions above do not hold, then it is not possible to make concluding claims about the population.
-That is, without the technical conditions, the T score will not have the assumed t-distribution.
-That said, it is almost always impossible to check the conditions precisely, so we look for large deviations from the conditions.
-If there are large deviations, we will be unable to trust the calculated p-value or the endpoints of the resulting confidence interval.
+Энэ номд үзсэн бусад дүгнэлтийн аргын адил дээрх техникийн нөхцөлүүд хангагдахгүй бол эх олонлогийн талаар эцсийн дүгнэлт хийх боломжгүй.
+Техникийн нөхцөлүүд хангагдахгүй бол T оноо таамагласан t-тархалтыг дагахгүй.
+Нөхцөлүүдийг яг таг шалгах боломж бараг үргэлж байдаггүй тул их хэмжээний хазайлт байгаа эсэхийг харна.
+Их хазайлт илэрвэл тооцсон p-утга болон итгэлцлийн интервалын хязгаарт найдах боломжгүй.
 
-**The model based on linearity**
+**Шугаман хамааралд тулгуурласан загвар**
 
-The linearity condition is among the most important if your goal is to understand a linear model between $x$ and $y$.
-For example, the value of the slope will not be at all meaningful if the true relationship between $x$ and $y$ is quadratic, as in @fig-notGoodAtAllForALinearModel.
-Not only should we be cautious about the inference, but the model *itself* is also not an accurate portrayal of the relationship between the variables.
-However, an extended discussion on the different methods for modeling functional forms other than linear is outside the scope of this text.
+Зорилго нь $x$ ба $y$ хоорондын шугаман загварыг ойлгох бол шугаман байдал хамгийн чухал нөхцөлүүдийн нэг юм.
+Жишээлбэл, $x$ болон $y$ хоорондын жинхэнэ хамаарал @fig-notGoodAtAllForALinearModel зурагт үзүүлсэнтэй шиг квадратлаг бол налалтын утга ач холбогдолгүй.
+Ийм үед дүгнэлтэд болгоомжтой хандах хэрэгтэй бөгөөд загвар *өөрөө* ч хувьсагчдын хамаарлыг зөв дүрслэхгүй.
+Шугаман бус функцийг загварчлах аргуудыг дэлгэрүүлэн үзэх нь энэ номын хүрээнээс гадуур юм.
 
-**The importance of independence**
+**Үл хамаарах байдлын ач холбогдол**
 
-The technical condition describing the independence of the observations is often the most crucial but also the most difficult to diagnose.
-It is also extremely difficult to gather a dataset which is a true random sample from the population of interest.
-A true randomized experiment from a fixed set of individuals is much easier to implement, and indeed, randomized experiments are done in most medical studies these days.
+Ажиглалтууд үл хамаарах нөхцөл ихэвчлэн хамгийн чухал бөгөөд шалгахад хамгийн хэцүү байдаг.
+Сонирхож буй эх олонлогоос жинхэнэ санамсаргүй түүвэр цуглуулахад бас маш хэцүү.
+Тодорхой бүлэг хүмүүст санамсаргүй хуваарилалттай туршилт хийхэд харьцангуй хялбар. Өнөө үед анагаах ухааны ихэнх судалгаанд ийм туршилт хийдэг.
 
-Dependent observations can bias results in ways that produce fundamentally flawed analyses.
-That is, if you hang out at the gym measuring height and weight, your linear model is surely not a representation of all students at your university.
-At best it is a model describing students who use the gym, but also who are willing to talk to you, that use the gym at the times you were there measuring, etc.
+Хамааралтай ажиглалтууд үр дүнг хазайлгаж, шинжилгээг үндсээр нь алдаатай болгож болдог.
+Жишээлбэл, биеийн тамирын зааланд хүмүүсийн өндөр, жинг хэмжвэл гарсан шугаман загвар их сургуулийн бүх оюутныг төлөөлөхгүй.
+Сайндаа л уг загвар таныг хэмжилт хийх үед зааланд ирж, тантай ярилцахыг зөвшөөрсөн оюутнуудыг дүрсэлнэ.
 
-In lieu of trying to answer whether your observations are a true random sample, you might instead focus on whether you believe your observations are representative of a population of interest.
-Humans are notoriously bad at implementing random procedures, so you should be wary of any process that used human intuition to balance the data with respect to, for example, the demographics of the individuals in the sample.
-
-\clearpage
-
-**Some thoughts on normality**
-
-The normality condition requires that points vary symmetrically around the line, spreading out in a bell-shaped fashion.
-You should consider the "bell" of the normal distribution as sitting on top of the line (coming off the paper in a 3-D sense) so as to indicate that the points are dense close to the line and disperse gradually as they get farther from the line.
-
-The normality condition is less important than linearity or independence for a few reasons.
-First, the linear model fit with least squares will still be an unbiased estimate of the true population model.
-However, the distribution of the estimate will be unknown.
-Fortunately the Central Limit Theorem (described in @sec-one-mean-math) tells us that most of the analyses (e.g., SEs, p-values, confidence intervals) done using the mathematical model (with the $t$-distribution) will still hold (even if the data are not normally distributed around the line) as long as the sample size is large enough.
-One analysis method that *does* require normality, regardless of sample size, is creating intervals which predict the response of individual outcomes at a given $x$ value, using the linear model.
-One additional reason to worry slightly less about normality is that neither the randomization test nor the bootstrapping procedures require the data to be normal around the line.
-
-**Equal variability for prediction in particular**
-
-As with normality, the equal variability condition (that points are spread out in similar ways around the line for all values of $x$) will not cause problems for the estimate of the linear model.
-That said, the **inference** on the model (e.g., computing p-values) will be incorrect if the variability around the line is extremely heterogeneous.
-Data that exhibit non-equal variance across the range of x-values will have the potential to seriously mis-estimate the variability of the slope which will have consequences for the inference results (i.e., hypothesis tests and confidence intervals).
-
-In many cases, the inference results for both a randomization test or a bootstrap confidence interval are also robust to the equal variability condition, so they provide the analyst a set of methods to use when the data are heteroskedastic (that is, exhibit unequal variability around the regression line).
-Although randomization tests and bootstrapping allow us to analyze data using fewer conditions, some technical conditions are required for all methods described in this text (e.g., independent observation).
-When the equal variability condition is violated and a mathematical analysis (e.g., p-value from T score) is needed, there are other existing methods (outside the scope of this text) which can handle the unequal variance (e.g., weighted least squares analysis).
-
-### What if all the technical conditions are met?
-
-When the technical conditions are met, the least squares regression model and inference is provided by virtually all statistical software.
-In addition to being ubiquitous, however, an additional advantage to the least squares regression model (and related inference) is that the linear model has important extensions (which are not trivial to implement with bootstrapping and randomization tests).
-In particular, random effects models, repeated measures, and interaction are all linear model extensions which require the above technical conditions.
-When the technical conditions hold, the extensions to the linear model can provide important insight into the data and research question at hand.
-We will discuss some of the extended modeling and associated inference in @sec-inf-model-mlr and @sec-inf-model-logistic.
-Many of the techniques used to deal with technical condition violations are outside the scope of this text, but they are taught in universities in the very next class after this one.
-If you are working with linear models or are curious to learn more, we recommend that you continue learning about statistical methods applicable to a larger class of datasets.
+Ажиглалтууд яг санамсаргүй түүвэр мөн эсэхийн зэрэгцээ сонирхож буй эх олонлогоо хэр сайн төлөөлж байгааг бодож үзээрэй.
+Хүмүүс санамсаргүй үйлдлийг хэрэгжүүлэхдээ муу байдаг тул түүвэр дэх хүмүүсийн хүн ам зүйн шинжийг тэнцвэржүүлэх зэрэг ажлыг хүний зөн совинд даатгасан бол болгоомжтой хандах хэрэгтэй.
 
 \clearpage
 
-## Chapter review {#sec-chp24-review}
+**Хэвийн тархалтын тухай**
 
-### Summary
+Хэвийн тархалтын нөхцөлөөр цэгүүд шулууны эргэн тойронд тэгш хэмтэй, хонх хэлбэртэй тархана.
+Хэвийн тархалтын «хонх»-ыг шулуун дээрээс цаасны хавтгайгаас дээш гурван хэмжээсээр босож байгаа мэт төсөөл. Ингэснээр цэгүүд шулууны ойролцоо шигүү, холдох тусам сийрэг байгааг ойлгоно.
 
-Recall that early in the text we presented graphical techniques which communicated relationships across multiple variables.
-We also used modeling to formalize the relationships.
-Many chapters were dedicated to inferential methods which allowed claims about the population to be made based on samples of data.
-Not only did we present the mathematical model for each of the inferential techniques, but when appropriate, we also presented bootstrapping and permutation methods.
+Хэд хэдэн шалтгаанаар хэвийн тархалтын нөхцөл шугаман байдал болон үл хамаарах байдлаас ач холбогдол багатай.
+Нэгдүгээрт, хамгийн бага квадратаар тохируулсан шугаман загвар эх олонлогийн жинхэнэ загварын хазайлтгүй үнэлгээ хэвээр байна.
+Харин үнэлгээний тархалт мэдэгдэхгүй.
+Төв хязгаарын теоремоор (@sec-one-mean-math хэсгийг үзнэ үү) түүврийн хэмжээ хангалттай том бол өгөгдөл шулууны эргэн тойронд хэвийн тархалтгүй байсан ч $t$-тархалтад тулгуурласан ихэнх шинжилгээ (жишээлбэл, стандарт алдаа, p-утга, итгэлцлийн интервал) хүчинтэй хэвээр байна.
+Түүврийн хэмжээнээс үл хамааран хэвийн тархалтыг *шаарддаг* нэг арга бол шугаман загвар ашиглан $x$-ийн өгсөн утгад нэг ажиглалтын хариуг таамаглах интервал байгуулах явдал юм.
+Түүнчлэн санамсаргүй сэлгэлтийн сорил болон бутстрэпийн аль аль нь өгөгдөл шулууны эргэн тойронд хэвийн тархалттай байхыг шаарддаггүй.
 
-In @sec-inf-model-slr we brought all of those ideas together by considering inferential claims on linear models through randomization tests, bootstrapping, and mathematical modeling.
-We continue to emphasize the importance of experimental design in making conclusions about research claims.
-In particular, recall that variability can come from different sources (e.g., random sampling vs. random allocation, see @fig-randsampValloc).
+**Таамаглал хийхэд ижил хувьсамтгай чанарын ач холбогдол**
 
-### Terms
+Хэвийн тархалтын нөхцөлийн адил ижил хувьсамтгай чанарын нөхцөл ($x$-ийн бүх утгад цэгүүд шулууны эргэн тойронд ижил хэмжээгээр тархсан байх) зөрчигдсөн ч шугаман загварын үнэлгээнд асуудал үүсэхгүй.
+Гэхдээ шулууны эргэн тойрны хувьсамтгай чанар ихээхэн ялгаатай бол загвараас **дүгнэлт** хийхэд (жишээлбэл, p-утга тооцоход) алдаа гарна.
+x-ийн утгын мужид дисперс ялгаатай байвал налалтын хувьсамтгай чанарыг ихээхэн зөрүүтэй үнэлж, таамаглалын сорил болон итгэлцлийн интервалын үр дүнд нөлөөлж болно.
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-24.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Олон тохиолдолд санамсаргүй сэлгэлтийн сорил болон бутстрэп итгэлцлийн интервал ижил хувьсамтгай чанарын нөхцөл зөрчигдөхөд тогтвортой байдаг. Иймээс регрессийн шулууны эргэн тойронд дисперс нь ялгаатай өгөгдлийг шинжлэхэд эдгээр аргыг хэрэглэж болно.
+Санамсаргүй сэлгэлтийн сорил ба бутстрэп нь өгөгдлийг цөөн нөхцөлөөр шинжлэх боломж олгодог ч энэ номд тайлбарласан бүх аргад ажиглалтууд үл хамаарах зэрэг зарим техникийн нөхцөл шаардлагатай.
+Ижил хувьсамтгай чанарын нөхцөл зөрчигдсөн атлаа математик шинжилгээ (жишээлбэл, T онооноос p-утга олох) хэрэгтэй бол ялгаатай дисперсийг харгалздаг жигнэсэн хамгийн бага квадратын шинжилгээ зэрэг энэ номын хүрээнээс гадуурх аргууд бий.
+
+### Бүх техникийн нөхцөл хангагдвал яах вэ?
+
+Техникийн нөхцөлүүд хангагдсан үед бараг бүх статистикийн программ хамгийн бага квадратын регрессийн загвар болон дүгнэлтийн үр дүнг гаргана.
+Өргөн хэрэглээнээс гадна хамгийн бага квадратын регресс ба түүнд тулгуурласан дүгнэлтийн өөр нэг давуу тал нь шугаман загварын чухал өргөтгөлүүд юм. Тэдгээрийг бутстрэп болон санамсаргүй сэлгэлтийн сорилоор хэрэгжүүлэхэд амаргүй.
+Санамсаргүй нөлөөний загвар, давтан хэмжилт, харилцан үйлчлэл нь дээрх техникийн нөхцөлүүдийг шаарддаг шугаман загварын өргөтгөлүүд юм.
+Техникийн нөхцөлүүд хангагдсан үед шугаман загварын өргөтгөлүүд өгөгдөл болон судалгааны асуултыг илүү гүнзгий ойлгоход тусална.
+Өргөтгөсөн зарим загвар болон холбогдох дүгнэлтийг @sec-inf-model-mlr, @sec-inf-model-logistic хэсгүүдэд авч үзнэ.
+Техникийн нөхцөлүүд зөрчигдөхөд хэрэглэх олон арга энэ номын хүрээнээс гадуур бөгөөд их сургуулийн дараагийн шатны хичээлд заадаг.
+Шугаман загвартай ажилладаг эсвэл энэ сэдвийг сонирхож байвал илүү олон төрлийн өгөгдлийн багцад хэрэглэж болох статистикийн аргуудыг цааш судлаарай.
+
+\clearpage
+
+## Бүлгийн тойм {#sec-chp24-review}
+
+### Хураангуй
+
+Номын эхэнд олон хувьсагчийн хоорондын хамаарлыг харуулах график аргуудыг танилцуулснаа санаарай.
+Мөн эдгээр хамаарлыг загвараар албан ёсоор илэрхийлсэн.
+Олон бүлэгт түүврийн өгөгдөлд тулгуурлан эх олонлогийн талаар дүгнэх аргуудыг үзсэн.
+Дүгнэлтийн арга бүрийн математик загварыг өгч, тохиромжтой тохиолдолд бутстрэп болон сэлгэлтийн аргыг танилцуулсан.
+
+@sec-inf-model-slr хэсэгт эдгээр ойлголтыг нэгтгэн, санамсаргүй сэлгэлтийн сорил, бутстрэп, математик загвараар шугаман загварын талаар дүгнэлт хийсэн.
+Судалгааны таамаглалын талаар дүгнэлт хийхэд туршилтын зохиомж чухал хэвээр байна.
+Хувьсамтгай чанар санамсаргүй түүвэрлэлт, санамсаргүй хуваарилалт зэрэг өөр өөр эх үүсвэрээс гарч болдгийг санаарай (@fig-randsampValloc зургийг үзнэ үү).
+
+### Нэр томьёо
+
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-24 хүснэгтэд үзүүлэв.
+Зарим нэр томьёоны утга тодорхойгүй байвал номын өмнөх хэсгээс тодорхойлолтыг нь дахин хараарай.
+Тэдгээрийг **тод үсгээр** тэмдэглэсэн тул олоход хялбар.
 
 ```{r}
 #| label: tbl-terms-chp-24
@@ -1425,9 +1425,9 @@ make_terms_table(terms_chp_24)
 
 \clearpage
 
-## Exercises {#sec-chp24-exercises}
+## Дасгалууд {#sec-chp24-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-24].
+Сондгой дугаартай дасгалуудын хариуг [Appendix -@sec-exercise-solutions-24]-аас харна уу.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_24-ex-inf-model-slr.qmd >}}

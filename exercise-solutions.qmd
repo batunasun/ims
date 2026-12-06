@@ -1,4 +1,4 @@
-# Exercise solutions {#sec-exercise-solutions}
+# Дасгалын хариу {#sec-exercise-solutions}
 
 \addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
 
@@ -7,7 +7,7 @@
 source("_common.R")
 ```
 
-## Chapter 1 {#sec-exercise-solutions-01 .unlisted}
+## 1-р бүлэг {#sec-exercise-solutions-01 .unlisted}
 
 ::: exercises-solution
 
@@ -15,7 +15,7 @@ source("_common.R")
 
 :::
 
-## Chapter 2 {#sec-exercise-solutions-02 .unlisted}
+## 2-р бүлэг {#sec-exercise-solutions-02 .unlisted}
 
 ::: exercises-solution
 
@@ -23,11 +23,11 @@ source("_common.R")
 
 :::
 
-## Chapter 3 {#sec-exercise-solutions-03 .unlisted}
+## 3-р бүлэг {#sec-exercise-solutions-03 .unlisted}
 
-Application chapter, no exercises.
+Хэрэглээний бүлэг тул дасгалгүй.
 
-## Chapter 4 {#sec-exercise-solutions-04 .unlisted}
+## 4-р бүлэг {#sec-exercise-solutions-04 .unlisted}
 
 ::: exercises-solution
 
@@ -35,7 +35,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 5 {#sec-exercise-solutions-05 .unlisted}
+## 5-р бүлэг {#sec-exercise-solutions-05 .unlisted}
 
 ::: exercises-solution
 
@@ -43,11 +43,11 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 6 {#sec-exercise-solutions-06 .unlisted}
+## 6-р бүлэг {#sec-exercise-solutions-06 .unlisted}
 
-Application chapter, no exercises.
+Хэрэглээний бүлэг тул дасгалгүй.
 
-## Chapter 7 {#sec-exercise-solutions-07 .unlisted}
+## 7-р бүлэг {#sec-exercise-solutions-07 .unlisted}
 
 ::: exercises-solution
 
@@ -55,7 +55,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 8 {#sec-exercise-solutions-08 .unlisted}
+## 8-р бүлэг {#sec-exercise-solutions-08 .unlisted}
 
 ::: exercises-solution
 
@@ -63,7 +63,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 9 {#sec-exercise-solutions-09 .unlisted}
+## 9-р бүлэг {#sec-exercise-solutions-09 .unlisted}
 
 ::: exercises-solution
 
@@ -71,11 +71,11 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 10 {#sec-exercise-solutions-10 .unlisted}
+## 10-р бүлэг {#sec-exercise-solutions-10 .unlisted}
 
-Application chapter, no exercises.
+Хэрэглээний бүлэг тул дасгалгүй.
 
-## Chapter 11 {#sec-exercise-solutions-11 .unlisted}
+## 11-р бүлэг {#sec-exercise-solutions-11 .unlisted}
 
 ::: exercises-solution
 
@@ -83,7 +83,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 12 {#sec-exercise-solutions-12 .unlisted}
+## 12-р бүлэг {#sec-exercise-solutions-12 .unlisted}
 
 ::: exercises-solution
 
@@ -91,7 +91,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 13 {#sec-exercise-solutions-13 .unlisted}
+## 13-р бүлэг {#sec-exercise-solutions-13 .unlisted}
 
 ::: exercises-solution
 
@@ -99,7 +99,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 14 {#sec-exercise-solutions-14 .unlisted}
+## 14-р бүлэг {#sec-exercise-solutions-14 .unlisted}
 
 ::: exercises-solution
 
@@ -107,11 +107,11 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 15 {#sec-exercise-solutions-15 .unlisted}
+## 15-р бүлэг {#sec-exercise-solutions-15 .unlisted}
 
-Application chapter, no exercises.
+Хэрэглээний бүлэг тул дасгалгүй.
 
-## Chapter 16 {#sec-exercise-solutions-16 .unlisted}
+## 16-р бүлэг {#sec-exercise-solutions-16 .unlisted}
 
 ::: exercises-solution
 
@@ -119,7 +119,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 17 {#sec-exercise-solutions-17 .unlisted}
+## 17-р бүлэг {#sec-exercise-solutions-17 .unlisted}
 
 ::: exercises-solution
 
@@ -127,7 +127,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 18 {#sec-exercise-solutions-18 .unlisted}
+## 18-р бүлэг {#sec-exercise-solutions-18 .unlisted}
 
 ::: exercises-solution
 
@@ -135,7 +135,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 19 {#sec-exercise-solutions-19 .unlisted}
+## 19-р бүлэг {#sec-exercise-solutions-19 .unlisted}
 
 ::: exercises-solution
 
@@ -143,7 +143,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 20 {#sec-exercise-solutions-20 .unlisted}
+## 20-р бүлэг {#sec-exercise-solutions-20 .unlisted}
 
 ::: exercises-solution
 
@@ -151,7 +151,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 21 {#sec-exercise-solutions-21 .unlisted}
+## 21-р бүлэг {#sec-exercise-solutions-21 .unlisted}
 
 ::: exercises-solution
 
@@ -159,7 +159,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 22 {#sec-exercise-solutions-22 .unlisted}
+## 22-р бүлэг {#sec-exercise-solutions-22 .unlisted}
 
 ::: exercises-solution
 
@@ -167,11 +167,11 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 23 {#sec-exercise-solutions-23 .unlisted}
+## 23-р бүлэг {#sec-exercise-solutions-23 .unlisted}
 
-Application chapter, no exercises.
+Хэрэглээний бүлэг тул дасгалгүй.
 
-## Chapter 24 {#sec-exercise-solutions-24 .unlisted}
+## 24-р бүлэг {#sec-exercise-solutions-24 .unlisted}
 
 ::: exercises-solution
 
@@ -179,7 +179,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 25 {#sec-exercise-solutions-25 .unlisted}
+## 25-р бүлэг {#sec-exercise-solutions-25 .unlisted}
 
 ::: exercises-solution
 
@@ -187,7 +187,7 @@ Application chapter, no exercises.
 
 :::
 
-## Chapter 26 {#sec-exercise-solutions-26 .unlisted}
+## 26-р бүлэг {#sec-exercise-solutions-26 .unlisted}
 
 ::: exercises-solution
 
