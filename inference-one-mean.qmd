@@ -3,7 +3,7 @@ output: html_document
 editor_options: 
   chunk_output_type: console
 ---
-# Inference for a single mean {#sec-inference-one-mean}
+# Нэг дундажийн статистик дүгнэлт {#sec-inference-one-mean}
 
 ```{r}
 #| include: false
@@ -11,15 +11,15 @@ source("_common.R")
 ```
 
 ::: {.chapterintro data-latex=""}
-Focusing now on Statistical Inference for **numerical data**\index{numerical data}, again, we will revisit and expand upon the foundational aspects of hypothesis testing from [Chapter -@sec-foundations-randomization].
+Одоо **тоон өгөгдлийн**\index{numerical data} статистик дүгнэлт рүү шилжиж, [-@sec-foundations-randomization]-р бүлгийн таамаглал шалгалтын үндсэн ойлголтуудыг дахин авч үзэж, өргөжүүлнэ.
 
-The important data structure for this chapter is a numeric response variable (that is, the outcome is quantitative).
-The four data structures we detail are one numeric response variable, one numeric response variable which is a difference across a pair of observations, a numeric response variable broken down by a binary explanatory variable, and a numeric response variable broken down by an explanatory variable that has two or more levels.
-When appropriate, each of the data structures will be analyzed using the three methods from [Chapter -@sec-foundations-randomization], [Chapter -@sec-foundations-bootstrapping], and [Chapter -@sec-foundations-mathematical]: randomization test, bootstrapping, and mathematical models, respectively.
+Энэ бүлгийн гол өгөгдлийн бүтэц нь тоон хариу хувьсагч (өөрөөр хэлбэл үр дүн нь тоон хэмжигдэхүүн) юм.
+Бидний нарийвчлан авч үзэх дөрвөн өгөгдлийн бүтэц нь: нэг тоон хариу хувьсагч, хос ажиглалтын зөрүү болох нэг тоон хариу хувьсагч, хоёртын тайлбарлагч хувьсагчаар задалсан тоон хариу хувьсагч, мөн хоёр ба түүнээс дээш түвшинтэй тайлбарлагч хувьсагчаар задалсан тоон хариу хувьсагч юм.
+Тохиромжтой үед өгөгдлийн бүтэц бүрийг [-@sec-foundations-randomization]-р, [-@sec-foundations-bootstrapping]-р, [-@sec-foundations-mathematical]-р бүлгийн гурван аргаар, тухайлбал санамсаргүй сэлгэлтийн шалгалт, бутстрэп, математик загвар гэсэн аргуудаар тус тус шинжилнэ.
 
-As we build on the inferential ideas, we will visit new foundational concepts in statistical inference.
-One key new idea rests in estimating how the sample mean (as opposed to the sample proportion) varies from sample to sample; the resulting value is referred to as the standard error of the mean.
-We will also introduce a new important mathematical model, the $t$-distribution (as the foundation for the $t$-test).
+Статистик дүгнэлтийн санаан дээр тулгуурлан бид статистик дүгнэлтийн шинэ суурь ойлголтуудтай танилцана.
+Нэг гол шинэ санаа нь түүврийн дундаж (түүврийн хувь хэмжээнээс ялгаатай нь) түүвэр бүрд хэрхэн өөрчлөгдөж байгааг тооцоолоход оршино; үр дүнд гарах утгыг дундажийн стандарт алдаа гэнэ.
+Мөн бид $t$-тархалт ($t$-шалгуурын үндэс) хэмээх шинэ чухал математик загварыг танилцуулна.
 :::
 
 ```{r}
@@ -27,35 +27,35 @@ We will also introduce a new important mathematical model, the $t$-distribution 
 terms_chp_19 <- c("numerical data")
 ```
 
-In this chapter, we focus on the sample mean (instead of, for example, the sample median or the range of the observations) because of the well-studied mathematical model which describes the behavior of the sample mean.
-We will not cover mathematical models which describe other statistics, but the bootstrap and randomization techniques described below are immediately extendable to any function of the observed data.
-The sample mean will be calculated in one group, two paired groups, two independent groups, and many groups settings.
-The techniques described for each setting will vary slightly, but you will be well served to find the structural similarities across the different settings.
+Энэ бүлэгт бид (жишээлбэл, түүврийн медиан эсвэл ажиглалтуудын хүрээнээс илүүтэйгээр) түүврийн дундаж дээр анхаарлаа төвлөрүүлнэ, учир нь түүврийн дундажийн зан төлвийг дүрсэлдэг математик загвар сайн судлагдсан байдаг.
+Бид бусад статистикийг дүрсэлдэг математик загваруудыг авч үзэхгүй ч доор тайлбарласан бутстрэп болон санамсаргүй сэлгэлтийн аргууд нь ажиглагдсан өгөгдлийн дурын функцэд шууд өргөтгөгдөнө.
+Түүврийн дундажийг нэг бүлэг, хос бүлэг, хоёр бие даасан бүлэг, олон бүлгийн тохиолдлуудад тооцоолно.
+Тохиолдол бүрт хэрэглэх аргууд бага зэрэг ялгаатай боловч өөр өөр тохиолдлуудын бүтцийн ижил төстэй байдлыг олж харах нь танд тустай болно.
 
-Similar to how we can model the behavior of the sample proportion $\hat{p}$ using a normal distribution, the sample mean $\bar{x}$ can also be modeled using a normal distribution when certain conditions are met.
-\index{point estimate!single mean} However, we'll soon learn that a new distribution, called the $t$-distribution, is more useful when working with the sample mean.
-We'll first learn about this new distribution, then we'll use it for confidence intervals and hypothesis tests for the mean.
+Түүврийн хувь хэмжээ $\hat{p}$-ийн зан төлвийг хэвийн тархалтаар загварчилж болдогтой адил, тодорхой нөхцөл хангагдсан үед түүврийн дундаж $\bar{x}$-ийг мөн хэвийн тархалтаар загварчилж болно.
+\index{point estimate!single mean} Гэсэн хэдий ч түүврийн дундажтай ажиллахад $t$-тархалт хэмээх шинэ тархалт илүү тохиромжтойг удахгүй бид мэдэх болно.
+Бид эхлээд энэ шинэ тархалттай танилцаж, дараа нь үүнийг дундажийн итгэх завсар болон таамаглал шалгалтад ашиглана.
 
-## Bootstrap confidence interval for a mean {#sec-boot1mean}
+## Дундажийн бутстрэп итгэх завсар {#sec-boot1mean}
 
-Consider a situation where you want to know whether you should buy a franchise of the used car store Awesome Autos.
-As part of your planning, you'd like to know for how much an average car from Awesome Autos sells.
-In order to go through the example more clearly, let's say that you are only able to randomly sample five cars from Awesome Auto.
-(If this were a real example, you would surely be able to take a much larger sample size, possibly even being able to measure the entire population!)
+Та Awesome Autos хэмээх хуучин машины дэлгүүрийн франчайз худалдан авах эсэхээ шийдэх гэж буй нөхцөл байдлыг авч үзье.
+Төлөвлөгөө гаргахдаа Awesome Autos-ын дундаж машин хэдэн төгрөг (доллараар) зарагддагийг мэдэхийг хүснэ.
+Жишээг илүү ойлгомжтой болгохын тулд та Awesome Auto-оос ердөө таван машиныг санамсаргүй түүвэрлэж чадна гэж үзье.
+(Хэрэв энэ бодит жишээ байсан бол та хавьгүй том хэмжээтэй түүвэр авч, бүр бүх ерөнхий олонлогийг хэмжиж чадах нь тодорхой!)
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-@fig-5cars shows a (small) random sample of observations from Awesome Auto.
-The actual cars as well as their selling price are shown.
+@fig-5cars-д Awesome Auto-оос авсан (жижиг) санамсаргүй түүврийн ажиглалтуудыг харуулав.
+Бодит машинууд болон тэдгээрийн борлуулах үнийг үзүүлсэн.
 
 ```{r}
 #| label: fig-5cars
-#| fig-cap: A sample of five cars from Awesome Auto.
+#| fig-cap: Awesome Auto-оос авсан таван машины түүвэр.
 #| out-width: 70%
 #| fig-alt: |
-#|   Photographs of 5 different automobiles. The cars are different colors and
-#|   different makes and models. On top of the image of each car is its price;
-#|   the five prices range from 9600 dollars to 27000 dollars.
+#|   5 өөр автомашины гэрэл зураг. Машинууд өөр өөр өнгө, өөр өөр
+#|   марк, загвартай. Машин бүрийн зургийн дээр түүний үнийг харуулсан;
+#|   таван үнэ 9600 доллараас 27000 доллар хүртэл хэлбэлзэнэ.
 include_graphics("images/5cars.png")
 ```
 
@@ -63,104 +63,106 @@ include_graphics("images/5cars.png")
 aa_cars <- data.frame(price = c(18300, 20100, 9600, 10700, 27000))
 ```
 
-The sample average car price of \$`r formatC(mean(aa_cars$price), format = "f", digits = 2)` is a first guess at the price of the average car price at Awesome Auto.
-However, as a student of statistics, you understand that one sample mean based on a sample of five observations will not necessarily equal the true population average car price for all the cars at Awesome Auto.
-Indeed, you can see that the observed car prices vary with a standard deviation of \$`r formatC(sd(aa_cars$price), format = "f", digits = 2)`, and surely the average car price would be different if a different sample of size five had been taken from the population.
-Fortunately, as it did in previous chapters for the sample proportion, bootstrapping will approximate the variability of the sample mean from sample to sample.
+Түүврийн дундаж машины үнэ \$`r formatC(mean(aa_cars$price), format = "f", digits = 2)` нь Awesome Auto-ын дундаж машины үнийн анхны таамаглал юм.
+Гэхдээ статистикийн оюутны хувьд таван ажиглалтад суурилсан нэг түүврийн дундаж нь Awesome Auto-ын бүх машины ерөнхий олонлогийн жинхэнэ дундаж үнэтэй заавал тэнцүү байх албагүйг та ойлгож байна.
+Үнэхээр ч ажиглагдсан машины үнүүд \$`r formatC(sd(aa_cars$price), format = "f", digits = 2)`-ийн стандарт хазайлттай хэлбэлзэж байгааг харж болох бөгөөд ерөнхий олонлогоос таван хэмжээтэй өөр түүвэр авсан бол дундаж машины үнэ мэдээж өөр байх байсан.
+Аз болоход, өмнөх бүлгүүдэд түүврийн хувь хэмжээний хувьд хийснийхээ адил бутстрэп нь түүврийн дундажийн түүвэр бүрийн хоорондох хэлбэлзлийг ойролцоолно.
 
-### Variability of the statistic
+### Статистикийн хэлбэлзэл
 
-As with the inferential ideas covered in [Chapter -@sec-foundations-randomization], [Chapter -@sec-foundations-bootstrapping], and [Chapter -@sec-foundations-mathematical], the inferential analysis methods in this chapter are grounded in quantifying how one dataset differs from another when they are both taken from the same population.
-To repeat, the idea is that we want to know how datasets differ from one another, but we aren't ever going to take more than one sample of observations.
-It does not make sense to take repeated samples from the same population because if you have the ability to take more samples, a larger sample size will benefit you more than taking two samples from the population.
-Instead, of taking repeated samples from the actual population, we use bootstrapping to measure how the samples behave under an estimate of the population.
+[-@sec-foundations-randomization]-р, [-@sec-foundations-bootstrapping]-р, [-@sec-foundations-mathematical]-р бүлгүүдэд авч үзсэн статистик дүгнэлтийн санаануудын адил энэ бүлгийн статистик дүгнэлтийн шинжилгээний аргууд нь нэг ерөнхий олонлогоос авсан хоёр өгөгдлийн багц хоорондоо хэрхэн ялгаатай байхыг тоон байдлаар хэмжих явдалд тулгуурладаг.
+Дахин хэлэхэд, бид өгөгдлийн багцууд хоорондоо хэрхэн ялгаатай байдгийг мэдэхийг хүсдэг ч нэгээс олон түүвэр ажиглалт хэзээ ч авахгүй.
+Нэг ерөнхий олонлогоос давтан түүвэр авах нь утгагүй, учир нь түүвэр авах боломж танд байгаа бол ерөнхий олонлогоос хоёр түүвэр авахаас илүү том хэмжээтэй нэг түүвэр авах нь танд илүү ашигтай байдаг.
+Бодит ерөнхий олонлогоос давтан түүвэр авахын оронд бид ерөнхий олонлогийн ойролцоо тооцоолол дор түүвэрүүд хэрхэн биеэ авч явахыг хэмжихийн тулд бутстрэп ашигладаг.
 
-As mentioned previously, to get a sense of the cars at Awesome Auto, you take a sample of five cars from the Awesome Auto branch near you as a way to gauge the price of the cars being sold.
-@fig-bootpop1mean shows how the unknown population of car prices at Awesome Auto can be approximated using the sample.
+Өмнө дурдсанчлан Awesome Auto-ын машинуудын талаар ойлголт авахын тулд та машинуудын үнийг үнэлэх зорилгоор өөрийн ойролцоох Awesome Auto салбараас таван машины түүвэр авна.
+@fig-bootpop1mean-д Awesome Auto-ын машины үнийн үл мэдэгдэх ерөнхий олонлогийг түүврээр хэрхэн ойролцоолж болохыг харуулав.
 
 ```{r}
 #| label: fig-bootpop1mean
 #| fig-cap: |
-#|   As seen previously, the idea behind bootstrapping is to consider the sample
-#|   at hand as an estimate of the population. Sampling from the sample (of 5
-#|   cars) is identical to sampling from an infinite population which is made
-#|   up of only the cars in the original sample.
+#|   Өмнө харсанчлан бутстрэпийн цаад санаа нь гарт буй түүврийг ерөнхий
+#|   олонлогийн тооцоолол гэж үзэх явдал юм. Түүвэр (5 машин)-ээс түүвэр
+#|   авах нь зөвхөн анхны түүвэрт байгаа машинуудаас бүрдсэн төгсгөлгүй
+#|   ерөнхий олонлогоос түүвэр авахтай адил юм.
 #| fig-alt: |
-#|   The sample of 5 cars is drawn from a large population with other values
-#|   (i.e., other car prices) unknown. The sample of five cars is replicated
-#|   infinitely many times to create a proxy population where the car prices
-#|   are given by the original dataset in the same relative distribution as
-#|   measured in the sample.
+#|   5 машины түүврийг бусад утга (өөрөөр хэлбэл бусад машины үнэ) нь үл
+#|   мэдэгдэх том ерөнхий олонлогоос авсан. Таван машины түүврийг төгсгөлгүй
+#|   олон удаа хуулбарлан орлуулагч ерөнхий олонлог үүсгэсэн бөгөөд тэнд
+#|   машины үнэ нь түүвэрт хэмжигдсэнтэй ижил харьцангуй тархалттайгаар
+#|   анхны өгөгдлийн багцаар өгөгдөнө.
 include_graphics("images/bootpop1mean.png")
 ```
 
-By taking repeated samples from the estimated population, the variability from sample to sample can be observed.
-In @fig-boot2 the repeated bootstrap samples are seen to be different both from each other and from the original population.
-Recall that the bootstrap samples were taken from the same (estimated) population, and so the differences in bootstrap samples are due entirely to natural variability in the sampling procedure.
-For the situation at hand where the sample mean is the statistic of interest, the variability from sample to sample can be seen in @fig-bootsamps1mean.
+Ойролцоолсон ерөнхий олонлогоос давтан түүвэр авснаар түүвэр бүрийн хоорондох хэлбэлзлийг ажиглаж болно.
+@fig-boot2-т давтан бутстрэп түүврүүд бие биенээсээ болон анхны ерөнхий олонлогоос ялгаатай байгааг харж болно.
+Бутстрэп түүврүүдийг ижил (ойролцоолсон) ерөнхий олонлогоос авсан тул бутстрэп түүврүүдийн ялгаа нь бүхэлдээ түүвэрлэлтийн процессын байгалийн хэлбэлзлээс үүдэлтэй гэдгийг санаарай.
+Түүврийн дундаж нь сонирхож буй статистик байх энэ нөхцөлд түүвэр бүрийн хоорондох хэлбэлзлийг @fig-bootsamps1mean-д харж болно.
 
 ```{r}
 #| label: fig-bootsamps1mean
 #| fig-cap: |
-#|   To estimate the natural variability in the sample mean, different bootstrap
-#|   samples are taken from the original sample. Notice that each bootstrap resample
-#|   is different from each other as well as from the original sample
+#|   Түүврийн дундажийн байгалийн хэлбэлзлийг тооцоолохын тулд анхны
+#|   түүврээс өөр өөр бутстрэп түүврүүдийг авна. Бутстрэп дахин түүвэр бүр
+#|   бие биенээсээ болон анхны түүврээс ялгаатай байгааг анзаараарай
 #| fig-alt: |
-#|   The sample is shown being taken from the large unknown population. The bootstrap
-#|   resamples, however, are taken directly from the original sample (sampling
-#|   with replacement) as if the resamples had been taken from an infinitely large
-#|   proxy population. Three bootstrap resamples of 5 cars each are shown,
-#|   each resample is slightly different due to the process of resampling with replacement.
+#|   Түүврийг том үл мэдэгдэх ерөнхий олонлогоос авч байгааг харуулсан.
+#|   Харин бутстрэп дахин түүврүүдийг дахин түүврүүд нь төгсгөлгүй том
+#|   орлуулагч ерөнхий олонлогоос авагдсан юм шиг анхны түүврээс шууд
+#|   (буцаан оруулан түүвэрлэх аргаар) авдаг. Тус бүр 5 машинтай гурван
+#|   бутстрэп дахин түүврийг харуулсан бөгөөд буцаан оруулан дахин
+#|   түүвэрлэх процессоос шалтгаалан дахин түүвэр бүр бага зэрэг өөр байна.
 include_graphics("images/bootsamps1mean.png")
 ```
 
-By summarizing each of the bootstrap samples (here, using the sample mean), we see, directly, the variability of the sample mean, $\bar{x},$ from sample to sample.
-The distribution of $\bar{x}_{bs}$ for the Awesome Auto cars is shown in @fig-bootmeans1mean.
+Бутстрэп түүвэр бүрийг (энд түүврийн дундажаар) нэгтгэснээр бид түүврийн дундаж $\bar{x}$-ийн түүвэр бүрийн хоорондох хэлбэлзлийг шууд харна.
+Awesome Auto-ын машинуудын $\bar{x}_{bs}$-ийн тархалтыг @fig-bootmeans1mean-д үзүүлэв.
 
 ```{r}
 #| label: fig-bootmeans1mean
 #| fig-cap: |
-#|   Because each of the bootstrap resamples represents a different set of cars,
-#|   the mean of the each bootstrap resample will be a different value. Each of the
-#|   bootstrapped means is calculated, and a histogram of the values describes the inherent
-#|   natural variability of the sample mean which is due to the sampling process.
+#|   Бутстрэп дахин түүвэр бүр өөр өөр машинуудын олонлогийг төлөөлдөг тул
+#|   бутстрэп дахин түүвэр бүрийн дундаж өөр өөр утгатай байна. Бутстрэп
+#|   дундаж бүрийг тооцоолж, утгуудын гистограмм нь түүвэрлэлтийн процессоос
+#|   үүдэлтэй түүврийн дундажийн угаасаа байгаа байгалийн хэлбэлзлийг дүрсэлнэ.
 #| fig-alt: |
-#|   The sample is shown being taken from the large unknown population. Three
-#|   bootstrap resamples of 5 cars each are shown; the three resamples have an average
-#|   car price of 11780 dollars, 19020 dollars, and 20260 dollars, respectively. A histogram
-#|   representing many bootstrap resamples indicates that the bootstrap averages vary
-#|   from roughly 10000 dollars to 25000 dollars.
+#|   Түүврийг том үл мэдэгдэх ерөнхий олонлогоос авч байгааг харуулсан.
+#|   Тус бүр 5 машинтай гурван бутстрэп дахин түүврийг харуулсан бөгөөд
+#|   гурван дахин түүврийн дундаж машины үнэ харгалзан 11780 доллар,
+#|   19020 доллар, 20260 доллар байна. Олон бутстрэп дахин түүврийг
+#|   илэрхийлэх гистограмм нь бутстрэп дундажууд ойролцоогоор 10000
+#|   доллараас 25000 доллар хүртэл хэлбэлзэж байгааг харуулна.
 #| out-width: 100%
 include_graphics("images/bootmeans1mean.png")
 ```
 
-@fig-carsbsmean summarizes one thousand bootstrap samples in a histogram of the bootstrap sample means.
-The bootstrapped average car prices vary from about \$10,000 to \$25,000.
-The bootstrap percentile confidence interval is found by locating the middle 90% (for a 90% confidence interval) or a 95% (for a 95% confidence interval) of the bootstrapped statistics.
+@fig-carsbsmean-д мянган бутстрэп түүврийг бутстрэп түүврийн дундажуудын гистограммд нэгтгэн харуулав.
+Бутстрэп дундаж машины үнэ ойролцоогоор \$10,000-аас \$25,000 хүртэл хэлбэлзэнэ.
+Бутстрэп хувийн завсрын итгэх завсрыг бутстрэп статистикуудын дунд хэсгийн 90% (90%-ийн итгэх завсарт) эсвэл 95% (95%-ийн итгэх завсарт)-ийг олох замаар тодорхойлно.
 
 ::: {.workedexample data-latex=""}
-Using @fig-carsbsmean, find the 90% and 95% bootstrap percentile confidence intervals for the true average price of a car from Awesome Auto.
+@fig-carsbsmean-г ашиглан Awesome Auto-ын машины жинхэнэ дундаж үнийн 90% ба 95%-ийн бутстрэп хувийн завсрын итгэх завсруудыг ол.
 
 ------------------------------------------------------------------------
 
-A 90% confidence interval is \$12,140 to \$22,007.
-The conclusion is that we are 90% confident that the true average car price at Awesome Auto lies somewhere between \$12,140 and \$22,007.
+90%-ийн итгэх завсар нь \$12,140-аас \$22,007 хүртэл байна.
+Дүгнэлт нь: Awesome Auto-ын машины жинхэнэ дундаж үнэ \$12,140-аас \$22,007-ын хооронд оршиж байна гэдэгт бид 90% итгэлтэй байна.
 
-A 95% confidence interval is \$11,778 to \$22,500.
-The conclusion is that we are 95% confident that the true average car price at Awesome Auto lies somewhere between \$11,778 to \$22,500.
+95%-ийн итгэх завсар нь \$11,778-аас \$22,500 хүртэл байна.
+Дүгнэлт нь: Awesome Auto-ын машины жинхэнэ дундаж үнэ \$11,778-аас \$22,500-ын хооронд оршиж байна гэдэгт бид 95% итгэлтэй байна.
 :::
 
 ```{r}
 #| label: fig-carsbsmean
 #| fig-cap: |
-#|   The original Awesome Auto data is bootstrapped 1,000 times. The histogram
-#|   provides a sense for the variability of the average car prices from sample
-#|   to sample.
+#|   Awesome Auto-ын анхны өгөгдлөөс 1,000 удаа бутстрэп түүвэр авсан.
+#|   Гистограмм нь дундаж машины үнийн түүвэр бүрийн хоорондох хэлбэлзлийн
+#|   талаар ойлголт өгнө.
 #| fig-alt: |
-#|   A histogram of the means of 1000 bootstrapped samples
-#|   from the Awesome Auto data. The percentiles of the
-#|   bootstrapped means are given to create 80%, 90%, 95%, or 99%
-#|   bootstrap confidence intervals for the true mean of the population.
+#|   Awesome Auto-ын өгөгдлөөс авсан 1000 бутстрэп түүврийн дундажуудын
+#|   гистограмм. Бутстрэп дундажуудын хувийн утгуудыг ерөнхий олонлогийн
+#|   жинхэнэ дундажийн 80%, 90%, 95%, эсвэл 99%-ийн бутстрэп итгэх
+#|   завсрыг үүсгэхийн тулд өгсөн.
 #| out-width: 90%
 #| fig-asp: 0.45
 set.seed(47)
@@ -214,34 +216,34 @@ ggplot(bscars_mean, aes(x = stat)) +
   )
 ```
 
-### Bootstrap SE confidence interval
+### Бутстрэп SE итгэх завсар
 
-As seen in @sec-two-prop-boot-ci, another method for creating bootstrap confidence intervals directly uses a calculation of the variability of the bootstrap statistics (here, the bootstrap means).
-If the bootstrap distribution is relatively symmetric and bell-shaped, then the 95% bootstrap SE confidence interval can be constructed with the formula familiar from the mathematical models in previous chapters:
+@sec-two-prop-boot-ci-д харсанчлан бутстрэп итгэх завсар үүсгэх өөр нэг арга нь бутстрэп статистикуудын (энд бутстрэп дундажуудын) хэлбэлзлийн тооцооллыг шууд ашигладаг.
+Хэрэв бутстрэп тархалт харьцангуй тэгш хэмтэй, хонхны хэлбэртэй бол 95%-ийн бутстрэп SE итгэх завсрыг өмнөх бүлгүүдийн математик загваруудаас танил болсон томъёогоор байгуулж болно:
 
-$$\mbox{point estimate} \pm 2 \cdot SE_{BS}$$ The number 2 is an approximation connected to the "95%" part of the confidence interval (remember the 68-95-99.7 rule).
-As will be seen in @sec-one-mean-math, a new distribution (the $t$-distribution) will be applied to most mathematical inference on numerical variables.
-However, because bootstrapping is not grounded in the same theory as the mathematical approach given in this text, we stick with the standard normal quantiles (in R use the function `qnorm()` to find normal percentiles other than 95%) for different confidence percentages.[^19-inference-one-mean-1]
+$$\mbox{point estimate} \pm 2 \cdot SE_{BS}$$ 2 гэсэн тоо нь итгэх завсрын "95%" хэсэгтэй холбоотой ойролцоолол юм (68-95-99.7 дүрмийг санаарай).
+@sec-one-mean-math-д харуулах ёсоор тоон хувьсагчийн ихэнх математик статистик дүгнэлтэд шинэ тархалт ($t$-тархалт) хэрэглэгдэнэ.
+Гэхдээ бутстрэп нь энэ бүлэгт өгөгдсөн математик аргатай ижил онолд тулгуураагүй тул 95%-иас өөр итгэлийн хувьд бид стандарт хэвийн квантилуудыг (R-д 95%-иас бусад хэвийн хувийн утгыг олохдоо `qnorm()` функцийг ашиглана) баримтална.[^19-inference-one-mean-1]
 
-[^19-inference-one-mean-1]: There is a large literature on understanding and improving bootstrap intervals, see @Hesterbeg:2015 titled ["What Teachers Should Know About the Bootstrap"](https://www.tandfonline.com/doi/full/10.1080/00031305.2015.1089789) and @Hayden:2019 titled ["Questionable Claims for Simple Versions of the Bootstrap"](https://www.tandfonline.com/doi/full/10.1080/10691898.2019.1669507) for more information.
+[^19-inference-one-mean-1]: Бутстрэп завсрыг ойлгох, сайжруулах талаар өргөн хүрээтэй бүтээл байдаг; дэлгэрэнгүйг @Hesterbeg:2015-ын ["What Teachers Should Know About the Bootstrap"](https://www.tandfonline.com/doi/full/10.1080/00031305.2015.1089789) болон @Hayden:2019-ийн ["Questionable Claims for Simple Versions of the Bootstrap"](https://www.tandfonline.com/doi/full/10.1080/10691898.2019.1669507) бүтээлээс үзнэ үү.
 
 ::: {.workedexample data-latex=""}
-Explain how the standard error (SE) of the bootstrapped means is calculated and what it is measuring.
+Бутстрэп дундажуудын стандарт алдаа (SE)-г хэрхэн тооцдог болон юуг хэмждэгийг тайлбарла.
 
 ------------------------------------------------------------------------
 
-The SE of the bootstrapped means measures how variable the means are from resample to resample.
-The bootstrap SE is a good approximation to the SE of means as if we had taken repeated samples from the original population (which we agreed isn't something we would do because of wasted resources).
+Бутстрэп дундажуудын SE нь дундажууд дахин түүвэр бүрийн хооронд хэр хэлбэлздэгийг хэмждэг.
+Бутстрэп SE нь анхны ерөнхий олонлогоос давтан түүвэр авсан бол гарах дундажуудын SE-ийн сайн ойролцоолол юм (ийм зүйлийг нөөц дэмий үрэх тул хийхгүй гэдэгтэй бид санал нэгдсэн).
 
-Logistically, we can find the standard deviation of the bootstrapped means using the same calculations from [Chapter -@sec-explore-numerical].
-That is, the bootstrapped means are the individual observations about which we measure the variability.
+Логикийн хувьд бид бутстрэп дундажуудын стандарт хазайлтыг [-@sec-explore-numerical]-р бүлгийн ижил тооцооллоор олж болно.
+Өөрөөр хэлбэл, бутстрэп дундажууд нь бидний хэлбэлзлийг хэмжиж буй бие даасан ажиглалтууд болно.
 :::
 
-Although we won't spend a lot of energy on this concept, you may be wondering some of the differences between a standard error and a standard deviation.
-The **standard error**\index{standard error}\index{standard error (SE)} describes how a statistic (e.g., sample mean or sample proportion) varies from sample to sample.
-The **standard deviation**\index{standard deviation} can be thought of as a function applied to any list of numbers which measures how far those numbers vary from their own average.
-So, you can have a standard deviation calculated on a column of dog heights or a standard deviation calculated on a column of bootstrapped means from the resampled data.
-Note that the standard deviation calculated on the bootstrapped means is referred to as the bootstrap standard error of the mean.
+Бид энэ ойлголтод тийм их анхаарал хандуулахгүй ч стандарт алдаа ба стандарт хазайлтын хооронд ямар ялгаа байдаг бол гэж та гайхаж магадгүй.
+**Стандарт алдаа**\index{standard error}\index{standard error (SE)} нь статистик (жишээлбэл, түүврийн дундаж эсвэл түүврийн хувь хэмжээ) түүвэр бүрд хэрхэн өөрчлөгддөгийг дүрсэлнэ.
+**Стандарт хазайлт**\index{standard deviation} нь аливаа тоонуудын жагсаалтад хэрэглэгдэж, тэдгээр тоонууд өөрсдийн дундажаасаа хэр холдохыг хэмждэг функц гэж үзэж болно.
+Тиймээс та нохойнуудын өндрийн баганад стандарт хазайлт тооцож болно, эсвэл дахин түүвэрлэсэн өгөгдлөөс гарсан бутстрэп дундажуудын баганад стандарт хазайлт тооцож болно.
+Бутстрэп дундажууд дээр тооцсон стандарт хазайлтыг дундажийн бутстрэп стандарт алдаа гэж нэрлэдгийг анхаараарай.
 
 ```{r}
 #| include: false
@@ -249,40 +251,41 @@ terms_chp_19 <- c(terms_chp_19, "SE single mean", "SD of observations")
 ```
 
 ::: {.guidedpractice data-latex=""}
-It turns out that the standard deviation of the bootstrapped means from @fig-carsbsmean is \$2,891.87 (a value which is an excellent approximation for the standard error of sample means if we were to take repeated samples from the population).
-(Note: in R the calculation was done using the function `sd()`.)
-The average of the observed prices is \$17,140, and we will consider the sample average to be the best guess point estimate for $\mu.$
-Find and interpret the confidence interval for $\mu$ (the true average cost of a car at Awesome Auto) using the bootstrap SE confidence interval formula.[^19-inference-one-mean-2]
+@fig-carsbsmean-ий бутстрэп дундажуудын стандарт хазайлт \$2,891.87 болох нь харагдаж байна (ерөнхий олонлогоос давтан түүвэр авбал түүврийн дундажуудын стандарт алдааны маш сайн ойролцоолол болох утга).
+(Тэмдэглэл: R-д тооцооллыг `sd()` функцээр хийсэн.)
+Ажиглагдсан үнийн дундаж \$17,140 бөгөөд бид түүврийн дундажийг $\mu$-ийн хамгийн сайн таамаглал буюу цэгэн үнэлгээ гэж үзнэ.
+Бутстрэп SE итгэх завсрын томъёог ашиглан $\mu$ (Awesome Auto-ын машины жинхэнэ дундаж үнэ)-ийн итгэх завсрыг ол, мөн тайлбарла.[^19-inference-one-mean-2]
 :::
 
-[^19-inference-one-mean-2]: Using the formula for the bootstrap SE interval, we find the 95% confidence interval for $\mu$ is: $17,140 \pm 2 \cdot 2,891.87 \rightarrow$ (\$11,356.26, \$22,923.74).
-    We are 95% confident that the true average car price at Awesome Auto is somewhere between \$11,356.26 and \$22,923.74.
+[^19-inference-one-mean-2]: Бутстрэп SE завсрын томъёог ашиглан $\mu$-ийн 95%-ийн итгэх завсар нь: $17,140 \pm 2 \cdot 2,891.87 \rightarrow$ (\$11,356.26, \$22,923.74) болохыг олно.
+    Awesome Auto-ын машины жинхэнэ дундаж үнэ \$11,356.26-аас \$22,923.74-ын хооронд оршиж байна гэдэгт бид 95% итгэлтэй байна.
 
 ::: {.workedexample data-latex=""}
-Compare and contrast the two different 95% confidence intervals for $\mu$ created by finding the percentiles of the bootstrapped means and created by finding the SE of the bootstrapped means.
-Do you think the intervals *should* be identical?
+Бутстрэп дундажуудын хувийн утгыг олох болон бутстрэп дундажуудын SE-г олох замаар үүсгэсэн $\mu$-ийн хоёр өөр 95%-ийн итгэх завсрыг харьцуул.
+Завсрууд адилхан байх *ёстой* гэж та бодож байна уу?
 
 ------------------------------------------------------------------------
 
--   Percentile interval: (\$11,778, \$22,500)
--   SE interval: (\$11,356.26, \$22,923.74)
+-   Хувийн завсар: (\$11,778, \$22,500)
+-   SE завсар: (\$11,356.26, \$22,923.74)
 
 \vspace{-5mm}
 
-The intervals were created using different methods, so it is not surprising that they are not identical.
-However, we are pleased to see that the two methods provide very similar interval approximations.
-The technical details surrounding which data structures are best for percentile intervals and which are best for SE intervals is beyond the scope of this text.
-However, the larger the samples are, the better (and closer) the interval estimates will be.
+Завсруудыг өөр өөр аргаар үүсгэсэн тул тэдгээр нь адилхан биш байгаа нь гайхмаар зүйл биш.
+Гэсэн хэдий ч хоёр арга маш төстэй завсрын тооцоолол өгч байгаад бид сэтгэл хангалуун байна.
+Хувийн завсарт ямар өгөгдлийн бүтэц, SE завсарт ямар өгөгдлийн бүтэц хамгийн тохиромжтой талаарх техникийн нарийн ширийн зүйл энэ номын хамрах хүрээнээс гадуур юм.
+Гэхдээ түүвэр том байх тусам завсрын тооцоолол илүү сайн (мөн илүү ойр) байх болно.
 :::
 
 \vspace{-8mm}
 
-### Bootstrap percentile confidence interval for a standard deviation
+### Стандарт хазайлтын бутстрэп хувийн завсрын итгэх завсар
 
-Suppose that we want to understand how variable the prices of the cars are at Awesome Auto.
-That is, your interest is no longer in the average car price but in the *standard deviation* of the prices of all cars at Awesome Auto, $\sigma.$ You may have already realized that the sample standard deviation, $s,$ will work as a good **point estimate**\index{point estimate} for the parameter of interest: the population standard deviation, $\sigma.$ The point estimate of the five observations is calculated to be $s = \$7,170.286.$ While $s = \$7,170.286$ might be a good guess for $\sigma,$ we prefer to have an interval estimate for the parameter of interest.
-Although there is a mathematical model which describes how $s$ varies from sample to sample, the mathematical model will not be presented in this text.
-Instead, bootstrapping can be used to find a confidence interval for the parameter $\sigma.$ Using the same technique as presented for a confidence interval for $\mu,$ here we find the bootstrap percentile confidence interval for $\sigma.$
+Awesome Auto-ын машинуудын үнэ хэр хэлбэлздэгийг ойлгохыг хүсэж байна гэж бодъё.
+Өөрөөр хэлбэл, таны сонирхол дундаж машины үнэ биш, харин Awesome Auto-ын бүх машины үнийн *стандарт хазайлт* $\sigma$ болсон.
+Түүврийн стандарт хазайлт $s$ нь сонирхож буй параметр буюу ерөнхий олонлогийн стандарт хазайлт $\sigma$-ийн сайн **цэгэн үнэлгээ**\index{point estimate} болно гэдгийг та аль хэдийн ойлгосон байж магадгүй. Таван ажиглалтын цэгэн үнэлгээг $s = \$7,170.286$ гэж тооцоолсон. $s = \$7,170.286$ нь $\sigma$-ийн сайн таамаглал байж болох ч бид сонирхож буй параметрийнхээ завсарт үнэлгээг илүүд үзнэ.
+$s$ түүвэр бүрд хэрхэн өөрчлөгддөгийг дүрсэлдэг математик загвар байдаг боловч тэр математик загварыг энэ номд танилцуулахгүй.
+Үүний оронд $\sigma$ параметрийн итгэх завсрыг олохын тулд бутстрэпийг ашиглаж болно. $\mu$-ийн итгэх завсарт танилцуулсан ижил аргыг ашиглан энд бид $\sigma$-ийн бутстрэп хувийн завсрын итгэх завсрыг олно.
 
 ```{r}
 #| include: false
@@ -290,39 +293,38 @@ terms_chp_19 <- c(terms_chp_19, "point estimate")
 ```
 
 ::: {.workedexample data-latex=""}
-Describe the bootstrap distribution for the standard deviation shown in @fig-carsbssd.
+@fig-carsbssd-д үзүүлсэн стандарт хазайлтын бутстрэп тархалтыг дүрсэл.
 
 ------------------------------------------------------------------------
 
-The distribution is skewed left and centered near \$7,170.286, which is the point estimate from the original data.
-Most observations in this distribution lie between \$0 and \$10,000.
+Тархалт зүүн тийш ташуу бөгөөд анхны өгөгдлөөс гарсан цэгэн үнэлгээ болох \$7,170.286-ийн орчимд төвлөрсөн байна.
+Энэ тархалтын ихэнх ажиглалт \$0-оос \$10,000-ын хооронд оршино.
 :::
 
 \vspace{-5mm}
 
 ::: {.guidedpractice data-latex=""}
-Using @fig-carsbssd, find and interpret a 90% bootstrap percentile confidence interval for the population standard deviation for car prices at Awesome Auto.[^19-inference-one-mean-3]
+@fig-carsbssd-г ашиглан Awesome Auto-ын машины үнийн ерөнхий олонлогийн стандарт хазайлтын 90%-ийн бутстрэп хувийн завсрын итгэх завсрыг ол, мөн тайлбарла.[^19-inference-one-mean-3]
 :::
 
-[^19-inference-one-mean-3]: Based on the percentile values in @fig-carsbssd, the middle 90% of the bootstrapped standard deviations is given by the 5th (\$3,602.5) and the 95th percentiles (\$8,737.2).
-    That is, we are 90% confident that the true standard deviation of car prices is between \$3,602.5 and \$8,737.2.
-    A 90% confidence level indicates that there was not a need for a high level of confidence, such a 95% or 99%.
-    A lower confidence level has higher potential for error, but it also produces a narrower interval.
+[^19-inference-one-mean-3]: @fig-carsbssd-ийн хувийн утгуудад үндэслэвэл бутстрэп стандарт хазайлтуудын дунд хэсгийн 90% нь 5-р хувь (\$3,602.5) ба 95-р хувь (\$8,737.2)-аар тодорхойлогдоно.
+    Өөрөөр хэлбэл, машины үнийн жинхэнэ стандарт хазайлт \$3,602.5-аас \$8,737.2-ын хооронд байна гэдэгт бид 90% итгэлтэй байна.
+    90%-ийн итгэлийн түвшин нь 95% эсвэл 99% зэрэг өндөр итгэлийн түвшин хэрэггүй байсныг илтгэнэ.
+    Бага итгэлийн түвшин нь алдаа гарах боломж өндөр боловч илүү нарийн завсар гаргадаг.
 
 \vspace{-8mm}
 
 ```{r}
 #| label: fig-carsbssd
 #| fig-cap: |
-#|   The original Awesome Auto data is bootstrapped 1,000 times. The histogram
-#|   provides a sense for the variability of the standard deviation of car
-#|   prices from sample to sample.
+#|   Awesome Auto-ын анхны өгөгдлөөс 1,000 удаа бутстрэп түүвэр авсан.
+#|   Гистограмм нь машины үнийн стандарт хазайлтын түүвэр бүрийн хоорондох
+#|   хэлбэлзлийн талаар ойлголт өгнө.
 #| fig-alt: |
-#|   A histogram of the standard deviations of 1000
-#|   bootstrapped samples from the Awesome Auto data. The
-#|   percentiles of the bootstrapped standard deviations are given
-#|   to create 80%, 90%, 95%, or 99% bootstrap confidence intervals
-#|   for the true standard deviation of the population.
+#|   Awesome Auto-ын өгөгдлөөс авсан 1000 бутстрэп түүврийн стандарт
+#|   хазайлтуудын гистограмм. Бутстрэп стандарт хазайлтуудын хувийн
+#|   утгуудыг ерөнхий олонлогийн жинхэнэ стандарт хазайлтын 80%, 90%,
+#|   95%, эсвэл 99%-ийн бутстрэп итгэх завсрыг үүсгэхийн тулд өгсөн.
 #| out-width: 90%
 #| fig-asp: 0.45
 bscars_sd <- bscars |>
@@ -368,27 +370,27 @@ ggplot(bscars_sd, aes(x = stat)) +
   )
 ```
 
-### Bootstrapping is not a solution to small sample sizes!
+### Бутстрэп нь жижиг түүврийн хэмжээний шийдэл биш!
 
-The example presented above is done for a sample with only five observations.
-As with analysis techniques that build on mathematical models, bootstrapping works best when a large random sample has been taken from the population.
-Bootstrapping is a method for capturing the variability of a statistic when the mathematical model is unknown (it is not a method for navigating small samples).
-As you might guess, the larger the random sample, the more accurately that sample will represent the population of interest.
+Дээр толилуулсан жишээг ердөө таван ажиглалттай түүвэрт хийсэн.
+Математик загварт суурилсан шинжилгээний аргуудын нэгэн адил ерөнхий олонлогоос том санамсаргүй түүвэр авсан үед бутстрэп хамгийн сайн ажилладаг.
+Бутстрэп нь математик загвар нь үл мэдэгдэх үед статистикийн хэлбэлзлийг тодорхойлох арга юм (жижиг түүвэртэй ажиллах арга биш).
+Таны таамаглаж байгаагаар санамсаргүй түүвэр том байх тусам тэр түүвэр сонирхож буй ерөнхий олонлогийг илүү нарийвчлалтай төлөөлнө.
 
-## Mathematical model for a mean {#sec-one-mean-math}
+## Дундажийн математик загвар {#sec-one-mean-math}
 
-As with the sample proportion, the variability of the sample mean is well described by the mathematical theory given by the Central Limit Theorem.
-However, because of missing information about the inherent variability in the population ($\sigma$), a $t$-distribution is used in place of the standard normal when performing hypothesis test or confidence interval analyses.
+Түүврийн хувь хэмжээний нэгэн адил түүврийн дундажийн хэлбэлзлийг Төвийн хязгаарын теоремоор өгөгдсөн математик онол сайн дүрсэлдэг.
+Гэсэн хэдий ч ерөнхий олонлог дахь угаасаа байгаа хэлбэлзлийн ($\sigma$) талаарх мэдээлэл дутмаг тул таамаглал шалгалт эсвэл итгэх завсрын шинжилгээ хийхдээ стандарт хэвийн тархалтын оронд $t$-тархалтыг ашигладаг.
 
-### Mathematical distribution of the sample mean
+### Түүврийн дундажийн математик тархалт
 
-The sample mean tends to follow a normal distribution centered at the population mean, $\mu,$ when certain conditions are met.
-Additionally, we can compute a standard error for the sample mean using the population standard deviation $\sigma$ and the sample size $n.$
+Тодорхой нөхцөл хангагдсан үед түүврийн дундаж нь ерөнхий олонлогийн дундаж $\mu$-д төвлөрсөн хэвийн тархалтыг дагах хандлагатай.
+Нэмж хэлэхэд, бид ерөнхий олонлогийн стандарт хазайлт $\sigma$ болон түүврийн хэмжээ $n$-ийг ашиглан түүврийн дундажийн стандарт алдааг тооцоолж чадна.
 
 ::: {.important data-latex=""}
-**Central Limit Theorem for the sample mean.**
+**Түүврийн дундажийн Төвийн хязгаарын теорем.**
 
-When we collect a sufficiently large sample of $n$ independent observations from a population with mean $\mu$ and standard deviation $\sigma,$ the sampling distribution of $\bar{x}$ will be nearly normal with
+Дундаж нь $\mu$, стандарт хазайлт нь $\sigma$ байх ерөнхий олонлогоос $n$ бие даасан ажиглалтаас бүрдсэн хангалттай том түүвэр авбал $\bar{x}$-ийн түүвэрлэлтийн тархалт нь дараах параметртэй бараг хэвийн тархалттай байна:
 
 \index{point estimate!single mean}\index{single mean!point estimate}
 \index{standard error (SE)!single mean}\index{single mean!standard error (SE)}
@@ -396,10 +398,10 @@ When we collect a sufficiently large sample of $n$ independent observations from
 $$\text{Mean} = \mu \qquad \text{Standard Error }(SE) = \frac{\sigma}{\sqrt{n}}$$
 :::
 
-Before diving into confidence intervals and hypothesis tests using $\bar{x},$ we first need to cover two topics:
+$\bar{x}$-г ашиглан итгэх завсар болон таамаглал шалгалт руу орохын өмнө бид эхлээд хоёр сэдвийг хамрах хэрэгтэй:
 
--   When we modeled $\hat{p}$ using the normal distribution, certain conditions had to be satisfied. The conditions for working with $\bar{x}$ are a little more complex, and below, we will discuss how to check conditions for inference using a mathematical model.
--   The standard error is dependent on the population standard deviation, $\sigma.$ However, we rarely know $\sigma,$ and instead we must estimate it. Because this estimation is itself imperfect, we use a new distribution called the $t$-distribution to fix this problem.
+-   Бид $\hat{p}$-ийг хэвийн тархалтаар загварчлахдаа тодорхой нөхцлүүд хангагдах ёстой байсан. $\bar{x}$-тай ажиллах нөхцлүүд арай төвөгтэй бөгөөд доор бид математик загвар ашиглан статистик дүгнэлт хийх нөхцлийг хэрхэн шалгахыг авч үзнэ.
+-   Стандарт алдаа нь ерөнхий олонлогийн стандарт хазайлт $\sigma$-аас хамаарна. Гэвч бид $\sigma$-г ховор мэддэг бөгөөд үүний оронд үүнийг тооцоолох ёстой. Энэ тооцоолол нь өөрөө төгс бус тул энэ асуудлыг засахын тулд бид $t$-тархалт хэмээх шинэ тархалтыг ашигладаг.
 
 \index{t-distribution@$t$-distribution}
 
@@ -408,17 +410,17 @@ Before diving into confidence intervals and hypothesis tests using $\bar{x},$ we
 terms_chp_19 <- c(terms_chp_19, "t-distribution")
 ```
 
-### Evaluating the two conditions required for modeling $\bar{x}$
+### $\bar{x}$-ийг загварчлахад шаардлагатай хоёр нөхцлийг үнэлэх
 
-Two conditions are required to apply the Central Limit Theorem\index{Central Limit Theorem} for a sample mean $\bar{x}:$
+Түүврийн дундаж $\bar{x}$-д Төвийн хязгаарын теоремыг\index{Central Limit Theorem} хэрэглэхэд хоёр нөхцөл шаардлагатай:
 
--   **Independence.** The sample observations must be independent.
-    The most common way to satisfy this condition is when the sample is a simple random sample from the population.
-    If the data come from a random process, analogous to rolling a die, this would also satisfy the independence condition.
+-   **Бие даасан байдал.** Түүврийн ажиглалтууд бие даасан байх ёстой.
+    Энэ нөхцлийг хангах хамгийн түгээмэл арга нь түүвэр нь ерөнхий олонлогоос авсан энгийн санамсаргүй түүвэр байх явдал юм.
+    Хэрэв өгөгдөл нь шоо шидэхтэй адил санамсаргүй процессоос гарсан бол энэ нь мөн бие даасан байдлын нөхцлийг хангана.
 
--   **Normality.** When a sample is small, we also require that the sample observations come from a normally distributed population.
-    We can relax this condition more and more for larger and larger sample sizes.
-    This condition is vague, making it difficult to evaluate, so next we introduce a couple rules of thumb to checking it.
+-   **Хэвийн байдал.** Түүвэр жижиг үед бид мөн түүврийн ажиглалтууд хэвийн тархалттай ерөнхий олонлогоос гарсан байхыг шаарддаг.
+    Түүврийн хэмжээ улам том болох тусам энэ нөхцлийг улам сулруулж болно.
+    Энэ нөхцөл бүрхэг байдаг тул үнэлэхэд хэцүү байдаг, иймд дараа нь бид үүнийг шалгах хэдэн эмпирик дүрмийг танилцуулна.
 
 ```{r}
 #| include: false
@@ -426,55 +428,54 @@ terms_chp_19 <- c(terms_chp_19, "Central Limit Theorem")
 ```
 
 ::: {.important data-latex=""}
-**General rule for performing the normality check.**
+**Хэвийн байдлын шалгалтыг хийх ерөнхий дүрэм.**
 
-There is no perfect way to check the normality condition, so instead we use two general rules based on the number and magnitude of extreme observations.
-Note, it often takes practice to get a sense for whether a normal approximation is appropriate.
+Хэвийн байдлын нөхцлийг шалгах төгс арга байхгүй тул бид үүний оронд хэт хазайсан ажиглалтуудын тоо болон хэмжээнд суурилсан хоёр ерөнхий дүрмийг ашигладаг.
+Хэвийн ойролцоолол тохиромжтой эсэхийг мэдрэхэд ихэвчлэн дадлага хэрэгтэйг анхаараарай.
 
--   Small $n$: If the sample size $n$ is small and there are **no clear outliers** in the data, then we typically assume the data come from a nearly normal distribution to satisfy the condition.
--   Large $n$: If the sample size $n$ is large and there are no **particularly extreme** outliers, then we typically assume the sampling distribution of $\bar{x}$ is nearly normal, even if the underlying distribution of individual observations is not.
+-   Жижиг $n$: Хэрэв түүврийн хэмжээ $n$ жижиг бөгөөд өгөгдөлд **тодорхой гажуудал (outlier)** байхгүй бол нөхцлийг хангахын тулд өгөгдөл бараг хэвийн тархалтаас гарсан гэж бид ихэвчлэн үздэг.
+-   Том $n$: Хэрэв түүврийн хэмжээ $n$ том бөгөөд **онцгой хэт** гажуудал байхгүй бол ганц ганц ажиглалтуудын суурь тархалт хэвийн биш байсан ч $\bar{x}$-ийн түүвэрлэлтийн тархалт бараг хэвийн гэж бид ихэвчлэн үздэг.
 
-Some guidelines for determining whether $n$ is considered small or large are as follows: slight skew is okay for sample sizes of 15, moderate skew for sample sizes of 30, and strong skew for sample sizes of 60.
+$n$ жижиг эсвэл том гэж тооцогдох эсэхийг тодорхойлох зарим удирдамж нь: 15 хэмжээтэй түүвэрт бага зэргийн ташуурал, 30 хэмжээтэй түүвэрт дунд зэргийн ташуурал, 60 хэмжээтэй түүвэрт хүчтэй ташуурал зөвшөөрөгдөнө.
 :::
 
-In this first course in statistics, you aren't expected to develop perfect judgment on the normality condition.
-However, you are expected to be able to handle clear cut cases based on the rules of thumb.[^19-inference-one-mean-4]
+Статистикийн энэ анхны хичээлд хэвийн байдлын нөхцөл дээр төгс дүгнэлт хийх чадвар таннаас хүлээгдэхгүй.
+Гэхдээ эмпирик дүрмүүдэд тулгуурлан тодорхой тохиолдлуудыг шийдвэрлэж чадахыг танаас хүлээнэ.[^19-inference-one-mean-4]
 
-[^19-inference-one-mean-4]: More nuanced guidelines would consider further relaxing the *particularly extreme outlier* check when the sample size is very large.
-    However, we'll leave further discussion here to a future course.
+[^19-inference-one-mean-4]: Илүү нарийн удирдамжууд түүврийн хэмжээ маш том үед *онцгой хэт гажуудлын* шалгалтыг цаашид сулруулж үзнэ.
+    Гэхдээ бид цаашдын хэлэлцүүлгийг ирээдүйн хичээлд үлдээе.
 
 ::: {.workedexample data-latex=""}
-Consider the four plots provided in @fig-outliersandsscondition that come from simple random samples from different populations.
-Their sample sizes are $n_1 = 15$ and $n_2 = 50.$
+Өөр өөр ерөнхий олонлогоос авсан энгийн санамсаргүй түүврүүдээс гарсан @fig-outliersandsscondition-д өгөгдсөн дөрвөн графикийг авч үзье.
+Тэдгээрийн түүврийн хэмжээ нь $n_1 = 15$ ба $n_2 = 50$ юм.
 
-Are the independence and normality conditions met in each case?
+Тохиолдол бүрт бие даасан байдал болон хэвийн байдлын нөхцлүүд хангагдаж байна уу?
 
 ------------------------------------------------------------------------
 
-Each samples is from a simple random sample of its respective population, so the independence condition is satisfied.
-Let's next check the normality condition for each using the rule of thumb.
+Түүвэр бүр нь харгалзах ерөнхий олонлогоос авсан энгийн санамсаргүй түүвэр тул бие даасан байдлын нөхцөл хангагдана.
+Дараа нь эмпирик дүрмийг ашиглан түүвэр бүрийн хэвийн байдлын нөхцлийг шалгая.
 
-The first sample has fewer than 30 observations, so we are watching for any clear outliers.
-None are present; while there is a small gap in the histogram on the right, this gap is small and over 20% of the observations in this small sample are represented to the left of the gap, so we can hardly call these clear outliers.
-With no clear outliers, the normality condition can be reasonably assumed to be met.
+Эхний түүвэр 30-аас цөөн ажиглалттай тул бид тодорхой гажуудал байгаа эсэхийг ажиглана.
+Нэг ч байхгүй; гистограммын баруун талд жижиг сүв байгаа боловч энэ сүв жижиг бөгөөд энэ жижиг түүврийн ажиглалтуудын 20%-иас илүү нь сүвийн зүүн талд төлөөлөгдсөн тул бид эдгээрийг тодорхой гажуудал гэж бараг хэлж чадахгүй.
+Тодорхой гажуудалгүй тул хэвийн байдлын нөхцөл хангагдсан гэж үндэслэлтэйгээр таамаглаж болно.
 
-The second sample has a sample size greater than 30 and includes an outlier that appears to be roughly 5 times further from the center of the distribution than the next furthest observation.
-This is an example of a particularly extreme outlier, so the normality condition would not be satisfied.
+Хоёр дахь түүврийн хэмжээ 30-аас их бөгөөд тархалтын төвөөс дараагийн хамгийн алслагдсан ажиглалтаас ойролцоогоор 5 дахин хол байгаа гажуудал агуулж байна.
+Энэ нь онцгой хэт гажуудлын жишээ тул хэвийн байдлын нөхцөл хангагдахгүй.
 
-It's often helpful to also visualize the data using a box plot to assess skewness and existence of outliers.
-The box plots provided underneath each histogram confirms our conclusions that the first sample does not have any outliers and the second sample does, with one outlier being particularly more extreme than the others.
+Хазайлт болон гажуудал байгаа эсэхийг үнэлэхийн тулд өгөгдлийг хайрцган диаграммаар дүрслэх нь ихэвчлэн тустай байдаг.
+Гистограмм бүрийн доор өгөгдсөн хайрцган диаграммууд нь эхний түүвэрт гажуудал байхгүй, хоёр дахь түүвэрт гажуудал байгаа бөгөөд нэг гажуудал бусдаасаа онцгой хэт байгаа гэсэн бидний дүгнэлтийг баталж байна.
 :::
 
 ```{r}
 #| label: fig-outliersandsscondition
-#| fig-cap: Histograms of samples from two different populations.
+#| fig-cap: Хоёр өөр ерөнхий олонлогоос авсан түүврүүдийн гистограммууд.
 #| fig-alt: |
-#|   Two histogram and box plot pairs. The first pair of
-#|   plots describes a sample size of 15 and the points are
-#|   distributed between zero and six with no outliers. The second
-#|   pair of plots describes a sample of size 50 and the points are
-#|   distributed between zero and six with one additional outlying
-#|   point above 20.
+#|   Хоёр гистограмм ба хайрцган диаграммын хос. Эхний хос график нь
+#|   15 хэмжээтэй түүврийг дүрсэлсэн бөгөөд цэгүүд тэгээс зургаагийн
+#|   хооронд гажуудалгүйгээр тархсан. Хоёр дахь хос график нь 50 хэмжээтэй
+#|   түүврийг дүрсэлсэн бөгөөд цэгүүд тэгээс зургаагийн хооронд тархсан ба
+#|   20-оос дээш нэг нэмэлт гажсан цэг байна.
 set.seed(3456)
 df1 <- tibble(x = rnorm(15, 3, 2))
 df2 <- tibble(x = c(exp(rnorm(49, 0, 0.7)), 22))
@@ -509,40 +510,40 @@ p1 + p2 + p3 + p4 +
   plot_layout(nrow = 2, heights = c(3, 1, 3, 1))
 ```
 
-In practice, it's typical to also do a mental check to evaluate whether we have reason to believe the underlying population would have moderate skew (if $n < 30)$ or have particularly extreme outliers $(n \geq 30)$ beyond what we observe in the data.
-For example, consider the number of followers for each individual account on Twitter, and then imagine this distribution.
-The large majority of accounts have built up a couple thousand followers or fewer, while a relatively tiny fraction have amassed tens of millions of followers, meaning the distribution is extremely skewed.
-When we know the data come from such an extremely skewed distribution, it takes some effort to understand what sample size is large enough for the normality condition to be satisfied.
+Практикт бид ерөнхий олонлог нь дунд зэргийн хазайлттай ($n < 30$ бол) эсвэл бидний ажигласнаас өөр онцгой хэт гажуудалтай ($n \geq 30$) гэж үзэх шалтгаан бидэнд байгаа эсэхийг оюун ухаандаа шалгах нь түгээмэл байдаг.
+Жишээлбэл, Twitter дээрх акаунт бүрийн дагагчдын тоог авч үзээд энэ тархалтыг төсөөл.
+Акаунтуудын дийлэнх нь хэд хэдэн мянган дагагчтай эсвэл түүнээс цөөн дагагчтай байдаг бол харьцангуй маш бага хэсэг нь хэдэн арван сая дагагчтай болсон нь тархалт туйлын хазгай гэсэн үг юм.
+Өгөгдөл нь ийм туйлын хазгай тархалтаас гарсан гэдгийг бид мэдэж байгаа үед хэвийн байдлын нөхцөл хангагдахад ямар түүврийн хэмжээ хангалттай том болохыг ойлгоход зарим хүчин чармайлт шаардагдана.
 
 \index{Central Limit Theorem}
 
-### Introducing the t-distribution
+### t-тархалттай танилцах
 
 \index{t-distribution}
 
-In practice, we cannot directly calculate the standard error for $\bar{x}$ since we do not know the population standard deviation, $\sigma.$ We encountered a similar issue when computing the standard error for a sample proportion, which relied on the population proportion, $p.$ Our solution in the proportion context was to use the sample value in place of the population value when computing the standard error.
-We'll employ a similar strategy for computing the standard error of $\bar{x},$ using the sample standard deviation $s$ in place of $\sigma:$
+Практикт бид ерөнхий олонлогийн стандарт хазайлт $\sigma$-г мэдэхгүй тул $\bar{x}$-ийн стандарт алдааг шууд тооцоолж чадахгүй. Бид түүврийн хувь хэмжээний стандарт алдааг тооцохдоо ерөнхий олонлогийн хувь хэмжээ $p$-аас хамаарч байсан үед ижил төстэй асуудалтай тулгарсан. Хувь хэмжээний хувьд бидний шийдэл нь стандарт алдааг тооцохдоо ерөнхий олонлогийн утгын оронд түүврийн утгыг ашиглах байсан.
+Бид $\bar{x}$-ийн стандарт алдааг тооцоолохдоо $\sigma$-ийн оронд түүврийн стандарт хазайлт $s$-ийг ашиглан ижил төстэй стратеги баримтална:
 
 $$SE = \frac{\sigma}{\sqrt{n}} \approx \frac{s}{\sqrt{n}}$$
 
-This strategy tends to work well when we have a lot of data and can estimate $\sigma$ using $s$ accurately.
-However, the estimate is less precise with smaller samples, and this leads to problems when using the normal distribution to model $\bar{x}.$
+Энэ стратеги нь бидэнд өгөгдөл их байж, $s$-ээр $\sigma$-г нарийн тооцоолж чадах үед сайн ажилладаг.
+Гэсэн хэдий ч жижиг түүврийн хувьд тооцоолол нарийвчлал багатай байдаг бөгөөд энэ нь $\bar{x}$-г загварчлахад хэвийн тархалт ашиглахад асуудал үүсгэдэг.
 
-We'll find it useful to use a new distribution for inference calculations called the $t$-distribution.
-A $t$-distribution, shown as a solid line in @fig-tDistCompareToNormalDist, has a bell shape.
-However, its tails are thicker than the normal distribution's, meaning observations are more likely to fall beyond two standard deviations from the mean than under the normal distribution.
+Бид статистик дүгнэлтийн тооцоололд $t$-тархалт хэмээх шинэ тархалтыг ашиглахыг тустай гэж үзнэ.
+@fig-tDistCompareToNormalDist-д цул шугамаар харуулсан $t$-тархалт нь хонхны хэлбэртэй.
+Гэсэн хэдий ч түүний сүүлүүд хэвийн тархалтынхаас зузаан бөгөөд энэ нь ажиглалтууд дундажаасаа хоёр стандарт хазайлтаас цааш унах магадлал хэвийн тархалтынхаас өндөр гэсэн үг юм.
 
-The extra thick tails of the $t$-distribution are exactly the correction needed to resolve the problem (due to extra variability of the T score) of using $s$ in place of $\sigma$ in the $SE$ calculation.
+$t$-тархалтын онцгой зузаан сүүлүүд нь $SE$-г тооцоолохдоо $\sigma$-ийн оронд $s$-ийг ашиглахад (T оноогоор нэмэлт хэлбэлзлээс болж) үүсэх асуудлыг шийдэхэд яг хэрэгтэй залруулга юм.
 
 ```{r}
 #| label: fig-tDistCompareToNormalDist
-#| fig-cap: Comparison of a $t$-distribution and a normal distribution.
+#| fig-cap: $t$-тархалт ба хэвийн тархалтын харьцуулалт.
 #| fig-alt: |
-#|   Two symmetric bell-shaped curves on top of one another.
-#|   One is a normal curve with smaller tails and a higher peak in
-#|   the middle. The other is a t-distribution with longer tails,
-#|   meaning that there are more observations far from the
-#|   center of a t-distribution than of a normal distribution.
+#|   Бие биенийхээ дээр давхцуулсан хоёр тэгш хэмтэй хонхон муруй.
+#|   Нэг нь жижиг сүүлтэй, голдоо илүү өндөр оройтой хэвийн муруй.
+#|   Нөгөө нь урт сүүлтэй t-тархалт бөгөөд энэ нь t-тархалтын
+#|   төвөөс хол ажиглалтууд хэвийн тархалтынхаас илүү олон байна
+#|   гэсэн үг.
 #| fig-asp: 0.5
 #| out-width: 60%
 df <- tibble(
@@ -568,12 +569,13 @@ ggplot(df, aes(x = x, y = y, color = distribution, linetype = distribution, size
   labs(x = NULL, y = NULL, color = NULL, linetype = NULL, size = NULL)
 ```
 
-The $t$-distribution is always centered at zero and has a single parameter: degrees of freedom.
-The **degrees of freedom**\index{degrees of freedom}\index{degrees of freedom!single mean} describes the precise form of the bell-shaped $t$-distribution.
-Several $t$-distributions are shown in @fig-tDistConvergeToNormalDist in comparison to the normal distribution.
-Similar to the Chi-square distribution, the shape of the $t$-distribution also depends on the degrees of freedom.
+$t$-тархалт үргэлж тэг дээр төвлөрсөн бөгөөд нэг л параметртэй: чөлөөний зэрэг.
+**Чөлөөний зэрэг**\index{degrees of freedom}\index{degrees of freedom!single mean} нь хонхны хэлбэртэй $t$-тархалтын нарийн хэлбэрийг тодорхойлдог.
+@fig-tDistConvergeToNormalDist-д хэд хэдэн $t$-тархалтыг хэвийн тархалттай харьцуулан үзүүлэв.
+Хи-квадрат тархалттай адилаар $t$-тархалтын хэлбэр мөн чөлөөний зэргээс хамаарна.
 
-In general, we'll use a $t$-distribution with $df = n - 1$ to model the sample mean when the sample size is $n.$ That is, when we have more observations, the degrees of freedom will be larger and the $t$-distribution will look more like the standard normal distribution; when the degrees of freedom is about 30 or more, the $t$-distribution is nearly indistinguishable from the normal distribution.
+Ерөнхийдөө бид түүврийн хэмжээ $n$ үед түүврийн дундажийг загварчлахдаа $df = n - 1$ чөлөөний зэрэгтэй $t$-тархалтыг ашиглана.
+Өөрөөр хэлбэл, ажиглалт олон байх тусам чөлөөний зэрэг том болж, $t$-тархалт стандарт хэвийн тархалттай илүү төстэй харагдана; чөлөөний зэрэг ойролцоогоор 30 ба түүнээс дээш үед $t$-тархалт хэвийн тархалтаас бараг ялгагдахгүй.
 
 ```{r}
 #| include: false
@@ -583,12 +585,12 @@ terms_chp_19 <- c(terms_chp_19, "degrees of freedom")
 ```{r}
 #| label: fig-tDistConvergeToNormalDist
 #| fig-cap: |
-#|   The larger the degrees of freedom, the more closely the $t$-distribution
-#|   resembles the standard normal distribution.
+#|   Чөлөөний зэрэг том байх тусам $t$-тархалт стандарт хэвийн
+#|   тархалттай илүү төстэй болно.
 #| fig-alt: |
-#|   A normal distribution and four t distributions, all
-#|   super imposed on top of one another. The smaller the degrees
-#|   of freedom, the wider the tails in the t distribution.
+#|   Нэг хэвийн тархалт ба дөрвөн t тархалтыг бүгдийг нь бие биенийх нь
+#|   дээр давхцуулсан. Чөлөөний зэрэг бага байх тусам t тархалтын
+#|   сүүлүүд өргөн болно.
 #| fig-asp: 0.5
 #| out-width: 60%
 par(mar = c(2, 0, 0, 0))
@@ -628,35 +630,35 @@ legend(2.5, 0.4,
 ```
 
 ::: {.important data-latex=""}
-**Degrees of freedom: df.**
+**Чөлөөний зэрэг: df.**
 
-The degrees of freedom describes the shape of the $t$-distribution.
-The larger the degrees of freedom, the more closely the distribution approximates the normal distribution.
+Чөлөөний зэрэг нь $t$-тархалтын хэлбэрийг тодорхойлдог.
+Чөлөөний зэрэг том байх тусам тархалт хэвийн тархалтад илүү ойр болно.
 
-When modeling $\bar{x}$ using the $t$-distribution, use $df = n - 1.$
+$\bar{x}$-ийг $t$-тархалтаар загварчлахдаа $df = n - 1$-ийг ашигла.
 :::
 
-The $t$-distribution allows us greater flexibility than the normal distribution when analyzing numerical data.
-In practice, it's common to use statistical software, such as R, Python, or SAS for these analyses.
-In R, the function used for calculating probabilities under a $t$-distribution is `pt()` (which should seem similar to previous R functions, `pnorm()` and `pchisq()`).
-Don't forget that with the $t$-distribution, the degrees of freedom must always be specified!
+$t$-тархалт нь тоон өгөгдлийг шинжлэхэд хэвийн тархалтаас илүү уян хатан байдлыг бидэнд олгодог.
+Практикт эдгээр шинжилгээнд R, Python эсвэл SAS зэрэг статистикийн программ хангамжийг ашиглах нь түгээмэл байдаг.
+R-д $t$-тархалтын магадлалыг тооцоолоход ашигладаг функц нь `pt()` (энэ нь өмнөх R функцууд болох `pnorm()` ба `pchisq()`-тэй төстэй санагдах ёстой).
+$t$-тархалттай ажиллахад чөлөөний зэргийг үргэлж заах ёстойг мартаж болохгүй!
 
-For the examples and guided practices below, you may have to use a table or statistical software to find the answers.
-We recommend trying the problems so as to get a sense for how the $t$-distribution can vary in width depending on the degrees of freedom.
-No matter the approach you choose, apply your method using the examples below to confirm your working understanding of the $t$-distribution.
+Доорх жишээнүүд болон удирдамжтай дасгалуудад хариултыг олохын тулд та хүснэгт эсвэл статистикийн программ хангамж ашиглах хэрэгтэй байж магадгүй.
+Чөлөөний зэргээс хамаарч $t$-тархалтын өргөн хэрхэн өөрчлөгдөж болохыг мэдрэхийн тулд бодлогуудыг хийж үзэхийг бид зөвлөж байна.
+Та ямар аргыг сонгосон ч $t$-тархалтын талаарх өөрийн ойлголтыг баталгаажуулахын тулд доорх жишээнүүдэд аргаа хэрэглэ.
 
 ::: {.workedexample data-latex=""}
-What proportion of the $t$-distribution with 18 degrees of freedom falls below -2.10?
+18 чөлөөний зэрэгтэй $t$-тархалтын хэдэн хувь нь -2.10-оос бага байх вэ?
 
 ------------------------------------------------------------------------
 
-Let's first draw the picture and shade the area below -2.10.
+Эхлээд зургийг зурж, -2.10-оос доош талбайг будъя.
 
 ```{r}
 #| label: tDistDF18LeftTail2Point10
 #| fig-alt: |
-#|   A t distribution with 18 degrees of freedom. The area below -2.10 has
-#|   been shaded.
+#|   18 чөлөөний зэрэгтэй t тархалт. -2.10-оос доош талбайг
+#|   будсан.
 #| fig-asp: 0.35
 #| out-width: 60%
 #| fig-align: center
@@ -671,7 +673,7 @@ normTail(
 axis(1)
 ```
 
-Using statistical software, we can obtain a precise value: 0.0250.
+Статистикийн программ хангамжийг ашиглан бид нарийн утгыг олж болно: 0.0250.
 
 ```{r}
 #| echo: true
@@ -683,13 +685,13 @@ pt(-2.10, df = 18)
 \vspace{-5mm}
 
 ::: {.workedexample data-latex=""}
-What proportion of the 𝑡-distribution with 20 degrees of freedom falls above 1.65?
+20 чөлөөний зэрэгтэй 𝑡-тархалтын хэдэн хувь нь 1.65-аас их байх вэ?
 
 ------------------------------------------------------------------------
 
-Note that with 20 degrees of freedom, the $t$-distribution is relatively close to the normal distribution.
-With a normal distribution, this would correspond to about 0.05, so we should expect the $t$-distribution to give us a similar value.
-Using statistical software, we can obtain a precise value: 0.0573.
+20 чөлөөний зэрэгтэй үед $t$-тархалт хэвийн тархалттай харьцангуй ойр байгааг анхаараарай.
+Хэвийн тархалтын хувьд энэ нь ойролцоогоор 0.05 байх тул $t$-тархалт бидэнд ижил төстэй утга өгнө гэж бид хүлээх ёстой.
+Статистикийн программ хангамжийг ашиглан бид нарийн утгыг олж болно: 0.0573.
 
 ```{r}
 #| echo: true
@@ -701,13 +703,13 @@ Using statistical software, we can obtain a precise value: 0.0573.
 \vspace{-5mm}
 
 ::: {.workedexample data-latex=""}
-A $t$-distribution with 2 degrees of freedom is shown below. Estimate the proportion of the distribution falling more than 3 units from the mean (above or below).
+2 чөлөөний зэрэгтэй $t$-тархалтыг доор үзүүлэв. Тархалтын дундажаас 3-аас олон нэгжээр (дээш эсвэл доош) хол байх хэсгийн хувийг тооцоол.
 
 ```{r}
 #| label: tDistDF23UnitsFromMean
 #| fig-alt: |
-#|   A t distribution with 2 degrees of freedom. The area below negative 3 and
-#|   above positive 3 has been shaded.
+#|   2 чөлөөний зэрэгтэй t тархалт. Сөрөг 3-аас доош болон эерэг 3-аас
+#|   дээш талбайг будсан.
 #| fig-asp: 0.35
 #| out-width: 60%
 #| fig-align: center
@@ -723,10 +725,10 @@ normTail(
 
 ------------------------------------------------------------------------
 
-With so few degrees of freedom, the $t$-distribution will give a more notably different value than the normal distribution.
-Under a normal distribution, the area would be about 0.003 using the 68-95-99.7 rule.
-For a $t$-distribution with $df = 2,$ the area in both tails beyond 3 units totals 0.0955.
-This area is dramatically different than what we obtain from the normal distribution.
+Чөлөөний зэрэг ийм цөөн үед $t$-тархалт хэвийн тархалтаас мэдэгдэхүйц өөр утга өгнө.
+Хэвийн тархалтын хувьд 68-95-99.7 дүрмийг ашиглахад талбай ойролцоогоор 0.003 байна.
+$df = 2$ чөлөөний зэрэгтэй $t$-тархалтын хувьд 3 нэгжээс цаших хоёр сүүлний талбай нийт 0.0955 болно.
+Энэ талбай нь хэвийн тархалтаас бидний олж авсан утгаас эрс өөр байна.
 
 ```{r}
 #| echo: true
@@ -736,40 +738,40 @@ pt(-3, df = 2) + (1 - pt(3, df = 2))
 :::
 
 ::: {.guidedpractice data-latex=""}
-What proportion of the $t$-distribution with 19 degrees of freedom falls above -1.79 units?
-Use your preferred method for finding tail areas.[^19-inference-one-mean-5]
+19 чөлөөний зэрэгтэй $t$-тархалтын хэдэн хувь нь -1.79 нэгжээс дээш байх вэ?
+Сүүлний талбайг олох өөрт тохиромжтой аргаа ашигла.[^19-inference-one-mean-5]
 :::
 
-[^19-inference-one-mean-5]: We want to find the shaded area *above* -1.79 (we leave the picture to you).
-    The lower tail area has an area of 0.0447, so the upper area would have an area of $1 - 0.0447 = 0.9553.$
+[^19-inference-one-mean-5]: Бид -1.79-ээс *дээших* будагдсан талбайг олохыг хүсэж байна (зургийг танд үлдээе).
+    Доод сүүлний талбай 0.0447 байх тул дээд талбай нь $1 - 0.0447 = 0.9553$ болно.
 
 \index{t-distribution}
 
-### One sample t-intervals
+### Нэг түүврийн t-завсрууд
 
-Let's get our first taste of applying the $t$-distribution in the context of an example about the mercury content of dolphin muscle.
-Elevated mercury concentrations are an important problem for both dolphins and other animals, like humans, who occasionally eat them.
+Далайн гахайн булчин дахь мөнгөн усны агуулгын тухай жишээнд $t$-тархалтыг хэрэглэх эхний туршлагатай танилцъя.
+Мөнгөн усны өндөр агууламж нь далайн гахайнуудад болон тэднийг хааяа иддэг хүн зэрэг бусад амьтдад чухал асуудал болдог.
 
 ```{r}
 #| label: fig-rissosDolphin
 #| fig-cap: |
-#|   A Risso's dolphin. Photo by Mike Baird, www.bairdphotos.com. 
-#|   CC BY 2.0 license.
-#| fig-alt: A photograph of a Risso's dolphin in the water.
+#|   Риссогийн далайн гахай. Зургийг Mike Baird, www.bairdphotos.com
+#|   авсан. CC BY 2.0 лиценз.
+#| fig-alt: Усан дахь Риссогийн далайн гахайн гэрэл зураг.
 #| out-width: 65%
 include_graphics("images/rissosDolphin.jpg")
 ```
 
-We will identify a confidence interval for the average mercury content in dolphin muscle using a sample of 19 Risso's dolphins from the Taiji area in Japan.
-The data are summarized in @tbl-summaryStatsOfHgInMuscleOfRissosDolphins.
-The minimum and maximum observed values can be used to evaluate whether there are clear outliers.
+Бид Японы Тайжи орчмын Риссогийн 19 далайн гахайн түүврийг ашиглан далайн гахайн булчин дахь мөнгөн усны дундаж агууламжийн итгэх завсрыг тодорхойлно.
+Өгөгдлийг @tbl-summaryStatsOfHgInMuscleOfRissosDolphins-д нэгтгэн харуулав.
+Тодорхой гажуудал байгаа эсэхийг үнэлэхэд ажиглагдсан хамгийн бага ба хамгийн их утгуудыг ашиглаж болно.
 
 ```{r}
 #| label: tbl-summaryStatsOfHgInMuscleOfRissosDolphins
 #| tbl-cap: |
-#|   Summary of mercury content in the muscle of 19 Risso's dolphins from the
-#|   Taiji area. Measurements are in micrograms of mercury per wet gram of
-#|   muscle $(\\mu$g/wet g).
+#|   Тайжи орчмын Риссогийн 19 далайн гахайн булчин дахь мөнгөн усны
+#|   агууламжийн хураангуй. Хэмжилтийг нойтон булчингийн грамм тутам дахь
+#|   мөнгөн усны микрограммаар $(\\mu$g/wet g) илэрхийлсэн.
 #| tbl-pos: H
 dolphin_summary_stats <- tribble(
   ~n, ~Mean, ~SD, ~Min, ~Max,
@@ -789,17 +791,17 @@ dolphin_summary_stats |>
 ```
 
 ::: {.workedexample data-latex=""}
-Are the independence and normality conditions satisfied for this dataset?
+Энэ өгөгдлийн багцад бие даасан байдал болон хэвийн байдлын нөхцлүүд хангагдаж байна уу?
 
 ------------------------------------------------------------------------
 
-The observations are a simple random sample, therefore it is reasonable to assume that the dolphins are independent.
-The summary statistics in @tbl-summaryStatsOfHgInMuscleOfRissosDolphins do not suggest any clear outliers, with all observations within 2.5 standard deviations of the mean.
-Based on this evidence, the normality condition seems reasonable.
+Ажиглалтууд нь энгийн санамсаргүй түүвэр тул далайн гахайнууд бие даасан гэж үзэх нь үндэслэлтэй.
+@tbl-summaryStatsOfHgInMuscleOfRissosDolphins-ийн хураангуй статистикууд нь тодорхой гажуудал байгааг харуулахгүй бөгөөд бүх ажиглалт дундажаас 2.5 стандарт хазайлтын дотор байна.
+Энэ нотолгоонд үндэслэн хэвийн байдлын нөхцөл үндэслэлтэй мэт харагдаж байна.
 :::
 
-In the normal model, we used $z^{\star}$ and the standard error to determine the width of a confidence interval.
-We revise the confidence interval formula slightly when using the $t$-distribution:
+Хэвийн загварт бид итгэх завсрын өргөнийг тодорхойлохдоо $z^{\star}$ ба стандарт алдааг ашигласан.
+$t$-тархалтыг ашиглахдаа бид итгэх завсрын томъёог бага зэрэг шинэчилнэ:
 
 $$
 \begin{aligned}
@@ -809,26 +811,26 @@ $$
 $$
 
 ::: {.workedexample data-latex=""}
-Using the summary statistics in @tbl-summaryStatsOfHgInMuscleOfRissosDolphins, compute the standard error for the average mercury content in the $n = 19$ dolphins.
+@tbl-summaryStatsOfHgInMuscleOfRissosDolphins-ийн хураангуй статистикуудыг ашиглан $n = 19$ далайн гахайн мөнгөн усны дундаж агууламжийн стандарт алдааг тооцоол.
 
 ------------------------------------------------------------------------
 
-We plug in $s$ and $n$ into the formula: $SE = \frac{s}{\sqrt{n}} = \frac{2.3}{\sqrt{19}} = 0.528.$
+Бид $s$ ба $n$-ийг томъёонд орлуулна: $SE = \frac{s}{\sqrt{n}} = \frac{2.3}{\sqrt{19}} = 0.528.$
 :::
 
-The value $t^{\star}_{df}$ is a cutoff we obtain based on the confidence level and the $t$-distribution with $df$ degrees of freedom.
-That cutoff is found in the same way as with a normal distribution: we find $t^{\star}_{df}$ such that the fraction of the $t$-distribution with $df$ degrees of freedom within a distance $t^{\star}_{df}$ of 0 matches the confidence level of interest.
+$t^{\star}_{df}$ утга нь итгэлийн түвшин болон $df$ чөлөөний зэрэгтэй $t$-тархалтад үндэслэн бидний олж авдаг хязгаар утга юм.
+Тэр хязгаар утгыг хэвийн тархалттай ижилхэн олдог: $df$ чөлөөний зэрэгтэй $t$-тархалтын 0-ээс $t^{\star}_{df}$ зайн дотор орших хэсэг нь сонирхож буй итгэлийн түвшинтэй тэнцэх $t^{\star}_{df}$-ийг бид олно.
 
 ::: {.workedexample data-latex=""}
-When $n = 19,$ what is the appropriate degrees of freedom?
-Find $t^{\star}_{df}$ for this degrees of freedom and the confidence level of 95%
+$n = 19$ үед тохирох чөлөөний зэрэг хэд вэ?
+Энэ чөлөөний зэрэг болон 95%-ийн итгэлийн түвшний хувьд $t^{\star}_{df}$-ийг ол
 
 ------------------------------------------------------------------------
 
-The degrees of freedom is easy to calculate: $df = n - 1 = 18.$
+Чөлөөний зэргийг тооцоолоход хялбар: $df = n - 1 = 18.$
 
-Using statistical software, we find the cutoff where the upper tail is equal to 2.5%: $t^{\star}_{18} = 2.10.$ The area below -2.10 will also be equal to 2.5%.
-That is, 95% of the $t$-distribution with $df = 18$ lies within 2.10 units of 0.
+Статистикийн программ хангамжийг ашиглан бид дээд сүүл нь 2.5%-тай тэнцэх хязгаарыг олно: $t^{\star}_{18} = 2.10.$ -2.10-аас доош талбай ч мөн 2.5%-тай тэнцүү байна.
+Өөрөөр хэлбэл, $df = 18$ чөлөөний зэрэгтэй $t$-тархалтын 95% нь 0-ээс 2.10 нэгжийн дотор оршино.
 
 ```{r}
 #| echo: true
@@ -839,17 +841,17 @@ qt(0.975, df = 18)
 :::
 
 ::: {.important data-latex=""}
-**Degrees of freedom for a single sample.**
+**Нэг түүврийн чөлөөний зэрэг.**
 
-If the sample has $n$ observations and we are examining a single mean, then we use the $t$-distribution with $df=n-1$ degrees of freedom.
+Хэрэв түүвэр $n$ ажиглалттай бөгөөд бид нэг дундажийг шалгаж байгаа бол $df=n-1$ чөлөөний зэрэгтэй $t$-тархалтыг ашиглана.
 :::
 
 ::: {.workedexample data-latex=""}
-Compute and interpret the 95% confidence interval for the average mercury content in Risso's dolphins.
+Риссогийн далайн гахайн мөнгөн усны дундаж агууламжийн 95%-ийн итгэх завсрыг тооцоолж, тайлбарла.
 
 ------------------------------------------------------------------------
 
-We can construct the confidence interval as
+Бид итгэх завсрыг дараах байдлаар байгуулж болно
 
 $$
 \begin{aligned}
@@ -858,15 +860,15 @@ $$
 (3.29 \  &, \ 5.51)
 \end{aligned} 
 $$
-We are 95% confident the average mercury content of muscles in Risso's dolphins is between 3.29 and 5.51 $\mu$g/wet gram, which is considered extremely high.
+Риссогийн далайн гахайн булчин дахь мөнгөн усны дундаж агууламж нойтон грамм тутамд 3.29-5.51 $\mu$g-ийн хооронд байна гэдэгт бид 95% итгэлтэй байна, энэ нь туйлын өндөр гэж тооцогдоно.
 :::
 
 ::: {.important data-latex=""}
-**Calculating a** $t$**-confidence interval for the mean,** $\mu.$
+**Дундаж** $\mu$**-ийн** $t$**-итгэх завсрыг тооцоолох.**
 
 \index{t-CI!single mean}
 
-Based on a sample of $n$ independent and nearly normal observations, a confidence interval for the population mean is
+$n$ бие даасан бөгөөд бараг хэвийн ажиглалтын түүвэрт үндэслэн ерөнхий олонлогийн дундажийн итгэх завсар нь
 
 $$
 \begin{aligned}
@@ -875,28 +877,28 @@ $$
 \end{aligned}
 $$
 
-where $\bar{x}$ is the sample mean, $t^{\star}_{df}$ corresponds to the confidence level and degrees of freedom $df,$ and $SE$ is the standard error as estimated by the sample.
+байна, энд $\bar{x}$ нь түүврийн дундаж, $t^{\star}_{df}$ нь итгэлийн түвшин ба чөлөөний зэрэг $df$-д харгалзах утга, $SE$ нь түүврээс тооцоолсон стандарт алдаа юм.
 :::
 
 ::: {.guidedpractice data-latex=""}
-The FDA's webpage provides some data on mercury content of fish.
-Based on a sample of 15 croaker white fish (Pacific), a sample mean and standard deviation were computed as 0.287 and 0.069 ppm (parts per million), respectively.
-The 15 observations ranged from 0.18 to 0.41 ppm.
-We will assume these observations are independent.
-Based on the summary statistics of the data, do you have any objections to the normality condition of the individual observations?[^19-inference-one-mean-6]
+FDA-гийн вэбсайт загасны мөнгөн усны агууламжийн талаар зарим өгөгдлийг өгдөг.
+15 croaker цагаан загасны (Номхон далай) түүвэрт үндэслэн түүврийн дундаж ба стандарт хазайлтыг харгалзан 0.287 ба 0.069 ppm (саяд ногдох хэсэг) гэж тооцоолсон.
+15 ажиглалт 0.18-аас 0.41 ppm хүртэл хэлбэлзсэн.
+Бид эдгээр ажиглалтыг бие даасан гэж таамаглана.
+Өгөгдлийн хураангуй статистикуудад үндэслэн ганц ганц ажиглалтуудын хэвийн байдлын нөхцөлд танд ямар нэг эсэргүүцэл байна уу?[^19-inference-one-mean-6]
 :::
 
-[^19-inference-one-mean-6]: The sample size is under 30, so we check for obvious outliers: since all observations are within 2 standard deviations of the mean, there are no such clear outliers.
+[^19-inference-one-mean-6]: Түүврийн хэмжээ 30-аас бага тул бид илэрхий гажуудал байгаа эсэхийг шалгана: бүх ажиглалт дундажаас 2 стандарт хазайлтын дотор байгаа тул ийм тодорхой гажуудал байхгүй.
 
 ::: {.workedexample data-latex=""}
-Estimate the standard error of $\bar{x} = 0.287$ ppm using the data summaries in the previous Guided Practice.
-If we are to use the $t$-distribution to create a 90% confidence interval for the actual mean of the mercury content, identify the degrees of freedom and $t^{\star}_{df}.$
+Өмнөх Удирдамжтай дасгалын өгөгдлийн хураангуйг ашиглан $\bar{x} = 0.287$ ppm-ийн стандарт алдааг тооцоол.
+Хэрэв бид мөнгөн усны агууламжийн бодит дундажийн 90%-ийн итгэх завсрыг үүсгэхийн тулд $t$-тархалтыг ашиглах бол чөлөөний зэрэг болон $t^{\star}_{df}$-ийг тодорхойл.
 
 ------------------------------------------------------------------------
 
-The standard error: $SE = \frac{0.069}{\sqrt{15}} = 0.0178.$
-Degrees of freedom: $df = n - 1 = 14.$
-Since the goal is a 90% confidence interval, we choose $t_{14}^{\star}$ so that the two-tail area is 0.1: $t^{\star}_{14} = 1.76.$
+Стандарт алдаа: $SE = \frac{0.069}{\sqrt{15}} = 0.0178.$
+Чөлөөний зэрэг: $df = n - 1 = 14.$
+Зорилго нь 90%-ийн итгэх завсар тул бид хоёр сүүлний талбай 0.1 байхаар $t_{14}^{\star}$-ийг сонгоно: $t^{\star}_{14} = 1.76.$
 
 ```{r}
 #| echo: true
@@ -907,82 +909,82 @@ qt(0.95, df = 14)
 :::
 
 ::: {.guidedpractice data-latex=""}
-Using the information and results of the previous Guided Practice and Example, compute a 90% confidence interval for the average mercury content of croaker white fish (Pacific).[^19-inference-one-mean-7]
+Өмнөх Удирдамжтай дасгал ба Жишээний мэдээлэл болон үр дүнг ашиглан croaker цагаан загасны (Номхон далай) мөнгөн усны дундаж агууламжийн 90%-ийн итгэх завсрыг тооцоол.[^19-inference-one-mean-7]
 :::
 
-[^19-inference-one-mean-7]: $\bar{x} \ \pm\ t^{\star}_{14} \times SE \ \to\  0.287 \ \pm\  1.76 \times 0.0178 \ \to\ (0.256, 0.318).$ We are 90% confident that the average mercury content of croaker white fish (Pacific) is between 0.256 and 0.318 ppm.
+[^19-inference-one-mean-7]: $\bar{x} \ \pm\ t^{\star}_{14} \times SE \ \to\  0.287 \ \pm\  1.76 \times 0.0178 \ \to\ (0.256, 0.318).$ Croaker цагаан загасны (Номхон далай) мөнгөн усны дундаж агууламж 0.256-аас 0.318 ppm-ийн хооронд байна гэдэгт бид 90% итгэлтэй байна.
 
 ::: {.guidedpractice data-latex=""}
-The 90% confidence interval from the previous Guided Practice is 0.256 ppm to 0.318 ppm.
-Can we say that 90% of croaker white fish (Pacific) have mercury levels between 0.256 and 0.318 ppm?[^19-inference-one-mean-8]
+Өмнөх Удирдамжтай дасгалын 90%-ийн итгэх завсар нь 0.256 ppm-ээс 0.318 ppm хүртэл байна.
+Croaker цагаан загасны (Номхон далай) 90% нь 0.256-аас 0.318 ppm-ийн хоорондох мөнгөн усны түвшинтэй гэж хэлж болох уу?[^19-inference-one-mean-8]
 :::
 
-[^19-inference-one-mean-8]: No, a confidence interval only provides a range of plausible values for a population parameter, in this case the population mean.
-    It does not describe what we might observe for individual observations.
+[^19-inference-one-mean-8]: Үгүй, итгэх завсар нь ерөнхий олонлогийн параметрийн, энэ тохиолдолд ерөнхий олонлогийн дундажийн боломжит утгуудын мужийг л өгдөг.
+    Энэ нь ганц ганц ажиглалтуудаас бидний юу ажиглаж болохыг дүрсэлдэггүй.
 
-Recall that the margin of error is defined by the standard error.
-The margin of error for $\bar{x}$ can be directly obtained from $SE(\bar{x}).$
+Алдааны хязгаар нь стандарт алдаагаар тодорхойлогддогийг санаарай.
+$\bar{x}$-ийн алдааны хязгаарыг $SE(\bar{x})$-аас шууд гаргаж авч болно.
 
 ::: {.important data-latex=""}
-**Margin of error for** $\bar{x}.$
+**$\bar{x}$-ийн алдааны хязгаар.**
 
-The margin of error is $t^\star_{df} \times s/\sqrt{n}$ where $t^\star_{df}$ is calculated from a specified percentile on the t-distribution with *df* degrees of freedom.
+Алдааны хязгаар нь $t^\star_{df} \times s/\sqrt{n}$ бөгөөд энд $t^\star_{df}$ нь *df* чөлөөний зэрэгтэй t-тархалтын заасан хувийн утгаас тооцогдоно.
 :::
 
-### One sample t-tests
+### Нэг түүврийн t-шалгуурууд
 
 \index{t-test}
 
-Now that we have used the $t$-distribution for making a confidence interval for a mean, let's speed on through to hypothesis tests for the mean.
+Одоо бид дундажийн итгэх завсар байгуулахад $t$-тархалтыг ашигласан тул дундажийн таамаглал шалгалт руу хурдан шилжье.
 
 ::: {.important data-latex=""}
-**The test statistic for assessing a single mean is a T.**
+**Нэг дундажийг үнэлэх шалгуур статистик нь T юм.**
 
-The T score is a ratio of how the sample mean differs from the hypothesized mean as compared to how the observations vary.
+T оноо нь түүврийн дундаж таамаглаж буй дундажаас хэр ялгаатай байгааг ажиглалтууд хэр хэлбэлзэж байгаатай харьцуулсан харьцаа юм.
 
 $$ T = \frac{\bar{x} - \mbox{null value}}{s/\sqrt{n}} $$
 
-When the null hypothesis is true and the conditions are met, T has a t-distribution with $df = n - 1.$
+Тэг таамаглал үнэн бөгөөд нөхцлүүд хангагдсан үед T нь $df = n - 1$ чөлөөний зэрэгтэй t-тархалттай байна.
 
-Conditions:
+Нөхцлүүд:
 
--   Independent observations.
--   Large samples and no extreme outliers.
+-   Бие даасан ажиглалтууд.
+-   Том түүвэр ба онцгой хэт гажуудалгүй байх.
 :::
 
-Is the typical US runner getting faster or slower over time?
-We consider this question in the context of the Cherry Blossom Race, which is a 10-mile race in Washington, DC each spring.
-The average time for all runners who finished the Cherry Blossom Race in 2006 was 93.29 minutes (93 minutes and about 17 seconds).
-We want to determine using data from 100 participants in the 2017 Cherry Blossom Race whether runners in this race are getting faster or slower, versus the other possibility that there has been no change.
+АНУ-ын ердийн гүйгч цаг хугацаа өнгөрөх тусам хурдсах уу, удаашрах уу?
+Бид энэ асуултыг жил бүрийн хавар Вашингтон ДС-д болдог 10 мильийн гүйлт болох Cherry Blossom Race-ийн хүрээнд авч үзнэ.
+2006 онд Cherry Blossom Race-ийг дуусгасан бүх гүйгчдийн дундаж хугацаа 93.29 минут (93 минут ба ойролцоогоор 17 секунд) байсан.
+2017 оны Cherry Blossom Race-ийн 100 оролцогчийн өгөгдлийг ашиглан энэ гүйлтийн гүйгчид хурдсаж байна уу, удааширч байна уу, эсвэл өөрчлөлт гараагүй гэсэн нөгөө боломжтой харьцуулахад хэрхэн байгааг бид тодорхойлохыг хүсч байна.
 
 ::: {.data data-latex=""}
-The [`run17`](http://openintrostat.github.io/cherryblossom/reference/run17.html) data can be found in the [**cherryblossom**](http://openintrostat.github.io/cherryblossom) R package.
+[`run17`](http://openintrostat.github.io/cherryblossom/reference/run17.html) өгөгдлийг [**cherryblossom**](http://openintrostat.github.io/cherryblossom) R багцаас олж болно.
 :::
 
 ::: {.guidedpractice data-latex=""}
-What are appropriate hypotheses for this context?[^19-inference-one-mean-9]
+Энэ нөхцөлд тохиромжтой таамаглалууд юу вэ?[^19-inference-one-mean-9]
 :::
 
-[^19-inference-one-mean-9]: $H_0:$ The average 10-mile run time was the same for 2006 and 2017.
-    $\mu = 93.29$ minutes.
-    $H_A:$ The average 10-mile run time for 2017 was *different* than that of 2006.
-    $\mu \neq 93.29$ minutes.
+[^19-inference-one-mean-9]: $H_0:$ 2006 болон 2017 онд 10 мильийн гүйлтийн дундаж хугацаа ижил байсан.
+    $\mu = 93.29$ минут.
+    $H_A:$ 2017 оны 10 мильийн гүйлтийн дундаж хугацаа 2006 оныхоос *ялгаатай* байсан.
+    $\mu \neq 93.29$ минут.
 
 ```{r}
 #| include: false
 terms_chp_19 <- c(terms_chp_19, "T score single mean")
 ```
 
-When completing a hypothesis test for the one-sample mean, the process is nearly identical to completing a hypothesis test for a single proportion.
-First, we find the Z score using the observed value, null value, and standard error; however, we call it a **T score**\index{T score!single mean}\index{single mean!T score}\index{T score} since we use a $t$-distribution for calculating the tail area.
-Then we find the p-value using the same ideas we used previously: find the one-tail area under the sampling distribution, and double it.
+Нэг түүврийн дундажийн таамаглал шалгалтыг гүйцэтгэх үйл явц нь нэг хувь хэмжээний таамаглал шалгалтыг гүйцэтгэхтэй бараг адилхан.
+Эхлээд бид ажиглагдсан утга, тэг утга, стандарт алдааг ашиглан Z оноог олно; гэхдээ сүүлний талбайг тооцоолоход $t$-тархалт ашигладаг тул бид үүнийг **T оноо**\index{T score!single mean}\index{single mean!T score}\index{T score} гэж нэрлэнэ.
+Дараа нь бид өмнө ашигласан ижил санаагаар p-утгыг олно: түүвэрлэлтийн тархалтын нэг сүүлний талбайг олоод, түүнийг хоёр дахин нэмэгдүүлнэ.
 
-But first, we check the conditions.
+Гэхдээ эхлээд нөхцлүүдийг шалгана.
 
 ::: {.guidedpractice data-latex=""}
-The data come from a simple random sample of all participants, so the observations are independent.
-A histogram of the race times is given below to evaluate if we can move forward with a t-test.
-Is the normality condition met?[^19-inference-one-mean-10]
+Өгөгдөл нь бүх оролцогчдын энгийн санамсаргүй түүвэрээс гарсан тул ажиглалтууд бие даасан.
+t-шалгуурыг үргэлжлүүлж болох эсэхийг үнэлэхийн тулд гүйлтийн хугацааны гистограммыг доор өгөв.
+Хэвийн байдлын нөхцөл хангагдаж байна уу?[^19-inference-one-mean-10]
 
 ```{r}
 #| out-width: 60%
@@ -1005,8 +1007,8 @@ ggplot(run17_sample_100, aes(x = time)) +
 ```
 :::
 
-[^19-inference-one-mean-10]: With a sample of 100, we should only be concerned if there is are particularly extreme outliers.
-    The histogram of the data does not show any outliers of concern (and arguably, no outliers at all).
+[^19-inference-one-mean-10]: 100 хэмжээтэй түүврийн хувьд бид зөвхөн онцгой хэт гажуудал байгаа үед санаа зовох ёстой.
+    Өгөгдлийн гистограмм нь санаа зовмоор гажуудал харуулахгүй байна (мөн гажуудал огт байхгүй гэж үзэж болно).
 
 ```{r}
 #| include: false
@@ -1014,21 +1016,21 @@ terms_chp_19 <- c(terms_chp_19, "T score single mean", "t-test")
 ```
 
 ::: {.workedexample data-latex=""}
-With both the independence and normality conditions satisfied, we can proceed with a hypothesis test using the $t$-distribution.
-The sample mean and sample standard deviation of the sample of `r run17_sample_100_time_n` runners from the 2017 Cherry Blossom Race are `r run17_sample_100_time_mean` and `r run17_sample_100_time_sd` minutes, respectively.
-Recall that the average run time in 2006 was 93.29 minutes.
-Find the test statistic and p-value.
-What is your conclusion?
+Бие даасан байдал болон хэвийн байдлын хоёр нөхцөл хоёулаа хангагдсан тул бид $t$-тархалтыг ашиглан таамаглал шалгалтыг үргэлжлүүлж болно.
+2017 оны Cherry Blossom Race-ийн `r run17_sample_100_time_n` гүйгчийн түүврийн дундаж болон түүврийн стандарт хазайлт нь харгалзан `r run17_sample_100_time_mean` ба `r run17_sample_100_time_sd` минут байна.
+2006 онд дундаж гүйлтийн хугацаа 93.29 минут байсныг санаарай.
+Шалгуур статистик болон p-утгыг ол.
+Таны дүгнэлт юу вэ?
 
 ------------------------------------------------------------------------
 
-To find the test statistic (T score), we first must determine the standard error:
+Шалгуур статистикийг (T оноо) олохын тулд бид эхлээд стандарт алдааг тодорхойлох ёстой:
 
 $$  SE = 16.6 / \sqrt{100} = 1.66 $$
-Now we can compute the **T score** using the sample mean (`r run17_sample_100_time_mean`), null value (93.29), and $SE:$
+Одоо бид түүврийн дундаж (`r run17_sample_100_time_mean`), тэг утга (93.29), $SE$-г ашиглан **T оноог** тооцоолж болно:
 
 $$ T = \frac{98.8 - 93.29}{1.66} = 3.32 $$
-For $df = 100 - 1 = 99,$ we can determine using statistical software (or a $t$-table) that the one-tail area is 0.000631, which we double to get the p-value: 0.00126.
+$df = 100 - 1 = 99$ үед статистикийн программ хангамж (эсвэл $t$-хүснэгт) ашиглан нэг сүүлний талбай 0.000631 болохыг тодорхойлж болох бөгөөд үүнийг хоёр дахин нэмэгдүүлж p-утгыг гаргана: 0.00126.
 
 ```{r}
 #| echo: true
@@ -1036,50 +1038,50 @@ For $df = 100 - 1 = 99,$ we can determine using statistical software (or a $t$-t
 (1 - pt(3.32, df = 99)) * 2
 ```
 
-Because the p-value is smaller than 0.05, we reject the null hypothesis.
-That is, the data provide convincing evidence that the average run time for the Cherry Blossom Run in 2017 is different than the 2006 average.
+p-утга 0.05-аас бага тул бид тэг таамаглалыг няцаана.
+Өөрөөр хэлбэл, өгөгдөл нь 2017 онд Cherry Blossom Run-ийн дундаж гүйлтийн хугацаа 2006 оны дундажаас ялгаатай гэсэн үнэмшилтэй нотолгоо өгч байна.
 :::
 
 ::: {.important data-latex=""}
-**When using a** $t$**-distribution, we use a T score (similar to a Z score).**
+**$t$-тархалтыг ашиглахдаа бид T оноог (Z оноотой төстэй) ашигладаг.**
 
-To help us remember to use the $t$-distribution, we use a $T$ to represent the test statistic, and we often call this a **T score**.
-The Z score and T score are computed in the exact same way and are conceptually identical: each represents how many standard errors the observed value is from the null value.
+$t$-тархалтыг ашиглахаа санахад туслахын тулд бид шалгуур статистикийг илэрхийлэхэд $T$-г ашигладаг бөгөөд үүнийг ихэвчлэн **T оноо** гэж нэрлэдэг.
+Z оноо ба T оноог яг ижил аргаар тооцдог бөгөөд ойлголтын хувьд адилхан: тус бүр нь ажиглагдсан утга тэг утгаас хэдэн стандарт алдаагаар хол байгааг илэрхийлнэ.
 :::
 
 \clearpage
 
-## Chapter review {#sec-chp19-review}
+## Бүлгийн тойм {#sec-chp19-review}
 
-### Summary
+### Хураангуй
 
-In this chapter we extended the randomization / bootstrap / mathematical model paradigm to questions involving quantitative variables of interest.
-When there is only one variable of interest, we are often hypothesizing or finding confidence intervals about the population mean.
-Note, however, the bootstrap method can be used for other statistics like the population median or the population IQR.
-When comparing a quantitative variable across two groups, the question often focuses on the difference in population means (or sometimes a paired difference in means).
-The questions revolving around one, two, and paired samples of means are addressed using the t-distribution; they are therefore called "t-tests" and "t-intervals." When considering a quantitative variable across 3 or more groups, a method called ANOVA is applied.
-Again, almost all the research questions can be approached using computational methods (e.g., randomization tests or bootstrapping) or using mathematical models.
-We continue to emphasize the importance of experimental design in making conclusions about research claims.
-In particular, recall that variability can come from different sources (e.g., random sampling vs. random allocation, see @fig-randsampValloc).
+Энэ бүлэгт бид санамсаргүй сэлгэлт / бутстрэп / математик загварын парадигмыг сонирхож буй тоон хувьсагчтай холбоотой асуултуудад өргөтгөсөн.
+Сонирхож буй хувьсагч ганцхан байх үед бид ихэвчлэн ерөнхий олонлогийн дундажийн талаар таамаглал дэвшүүлдэг эсвэл итгэх завсар олдог.
+Гэхдээ бутстрэп аргыг ерөнхий олонлогийн медиан эсвэл ерөнхий олонлогийн IQR зэрэг бусад статистикт хэрэглэж болохыг анхаараарай.
+Хоёр бүлгийн хооронд тоон хувьсагчийг харьцуулахад асуулт ихэвчлэн ерөнхий олонлогийн дундажуудын зөрүүнд (эсвэл заримдаа дундажуудын хосолсон зөрүүнд) төвлөрдөг.
+Нэг, хоёр, хосолсон түүврийн дундажуудтай холбоотой асуултуудыг t-тархалтыг ашиглан шийддэг; иймд тэдгээрийг "t-шалгуур" ба "t-завсар" гэж нэрлэдэг. Тоон хувьсагчийг 3 ба түүнээс дээш бүлгийн хооронд авч үзэхэд ANOVA хэмээх аргыг хэрэглэнэ.
+Дахин хэлэхэд, судалгааны бараг бүх асуултад тооцоолоход суурилсан аргууд (жишээлбэл, санамсаргүй сэлгэлтийн шалгалт эсвэл бутстрэп) эсвэл математик загваруудыг ашиглан хандаж болно.
+Бид судалгааны нэхэмжлэлийн талаар дүгнэлт хийхэд туршилтын загварчлалын чухлыг үргэлжлүүлэн онцолж байна.
+Ялангуяа хэлбэлзэл нь өөр өөр эх үүсвэрээс (жишээлбэл, санамсаргүй түүвэрлэлт ба санамсаргүй хуваарилалт, @fig-randsampValloc-ийг үз) гарч болдгийг санаарай.
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-19.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-19-д үзүүлэв.
+Хэрэв эдгээр нэр томьёоны зарим нь юу гэсэн үг болохыг сайн мэдэхгүй байвал бид текст рүү буцаж очиж тодорхойлолтуудыг нь дахин үзэхийг зөвлөж байна.
+Та тэдгээрийг **тод текст** болгон хялбархан олж харах боломжтой.
 
 ```{r}
 #| label: tbl-terms-chp-19
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: Энэ бүлэгт танилцуулсан нэр томьёо.
 #| tbl-pos: H
 make_terms_table(terms_chp_19)
 ```
 
 \clearpage
 
-## Exercises {#sec-chp19-exercises}
+## Дасгалууд {#sec-chp19-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-19].
+Сондгой дугаартай дасгалуудын хариултыг [-@sec-exercise-solutions-19]-р хавсралтаас олж болно.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_19-ex-inference-one-mean.qmd >}}

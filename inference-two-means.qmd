@@ -1,4 +1,4 @@
-# Inference for comparing two independent means {#sec-inference-two-means}
+# Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт {#sec-inference-two-means}
 
 ```{r}
 #| include: false
@@ -6,9 +6,9 @@ source("_common.R")
 ```
 
 ::: {.chapterintro data-latex=""}
-We now extend the methods from [Chapter -@sec-inference-one-mean] to apply confidence intervals and hypothesis tests to differences in population means that come from two groups, Group 1 and Group 2: $\mu_1 - \mu_2.$
+Бид одоо [Бүлэг -@sec-inference-one-mean]-д үзсэн аргуудыг өргөтгөж, 1-р бүлэг ба 2-р бүлэг гэсэн хоёр бүлгээс гарсан популяцийн дундажуудын зөрүү $\mu_1 - \mu_2$-д итгэх завсар болон таамаглал шалгалтыг хэрэглэнэ.
 
-In our investigations, we'll identify a reasonable point estimate of $\mu_1 - \mu_2$ based on the sample, and you may have already guessed its form: $\bar{x}_1 - \bar{x}_2.$ \index{point estimate!difference in means}\index{difference in means!point estimate} Then we'll look at the inferential analysis in three different ways: using a randomization test, applying bootstrapping for interval estimates, and, if we verify that the point estimate can be modeled using a normal distribution, we compute the estimate's standard error and apply the mathematical framework.
+Судалгааны явцад бид түүвэр дээр суурилан $\mu_1 - \mu_2$-ын боломжийн цэгэн үнэлгээг тодорхойлно. Та түүний хэлбэрийг аль хэдийн таасан байж магадгүй: $\bar{x}_1 - \bar{x}_2.$ \index{point estimate!difference in means}\index{difference in means!point estimate} Дараа нь бид статистик дүгнэлтийг гурван өөр аргаар авч үзнэ: рандомчлолын шалгалт ашиглах, завсарт үнэлгээ хийхэд бутстрэп хэрэглэх, мөн цэгэн үнэлгээг хэвийн тархалтаар загварчилж болохыг баталгаажуулсан бол үнэлгээний стандарт алдааг тооцоолж математик тооцооны хүрээг хэрэглэнэ.
 :::
 
 ```{r}
@@ -16,37 +16,37 @@ In our investigations, we'll identify a reasonable point estimate of $\mu_1 - \m
 terms_chp_20 <- c("point estimate")
 ```
 
-In this section we consider a difference in two population means, $\mu_1 - \mu_2,$ under the condition that the data are not paired.
-Just as with a single sample, we identify conditions to ensure we can use the $t$-distribution with a point estimate of the difference, $\bar{x}_1 - \bar{x}_2,$ and a new standard error formula.
+Энэ хэсэгт бид өгөгдөл хосолсон биш гэсэн нөхцөлд популяцийн хоёр дундажийн зөрүү $\mu_1 - \mu_2$-ыг авч үзнэ.
+Нэг түүврийн үеийнх шиг, зөрүүгийн цэгэн үнэлгээ $\bar{x}_1 - \bar{x}_2$ ба стандарт алдааны шинэ томьёотой $t$-тархалтыг ашиглаж болохыг баталгаажуулах нөхцөлүүдийг тодорхойлно.
 
-The details for working through inferential problems in the two independent means setting are strikingly similar to those applied to the two independent proportions setting.
-We first cover a randomization test where the observations are shuffled under the assumption that the null hypothesis is true.
-Then we bootstrap the data (with no imposed null hypothesis) to create a confidence interval for the true difference in population means, $\mu_1 - \mu_2.$ The mathematical model, here the $t$-distribution, is able to describe both the randomization test and the bootstrapping as long as the conditions are met.
+Хоёр бие даасан дундажийн нөхцөлд статистик дүгнэлтийн бодлогыг шийдэх нарийн ширийн зүйлс нь хоёр бие даасан пропорцийн нөхцөлтэй гайхалтай төстэй.
+Бид эхлээд null таамаглал үнэн гэсэн таамаглалын дор ажиглалтуудыг холих рандомчлолын шалгалтыг авч үзнэ.
+Дараа нь популяцийн дундажуудын жинхэнэ зөрүү $\mu_1 - \mu_2$-ын итгэх завсар байгуулахын тулд (null таамаглал ногдуулахгүйгээр) өгөгдлөөс бутстрэп хийнэ. Математик загвар, энд $t$-тархалт нь нөхцөлүүд хангагдсан тохиолдолд рандомчлолын шалгалт болон бутстрэп хоёуланг тайлбарлаж чадна.
 
-The inferential tools are applied to three different data contexts: determining whether stem cells can improve heart function, exploring the relationship between pregnant women's smoking habits and birth weights of newborns, and exploring whether there is convincing evidence that one variation of an exam is harder than another variation.
-This section is motivated by questions like "Is there convincing evidence that newborns from mothers who smoke have a different average birth weight than newborns from mothers who do not smoke?"
+Статистик дүгнэлтийн хэрэгслүүдийг гурван өөр өгөгдлийн нөхцөлд хэрэглэнэ: үүдэл эсүүд зүрхний үйл ажиллагааг сайжруулж чадах эсэхийг тогтоох, жирэмсэн эмэгтэйчүүдийн тамхи татах зуршил болон нярайн төрөлтийн жингийн хоорондын хамаарлыг судлах, мөн шалгалтын нэг хувилбар нөгөөгөөсөө илүү хэцүү гэсэн ятгах хангалттай нотолгоо байгаа эсэхийг судлах.
+Энэ хэсгийн сэдэл нь "Тамхи татдаг эхээс төрсөн нярайн төрөлтийн дундаж жин тамхи татдаггүй эхээс төрсөн нярайнхаас өөр байна гэсэн ятгах хангалттай нотолгоо бий юу?" гэх мэт асуултууд юм.
 
 \clearpage
 
-## Randomization test for the difference in means {#sec-rand2mean}
+## Дундажуудын зөрүүд зориулсан рандомчлолын шалгалт {#sec-rand2mean}
 
-An instructor decided to run two slight variations of the same exam.
-Prior to passing out the exams, they shuffled the exams together to ensure each student received a random version.
-Anticipating complaints from students who took Version B, they would like to evaluate whether the difference observed in the groups is so large that it provides convincing evidence that Version B was more difficult (on average) than Version A.
+Нэг багш нэг шалгалтын хоёр бага зэрэг ялгаатай хувилбарыг явуулахаар шийджээ.
+Шалгалтыг тарааж өгөхийн өмнө оюутан бүр санамсаргүй хувилбар авахын тулд шалгалтуудыг холин хутгасан.
+Б хувилбарыг өгсөн оюутнуудын гомдлыг урьдчилан тооцоолж, багш бүлгүүдийн хооронд ажиглагдсан зөрүү нь Б хувилбар (дунджаар) А хувилбараас илүү хэцүү байсан гэсэн ятгах хангалттай нотолгоо болохуйц том эсэхийг үнэлэхийг хүссэн.
 
 ::: {.data data-latex=""}
-The [`classdata`](http://openintrostat.github.io/openintro/reference/classdata.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`classdata`](http://openintrostat.github.io/openintro/reference/classdata.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 :::
 
 \vspace{-5mm}
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-Summary statistics for how students performed on these two exams are shown in @tbl-summaryStatsForTwoVersionsOfExams and plotted in @fig-boxplotTwoVersionsOfExams.
+Оюутнууд эдгээр хоёр шалгалтыг хэрхэн өгсөн тухай хураангуй статистикийг @tbl-summaryStatsForTwoVersionsOfExams-д харуулж, @fig-boxplotTwoVersionsOfExams-д дүрсэлсэн.
 
 ```{r}
 #| label: tbl-summaryStatsForTwoVersionsOfExams
-#| tbl-cap: Summary statistics of scores for each exam version.
+#| tbl-cap: Шалгалтын хувилбар тус бүрийн оноонуудын хураангуй статистик.
 #| tbl-pos: H
 classdata <- classdata |>
   filter(lecture %in% c("a", "b")) |>
@@ -80,8 +80,8 @@ classdata |>
 
 ```{r}
 #| label: fig-boxplotTwoVersionsOfExams
-#| fig-cap: Exam scores for students given one of two different exams.
-#| fig-alt: Box plot of exam score broken down by version of exam.
+#| fig-cap: Хоёр өөр шалгалтын аль нэгийг өгсөн оюутнуудын шалгалтын оноо.
+#| fig-alt: Шалгалтын хувилбараар хуваасан шалгалтын онооны хайрцган диаграм.
 #| fig-asp: 0.5
 ggplot(classdata, aes(x = exam, y = m1, color = exam)) +
   geom_boxplot(show.legend = FALSE) +
@@ -95,70 +95,69 @@ ggplot(classdata, aes(x = exam, y = m1, color = exam)) +
 ```
 
 ::: {.guidedpractice data-latex=""}
-Construct hypotheses to evaluate whether the observed difference in sample means, $\bar{x}_A - \bar{x}_B=3.1,$ is likely to have happened due to chance, if the null hypothesis is true.
-We will later evaluate these hypotheses using $\alpha = 0.01.$[^20-inference-two-means-1]
+Null таамаглал үнэн бол түүврийн дундажуудын ажиглагдсан зөрүү $\bar{x}_A - \bar{x}_B=3.1$ нь санамсаргүй тохиолдлоор гарсан байх магадлалтай эсэхийг үнэлэх таамаглалуудыг байгуул.
+Бид эдгээр таамаглалыг дараа нь $\alpha = 0.01$ ашиглан шалгана.[^20-inference-two-means-1]
 :::
 
-[^20-inference-two-means-1]: $H_0:$ the exams are equally difficult, on average.
-    $\mu_A - \mu_B = 0.$ $H_A:$ one exam was more difficult than the other, on average.
+[^20-inference-two-means-1]: $H_0:$ шалгалтууд дунджаар адил хэцүү.
+    $\mu_A - \mu_B = 0.$ $H_A:$ шалгалтуудын нэг нь дунджаар нөгөөгөөсөө илүү хэцүү байсан.
     $\mu_A - \mu_B \neq 0.$
 
 ::: {.guidedpractice data-latex=""}
-Before moving on to evaluate the hypotheses in the previous Guided Practice, let's think carefully about the dataset.
-Are the observations across the two groups independent?
-Are there any concerns about outliers?[^20-inference-two-means-2]
+Өмнөх Хөтөлсөн дасгал дахь таамаглалуудыг шалгахаас өмнө өгөгдлийн талаар сайтар бодож үзье.
+Хоёр бүлгийн ажиглалтууд бие даасан уу?
+Гажуудлын талаар санаа зовох зүйл бий юу?[^20-inference-two-means-2]
 :::
 
-[^20-inference-two-means-2]: Since the exams were shuffled, the "treatment" in this case was randomly assigned, so independence within and between groups is satisfied.
-    The summary statistics suggest the data are roughly symmetric about the mean, and the min/max values do not suggest any outliers of concern.
+[^20-inference-two-means-2]: Шалгалтуудыг холин хутгасан тул энэ тохиолдолд "туршилтын нөлөө" санамсаргүй хуваарилагдсан бөгөөд иймээс бүлгийн дотор болон бүлгүүдийн хооронд бие даасан байх нөхцөл хангагдана.
+    Хураангуй статистик нь өгөгдөл дундажийнхаа орчимд ойролцоогоор тэгш хэмтэй байгааг харуулж байгаа бөгөөд хамгийн бага/их утгууд нь санаа зовмоор гажуудал байгааг илтгэхгүй байна.
 
 \clearpage
 
-### Variability of the statistic
+### Статистикийн хувьсамтгай байдал
 
-In @sec-foundations-randomization, the variability of the statistic (previously: $\hat{p}_1 - \hat{p}_2)$ was visualized after shuffling the observations across the two treatment groups many times.
-The shuffling process implements the null hypothesis model (that there is no effect of the treatment).
-In the exam example, the null hypothesis is that exam A and exam B are equally difficult, so the average scores across the two tests should be the same.
-If the exams were equally difficult, *due to natural variability*, we would sometimes expect students to do slightly better on exam A $(\bar{x}_A > \bar{x}_B)$ and sometimes expect students to do slightly better on exam B $(\bar{x}_B > \bar{x}_A).$ The question at hand is: does $\bar{x}_A - \bar{x}_B=3.1$ indicate that exam A is easier than exam B.
+@sec-foundations-randomization-д статистикийн (өмнө нь: $\hat{p}_1 - \hat{p}_2)$ хувьсамтгай байдлыг ажиглалтуудыг хоёр туршилтын бүлгийн хооронд олон удаа холисны дараа дүрсэлсэн.
+Холих үйл явц нь null таамаглалын загварыг (туршилтын нөлөө байхгүй гэсэн) хэрэгжүүлдэг.
+Шалгалтын жишээн дээр null таамаглал нь А ба Б шалгалтууд адил хэцүү, иймээс хоёр шалгалтын дундаж оноо ижил байх ёстой гэж үздэг.
+Хэрэв шалгалтууд адил хэцүү байсан бол *байгалийн хувьсамтгай байдлын улмаас* оюутнууд заримдаа А шалгалтыг арай сайн $(\bar{x}_A > \bar{x}_B)$, заримдаа Б шалгалтыг арай сайн $(\bar{x}_B > \bar{x}_A)$ өгнө гэж бид хүлээнэ. Одоогийн асуулт: $\bar{x}_A - \bar{x}_B=3.1$ нь А шалгалт Б шалгалтаас хялбар гэдгийг заах уу?
 
-@fig-rand2means shows the process of randomizing the exam to the observed exam scores.
-If the null hypothesis is true, then the score on each exam should represent the true student ability on that material.
-It shouldn't matter whether they were given exam A or exam B.
-By reallocating which student got which exam, we are able to understand how the difference in average exam scores changes due only to natural variability.
-There is only one iteration of the randomization process in @fig-rand2means, leading to one simulated difference in average scores.
+@fig-rand2means нь ажиглагдсан шалгалтын оноонд шалгалтыг рандомчлох үйл явцыг харуулна.
+Хэрэв null таамаглал үнэн бол шалгалт бүрийн оноо тухайн материал дээрх оюутны жинхэнэ чадварыг илэрхийлэх ёстой.
+Оюутанд А шалгалт эсвэл Б шалгалт өгсөн нь хамаагүй байх ёстой.
+Аль оюутанд аль шалгалт ногдсоныг дахин хуваарилснаар шалгалтын дундаж оноонуудын зөрүү зөвхөн байгалийн хувьсамтгай байдлаас болж хэрхэн өөрчлөгдөхийг ойлгох боломжтой болно.
+@fig-rand2means-д рандомчлох үйл явцын зөвхөн нэг давталт байгаа бөгөөд энэ нь дундаж оноонуудын нэг симуляцлагдсан зөрүүг өгдөг.
 
 ```{r}
 #| label: fig-rand2means
 #| fig-cap: |
-#|   The version of the test (A or B) is randomly allocated to the test scores,
-#|   under the null assumption that the tests are equally difficult.
+#|   Шалгалтууд адил хэцүү гэсэн null таамаглалын дор шалгалтын хувилбарыг (А эсвэл Б)
+#|   шалгалтын оноонуудад санамсаргүйгээр хуваарилсан.
 #| fig-alt: |
-#|   Four panels representing four different orientations of a toy dataset of
-#|   9 exam scores. The first panel provides the observed data; 4 of the exams were
-#|   version A and the average score was 77.25; 5 of the exams were version B and the
-#|   average score was 75.8, a difference of 1.45. The second panel shows the shuffled
-#|   reassignment of the exam versions (4 of the scores are randomly reassigned to A,
-#|   5 of the scores are randomly reassigned to B). The third panel shows which score
-#|   is connected with which new reassigned version of the exam. And the fourth panel
-#|   sorts the exams so that version A exams are together and version B exams are
-#|   together. In the randomly reassigned versions, the average score for
-#|   version A is 74.25 and the average score for version B is 78.2, a difference
-#|   of -3.95.
+#|   9 шалгалтын оноотой жишиг өгөгдлийн дөрвөн өөр чиглэлийг харуулсан дөрвөн
+#|   самбар. Эхний самбар ажиглагдсан өгөгдлийг харуулна; 4 шалгалт нь А хувилбар
+#|   бөгөөд дундаж оноо 77.25, 5 шалгалт нь Б хувилбар бөгөөд дундаж оноо 75.8,
+#|   зөрүү нь 1.45. Хоёр дахь самбар шалгалтын хувилбаруудыг холиод дахин хуваарилсныг
+#|   харуулна (4 оноог санамсаргүйгээр А-д, 5 оноог санамсаргүйгээр Б-д дахин
+#|   хуваарилсан). Гурав дахь самбар аль оноо шалгалтын аль шинэ хуваарилсан
+#|   хувилбартай холбогдохыг харуулна. Дөрөв дэх самбар А хувилбарын шалгалтууд
+#|   хамт, Б хувилбарын шалгалтууд хамт байхаар эрэмбэлсэн. Санамсаргүйгээр дахин
+#|   хуваарилсан хувилбаруудад А хувилбарын дундаж оноо 74.25, Б хувилбарын дундаж
+#|   оноо 78.2 бөгөөд зөрүү нь -3.95.
 #| out-width: 75%
 include_graphics("images/rand2means.png")
 ```
 
-Building on @fig-rand2means, @fig-randexams shows the values of the simulated statistics $\bar{x}_{1, sim} - \bar{x}_{2, sim}$ over 1,000 random simulations.
-We see that, just by chance, the difference in scores can range anywhere from -10 points to +10 points.
+@fig-rand2means-д тулгуурлан @fig-randexams нь 1,000 санамсаргүй симуляцийн симуляцлагдсан статистикуудын $\bar{x}_{1, sim} - \bar{x}_{2, sim}$ утгыг харуулна.
+Зөвхөн тохиолдлоор оноонуудын зөрүү -10 оноос +10 оноо хүртэл хэлбэлзэж болохыг бид харж байна.
 
 ```{r}
 #| label: fig-randexams
 #| fig-cap: |
-#|   Histogram of differences in means, calculated from 1,000 different randomizations
-#|   of the exam types.
+#|   Шалгалтын төрлүүдийг 1,000 удаа өөр өөрөөр рандомчилсноор тооцоолсон
+#|   дундажуудын зөрүүний гистограм.
 #| fig-alt: |
-#|   Histogram of differences in means, calculated from 1,000 different randomizations
-#|   of the exam types.
+#|   Шалгалтын төрлүүдийг 1,000 удаа өөр өөрөөр рандомчилсноор тооцоолсон
+#|   дундажуудын зөрүүний гистограм.
 #| fig-asp: 0.5
 set.seed(47)
 classdata |>
@@ -174,21 +173,23 @@ classdata |>
   )
 ```
 
-### Observed statistic vs. null statistics
+### Ажиглагдсан статистик ба null статистикууд
 
-The goal of the randomization test is to assess the observed data, here the statistic of interest is $\bar{x}_A - \bar{x}_B=3.1.$ The randomization distribution allows us to identify whether a difference of 3.1 points is more than one would expect by natural variability of the scores if the two tests were equally difficult.
-By plotting the value of 3.1 on @fig-randexamspval, we can measure how different or similar 3.1 is to the randomized differences which were generated under the null hypothesis.
+Рандомчлолын шалгалтын зорилго нь ажиглагдсан өгөгдлийг, энд сонирхож буй статистик $\bar{x}_A - \bar{x}_B=3.1$-ийг үнэлэх явдал юм. Рандомчлолын тархалт нь хоёр шалгалт адил хэцүү байсан бол оноонуудын байгалийн хувьсамтгай байдлаас хүлээгдэхээс 3.1 онооны зөрүү илүү эсэхийг тодорхойлох боломж олгодог.
+@fig-randexamspval дээр 3.1 утгыг зурснаар 3.1 нь null таамаглалын дор үүсгэсэн рандомчлогдсон зөрүүнүүдээс хэр ялгаатай эсвэл төстэй байгааг хэмжиж болно.
 
 ```{r}
 #| label: fig-randexamspval
 #| fig-cap: |
-#|   Histogram of differences in means, calculated from 1,000 different randomizations
-#|   of the exam types. The observed difference of 3.1 points is plotted as a vertical
-#|   line, and the area more extreme than 3.1 is shaded to represent the p-value.
+#|   Шалгалтын төрлүүдийг 1,000 удаа өөр өөрөөр рандомчилсноор тооцоолсон
+#|   дундажуудын зөрүүний гистограм. Ажиглагдсан 3.1 онооны зөрүүг босоо
+#|   шугамаар зурсан бөгөөд 3.1-ээс илүү туйлын талбайг p-утгыг илэрхийлэхээр
+#|   сүүдэрлэсэн.
 #| fig-alt: |
-#|   Histogram of differences in means, calculated from 1,000 different randomizations
-#|   of the exam types. The observed difference of 3.1 points is plotted as a vertical
-#|   line, and the area more extreme than 3.1 is shaded to represent the p-value.
+#|   Шалгалтын төрлүүдийг 1,000 удаа өөр өөрөөр рандомчилсноор тооцоолсон
+#|   дундажуудын зөрүүний гистограм. Ажиглагдсан 3.1 онооны зөрүүг босоо
+#|   шугамаар зурсан бөгөөд 3.1-ээс илүү туйлын талбайг p-утгыг илэрхийлэхээр
+#|   сүүдэрлэсэн.
 stat_2means <- classdata |>
   specify(m1 ~ exam) |>
   calculate(stat = "diff in means", order = c("A", "B"))
@@ -213,38 +214,38 @@ classdata |>
 ```
 
 ::: {.workedexample data-latex=""}
-Approximate the p-value depicted in @fig-randexamspval, and provide a conclusion in the context of the case study.
+@fig-randexamspval-д дүрслэгдсэн p-утгыг ойролцоолж, тохиолдлын судалгааны хүрээнд дүгнэлт гарга.
 
 ------------------------------------------------------------------------
 
-Using software, we can find the number of shuffled differences in means that are less than the observed difference (of 3.14) is 900 (out of 1,000 randomizations).
-So 10% of the simulations are larger than the observed difference.
-To get the p-value, we double the proportion of randomized differences which are larger than the observed difference, p-value = 0.2.
+Программ ашиглан, холигдсон дундажуудын зөрүүнээс ажиглагдсан зөрүүнээс (3.14) бага нь 900 (1,000 рандомчлолоос) байгааг олж болно.
+Иймд симуляцийн 10% нь ажиглагдсан зөрүүнээс том байна.
+p-утгыг олохын тулд ажиглагдсан зөрүүнээс том рандомчлогдсон зөрүүнүүдийн хувийг хоёр дахин үржүүлнэ, p-утга = 0.2.
 
-Previously, we specified that we would use $\alpha = 0.01.$ Since the p-value is larger than $\alpha,$ we do not reject the null hypothesis.
-That is, the data do not convincingly show that one exam version is more difficult than the other, and the teacher should not be convinced that they should add points to the Version B exam scores.
+Өмнө нь бид $\alpha = 0.01$ ашиглана гэж тодорхойлсон. p-утга нь $\alpha$-аас том тул null таамаглалыг няцаахгүй.
+Өөрөөр хэлбэл, өгөгдөл нь шалгалтын нэг хувилбар нөгөөгөөсөө илүү хэцүү гэдгийг ятгахуйц харуулахгүй бөгөөд багш Б хувилбарын шалгалтын оноонд оноо нэмэх хэрэгтэй гэдэгт итгэх ёсгүй.
 :::
 
-The large p-value and consistency of $\bar{x}_A - \bar{x}_B=3.1$ with the randomized differences leads us to *not reject the null hypothesis*.
-Said differently, there is no evidence to think that one of the tests is easier than the other.
-One might be inclined to conclude that the tests have the same level of difficulty, but that conclusion would be wrong.
-The hypothesis testing framework is set up only to reject a null claim, it is not set up to validate a null claim.
-As we concluded, the data are consistent with exams A and B being equally difficult, but the data are also consistent with exam A being 3.1 points "easier" than exam B.
-The data are not able to adjudicate on whether the exams are equally hard or whether one of them is slightly easier.
-Indeed, conclusions where the null hypothesis is not rejected often seem unsatisfactory.
-However, in this case, the teacher and class are probably all relieved that there is no evidence to demonstrate that one of the exams is more difficult than the other.
+Том p-утга болон $\bar{x}_A - \bar{x}_B=3.1$ нь рандомчлогдсон зөрүүнүүдтэй нийцэж байгаа нь биднийг *null таамаглалыг няцаахгүй* гэсэн дүгнэлтэд хүргэнэ.
+Өөрөөр хэлбэл, шалгалтуудын нэг нь нөгөөгөөсөө хялбар гэж бодох нотолгоо байхгүй.
+Зарим хүн шалгалтууд адил түвшний хүндрэлтэй гэж дүгнэх хандлагатай байж болох ч тийм дүгнэлт буруу байх болно.
+Таамаглал шалгах хүрээ нь зөвхөн null мэдэгдлийг няцаахад зориулагдсан болохоос null мэдэгдлийг баталгаажуулахад зориулагдаагүй.
+Бидний дүгнэсэнчлэн, өгөгдөл нь А ба Б шалгалтууд адил хэцүү гэдэгтэй нийцэж байгаа ч мөн А шалгалт Б шалгалтаас 3.1 оноогоор "хялбар" гэдэгтэй нийцэж байна.
+Өгөгдөл нь шалгалтууд адил хэцүү юу эсвэл нэг нь бага зэрэг хялбар уу гэдгийг шийдэж чадахгүй.
+Үнэхээр ч null таамаглалыг няцаадаггүй дүгнэлтүүд ихэнхдээ сэтгэл ханамжгүй санагддаг.
+Гэсэн хэдий ч энэ тохиолдолд багш болон анги нийтээрээ шалгалтуудын аль нэг нь нөгөөгөөсөө хэцүү гэдгийг харуулах нотолгоо байхгүй гэдэгт амарч байгаа байх.
 
-## Bootstrap confidence interval for the difference in means
+## Дундажуудын зөрүүд зориулсан бутстрэп итгэх завсар
 
 \index{difference in means}
 
-Before providing a full example working through a bootstrap analysis on actual data, we return to the fictional Awesome Auto example as a way to visualize the two sample bootstrap setting.
-Consider an expanded scenario where the research question centers on comparing the average price of a car at one Awesome Auto franchise (Group 1) to the average price of a car at a different Awesome Auto franchise (Group 2).
-The process of bootstrapping can be applied to *each* Group separately, and the differences of means recalculated each time.
-@fig-bootmeans2means visually describes the bootstrap process when interest is in a statistic computed on two separate samples.
-The analysis proceeds as in the one sample case, but now the (single) statistic of interest is the *difference in sample means*.
-That is, a bootstrap resample is done on each of the groups separately, but the results are combined to have a single bootstrapped difference in means.
-Repetition will produce $k$ bootstrapped differences in means, and the histogram will describe the natural sampling variability associated with the difference in means.
+Бодит өгөгдөл дээр бутстрэп шинжилгээ хийх бүрэн жишээг өгөхийн өмнө хоёр түүврийн бутстрэпийн нөхцөлийг дүрслэхийн тулд зохиомол Awesome Auto жишээнд буцаж оръё.
+Судалгааны асуулт нь Awesome Auto-ийн нэг салбар (1-р бүлэг) дахь машины дундаж үнийг өөр салбар (2-р бүлэг) дахь машины дундаж үнэтэй харьцуулахад чиглэсэн өргөтгөсөн нөхцөлийг авч үзье.
+Бутстрэпийн процессыг бүлэг *тус бүр* дээр тусад нь хэрэглэж, дундажуудын зөрүүг тухай бүр дахин тооцоолж болно.
+@fig-bootmeans2means нь сонирхож буй статистик хоёр тусдаа түүвэр дээр тооцогдох үед бутстрэп үйл явцыг дүрсэлж харуулна.
+Шинжилгээ нэг түүврийн тохиолдлынхтой ижил явагдах боловч одоо сонирхож буй (ганц) статистик нь *түүврийн дундажуудын зөрүү* юм.
+Өөрөөр хэлбэл, бутстрэп дахин түүвэрлэлтийг бүлэг тус бүр дээр тусад нь хийх боловч үр дүнг нэгтгэж дундажуудын нэг бутстрэп зөрүү гаргана.
+Давтснаар дундажуудын $k$ бутстрэп зөрүү гарах бөгөөд гистограм нь дундажуудын зөрүүтэй холбоотой байгалийн түүвэрлэлтийн хувьсамтгай байдлыг дүрслэнэ.
 
 ```{r}
 #| include: false
@@ -254,40 +255,40 @@ terms_chp_20 <- c(terms_chp_20, "difference in means")
 ```{r}
 #| label: fig-bootmeans2means
 #| fig-cap: |
-#|   For the two group comparison, the bootstrap resampling is done separately
-#|   on each group, but the statistic is calculated as a difference. The set of
-#|   k differences is then analyzed as the statistic of interest with
-#|   conclusions drawn on the parameter of interest.
+#|   Хоёр бүлгийг харьцуулахад бутстрэп дахин түүвэрлэлтийг бүлэг тус бүр дээр
+#|   тусад нь хийх боловч статистикийг зөрүү хэлбэрээр тооцно. Дараа нь k зөрүүний
+#|   олонлогийг сонирхож буй статистик гэж шинжилж, сонирхож буй параметрийн талаар
+#|   дүгнэлт гаргана.
 #| fig-alt: |
-#|   Samples are shown as separately coming from two independent, large, unknown
-#|   populations. Directly from each of the two observed samples, bootstrap
-#|   resamples can be taken (with replacement). Bootstrap resample 1 from sample
-#|   1 is compared to bootstrap resample 1 from sample 2 by comparing the difference
-#|   in bootstrapped averages. A histogram of differences in bootstrapped
-#|   averages displays the differences ranging from roughly -20000 dollars to
-#|   +10000 dollars.
+#|   Түүврүүдийг хоёр бие даасан, том, үл мэдэгдэх популяциас тус тусад нь
+#|   гарсан хэлбэрээр харуулсан. Ажиглагдсан хоёр түүвэр тус бүрээс шууд
+#|   бутстрэп дахин түүвэр (буцаан оруулалттай) авч болно. 1-р түүврийн 1-р
+#|   бутстрэп дахин түүврийг 2-р түүврийн 1-р бутстрэп дахин түүвэртэй
+#|   бутстрэп дундажуудын зөрүүгээр нь харьцуулна. Бутстрэп дундажуудын зөрүүний
+#|   гистограм нь зөрүүнүүд ойролцоогоор -20000 доллараас +10000 доллар хүртэл
+#|   хэлбэлзэж байгааг харуулна.
 #| out-width: 80%
 include_graphics("images/bootmeans2means.png")
 ```
 
-In the following sections, we leave the fictional setting of Awesome Auto and apply the bootstrap method to actual datasets investigating whether embryonic stem cells help improve heart function and later to investigate characteristics of births. Note that the fictional setting allowed us to visualize the bootstrap method because we had samples of size five. The visualization was important in understanding how the bootstrap method works. However, the bootstrap relies heavily on the sample being an outstanding proxy for the population, and five observations are almost never enough to truly represent the nuances of a full population. To that end, we apply bootstrap methods with much larger sample sizes, as seen in the 1000 random samples provided in the births data.
+Дараагийн хэсгүүдэд бид зохиомол Awesome Auto нөхцөлөөс гарч, үүдэл эсүүд зүрхний үйл ажиллагааг сайжруулдаг эсэхийг, дараа нь төрөлтийн онцлогуудыг судалсан бодит өгөгдлийн багцууд дээр бутстрэп аргыг хэрэглэнэ. Зохиомол нөхцөл нь түүврийн хэмжээ тав байсан тул бутстрэп аргыг дүрслэх боломж олгосныг анхаараарай. Дүрслэл нь бутстрэп арга хэрхэн ажилладгийг ойлгоход чухал байлаа. Гэсэн хэдий ч бутстрэп нь түүврийг популяцийн маш сайн төлөөлөгч гэдэгт ихээхэн тулгуурладаг бөгөөд таван ажиглалт нь бүхэл популяцийн нарийн мөн чанарыг үнэхээр төлөөлөхөд бараг хэзээ ч хүрэлцдэггүй. Тийм учраас бид births өгөгдөлд өгөгдсөн 1000 санамсаргүй түүвэрт үзсэнчлэн хамаагүй том түүврийн хэмжээтэй бутстрэп аргуудыг хэрэглэнэ.
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-Does treatment using embryonic stem cells (ESCs) help improve heart function following a heart attack?
-@tbl-statsSheepEscStudy contains summary statistics for an experiment to test ESCs in sheep that had a heart attack.
-Each of these sheep was randomly assigned to the ESC or control group, and the change in their hearts' pumping capacity was measured in the study.
-[@Menard:2005] @fig-stem-cell-histograms provides histograms of the two datasets.
-A positive value corresponds to increased pumping capacity, which generally suggests a stronger recovery.
-Our goal will be to identify a 95% confidence interval for the effect of ESCs on the change in heart pumping capacity relative to the control group.
+Үүдэл эсийн (ESC) эмчилгээ зүрхний шигдээсийн дараах зүрхний үйл ажиллагааг сайжруулахад тусалдаг уу?
+@tbl-statsSheepEscStudy нь зүрхний шигдээс болсон хонин дээр ESC-ийг туршсан туршилтын хураангуй статистикийг агуулна.
+Эдгээр хонь тус бүрийг ESC эсвэл хяналтын бүлэгт санамсаргүйгээр хуваарилсан бөгөөд судалгаанд тэдний зүрхний шахах чадварын өөрчлөлтийг хэмжсэн.
+[@Menard:2005] @fig-stem-cell-histograms нь хоёр өгөгдлийн багцын гистограмыг өгнө.
+Эерэг утга нь шахах чадвар нэмэгдсэнийг илэрхийлэх бөгөөд ерөнхийдөө илүү сайн эдгэрэлтийг заана.
+Бидний зорилго нь хяналтын бүлэгтэй харьцуулахад ESC-ийн зүрхний шахах чадварын өөрчлөлтөд үзүүлэх нөлөөний 95%-ийн итгэх завсрыг тодорхойлох явдал юм.
 
 ::: {.data data-latex=""}
-The [`stem_cell`](http://openintrostat.github.io/openintro/reference/stem_cell.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`stem_cell`](http://openintrostat.github.io/openintro/reference/stem_cell.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 :::
 
 ```{r}
 #| label: tbl-statsSheepEscStudy
-#| tbl-cap: Summary statistics of the embryonic stem cell study.
+#| tbl-cap: Үүдэл эсийн судалгааны хураангуй статистик.
 #| tbl-pos: H
 stem_cell <- openintro::stem_cell |>
   mutate(
@@ -318,32 +319,32 @@ stem_cell |>
   column_spec(1:4, width = "6em")
 ```
 
-The point estimate of the difference in the heart pumping variable is straightforward to find: it is the difference in the sample means.
+Зүрхний шахалтын хувьсагчийн зөрүүний цэгэн үнэлгээг олох нь энгийн: энэ нь түүврийн дундажуудын зөрүү юм.
 
 $$\bar{x}_{esc} - \bar{x}_{control}\   =\ 3.50 - (-4.33)\   =\ 7.83$$
 
-### Variability of the statistic
+### Статистикийн хувьсамтгай байдал
 
-As we saw in @sec-two-prop-boot-ci, we will use bootstrapping to estimate the variability associated with the difference in sample means when taking repeated samples.
-In a method akin to two proportions, a *separate* sample is taken with replacement from each group (here ESCs and control), the sample means are calculated, and their difference is taken.
-The entire process is repeated multiple times to produce a bootstrap distribution of the difference in sample means (*without* the null hypothesis assumption).
+@sec-two-prop-boot-ci-д үзсэнчлэн, бид давтан түүвэрлэх үед түүврийн дундажуудын зөрүүтэй холбоотой хувьсамтгай байдлыг үнэлэхэд бутстрэп ашиглана.
+Хоёр пропорцийн аргатай төстэй байдлаар бүлэг бүрээс (энд ESC ба хяналт) *тусад нь* буцаан оруулалттай түүвэр авч, түүврийн дундажуудыг тооцоолоод тэдгээрийн зөрүүг авна.
+Бүх процессыг олон удаа давтаж, түүврийн дундажуудын зөрүүний бутстрэп тархалтыг (null таамаглал *ашиглахгүйгээр*) гаргана.
 
-@fig-bootexamsci displays the variability of the differences in means with the 90% percentile and SE confidence intevals super imposed.
+@fig-bootexamsci нь дундажуудын зөрүүний хувьсамтгай байдлыг 90%-ийн перцентил болон SE итгэх завсруудыг давхарлан харуулна.
 
 ```{r}
 #| label: fig-bootexamsci
 #| fig-cap: |
-#|   Histogram of differences in means after 1,000 bootstrap samples from each
-#|   of the two groups. The observed difference is plotted as a black vertical line at
-#|   7.83. The blue dashed and red dotted lines provide the bootstrap percentile and
-#|   bootstrap SE confidence intervals, respectively, for the difference in true
-#|   population means.
+#|   Хоёр бүлэг тус бүрээс авсан 1,000 бутстрэп түүврийн дараах дундажуудын
+#|   зөрүүний гистограм. Ажиглагдсан зөрүүг 7.83 дээр хар босоо шугамаар зурсан.
+#|   Цэнхэр тасархай болон улаан цэгэн шугамууд нь популяцийн жинхэнэ
+#|   дундажуудын зөрүүний бутстрэп перцентил болон бутстрэп SE итгэх завсруудыг
+#|   тус тус өгнө.
 #| fig-alt: |
-#|   Histogram of differences in means after 1,000 bootstrap samples from each
-#|   of the two groups. The observed difference is plotted as a black vertical line at
-#|   7.83. The blue dashed and red dotted lines provide the bootstrap percentile and
-#|   boostrap SE confidence intervals, respectively, for the difference in true
-#|   population means.
+#|   Хоёр бүлэг тус бүрээс авсан 1,000 бутстрэп түүврийн дараах дундажуудын
+#|   зөрүүний гистограм. Ажиглагдсан зөрүүг 7.83 дээр хар босоо шугамаар зурсан.
+#|   Цэнхэр тасархай болон улаан цэгэн шугамууд нь популяцийн жинхэнэ
+#|   дундажуудын зөрүүний бутстрэп перцентил болон бутстрэп SE итгэх завсруудыг
+#|   тус тус өгнө.
 set.seed(470)
 
 boot_2mean <- stem_cell |>
@@ -436,40 +437,40 @@ boot_2mean |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-Using the histogram of bootstrapped difference in means, estimate the standard error of the differences in sample means, $\bar{x}_{ESC} - \bar{x}_{Control}.$[^20-inference-two-means-3] 
+Бутстрэп дундажуудын зөрүүний гистограмыг ашиглан түүврийн дундажуудын зөрүү $\bar{x}_{ESC} - \bar{x}_{Control}$-ын стандарт алдааг ойролцоолж үнэл.[^20-inference-two-means-3]
 :::
 
-[^20-inference-two-means-3]: The point estimate of the population difference ($\bar{x}_{ESC} - \bar{x}_{Control}$) is 7.83.
+[^20-inference-two-means-3]: Популяцийн зөрүүний цэгэн үнэлгээ ($\bar{x}_{ESC} - \bar{x}_{Control}$) нь 7.83.
 
 ::: {.workedexample data-latex=""}
-Choose one of the bootstrap confidence intervals for the true difference in average pumping capacity, $\mu_{ESC} - \mu_{Control}.$ Does the interval show that there is a difference across the two treatments?
+Шахах чадварын жинхэнэ дундажуудын зөрүү $\mu_{ESC} - \mu_{Control}$-д зориулсан бутстрэп итгэх завсруудын аль нэгийг сонго. Завсар нь хоёр эмчилгээний хооронд ялгаа байгааг харуулж байна уу?
 
 ------------------------------------------------------------------------
 
-Because neither of the 90% intervals (either percentile or SE) above overlap zero (note that zero is never one of the bootstrapped differences so 95% and 99% intervals would have given the same conclusion!), we conclude that the ESC treatment is substantially better with respect to heart pumping capacity than the control.
+Дээрх 90%-ийн завсруудын аль нь ч (перцентил ч, SE ч) тэгийг давхцахгүй тул (тэг нь бутстрэп зөрүүнүүдийн нэг хэзээ ч биш тул 95% болон 99%-ийн завсрууд ч мөн ижил дүгнэлт өгөх байсныг анхаараарай!) ESC эмчилгээ нь зүрхний шахах чадварын хувьд хяналтаас мэдэгдэхүйц илүү сайн гэж бид дүгнэнэ.
 
-Because the study is a randomized controlled experiment, we can conclude that it is the treatment (ESC) which is causing the change in pumping capacity.
+Судалгаа нь санамсаргүйжүүлсэн хяналттай туршилт тул шахах чадварын өөрчлөлтийг үүсгэж буй зүйл нь эмчилгээ (ESC) мөн гэж дүгнэж болно.
 :::
 
-## Mathematical model for testing the difference in means {#sec-math2samp}
+## Дундажуудын зөрүүг шалгах математик загвар {#sec-math2samp}
 
-Every year, the US releases to the public a large dataset containing information on births recorded in the country.
-This dataset has been of interest to medical researchers who are studying the relation between habits and practices of expectant mothers and the birth of their children.
-We will work with a random sample of 1,000 cases from the dataset released in 2014.
+Жил бүр АНУ улс даяар бүртгэгдсэн төрөлтийн мэдээллийг агуулсан том өгөгдлийн багцыг олон нийтэд ил болгодог.
+Энэ өгөгдлийн багц нь жирэмсэн эхчүүдийн зуршил, дадлага болон тэдний хүүхдийн төрөлтийн хоорондын хамаарлыг судалж буй эмнэлгийн судлаачдад сонирхол татсаар ирсэн.
+Бид 2014 онд гаргасан өгөгдлийн багцаас 1,000 тохиолдлын санамсаргүй түүвэртэй ажиллана.
 
 ::: {.data data-latex=""}
-The [`births14`](http://openintrostat.github.io/openintro/reference/births14.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`births14`](http://openintrostat.github.io/openintro/reference/births14.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 :::
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-Four cases from this dataset are represented in @tbl-babySmokeDF.
-We are particularly interested in two variables: `weight` and `smoke`.
-The `weight` variable represents the weights of the newborns and the `smoke` variable describes which mothers smoked during pregnancy.
+Энэ өгөгдлийн багцын дөрвөн тохиолдлыг @tbl-babySmokeDF-д үзүүлэв.
+Бид ялангуяа `weight` болон `smoke` гэсэн хоёр хувьсагчийг сонирхож байна.
+`weight` хувьсагч нь нярайн жинг, `smoke` хувьсагч нь аль эхчүүд жирэмсэн үедээ тамхи татсаныг дүрсэлнэ.
 
 ```{r}
 #| label: tbl-babySmokeDF
-#| tbl-cap: Four cases from the `births14` dataset. The empty cells indicate missing data.
+#| tbl-cap: "`births14` өгөгдлийн багцын дөрвөн тохиолдол. Хоосон нүднүүд нь алга болсон өгөгдлийг заана."
 #| tbl-pos: H
 births14 |>
   select(-premie, -mature, -lowbirthweight, -whitemom, -marital) |>
@@ -486,26 +487,26 @@ births14 |>
   )
 ```
 
-We would like to know, is there convincing evidence that newborns from mothers who smoke have a different average birth weight than newborns from mothers who do not smoke?
-We will use data from this sample to try to answer this question.
+Тамхи татдаг эхээс төрсөн нярайн төрөлтийн дундаж жин тамхи татдаггүй эхээс төрсөн нярайнхаас өөр байна гэсэн ятгах хангалттай нотолгоо бий юу гэдгийг бид мэдэхийг хүсэж байна.
+Энэ асуултад хариулахыг оролдохын тулд бид энэ түүврийн өгөгдлийг ашиглана.
 
 ::: {.workedexample data-latex=""}
-Set up appropriate hypotheses to evaluate whether there is a relationship between a mother smoking and average birth weight.
+Эхийн тамхи татах зуршил болон төрөлтийн дундаж жингийн хооронд хамаарал байгаа эсэхийг үнэлэх тохиромжтой таамаглалуудыг байгуул.
 
 ------------------------------------------------------------------------
 
-The null hypothesis represents the case of no difference between the groups.
+Null таамаглал нь бүлгүүдийн хооронд ялгаа байхгүй тохиолдлыг илэрхийлнэ.
 
--   $H_0:$ There is no difference in average birth weight for newborns from mothers who did and did not smoke. In statistical notation: $\mu_{n} - \mu_{s} = 0,$ where $\mu_{n}$ represents non-smoking mothers and $\mu_s$ represents mothers who smoked.
--   $H_A:$ There is some difference in average newborn weights from mothers who did and did not smoke $(\mu_{n} - \mu_{s} \neq 0).$
+-   $H_0:$ Тамхи татдаг болон татдаггүй эхээс төрсөн нярайн дундаж жинд ялгаа байхгүй. Статистик тэмдэглэгээгээр: $\mu_{n} - \mu_{s} = 0,$ энд $\mu_{n}$ нь тамхи татдаггүй эхчүүдийг, $\mu_s$ нь тамхи татдаг эхчүүдийг илэрхийлнэ.
+-   $H_A:$ Тамхи татдаг болон татдаггүй эхээс төрсөн нярайн дундаж жинд зарим ялгаа байна $(\mu_{n} - \mu_{s} \neq 0).$
 :::
 
-@tbl-births14-summary-stats displays sample statistics from the data.
-We can see that the average birth weight of babies born to smoker moms is lower than those born to nonsmoker moms.
+@tbl-births14-summary-stats нь өгөгдлөөс гарсан түүврийн статистикийг харуулна.
+Тамхи татдаг эхээс төрсөн нярайн дундаж жин тамхи татдаггүй эхээс төрсөн нярайнхаас бага байгааг бид харж байна.
 
 ```{r}
 #| label: tbl-births14-summary-stats
-#| tbl-cap: Summary statistics for the `births14` dataset.
+#| tbl-cap: "`births14` өгөгдлийн багцын хураангуй статистик."
 #| tbl-pos: H
 births14_nona <- births14 |>
   filter(
@@ -567,25 +568,25 @@ births14_sample_stats |>
   column_spec(1:4, width = "7em")
 ```
 
-### Variability of the statistic
+### Статистикийн хувьсамтгай байдал
 
-We check the two conditions necessary to model the difference in sample means using the $t$-distribution.
+Бид түүврийн дундажуудын зөрүүг $t$-тархалтаар загварчлахад шаардлагатай хоёр нөхцөлийг шалгана.
 
--   Because the data come from a simple random sample, the observations are independent, both within and between samples.
--   With both groups over 30 observations, we inspect the data in @fig-babySmokePlotOfTwoGroupsToExamineSkew for any particularly extreme outliers and find none.
+-   Өгөгдөл энгийн санамсаргүй түүврээс гарсан тул ажиглалтууд түүврийн дотор болон түүвэр хоорондоо бие даасан.
+-   Хоёр бүлэг хоёулаа 30-аас олон ажиглалттай тул @fig-babySmokePlotOfTwoGroupsToExamineSkew дахь өгөгдлийг онцгой туйлын гажуудлын хувьд шалгахад ийм зүйл олдсонгүй.
 
-Since both conditions are satisfied, the difference in sample means may be modeled using a $t$-distribution.
+Хоёр нөхцөл хоёулаа хангагдаж байгаа тул түүврийн дундажуудын зөрүүг $t$-тархалтаар загварчилж болно.
 
 ```{r}
 #| label: fig-babySmokePlotOfTwoGroupsToExamineSkew
 #| fig-cap: |
-#|   The left panel represents birth weights for infants whose mothers smoked during
-#|   pregnancy. The right panel represents the birth weights for infants whose mothers
-#|   who did not smoke during pregnancy.
+#|   Зүүн самбар нь жирэмсэн үедээ тамхи татсан эхчүүдийн нярайн төрөлтийн
+#|   жинг, баруун самбар нь жирэмсэн үедээ тамхи татаагүй эхчүүдийн нярайн
+#|   төрөлтийн жинг илэрхийлнэ.
 #| fig-alt: |
-#|   The left panel represents birth weights for infants whose mothers smoked during
-#|   pregnancy. The right panel represents the birth weights for infants whose mothers
-#|   who did not smoke during pregnancy.
+#|   Зүүн самбар нь жирэмсэн үедээ тамхи татсан эхчүүдийн нярайн төрөлтийн
+#|   жинг, баруун самбар нь жирэмсэн үедээ тамхи татаагүй эхчүүдийн нярайн
+#|   төрөлтийн жинг илэрхийлнэ.
 #| fig-asp: 0.35
 #| out-width: 100%
 births14_nona |>
@@ -604,32 +605,32 @@ births14_nona |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-The summary statistics in @tbl-births14-summary-stats may be useful for this Guided Practice.
-What is the point estimate of the population difference, $\mu_{n} - \mu_{s}$?[^20-inference-two-means-4]
+@tbl-births14-summary-stats дахь хураангуй статистик энэ Хөтөлсөн дасгалд хэрэг болж магадгүй.
+Популяцийн зөрүү $\mu_{n} - \mu_{s}$-ын цэгэн үнэлгээ юу вэ?[^20-inference-two-means-4]
 :::
 
-[^20-inference-two-means-4]: The point estimate of the population difference ($\bar{x}_{n} - \bar{x}_{s}$) is `r xbar_difference`.
+[^20-inference-two-means-4]: Популяцийн зөрүүний цэгэн үнэлгээ ($\bar{x}_{n} - \bar{x}_{s}$) нь `r xbar_difference`.
 
-### Observed statistic vs. null statistics
+### Ажиглагдсан статистик ба null статистикууд
 
 ::: {.important data-latex=""}
-**The test statistic for comparing two means is a T.**
+**Хоёр дундажийг харьцуулах шалгуур статистик нь T юм.**
 
 \index{T score!difference in means}\index{difference in means!T score}
 \index{t-test}
 
-The T score is a ratio of how the groups differ as compared to how the observations within a group vary.
+T оноо нь бүлгүүд хоорондоо хэр ялгаатай байгааг бүлгийн доторх ажиглалтууд хэр хувьсаж байгаатай харьцуулсан харьцаа юм.
 
 \vspace{-5mm}
 
 $$T = \frac{(\bar{x}_1 - \bar{x}_2) - 0}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}$$
 
-When the null hypothesis is true and the conditions are met, T has a t-distribution with $df = min(n_1 - 1, n_2 -1).$
+Null таамаглал үнэн, нөхцөлүүд хангагдсан үед T нь $df = min(n_1 - 1, n_2 -1)$ чөлөөний зэрэгтэй t-тархалттай байна.
 
-Conditions:
+Нөхцөлүүд:
 
--   Independent observations within and between groups.
--   Large samples and no extreme outliers.
+-   Бүлгийн дотор болон бүлгүүдийн хооронд ажиглалтууд бие даасан.
+-   Том түүвэр, туйлын гажуудалгүй.
 :::
 
 ```{r}
@@ -640,7 +641,7 @@ terms_chp_20 <- c(terms_chp_20, "T score", "t-test")
 \vspace{-2mm}
 
 ::: {.guidedpractice data-latex=""}
-Compute the standard error of the point estimate for the average difference between the weights of babies born to nonsmoker and smoker mothers.[^20-inference-two-means-5]
+Тамхи татдаггүй болон татдаг эхээс төрсөн нярайн жингийн дундаж зөрүүний цэгэн үнэлгээний стандарт алдааг тооц.[^20-inference-two-means-5]
 :::
 
 [^20-inference-two-means-5]: $SE(\bar{x}_{n} - \bar{x}_{s}) = \sqrt{s^2_{n}/ n_{n} + s^2_{s}/n_{s}} = \sqrt{1.23^2/867 + 1.60^2/114} = 0.16$
@@ -648,48 +649,48 @@ Compute the standard error of the point estimate for the average difference betw
 \vspace{-2mm}
 
 ::: {.workedexample data-latex=""}
-Complete the hypothesis test started in the previous Example and Guided Practice on `births14` dataset and research question.
-Use a discernibility level of $\alpha=0.05.$ For reference, $\bar{x}_{n} - \bar{x}_{s} = `r xbar_difference`,$ $SE = `r se_difference`,$ and the sample sizes were $n_n = `r n_nonsmoker`$ and $n_s = `r n_smoker`.$
+`births14` өгөгдөл болон судалгааны асуулт дээр өмнөх Жишээ ба Хөтөлсөн дасгалд эхэлсэн таамаглал шалгалтыг гүйцэтгэ.
+$\alpha=0.05$ ялгарах түвшинг ашигла. Лавлагаа болгож: $\bar{x}_{n} - \bar{x}_{s} = `r xbar_difference`,$ $SE = `r se_difference`,$ ба түүврийн хэмжээ $n_n = `r n_nonsmoker`$ ба $n_s = `r n_smoker`$ байсан.
 
 ------------------------------------------------------------------------
 
-We can find the test statistic for this test using the previous information:
+Өмнөх мэдээллийг ашиглан энэ шалгалтын шалгуур статистикийг олж болно:
 
 \vspace{-5mm}
 
 $$T = \frac{\ `r xbar_difference` - 0\ }{`r se_difference`} = `r t_difference`$$
 
-We find the single tail area using software.
-We'll use the smaller of $n_n - 1 = `r n_nonsmoker-1`$ and $n_s - 1 = `r n_smoker-1`$ as the degrees of freedom: $df = `r df_difference`.$ The one tail area is roughly 0.00017; doubling this value gives the two-tail area and p-value, 0.00034.
+Бид нэг талын талбайг программаар олно.
+Чөлөөний зэрэг болгон $n_n - 1 = `r n_nonsmoker-1`$ ба $n_s - 1 = `r n_smoker-1`$-ийн жижгийг ашиглана: $df = `r df_difference`.$ Нэг талын талбай ойролцоогоор 0.00017; үүнийг хоёр дахин үржүүлбэл хоёр талын талбай буюу p-утга 0.00034 гарна.
 
-The p-value is smaller than the discernibility level, 0.05, so we reject the null hypothesis.
-The data provide statistically discernible evidence of a difference in the average weights of babies born to mothers who smoked during pregnancy and those who did not.
+p-утга нь ялгарах түвшин 0.05-аас бага тул бид null таамаглалыг няцаана.
+Өгөгдөл нь жирэмсэн үедээ тамхи татсан болон татаагүй эхчүүдээс төрсөн нярайн дундаж жинд ялгаа байгааг статистикийн хувьд ялгарахуйц нотолж байна.
 :::
 
 \vspace{-5mm}
 
-This result is likely not surprising.
-We all know that smoking is bad for you and you've probably also heard that smoking during pregnancy is not just bad for the mother but also for the baby as well.
-In fact, some in the tobacco industry actually had the audacity to tout that as a *benefit* of smoking:
+Энэ үр дүн гайхмаар биш байх.
+Тамхи татах нь биед муу гэдгийг бид бүгд мэднэ, мөн жирэмсэн үед тамхи татах нь зөвхөн эхэд бус хүүхдэд ч муу гэж та сонссон байх.
+Үнэндээ тамхины салбарынхан үүнийг тамхи татахын *давуу тал* хэмээн сурталчлах зоригтой байсан:
 
-> *It's true. The babies born from women who smoke are smaller, but they're just as healthy as the babies born from women who do not smoke. And some women would prefer having smaller babies.* - Joseph Cullman, Philip Morris' Chairman of the Board on CBS' *Face the Nation*, Jan 3, 1971
+> *Энэ үнэн. Тамхи татдаг эмэгтэйчүүдээс төрсөн нярай жижиг байдаг, гэхдээ тэд тамхи татдаггүй эмэгтэйчүүдээс төрсөн нярай шиг л эрүүл. Зарим эмэгтэйчүүд жижиг нярай төрүүлэхийг илүүд үздэг.* - Жозеф Каллман, Philip Morris-ын Захирлуудын зөвлөлийн дарга, CBS-ийн *Face the Nation* нэвтрүүлэгт, 1971 оны 1-р сарын 3
 
-Furthermore, health differences between babies born to mothers who smoke and those who do not are not limited to weight differences.[^20-inference-two-means-6]
+Цаашилбал, тамхи татдаг болон татдаггүй эхээс төрсөн нярайн эрүүл мэндийн ялгаа зөвхөн жингийн ялгаагаар хязгаарлагдахгүй.[^20-inference-two-means-6]
 
-[^20-inference-two-means-6]: You can watch an episode of John Oliver on [*Last Week Tonight*](youtu.be/6UsHHOCH4q8) to explore the present day offenses of the tobacco industry.
-    Please be aware that there is some adult language.
+[^20-inference-two-means-6]: Тамхины салбарын одоогийн гэмт үйлдлүүдийг судлахын тулд John Oliver-ийн [*Last Week Tonight*](youtu.be/6UsHHOCH4q8) нэвтрүүлгийн нэг ангийг үзэж болно.
+    Зарим тохиромжгүй хэллэг байгааг анхаараарай.
 
-A small note on the power of the independent t-test (recall the discussion of power in @sec-pow). It turns out that the independent t-test given here is often less powerful than the paired t-test discussed in @sec-mathpaired. That said, depending on how the data are collected, we don't always have a mechanism for pairing the data and reducing the inherent variability across observations.
+Бие даасан t-шалгалтын хүчний талаар жижиг тэмдэглэл (@sec-pow дахь хүчний талаарх хэлэлцүүлгийг санаарай). Энд өгөгдсөн бие даасан t-шалгалт нь @sec-mathpaired-д авч үзсэн хосолсон t-шалгалтаас ихэвчлэн бага хүчтэй байдаг нь харагддаг. Гэсэн хэдий ч өгөгдлийг хэрхэн цуглуулсанаас хамаарч, бид өгөгдлийг хосолж, ажиглалтуудын дахь заяагийн хувьсамтгай байдлыг бууруулах механизмтай үргэлж байдаггүй.
 
 \clearpage
 
-## Mathematical model for estimating the difference in means
+## Дундажуудын зөрүүг үнэлэх математик загвар
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-As with hypothesis testing, for the question of whether we can model the difference using a $t$-distribution, we'll need to check new conditions.
-Like the 2-proportion cases, we will require a more robust version of independence so we are confident the two groups are also independent.
-Secondly, we also check for normality in each group separately, which in practice is a check for outliers.
+Таамаглал шалгалтын нэгэн адил зөрүүг $t$-тархалтаар загварчилж болох эсэх асуултад бид шинэ нөхцөлүүдийг шалгах хэрэгтэй.
+2-пропорцийн тохиолдлуудын адил, хоёр бүлэг мөн бие даасан гэдэгт итгэлтэй байхын тулд бид бие даасан байдлын илүү хатуу хувилбарыг шаардана.
+Хоёрдугаарт, бид бүлэг тус бүрийн хэвийн байдлыг тусад нь шалгах бөгөөд энэ нь практикт гажуудлыг шалгах явдал юм.
 
 ```{r}
 #| include: false
@@ -699,27 +700,27 @@ terms_chp_20 <- c(terms_chp_20, "t-CI")
 \index{point estimate!difference in means}\index{difference in means!point estimate}
 
 ::: {.important data-latex=""}
-**Using the** $t$**-distribution for a difference in means.**
+**Дундажуудын зөрүүд** $t$**-тархалтыг ашиглах.**
 
-The $t$-distribution can be used for inference when working with the standardized difference of two means if
+Хоёр дундажийн стандартчилсан зөрүүтэй ажиллахад дараах нөхцөлүүд хангагдсан бол статистик дүгнэлтэд $t$-тархалтыг ашиглаж болно
 
--   *Independence* (extended). The data are independent within and between the two groups, e.g., the data come from independent random samples or from a randomized experiment.
--   *Normality*. We check the outliers for each group separately.
+-   *Бие даасан байдал* (өргөтгөсөн). Өгөгдөл хоёр бүлгийн дотор болон хооронд бие даасан, жишээлбэл өгөгдөл бие даасан санамсаргүй түүвэр эсвэл санамсаргүйжүүлсэн туршилтаас гарсан.
+-   *Хэвийн байдал*. Бид бүлэг тус бүрийн гажуудлыг тусад нь шалгана.
 
-The standard error may be computed as \index{standard error (SE)!difference in means}\index{difference in means!standard error (SE)}
+Стандарт алдааг дараах байдлаар тооцоолж болно \index{standard error (SE)!difference in means}\index{difference in means!standard error (SE)}
 
 $$SE = \sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}$$
 
-The official formula for the degrees of freedom is quite complex and is generally computed using software, so instead you may use the smaller of $n_1 - 1$ and $n_2 - 1$ for the degrees of freedom if software isn't readily available.
+Чөлөөний зэргийн албан ёсны томьёо нэлээд төвөгтэй бөгөөд ихэвчлэн программаар тооцдог тул программ гар дээр байхгүй бол чөлөөний зэрэг болгон $n_1 - 1$ ба $n_2 - 1$-ийн жижгийг ашиглаж болно.
 :::
 
-Recall that the margin of error is defined by the standard error.
-The margin of error for $\bar{x}_1 - \bar{x}_2$ can be directly obtained from $SE(\bar{x}_1 - \bar{x}_2).$
+Алдааны зөвшөөрөгдөх хэмжээ нь стандарт алдаагаар тодорхойлогддогийг санаарай.
+$\bar{x}_1 - \bar{x}_2$-ын алдааны зөвшөөрөгдөх хэмжээг $SE(\bar{x}_1 - \bar{x}_2)$-аас шууд гаргаж болно.
 
 ::: {.important data-latex=""}
-**Margin of error for** $\bar{x}_1 - \bar{x}_2.$
+**$\bar{x}_1 - \bar{x}_2$-ын алдааны зөвшөөрөгдөх хэмжээ.**
 
-The margin of error is $t^\star_{df} \times \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}$ where $t^\star_{df}$ is calculated from a specified percentile on the t-distribution with *df* degrees of freedom.
+Алдааны зөвшөөрөгдөх хэмжээ нь $t^\star_{df} \times \sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}$ бөгөөд энд $t^\star_{df}$ нь *df* чөлөөний зэрэгтэй t-тархалтын заасан перцентилээс тооцогдоно.
 :::
 
 ```{r}
@@ -728,34 +729,34 @@ terms_chp_20 <- c(terms_chp_20, "SE difference in means")
 ```
 
 
-### Variability of the statistic
+### Статистикийн хувьсамтгай байдал
 
 \index{t-CI!difference in means}
 
 ::: {.workedexample data-latex=""}
-Can the $t$-distribution be used to make inference using the point estimate, $\bar{x}_{esc} - \bar{x}_{control} = 7.83$?
+Цэгэн үнэлгээ $\bar{x}_{esc} - \bar{x}_{control} = 7.83$-ыг ашиглан статистик дүгнэлт гаргахад $t$-тархалтыг ашиглаж болох уу?
 
 ------------------------------------------------------------------------
 
-First, we check for independence.
-Because the sheep were randomized into the groups, independence within and between groups is satisfied.
+Эхлээд бие даасан байдлыг шалгана.
+Хонь бүлгүүдэд санамсаргүйгээр хуваарилагдсан тул бүлгийн дотор болон бүлгүүдийн хооронд бие даасан байх нөхцөл хангагдана.
 
-@fig-stem-cell-histograms does not reveal any clear outliers in either group.
-(The ESC group does look a bit more variable, but this is not the same as having clear outliers.)
+@fig-stem-cell-histograms нь аль ч бүлэгт тодорхой гажуудлыг илрүүлэхгүй байна.
+(ESC бүлэг арай илүү хувьсамтгай харагдаж байгаа ч энэ нь тодорхой гажуудалтай байхтай адил зүйл биш.)
 
-With both conditions met, we can use the $t$-distribution to model the difference of sample means.
+Хоёр нөхцөл хоёулаа хангагдсан тул бид түүврийн дундажуудын зөрүүг загварчлахад $t$-тархалтыг ашиглаж болно.
 :::
 
 ```{r}
 #| label: fig-stem-cell-histograms
 #| fig-cap: |
-#|   Histograms for the difference in heart pumping function after a heart attack
-#|   for both the treatment group (ESC, which received the embryonic stem cell
-#|   treatment) and the control group (which did not receive the treatment).
+#|   Зүрхний шигдээсийн дараах зүрхний шахах үйл ажиллагааны зөрүүний гистограм,
+#|   эмчилгээний бүлэг (үүдэл эсийн эмчилгээ хийлгэсэн ESC) болон хяналтын
+#|   бүлэг (эмчилгээ хийлгээгүй) хоёрын хувьд.
 #| fig-alt: |
-#|   Histograms for the difference in heart pumping function after a heart attack
-#|   for both the treatment group (ESC, which received the embryonic stem cell
-#|   treatment) and the control group (which did not receive the treatment).
+#|   Зүрхний шигдээсийн дараах зүрхний шахах үйл ажиллагааны зөрүүний гистограм,
+#|   эмчилгээний бүлэг (үүдэл эсийн эмчилгээ хийлгэсэн ESC) болон хяналтын
+#|   бүлэг (эмчилгээ хийлгээгүй) хоёрын хувьд.
 stem_cell |>
   ggplot(aes(x = change)) +
   geom_histogram(binwidth = 2.5) +
@@ -770,15 +771,15 @@ stem_cell |>
   )
 ```
 
-Generally, we use statistical software to find the appropriate degrees of freedom, or if software isn't available, we can use the smaller of $n_1 - 1$ and $n_2 - 1$ for the degrees of freedom, e.g., if using a $t$-table to find tail areas.
-For transparency in the Examples and Guided Practice, we'll use the latter approach for finding $df$; in the case of the ESC example, this means we'll use $df = 8.$
+Ерөнхийдөө бид тохирох чөлөөний зэргийг олохдоо статистик программ ашигладаг, эсвэл программ байхгүй бол, жишээлбэл $t$-хүснэгтээр сүүлний талбай олж байгаа бол чөлөөний зэрэг болгон $n_1 - 1$ ба $n_2 - 1$-ийн жижгийг ашиглаж болно.
+Ил тод байлгахын тулд Жишээ болон Хөтөлсөн дасгалуудад бид $df$-ийг олохдоо сүүлийн аргыг ашиглана; ESC жишээний хувьд энэ нь бид $df = 8$ ашиглана гэсэн үг.
 
 ::: {.workedexample data-latex=""}
-Calculate a 95% confidence interval for the effect of ESCs on the change in heart pumping capacity of sheep after they've suffered a heart attack.
+Хонь зүрхний шигдээс болсны дараа ESC-ийн зүрхний шахах чадварын өөрчлөлтөд үзүүлэх нөлөөний 95%-ийн итгэх завсрыг тооцоол.
 
 ------------------------------------------------------------------------
 
-We will use the sample difference and the standard error that we computed earlier:
+Бид өмнө нь тооцоолсон түүврийн зөрүү болон стандарт алдааг ашиглана:
 
 $$
 \begin{aligned}
@@ -787,8 +788,8 @@ SE &= \sqrt{\frac{5.17^2}{9} + \frac{2.76^2}{9}} = 1.95
 \end{aligned}
 $$
 
-Using $df = 8,$ we can identify the critical value of $t^{\star}_{8} = 2.31$ for a 95% confidence interval.
-Finally, we can enter the values into the confidence interval formula:
+$df = 8$ ашиглан 95%-ийн итгэх завсарт зориулсан $t^{\star}_{8} = 2.31$ критик утгыг тодорхойлж болно.
+Эцэст нь утгуудыг итгэх завсрын томьёонд орлуулж болно:
 
 $$
 \begin{aligned}
@@ -798,38 +799,38 @@ $$
 \end{aligned} 
 $$
 
-We are 95% confident that the heart pumping function in sheep that received embryonic stem cells is between 3.32% and 12.34% higher than for sheep that did not receive the stem cell treatment.
+Үүдэл эс хийлгэсэн хонины зүрхний шахах үйл ажиллагаа үүдэл эсийн эмчилгээ хийлгээгүй хонинтой харьцуулахад 3.32%-иас 12.34% хүртэл өндөр байна гэдэгт бид 95% итгэлтэй байна.
 :::
 
 \clearpage
 
-## Chapter review {#sec-chp20-review}
+## Бүлгийн тойм {#sec-chp20-review}
 
-### Summary
+### Хураангуй
 
-In this chapter we extended the single mean inferential methods to questions of differences in means.
-You may have seen parallels from the chapters that extended a single proportion ([Chapter -@sec-inference-one-prop]) to differences in proportions ([Chapter -@sec-inference-two-props]).
-When considering differences in sample means (indeed, when considering many quantitative statistics), we use the t-distribution to describe the sampling distribution of the T score (the standardized difference in sample means).
-Ideas of confidence level and type of error which might occur from a hypothesis test conclusion are similar to those seen in other chapters (see [Chapter -@sec-foundations-decision-errors]).
+Энэ бүлэгт бид нэг дундажийн статистик дүгнэлтийн аргуудыг дундажуудын зөрүүний асуултууд руу өргөтгөлөө.
+Нэг пропорцийг ([Бүлэг -@sec-inference-one-prop]) пропорцуудын зөрүү рүү ([Бүлэг -@sec-inference-two-props]) өргөтгөсөн бүлгүүдээс ижил төстэй зүйлсийг та харсан байж магадгүй.
+Түүврийн дундажуудын зөрүүг авч үзэхдээ (үнэндээ олон тоон статистикийг авч үзэхдээ) бид T оноо (түүврийн дундажуудын стандартчилсан зөрүү)-ны түүвэрлэлтийн тархалтыг тайлбарлахад t-тархалтыг ашигладаг.
+Итгэлцлийн түвшин болон таамаглал шалгалтын дүгнэлтээс гарч болох алдааны төрлийн санаанууд бусад бүлгүүдэд үзсэнтэй төстэй (харна уу [Бүлэг -@sec-foundations-decision-errors]).
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-20.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-20-д үзүүлэв.
+Хэрэв эдгээр нэр томьёоны зарим нь юу гэсэн үг гэдгийг сайн мэдэхгүй байвал текст рүү буцаж тодорхойлолтыг нь хянахыг зөвлөж байна.
+Та тэдгээрийг **тод бичвэр** хэлбэрээр хялбархан олж харах боломжтой.
 
 ```{r}
 #| label: tbl-terms-chp-20
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: Энэ бүлэгт танилцуулсан нэр томьёо.
 #| tbl-pos: H
 make_terms_table(terms_chp_20)
 ```
 
 \clearpage
 
-## Exercises {#sec-chp20-exercises}
+## Дасгалууд {#sec-chp20-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-20].
+Сондгой дугаартай дасгалуудын хариултыг [Хавсралт -@sec-exercise-solutions-20]-оос олж болно.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_20-ex-inference-two-means.qmd >}}

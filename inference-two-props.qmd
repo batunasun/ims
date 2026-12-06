@@ -1,4 +1,4 @@
-# Inference for comparing two proportions {#sec-inference-two-props}
+# Хоёр пропорцийг харьцуулах статистик дүгнэлт {#sec-inference-two-props}
 
 ```{r}
 #| include: false
@@ -8,9 +8,9 @@ source("_common.R")
 \vspace{-5mm}
 
 ::: {.chapterintro data-latex=""}
-We now extend the methods from [Chapter -@sec-inference-one-prop] to apply confidence intervals and hypothesis tests to differences in population proportions that come from two groups, Group 1 and Group 2: $p_1 - p_2.$
+Одоо [Бүлэг -@sec-inference-one-prop]-ийн аргуудыг өргөтгөж, 1-р бүлэг ба 2-р бүлэг гэсэн хоёр бүлгээс гарсан нийтлэгийн пропорцуудын зөрүү $p_1 - p_2$-д итгэх завсар болон таамаглал шалгалтыг хэрэглэнэ.
 
-In our investigations, we'll identify a reasonable point estimate of $p_1 - p_2$ based on the sample, and you may have already guessed its form: $\hat{p}_1 - \hat{p}_2.$ \index{point estimate!difference of proportions}\index{difference of proportions!point estimate} Then we'll look at the inferential analysis in three different ways: using a randomization test, applying bootstrapping for interval estimates, and, if we verify that the point estimate can be modeled using a normal distribution, we compute the estimate's standard error, and we apply the mathematical framework.
+Судалгааны явцад бид түүвэрт үндэслэн $p_1 - p_2$-ийн боломжит цэгэн үнэлгээг тодорхойлох бөгөөд та түүний хэлбэрийг аль хэдийн таамагласан байж болох юм: $\hat{p}_1 - \hat{p}_2.$ \index{point estimate!difference of proportions}\index{difference of proportions!point estimate} Дараа нь бид статистик дүгнэлтийн шинжилгээг гурван янзаар авч үзнэ: рандомчлолын шалгалт ашиглах, завсрын үнэлгээнд бутстрэп хэрэглэх, мөн цэгэн үнэлгээг хэвийн тархалтаар загварчилж болохыг баталгаажуулсан бол үнэлгээний стандарт алдааг тооцоолж математик тогтолцоог хэрэглэх.
 :::
 
 ```{r}
@@ -20,28 +20,28 @@ terms_chp_17 <- c("point estimate")
 
 \vspace{-5mm}
 
-## Randomization test for the difference in proportions {#sec-two-prop-errors}
+## Пропорцийн зөрүүний рандомчлолын шалгалт {#sec-two-prop-errors}
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-Let's take another look at the cardiopulmonary resuscitation (CPR) study we introduced in @sec-two-sided-hypotheses.
-The experiment consisted of two treatments on patients who underwent CPR for a heart attack and were subsequently admitted to a hospital.
-Each patient was randomly assigned to either receive a blood thinner (treatment group) or not receive a blood thinner (control group).
-The outcome variable of interest was whether the patient survived for at least 24 hours.
+@sec-two-sided-hypotheses-д танилцуулсан зүрх уушгины сэхээн амьдруулалтын (CPR) судалгааг дахин нэг харцгаая.
+Туршилт нь зүрхний шигдээсийн улмаас CPR хийлгэж, дараа нь эмнэлэгт хэвтсэн өвчтөнүүдэд хоёр эмчилгээ хийхээс бүрдсэн.
+Өвчтөн бүрийг санамсаргүйгээр цус шингэрүүлэгч авах (эмчилгээний бүлэг) эсвэл цус шингэрүүлэгч авахгүй (хяналтын бүлэг) гэж хуваасан.
+Сонирхсон гарааны хувьсагч нь өвчтөн дор хаяж 24 цагийн турш амьд үлдсэн эсэх байв.
 [@Bottiger:2001]
 
 ::: {.data data-latex=""}
-The [`cpr`](http://openintrostat.github.io/openintro/reference/cpr.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`cpr`](http://openintrostat.github.io/openintro/reference/cpr.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 :::
 
-The results are summarized in @tbl-cpr-summary-again (which is a replica of @tbl-cpr-summary).
-11 out of the 50 patients in the control group and 14 out of the 40 patients in the treatment group survived.
+Үр дүнг @tbl-cpr-summary-again-д нэгтгэсэн (энэ нь @tbl-cpr-summary-ийн хуулбар).
+Хяналтын бүлгийн 50 өвчтөний 11, эмчилгээний бүлгийн 40 өвчтөний 14 нь амьд үлдсэн.
 
 ```{r}
 #| label: tbl-cpr-summary-again
 #| tbl-cap: |
-#|   Results for the CPR study. Patients in the treatment group were
-#|   given a blood thinner, and patients in the control group were not.
+#|   CPR судалгааны үр дүн. Эмчилгээний бүлгийн өвчтөнүүдэд цус шингэрүүлэгч
+#|   өгсөн бөгөөд хяналтын бүлгийн өвчтөнүүдэд өгөөгүй.
 #| tbl-pos: H
 cpr |>
   mutate(
@@ -66,34 +66,35 @@ cpr |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-Is this an observational study or an experiment?
-What implications does the study type have on what can be inferred from the results?[^17-inference-two-props-1]
+Энэ нь ажиглалтын судалгаа уу, эсвэл туршилт уу?
+Судалгааны төрөл нь үр дүнгээс юу дүгнэж болохад ямар нөлөөтэй вэ?[^17-inference-two-props-1]
 :::
 
-[^17-inference-two-props-1]: The study is an experiment, as patients were randomly assigned an experiment group.
-    Since this is an experiment, the results can be used to evaluate a causal relationship between blood thinner use after CPR and whether patients survived.
+[^17-inference-two-props-1]: Өвчтөнүүдийг туршилтын бүлэгт санамсаргүй хуваарилсан тул энэ нь туршилт мөн.
+    Энэ нь туршилт тул үр дүнг CPR-ийн дараах цус шингэрүүлэгчийн хэрэглээ болон өвчтөнүүд амьд үлдсэн эсэх хоорондын шалтгаант холбоог үнэлэхэд ашиглаж болно.
 
-In this study, a larger proportion of patients who received blood thinner after CPR,$\hat{p}_T = \frac{14}{40} = 0.35,$ survived compared to those who did not receive blood thinner, $\hat{p}_C = \frac{11}{50} = 0.22.$ However, based on these observed proportions alone, we cannot determine whether the difference ($\hat{p}_T - \hat{p}_C = 0.35 - 0.22 = 0.13$) provides *convincing evidence* that blood thinner usage after CPR is effective.
+Энэ судалгаанд CPR-ийн дараа цус шингэрүүлэгч авсан өвчтөнүүдийн амьд үлдсэн хувь, $\hat{p}_T = \frac{14}{40} = 0.35,$ нь цус шингэрүүлэгч аваагүй өвчтөнүүдийнхээс, $\hat{p}_C = \frac{11}{50} = 0.22,$ их байсан.
+Гэвч зөвхөн эдгээр ажиглагдсан пропорцууд дээр үндэслэн зөрүү ($\hat{p}_T - \hat{p}_C = 0.35 - 0.22 = 0.13$) нь CPR-ийн дараах цус шингэрүүлэгчийн хэрэглээ үр дүнтэй гэдгийн *үнэмшилтэй нотолгоо* болж байгаа эсэхийг тодорхойлж чадахгүй.
 
-As we saw in [Chapter -@sec-foundations-randomization], we can re-randomize the responses (`survived` or `died`) to the treatment conditions assuming the null hypothesis is true and compute possible differences in proportions.
-The process by which we randomize observations to two groups is summarized and visualized in @fig-fullrand).
+[Бүлэг -@sec-foundations-randomization]-д үзсэнчлэн тэг таамаглал үнэн гэж үзээд хариултуудыг (`survived` эсвэл `died`) эмчилгээний нөхцлүүдэд дахин рандомчилж, пропорцуудын боломжит зөрүүг тооцоолж болно.
+Ажиглалтуудыг хоёр бүлэгт рандомчилдог үйл явцыг @fig-fullrand)-д нэгтгэн дүрсэлсэн.
 
-### Variability of the statistic
+### Статистикийн хэлбэлзэл
 
-@fig-cpr-rand-dot-plot shows a stacked plot of the differences found from 100 randomization simulations (i.e., repeated iterations as described in @fig-fullrand, where each dot represents a simulated difference between the infection rates (control rate minus treatment rate).
+@fig-cpr-rand-dot-plot нь рандомчлолын 100 симуляциас (өөрөөр хэлбэл @fig-fullrand-д тайлбарласан давтагдсан давталтууд) олдсон зөрүүнүүдийн овоолсон цэгэн графикийг харуулна, цэг бүр нь халдварын түвшний симуляцлагдсан зөрүүг (хяналтын түвшин хасах эмчилгээний түвшин) төлөөлнө.
 
 ```{r}
 #| label: fig-cpr-rand-dot-plot
 #| fig-cap: |
-#|   A stacked dot plot of differences from 100 simulations produced under
-#|   the independence model $H_0,$ where in these simulations survival is
-#|   unaffected by the treatment. Twelve of the 100 simulations had a
-#|   difference of at least 13%, the difference observed in the study.
+#|   Хараат бус байдлын загвар $H_0$-ийн дор гаргасан 100 симуляцийн зөрүүнүүдийн
+#|   овоолсон цэгэн график, эдгээр симуляцад амьд үлдэлт эмчилгээнд
+#|   нөлөөлөгддөггүй. 100 симуляцийн арав хоёр нь судалгаанд ажигласан
+#|   зөрүү болох дор хаяж 13%-ийн зөрүүтэй байсан.
 #| fig-alt: |
-#|   A stacked dot plot of differences from 100 simulations produced under
-#|   the independence model $H_0,$ where in these simulations survival is
-#|   unaffected by the treatment. Twelve of the 100 simulations had a
-#|   difference of at least 13%, the difference observed in the study.
+#|   Хараат бус байдлын загвар $H_0$-ийн дор гаргасан 100 симуляцийн зөрүүнүүдийн
+#|   овоолсон цэгэн график, эдгээр симуляцад амьд үлдэлт эмчилгээнд
+#|   нөлөөлөгддөггүй. 100 симуляцийн арав хоёр нь судалгаанд ажигласан
+#|   зөрүү болох дор хаяж 13%-ийн зөрүүтэй байсан.
 #| fig-asp: 0.5
 set.seed(47)
 cpr |>
@@ -117,142 +118,141 @@ cpr |>
   gghighlight(stat >= 0.13)
 ```
 
-### Observed statistic vs null statistics
+### Ажиглагдсан статистик ба тэг статистикууд
 
-Note that the distribution of these simulated differences is centered around 0.
-We simulated the differences assuming that the independence model was true, that blood thinners after CPR have no effect on survival.
-Under the null hypothesis, we expect the difference to be near zero with some random fluctuation, where *near* is pretty generous in this case since the sample sizes are so small in this study.
+Эдгээр симуляцлагдсан зөрүүнүүдийн тархалт 0-ийн орчимд төвлөрч байгааг анхаарна уу.
+Бид хараат бус байдлын загвар үнэн, өөрөөр хэлбэл CPR-ийн дараах цус шингэрүүлэгч амьд үлдэлтэд нөлөөгүй гэж үзээд зөрүүнүүдийг симуляцласан.
+Тэг таамаглалын дор бид зөрүү санамсаргүй хэлбэлзэлтэйгээр тэгт ойр байна гэж хүлээнэ, энэ судалгаанд түүврийн хэмжээ маш бага тул *ойр* гэдэг нь нэлээд өргөн утгатай юм.
 
 ::: {.workedexample data-latex=""}
-How often would you observe a difference of at least 13% (0.13) according to @fig-cpr-rand-dot-plot?
-Is this a rare event?
+@fig-cpr-rand-dot-plot-ийн дагуу дор хаяж 13% (0.13)-ийн зөрүү хэр олон удаа ажиглагдах вэ?
+Энэ нь ховор үзэгдэл мөн үү?
 
 ------------------------------------------------------------------------
 
-It appears that a difference of at least 13% due to chance alone, if the null hypothesis was true would happen about 12% of the time according to @fig-cpr-rand-dot-plot.
-This is not a very rare event.
+@fig-cpr-rand-dot-plot-ийн дагуу тэг таамаглал үнэн бол зөвхөн санамсаргүй тохиолдлоор дор хаяж 13%-ийн зөрүү ойролцоогоор 12% тохиолдолд гарах бололтой.
+Энэ нь тийм ч ховор үзэгдэл биш.
 :::
 
-The difference of 13% not being a rare event suggests two possible interpretations of the results of the study:
+13%-ийн зөрүү ховор үзэгдэл биш байгаа нь судалгааны үр дүнгийн хоёр боломжит тайлбарыг санал болгож байна:
 
--   $H_0$ Independence model. Blood thinners after CPR have no effect on survival, and we just happened to observe a difference that would only occur on a rare occasion.
--   $H_A$ Alternative model. Blood thinners after CPR increase chance of survival, and the difference we observed was actually due to the blood thinners after CPR being effective at increasing the chance of survival, which explains the difference of 13%.
+-   $H_0$ Хараат бус байдлын загвар. CPR-ийн дараах цус шингэрүүлэгч амьд үлдэлтэд нөлөөгүй бөгөөд бид зөвхөн ховор тохиолдолд л гарах зөрүүг санамсаргүйгээр ажигласан.
+-   $H_A$ Өөр загвар. CPR-ийн дараах цус шингэрүүлэгч амьд үлдэх магадлалыг нэмэгдүүлдэг бөгөөд бидний ажигласан зөрүү нь CPR-ийн дараах цус шингэрүүлэгч амьд үлдэх магадлалыг нэмэгдүүлэхэд үр дүнтэй байсантай үнэхээр холбоотой, энэ нь 13%-ийн зөрүүг тайлбарлаж байна.
 
-Since we determined that the outcome is not that rare (12% chance of observing a difference of 13% or more under the assumption that blood thinners after CPR have no effect on survival), we fail to reject $H_0$, and conclude that the study results do not provide strong evidence against the independence model.
-This does not mean that we have proved that blood thinners are not effective, it just means that this study does not provide convincing evidence that they are effective in this setting.
+Үр дүн нь тийм ч ховор биш (CPR-ийн дараах цус шингэрүүлэгч амьд үлдэлтэд нөлөөгүй гэсэн таамаглалын дор 13% ба түүнээс дээш зөрүү ажиглагдах магадлал 12%) гэж тодорхойлсон тул бид $H_0$-ийг няцаахгүй бөгөөд судалгааны үр дүн нь хараат бус байдлын загвартай зөрчилдөх хүчтэй нотолгоо өгөхгүй гэж дүгнэнэ.
+Энэ нь цус шингэрүүлэгч үр дүнгүй гэдгийг бид нотолсон гэсэн үг биш, зөвхөн энэ судалгаа тэдгээр нь энэ нөхцөлд үр дүнтэй гэсэн үнэмшилтэй нотолгоо өгөхгүй гэсэн үг юм.
 
-Statistical inference, is built on evaluating how likely such differences are to occur due to chance if in fact the null hypothesis is true.
-In statistical inference, data scientists evaluate which model is most reasonable given the data.
-Errors do occur, just like rare events, and we might choose the wrong model.
-While we do not always choose correctly, statistical inference gives us tools to control and evaluate how often these errors occur.
+Статистик дүгнэлт нь тэг таамаглал үнэхээр үнэн бол ийм зөрүүнүүд санамсаргүй тохиолдлоор хэр их гарах магадлалтайг үнэлэхэд суурилдаг.
+Статистик дүгнэлтэд өгөгдлийн эрдэмтэд өгөгдөлд тулгуурлан аль загвар хамгийн үндэслэлтэй болохыг үнэлдэг.
+Ховор үзэгдлүүдийн нэгэн адил алдаа гардаг бөгөөд бид буруу загварыг сонгож болно.
+Бид үргэлж зөв сонгодоггүй ч статистик дүгнэлт нь эдгээр алдаа хэр олон гарахыг хянах, үнэлэх хэрэгслүүдийг бидэнд өгдөг.
 
-## Bootstrap confidence interval for the difference in proportions {#sec-two-prop-boot-ci}
+## Пропорцийн зөрүүний бутстрэп итгэх завсар {#sec-two-prop-boot-ci}
 
 \chaptermark{Bootstrap CI for the difference in proportions}
 
-In @sec-two-prop-errors, we worked with the randomization distribution to understand the distribution of $\hat{p}_1 - \hat{p}_2$ when the null hypothesis $H_0: p_1 - p_2 = 0$ is true.
-Now, through bootstrapping, we study the variability of $\hat{p}_1 - \hat{p}_2$ without assuming the null hypothesis is true.
+@sec-two-prop-errors-д бид тэг таамаглал $H_0: p_1 - p_2 = 0$ үнэн үед $\hat{p}_1 - \hat{p}_2$-ийн тархалтыг ойлгохын тулд рандомчлолын тархалттай ажилласан.
+Одоо бутстрэпээр тэг таамаглал үнэн гэж үзэлгүйгээр $\hat{p}_1 - \hat{p}_2$-ийн хэлбэлзлийг судална.
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-Reconsider the CPR data from @sec-two-prop-errors which is provided in  @tbl-cpr-summary.
-Again, we use the difference in sample proportions as the observed statistic of interest.
-Here, the value of the statistic is: $\hat{p}_T - \hat{p}_C = 0.35 - 0.22 = 0.13.$
+@tbl-cpr-summary-д өгсөн @sec-two-prop-errors-ийн CPR өгөгдлийг дахин авч үзье.
+Дахин хэлэхэд бид сонирхсон ажиглагдсан статистик болгон түүврийн пропорцуудын зөрүүг ашиглана.
+Энд статистикийн утга нь: $\hat{p}_T - \hat{p}_C = 0.35 - 0.22 = 0.13.$
 
-### Variability of the difference in sample proportions
+### Түүврийн пропорцуудын зөрүүний хэлбэлзэл
 
-The bootstrap method applied to two samples is an extension of the method described in [Chapter -@sec-foundations-bootstrapping].
-Now, we have two samples, so each sample estimates the population from which they came.
-In the CPR setting, the `treatment` sample estimates the population of all individuals who have gotten (or will get) the treatment; the `control` sample estimates the population of all individuals who do not get the treatment and are controls.
-@fig-boot2proppops extends @fig-boot1 to show the bootstrapping process from two samples simultaneously.
+Хоёр түүвэрт хэрэглэх бутстрэп арга нь [Бүлэг -@sec-foundations-bootstrapping]-д тайлбарласан аргын өргөтгөл юм.
+Одоо бидэнд хоёр түүвэр байгаа тул түүвэр бүр өөрийн гарсан нийтлэгийг үнэлнэ.
+CPR-ийн нөхцөлд `treatment` түүвэр нь эмчилгээ авсан (эсвэл авах) бүх хүмүүсийн нийтлэгийг, `control` түүвэр нь эмчилгээ аваагүй, хяналтын бүлгийн бүх хүмүүсийн нийтлэгийг үнэлнэ.
+@fig-boot2proppops нь @fig-boot1-ийг өргөтгөж, хоёр түүврээс нэгэн зэрэг бутстрэп хийх үйл явцыг харуулна.
 
 ```{r}
 #| label: fig-boot2proppops
-#| fig-cap: Creating two populations from which to take each of the bootstrap samples.
+#| fig-cap: Бутстрэп түүвэр бүрийг авах хоёр нийтлэгийг үүсгэх нь.
 #| out-width: 100%
 #| fig-alt: |
-#|   Sample 1 is taken from Population 1 (3 colored marbles out of 7); Sample
-#|   2 is taken from Population 2 (5 colored marbles out of 9). Each of the two samples
-#|   is used to create separate infinitely large proxy populations. Proxy population
-#|   1 has 3/7 colored marbles; proxy population 2 has 4/9 colored marbles.
+#|   1-р түүврийг 1-р нийтлэгээс (7 гантигийн 3 нь өнгөтэй), 2-р түүврийг
+#|   2-р нийтлэгээс (9 гантигийн 5 нь өнгөтэй) авсан. Хоёр түүвэр тус бүрийг
+#|   хязгааргүй том, төлөөлөгч нийтлэгүүдийг тусад нь үүсгэхэд ашигласан.
+#|   1-р төлөөлөгч нийтлэг 3/7 өнгөт гантигтай; 2-р төлөөлөгч нийтлэг 4/9 өнгөт гантигтай.
 include_graphics("images/boot2proppops.png")
 ```
 
-As before, once the population is estimated, we can randomly resample observations to create bootstrap samples, as seen in @fig-boot2propresamps.
+Өмнөхийн адил нийтлэгийг үнэлсний дараа @fig-boot2propresamps-д харуулсанчлан ажиглалтуудыг санамсаргүй дахин түүвэрлэж бутстрэп түүвэр үүсгэж болно.
 
 ```{r}
 #| label: fig-boot2propresamps
-#| fig-cap: Taking each bootstrap sample from the estimated population.
+#| fig-cap: Бутстрэп түүвэр бүрийг үнэлсэн нийтлэгээс авах нь.
 #| out-width: 100%
 #| fig-alt: |
-#|   Sample 1 is taken from Population 1 (3 colored marbles out of 7);
-#|   Sample 2 is taken from Population 2 (5 colored marbles out of 9).
-#|   Each of the two samples is used to create separate infinitely large
-#|   proxy populations. Proxy population 1 has 3/7 colored marbles; proxy
-#|   population 2 has 4/9 colored marbles. Resamples are taken from each of
-#|   the proxy populations. The three resamples from proxy population 1
-#|   have 2/7, 4/7 and 5/7 colored marbles, respectively. The three
-#|   resamples from proxy population 2 have 5/9, 4/9, and 7/9 colored
-#|   smarbles, respectively.
+#|   1-р түүврийг 1-р нийтлэгээс (7 гантигийн 3 нь өнгөтэй);
+#|   2-р түүврийг 2-р нийтлэгээс (9 гантигийн 5 нь өнгөтэй) авсан.
+#|   Хоёр түүвэр тус бүрийг хязгааргүй том төлөөлөгч нийтлэгүүдийг
+#|   тусад нь үүсгэхэд ашигласан. 1-р төлөөлөгч нийтлэг 3/7 өнгөт гантигтай; 2-р
+#|   төлөөлөгч нийтлэг 4/9 өнгөт гантигтай. Төлөөлөгч нийтлэг тус бүрээс дахин түүвэр
+#|   авсан. 1-р төлөөлөгч нийтлэгээс авсан гурван дахин түүвэр
+#|   тус тус 2/7, 4/7, 5/7 өнгөт гантигтай. 2-р төлөөлөгч нийтлэгээс авсан
+#|   гурван дахин түүвэр тус тус 5/9, 4/9, 7/9 өнгөт
+#|   гантигтай.
 include_graphics("images/boot2propresamps.png")
 ```
 
-The variability of the statistic (the difference in sample proportions) can be calculated by taking one bootstrap resample from Sample 1 and one bootstrap resample from Sample 2 and calculating the difference in the bootstrap proportions.
+Статистикийн (түүврийн пропорцуудын зөрүү) хэлбэлзлийг 1-р түүврээс нэг бутстрэп дахин түүвэр, 2-р түүврээс нэг бутстрэп дахин түүвэр авч, бутстрэп пропорцуудын зөрүүг тооцоолох замаар тооцоолж болно.
 
 ```{r}
 #| label: fig-boot2samp2
 #| fig-cap: |
-#|   For example, the first bootstrap resamples from Sample 1 and
-#|   Sample 2 provide resample proportions of 2/7 and 5/9, respectively.
+#|   Жишээлбэл, 1-р түүвэр ба 2-р түүврээс хийсэн эхний бутстрэп дахин түүврүүд
+#|   тус тус 2/7 ба 5/9 гэсэн дахин түүврийн пропорцуудыг өгнө.
 #| out-width: 60%
 #| fig-alt: |
-#|   The first resamples from each of the two proxy populations are
-#|   compared. Resample 1 from proxy population 1 has 2/7 colored marbles;
-#|   resample 1 from proxy population 2 has 5/9 colored marbles.
-#|   The difference in bootstrap proportions is taken as 2/7 minus 5/9.
+#|   Хоёр төлөөлөгч нийтлэг тус бүрээс авсан эхний дахин түүврүүдийг
+#|   харьцуулсан. 1-р төлөөлөгч нийтлэгийн 1-р дахин түүвэр 2/7 өнгөт гантигтай;
+#|   2-р төлөөлөгч нийтлэгийн 1-р дахин түүвэр 5/9 өнгөт гантигтай.
+#|   Бутстрэп пропорцуудын зөрүүг 2/7 хасах 5/9 гэж авсан.
 include_graphics("images/boot2prop3.png")
 ```
 
-As always, the variability of the difference in proportions can only be estimated by repeated simulations, in this case, repeated bootstrap resamples.
-@fig-boot2samp2 shows multiple bootstrap differences calculated for each of the repeated bootstrap samples.
+Үргэлжид адил пропорцуудын зөрүүний хэлбэлзлийг зөвхөн давтагдсан симуляциар, энэ тохиолдолд давтагдсан бутстрэп дахин түүвэрлэлтээр үнэлж болно.
+@fig-boot2samp2 нь давтагдсан бутстрэп түүвэр бүрийн хувьд тооцоолсон олон бутстрэп зөрүүг харуулна.
 
 ```{r}
 #| label: fig-boot2samp3
 #| fig-cap: |
-#|   For each pair of bootstrap samples, we calculate the difference in sample
-#|   proportions.
+#|   Бутстрэп түүврийн хос бүрийн хувьд бид түүврийн пропорцуудын зөрүүг
+#|   тооцоолно.
 #| out-width: 100%
 #| fig-alt: |
-#|   Shown are the two infinitely large proxy populations (created from sample
-#|   1 and sample 2). From each proxy population, three resamples are shown.
-#|   For each pair of resamples, the difference in bootstrap proportions is
-#|   taken. The first pair of resamples gives a difference in bootstrapped
-#|   proportions of 2/7 minus 5/9; the second pair of resamples gives a
-#|   difference in bootstrapped proportions of 4/7 minus 4/9; the last pair
-#|   of resamples gives a difference in bootstrapped proportions of 5/7
-#|   minus 7/9.
+#|   Хоёр хязгааргүй том төлөөлөгч нийтлэгийг (1-р түүвэр болон 2-р түүврээс
+#|   үүсгэсэн) харуулсан. Төлөөлөгч нийтлэг бүрээс гурван дахин түүврийг үзүүлсэн.
+#|   Дахин түүврийн хос бүрийн хувьд бутстрэп пропорцуудын зөрүүг
+#|   авсан. Дахин түүврийн эхний хос нь бутстрэп
+#|   пропорцуудын зөрүү 2/7 хасах 5/9; хоёр дахь хос нь бутстрэп пропорцуудын
+#|   зөрүү 4/7 хасах 4/9; сүүлийн хос нь бутстрэп пропорцуудын зөрүү 5/7
+#|   хасах 7/9 гэж өгнө.
 #| fig-asp: 0.6
 include_graphics("images/boot2prop2.png")
 ```
 
-Repeated bootstrap simulations lead to a bootstrap sampling distribution of the statistic of interest, here the difference in sample proportions.
-@fig-boot2samp1 visualizes the process and @fig-bootCPR1000 shows 1,000 bootstrap differences in proportions for the CPR data.
-Note that the CPR data includes 40 and 50 people in the respective groups, and the illustrated example includes 7 and 9 people in the two groups.
-Accordingly, the variability in the distribution of sample proportions is higher for the illustrated example.
-As you will see in the mathematical models discussed in @sec-math-2prop, large sample sizes lead to smaller standard errors for a difference in proportions.
+Давтагдсан бутстрэп симуляцууд нь сонирхсон статистик, энд түүврийн пропорцуудын зөрүүний бутстрэп түүврийн тархалтад хүргэнэ.
+@fig-boot2samp1 нь үйл явцыг дүрсэлж, @fig-bootCPR1000 нь CPR өгөгдлийн пропорцуудын 1,000 бутстрэп зөрүүг харуулна.
+CPR өгөгдөлд тус тус 40 ба 50 хүн байгаа бол дүрслэн үзүүлсэн жишээнд хоёр бүлэгт 7 ба 9 хүн байгааг анхаарна уу.
+Иймээс дүрслэн үзүүлсэн жишээнд түүврийн пропорцуудын тархалтын хэлбэлзэл илүү өндөр байна.
+@sec-math-2prop-д авч үзэх математик загваруудаас харахад том түүврийн хэмжээ нь пропорцуудын зөрүүний стандарт алдааг жижиг болгодог.
 
 ```{r}
 #| label: fig-boot2samp1
 #| fig-cap: |
-#|   The differences in each bootstrapped pair of proportions are combined to
-#|   create the sampling distribution of the differences in proportions.
+#|   Бутстрэп хос пропорц бүрийн зөрүүг нэгтгэж пропорцуудын зөрүүний
+#|   түүврийн тархалтыг үүсгэнэ.
 #| out-width: 100%
 #| fig-alt: |
-#|   Shown are the two infinitely large proxy populations (created from sample
-#|   1 and sample 2). From each proxy population, three resamples are shown. For each
-#|   pair of resamples, the difference in bootstrap proportions is taken. A dotplot
-#|   displays many differences in bootstrap proportions. The differences range from roughly
-#|   -0.6 to +0.3.
+#|   Хоёр хязгааргүй том төлөөлөгч нийтлэгийг (1-р түүвэр болон 2-р түүврээс
+#|   үүсгэсэн) харуулсан. Төлөөлөгч нийтлэг бүрээс гурван дахин түүврийг үзүүлсэн. Дахин
+#|   түүврийн хос бүрийн хувьд бутстрэп пропорцуудын зөрүүг авсан. Цэгэн график
+#|   бутстрэп пропорцуудын олон зөрүүг харуулна. Зөрүүнүүд ойролцоогоор
+#|   -0.6-аас +0.3 хүртэл хэлбэлзэнэ.
 #| fig-asp: 0.6
 include_graphics("images/boot2prop1.png")
 ```
@@ -260,13 +260,12 @@ include_graphics("images/boot2prop1.png")
 ```{r}
 #| label: fig-bootCPR1000
 #| fig-cap: |
-#|   A histogram of differences in proportions from 1,000 bootstrap simulations
-#|   of the CPR data. Note that because the CPR data has a larger sample size than the
-#|   illustrated example, the variability of the difference in proportions is much smaller
-#|   with the CPR histogram.
+#|   CPR өгөгдлийн 1,000 бутстрэп симуляциас гарсан пропорцуудын зөрүүний гистограмм.
+#|   CPR өгөгдлийн түүврийн хэмжээ дүрслэн үзүүлсэн жишээнийхээс том тул
+#|   CPR гистограммд пропорцуудын зөрүүний хэлбэлзэл хамаагүй бага байгааг анхаарна уу.
 #| fig-alt: |
-#|   A histogram of differences in proportions from 1000 bootstrap simulations
-#|   of the CPR data.
+#|   CPR өгөгдлийн 1000 бутстрэп симуляциас гарсан пропорцуудын зөрүүний
+#|   гистограмм.
 #| fig-asp: 0.5
 set.seed(47)
 cpr_boot_dist <- cpr |>
@@ -282,10 +281,10 @@ ggplot(cpr_boot_dist, aes(x = stat)) +
   )
 ```
 
-### Bootstrap percentile vs. SE confidence intervals
+### Бутстрэп процентилийн ба SE итгэх завсрууд
 
-@fig-bootCPR1000 provides an estimate for the variability of the difference in survival proportions from sample to sample.
-The values in the histogram can be used in two different ways to create a confidence interval for the parameter of interest: $p_1 - p_2$.
+@fig-bootCPR1000 нь амьд үлдсэн пропорцуудын зөрүүний түүвэрээс түүвэрт хэлбэлзлийн үнэлгээг өгнө.
+Гистограммын утгуудыг сонирхсон параметр $p_1 - p_2$-ийн итгэх завсрыг үүсгэхэд хоёр өөр аргаар ашиглаж болно.
 
 ```{r}
 cpr_boot_90 <- cpr_boot_dist |>
@@ -298,12 +297,12 @@ cpr_boot_90_lower_perc <- cpr_boot_90 |> pull(lower)
 cpr_boot_90_upper_perc <- cpr_boot_90 |> pull(upper)
 ```
 
-As in [Chapter -@sec-foundations-bootstrapping], the bootstrap confidence interval can be calculated directly from the bootstrapped differences in @fig-bootCPR1000.
-The interval created from the percentiles of the distribution is called the **percentile interval**\index{bootstrap!percentile interval}\index{percentile interval}.
-Note that here we calculate the 90% confidence interval by finding the $5^{th}$ and $95^{th}$ percentile values from the bootstrapped differences.
-The bootstrap 5 percentile proportion is `r cpr_boot_90_lower_perc` and the 95 percentile is `r cpr_boot_90_upper_perc`.
-The result is: we are 90% confident that, in the population, the true difference in probability of survival for individuals receiving blood thinners after CPR is between `r cpr_boot_90_lower_perc` lower and `r cpr_boot_90_upper_perc` higher than those who did not receive blood thinners.
-The interval shows that we do not have much definitive evidence of the effect of blood thinners, one way or another.
+[Бүлэг -@sec-foundations-bootstrapping]-д үзсэнчлэн бутстрэп итгэх завсрыг @fig-bootCPR1000 дахь бутстрэп зөрүүнүүдээс шууд тооцоолж болно.
+Тархалтын процентилуудаас үүсгэсэн завсрыг **процентилийн завсар**\index{bootstrap!percentile interval}\index{percentile interval} гэнэ.
+Энд бид бутстрэп зөрүүнүүдээс $5^{th}$ ба $95^{th}$ процентилийн утгуудыг олж 90%-ийн итгэх завсрыг тооцоолсныг анхаарна уу.
+Бутстрэп 5-р процентилийн пропорц нь `r cpr_boot_90_lower_perc`, 95-р процентил нь `r cpr_boot_90_upper_perc` байна.
+Үр дүн нь: нийтлэгт CPR-ийн дараа цус шингэрүүлэгч авсан хүмүүсийн амьд үлдэх магадлалын жинхэнэ зөрүү нь цус шингэрүүлэгч аваагүй хүмүүсийнхээс `r cpr_boot_90_lower_perc` бага байхаас `r cpr_boot_90_upper_perc` их байх хүртэл завсарт оршино гэдэгт бид 90% итгэлтэй байна.
+Завсар нь цус шингэрүүлэгчийн нөлөөний талаар аль нэг чиглэлд тодорхой нотолгоо бидэнд бага байгааг харуулж байна.
 
 ```{r}
 #| include: false
@@ -313,13 +312,13 @@ terms_chp_17 <- c(terms_chp_17, "percentile interval")
 ```{r}
 #| label: fig-bootCPR1000CI
 #| fig-cap: |
-#|   The CPR data is bootstrapped 1,000 times. Each simulation creates a sample
-#|   from the original data where the probability of survival in the treatment group
-#|   is $\hat{p}_{T}  = 14/40$ and the probability of survival in the control group is
+#|   CPR өгөгдлийг 1,000 удаа бутстрэп хийсэн. Симуляци бүр эх өгөгдлөөс түүвэр
+#|   үүсгэх бөгөөд эмчилгээний бүлэгт амьд үлдэх магадлал
+#|   $\hat{p}_{T}  = 14/40$, хяналтын бүлэгт амьд үлдэх магадлал
 #|   $\hat{p}_{C} = 11/50.$
 #| fig-alt: |
-#|   A histogram of differences in proportions from 1000 bootstrap simulations
-#|   of the CPR data. The 5th and 95th percentiles are shown as vertical lines.
+#|   CPR өгөгдлийн 1000 бутстрэп симуляциас гарсан пропорцуудын зөрүүний
+#|   гистограмм. 5 ба 95-р процентилуудыг босоо шугамаар харуулсан.
 ggplot(cpr_boot_dist, aes(x = stat)) +
   geom_histogram(binwidth = 0.05) +
   labs(
@@ -357,9 +356,9 @@ cpr_boot_90_lower_se <- round((14 / 40 - 11 / 50) - 2 * cpr_boot_se, 3)
 cpr_boot_90_upper_se <- round((14 / 40 - 11 / 50) + 2 * cpr_boot_se, 3)
 ```
 
-Alternatively, we can use the variability in the bootstrapped differences to calculate a standard error of the difference.
-The resulting interval is called the **SE interval**\index{SE interval}\index{bootstrap!SE interval}.
-@sec-math-2prop details the mathematical model for the standard error of the difference in sample proportions, but the bootstrap distribution typically does an excellent job of estimating the variability of the sampling distribution of the sample statistic.
+Өөр нэг арга бол бутстрэп зөрүүнүүдийн хэлбэлзлийг ашиглан зөрүүний стандарт алдааг тооцоолох явдал юм.
+Гарсан завсрыг **SE завсар**\index{SE interval}\index{bootstrap!SE interval} гэнэ.
+@sec-math-2prop нь түүврийн пропорцуудын зөрүүний стандарт алдааны математик загварыг нарийвчлан авч үздэг боловч бутстрэп тархалт нь ихэвчлэн түүврийн статистикийн түүврийн тархалтын хэлбэлзлийг маш сайн үнэлдэг.
 
 ```{r}
 #| include: false
@@ -370,54 +369,54 @@ $$
 SE(\hat{p}_T - \hat{p}_C) \approx SE(\hat{p}_{T, boot} - \hat{p}_{C, boot}) = `r cpr_boot_se`
 $$
 
-The variability of the difference in proportions was calculated in R using the `sd()` function, but any statistical software will calculate the standard deviation of the differences, here, the exact quantity we hope to approximate.
+Пропорцуудын зөрүүний хэлбэлзлийг R-д `sd()` функцээр тооцоолсон ч ямар ч статистикийн программ зөрүүнүүдийн стандарт хазайлтыг, энд бидний ойролцоолохыг хүсч буй яг тэр хэмжигдэхүүнийг тооцоолно.
 
-Note that we do not know the true distribution of $\hat{p}_T - \hat{p}_C,$ so we will use a rough approximation to find a confidence interval for $p_T - p_C.$ As seen in the bootstrap histograms, the shape of the distribution is roughly symmetric and bell-shaped.
-So for a rough approximation, we will apply the 67-95-99.7 rule which tells us that 95% of observed differences should be roughly no farther than 2 SE from the true parameter (difference in proportions).
-A 95% confidence interval for $p_T - p_C$ is given by:
+Бид $\hat{p}_T - \hat{p}_C$-ийн жинхэнэ тархалтыг мэдэхгүй тул $p_T - p_C$-ийн итгэх завсрыг олохдоо ойролцоо үнэлгээ ашиглана.
+Бутстрэп гистограммуудаас харахад тархалтын хэлбэр ойролцоогоор тэгш хэмтэй, хонх хэлбэртэй байна.
+Иймд ойролцоо үнэлгээ болгон 67-95-99.7 дүрмийг хэрэглэнэ, энэ нь ажиглагдсан зөрүүнүүдийн 95% нь жинхэнэ параметрээс (пропорцуудын зөрүү) ойролцоогоор 2 SE-ээс хэтрэхгүй байх ёстойг заана.
+$p_T - p_C$-ийн 95%-ийн итгэх завсар нь:
 
 $$
 \hat{p}_T - \hat{p}_C \pm 2 \cdot SE \rightarrow \ \ \ 14/40 - 11/50 \pm 2 \cdot `r cpr_boot_se` \ \ \  \rightarrow \ \ \  (`r cpr_boot_90_lower_se`, `r cpr_boot_90_upper_se`)
 $$
 
-We are 95% confident that the true value of $p_T - p_C$ is between `r cpr_boot_90_lower_se` and `r cpr_boot_90_upper_se`.
-Again, the wide confidence interval that contains zero indicates that the study provides very little evidence about the effectiveness of blood thinners.
-For other percentages, e.g., a 90% bootstrap SE confidence interval, we will use quantiles given by the standard normal distribution, as seen in @sec-normalDist and @fig-er6895997.
+$p_T - p_C$-ийн жинхэнэ утга `r cpr_boot_90_lower_se`-аас `r cpr_boot_90_upper_se`-ийн хооронд байна гэдэгт бид 95% итгэлтэй байна.
+Дахин хэлэхэд тэгийг агуулсан өргөн итгэх завсар нь судалгаа цус шингэрүүлэгчийн үр дүнтэй байдлын талаар маш бага нотолгоо өгч байгааг илтгэнэ.
+Бусад хувь, жишээ нь 90%-ийн бутстрэп SE итгэх завсрын хувьд бид @sec-normalDist болон @fig-er6895997-д үзсэнчлэн стандарт хэвийн тархалтын квантилуудыг ашиглана.
 
-### What does 95% mean?
+### 95% гэдэг юу гэсэн үг вэ?
 
-Recall that the goal of a confidence interval is to find a plausible range of values for a *parameter* of interest.
-The estimated statistic is not the value of interest, but it is typically the best guess for the unknown parameter.
-The confidence level (often 95%) is a number that takes a while to get used to.
-Surprisingly, the percentage does not describe the dataset at hand, it describes many possible datasets.
-One way to understand a confidence interval is to think about all the confidence intervals that you have ever made or that you will ever make as a scientist, the confidence level describes **those** intervals.
+Итгэх завсрын зорилго нь сонирхсон *параметр*-ийн боломжит утгуудын мужийг олох явдал гэдгийг санаарай.
+Үнэлсэн статистик нь сонирхсон утга биш боловч ихэвчлэн үл мэдэгдэх параметрийн хамгийн сайн таамаглал байдаг.
+Итгэх түвшин (ихэвчлэн 95%) нь дасахад хэсэг хугацаа шаардагддаг тоо юм.
+Гайхмаар нь, энэ хувь нь гарт байгаа өгөгдлийн багцыг биш, олон боломжит өгөгдлийн багцыг дүрсэлдэг.
+Итгэх завсрыг ойлгох нэг арга бол эрдэмтний хувьд өнөөг хүртэл эсвэл хожим байгуулах бүх итгэх завсруудаа бодох бөгөөд итгэх түвшин **тэдгээр** завсруудыг дүрсэлдэг.
 
-@fig-ci25ints demonstrates a hypothetical situation in which 25 different studies are performed on the exact same population (with the same goal of estimating the true parameter value of $p_1 - p_2 = 0.47).$ The study at hand represents one point estimate (a dot) and a corresponding interval.
-It is not possible to know whether the interval at hand is to the right of the unknown true parameter value (the black line) or to the left of that line.
-It is also impossible to know whether the interval captures the true parameter (is blue) or does not (is red).
-If we are making 95% intervals, then about 5% of the intervals we create over our lifetime will *not* capture the parameter of interest (e.g., will be red as in @fig-ci25ints).
-What we know is that over our lifetimes as scientists, about 95% of the intervals created and reported on will capture the parameter value of interest: thus the language "95% confident."
+@fig-ci25ints нь яг ижил нийтлэг дээр 25 өөр судалгаа хийсэн (жинхэнэ параметрийн утга $p_1 - p_2 = 0.47$-ийг үнэлэх ижил зорилготой) таамаглалын нөхцөлийг харуулна.
+Гарт байгаа судалгаа нь нэг цэгэн үнэлгээг (цэг) болон түүнд харгалзах завсрыг төлөөлнө.
+Гарт байгаа завсар үл мэдэгдэх жинхэнэ параметрийн утгаас (хар шугам) баруун талд эсвэл зүүн талд байгааг мэдэх боломжгүй.
+Мөн завсар жинхэнэ параметрийг агуулж байгаа (цэнхэр) эсэх, эсвэл агуулахгүй (улаан) эсэхийг мэдэх боломжгүй.
+Хэрэв бид 95%-ийн завсрууд байгуулж байгаа бол насан туршдаа үүсгэсэн завсруудын ойролцоогоор 5% нь сонирхсон параметрийг агуулахгүй (жишээ нь @fig-ci25ints-д шиг улаан байна).
+Бидний мэдэх зүйл бол эрдэмтний хувьд насан туршдаа үүсгэж, мэдээлсэн завсруудын ойролцоогоор 95% нь сонирхсон параметрийн утгыг агуулна: иймээс "95% итгэлтэй" гэсэн хэллэг гарсан.
 
 ```{r}
 #| label: fig-ci25ints
 #| fig-cap: |
-#|   One hypothetical population, parameter value of: $p_1 - p_2 = 0.47.$ Twenty-five
-#|   different studies all which led to a different point estimate, SE, and confidence
-#|   interval. The study at hand is one of the horizontal lines (hopefully a blue line!).'
+#|   Нэг таамаглалын нийтлэг, параметрийн утга: $p_1 - p_2 = 0.47.$ Хорин тав
+#|   өөр судалгаа бүгд өөр цэгэн үнэлгээ, SE, итгэх завсарт хүргэсэн.
+#|   Гарт байгаа судалгаа нь хэвтээ шугамуудын нэг (цэнхэр шугам байгаасай!).'
 #| out-width: 85%
 #| fig-alt: |
-#|   A series of 25 horizontal lines are drawn, representing each of 25 different
-#|   studies (where a study represents two samples, one from each of population 1 and
-#|   population 2). Each vertical line starts at the value of the lower bound of the
-#|   confidence interval and ends at the value of the upper bound of the confidence interval
-#|   which was created from that particular sample. In the center of the line is a solid
-#|   dot at the observed difference in proportion of successes for sample 1 minus sample
-#|   2. A dashed vertical line runs through the horizontal lines at p = 0.47 (which
-#|   is the true value of the diffrence in population proportions). 24 of the 25 horizontal
-#|   lines cross the vertical line at 0.47, but one of the horizontal lines is completely
-#|   above than 0.47. The line that does not cross 0.47 is colored red because the confidence
-#|   interval from that particular sample would not have captured the true difference
-#|   in population proportions.
+#|   25 өөр судалгаа тус бүрийг (судалгаа нь 1-р нийтлэг ба 2-р нийтлэг тус бүрээс
+#|   авсан нэг нэг түүвэр) төлөөлсөн 25 хэвтээ шугам зурсан. Шугам бүр тухайн
+#|   түүврээс үүсгэсэн итгэх завсрын доод хязгаарын утгаас эхэлж,
+#|   дээд хязгаарын утгаар төгсөнө. Шугамын голд 1-р түүвэр хасах 2-р
+#|   түүврийн амжилтын ажиглагдсан пропорцийн зөрүүнд тод цэг байна.
+#|   Тасархай босоо шугам хэвтээ шугамуудыг p = 0.47 дээр (энэ нь нийтлэгийн
+#|   пропорцуудын зөрүүний жинхэнэ утга) огтолно. 25 хэвтээ шугамын 24 нь 0.47 дээрх
+#|   босоо шугамыг огтолдог боловч нэг хэвтээ шугам 0.47-оос бүхэлдээ дээш байна.
+#|   0.47-г огтлохгүй шугамыг улаанаар будсан, учир нь тэр түүврээс гарсан итгэх
+#|   завсар нийтлэгийн пропорцуудын жинхэнэ зөрүүг агуулаагүй байх байсан.
 #| fig-asp: 0.55
 par(mar = c(0, 0, 0, 0))
 set.seed(52)
@@ -455,45 +454,45 @@ for (i in 1:k) {
 }
 ```
 
-The choice of 95% or 90% or even 99% as a confidence level is admittedly somewhat arbitrary; however, it is related to the logic we used when deciding that a p-value should be declared as "discernible" if it is lower than 0.05 (or 0.10 or 0.01, respectively).
-Indeed, one can show mathematically, that a 95% confidence interval and a two-sided hypothesis test at a cutoff of 0.05 will provide the same conclusion when the same data and mathematical tools are applied for the analysis.
-A full derivation of the explicit connection between confidence intervals and hypothesis tests is beyond the scope of this text.
+Итгэх түвшинг 95%, 90% эсвэл бүр 99% гэж сонгох нь үнэндээ тодорхой хэмжээгээр дур зоргын шинжтэй; гэхдээ энэ нь p-утгыг 0.05-аас (эсвэл тус тус 0.10, 0.01-ээс) бага бол "ялгарч байна" гэж тооцохдоо ашигласан логиктой холбоотой.
+Үнэхээр, ижил өгөгдөл, ижил математик хэрэгслээр шинжилгээ хийвэл 95%-ийн итгэх завсар болон 0.05 хязгаартай хоёр талт таамаглал шалгалт ижил дүгнэлт өгөхийг математикаар харуулж болно.
+Итгэх завсар болон таамаглал шалгалтын хоорондын тодорхой холбоог бүрэн гаргах нь энэ номын хүрээнээс гадуур юм.
 
-## Mathematical model for the difference in proportions {#sec-math-2prop}
+## Пропорцийн зөрүүний математик загвар {#sec-math-2prop}
 
-### Variability of the difference between two proportions
+### Хоёр пропорцийн зөрүүний хэлбэлзэл
 
-Like with $\hat{p},$ the difference of two sample proportions $\hat{p}_1 - \hat{p}_2$ can be modeled using a normal distribution when certain conditions are met.
-First, we require a broader independence condition, and secondly, the success-failure condition must be met by both groups.
+$\hat{p}$-ийн нэгэн адил зарим нөхцөл хангагдсан үед хоёр түүврийн пропорцуудын зөрүү $\hat{p}_1 - \hat{p}_2$-ийг хэвийн тархалтаар загварчилж болно.
+Нэгдүгээрт, илүү өргөн хараат бус байх нөхцөл шаардлагатай, хоёрдугаарт амжилт-бүтэлгүйтлийн нөхцөл хоёр бүлэгт хоёуланд нь хангагдсан байх ёстой.
 
 ::: {.important data-latex=""}
-**Conditions for the sampling distribution of** $\hat{p}_1 -\hat{p}_2$ **to be normal.**
+**$\hat{p}_1 -\hat{p}_2$-ийн түүврийн тархалт хэвийн байх нөхцлүүд.**
 
-The difference $\hat{p}_1 - \hat{p}_2$ can be modeled using a normal distribution when
+Зөрүү $\hat{p}_1 - \hat{p}_2$-ийг дараах үед хэвийн тархалтаар загварчилж болно
 
-1.  *Independence* (extended). The data are independent within and between the two groups. Generally this is satisfied if the data come from two independent random samples or if the data come from a randomized experiment.
-2.  *Success-failure condition.* The success-failure condition holds for both groups, where we check successes and failures in each group separately. That is, we should have at least 10 successes and 10 failures in each of the two groups.
+1.  *Хараат бус байдал* (өргөтгөсөн). Өгөгдөл нь хоёр бүлгийн дотор болон хооронд хараат бус. Ерөнхийдөө өгөгдөл хоёр хараат бус санамсаргүй түүврээс гарсан эсвэл рандомчилсон туршилтаас гарсан бол энэ хангагдана.
+2.  *Амжилт-бүтэлгүйтлийн нөхцөл.* Амжилт-бүтэлгүйтлийн нөхцөл хоёр бүлэгт хоёуланд нь хангагдах бөгөөд бид бүлэг бүрт амжилт ба бүтэлгүйтлийг тусад нь шалгана. Өөрөөр хэлбэл, хоёр бүлэг тус бүрт дор хаяж 10 амжилт, 10 бүтэлгүйтэлтэй байх ёстой.
 
-When these conditions are satisfied, the standard error of $\hat{p}_1 - \hat{p}_2$ is:
+Эдгээр нөхцөл хангагдсан үед $\hat{p}_1 - \hat{p}_2$-ийн стандарт алдаа нь:
 
 $$SE(\hat{p}_1 - \hat{p}_2) = \sqrt{\frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}}$$
 
-where $p_1$ and $p_2$ represent the population proportions, and $n_1$ and $n_2$ represent the sample sizes.
+энд $p_1$ ба $p_2$ нь нийтлэгийн пропорцуудыг, $n_1$ ба $n_2$ нь түүврийн хэмжээг илэрхийлнэ.
 
-Note that in most cases, the standard error is approximated using the observed data:
+Ихэнх тохиолдолд стандарт алдааг ажиглагдсан өгөгдлөөр ойролцоолдгийг анхаарна уу:
 
 $$SE(\hat{p}_1 - \hat{p}_2) = \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}$$
 
-where $\hat{p}_1$ and $\hat{p}_2$ represent the observed sample proportions, and $n_1$ and $n_2$ represent the sample sizes.
+энд $\hat{p}_1$ ба $\hat{p}_2$ нь ажиглагдсан түүврийн пропорцуудыг, $n_1$ ба $n_2$ нь түүврийн хэмжээг илэрхийлнэ.
 :::
 
-Recall that the margin of error is defined by the standard error.
-The margin of error for $\hat{p}_1 - \hat{p}_2$ can be directly obtained from $SE(\hat{p}_1 - \hat{p}_2).$
+Алдааны хязгаар нь стандарт алдаагаар тодорхойлогддогийг санаарай.
+$\hat{p}_1 - \hat{p}_2$-ийн алдааны хязгаарыг $SE(\hat{p}_1 - \hat{p}_2)$-аас шууд олж болно.
 
 ::: {.important data-latex=""}
-**Margin of error for** $\hat{p}_1 - \hat{p}_2.$
+**$\hat{p}_1 - \hat{p}_2$-ийн алдааны хязгаар.**
 
-The margin of error is $z^\star \times \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}$ where $z^\star$ is calculated from a specified percentile on the normal distribution.
+Алдааны хязгаар нь $z^\star \times \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}$ бөгөөд энд $z^\star$-ийг хэвийн тархалтын заасан процентилээс тооцдог.
 :::
 
 \index{standard error (SE)!difference in proportions}
@@ -504,10 +503,10 @@ The margin of error is $z^\star \times \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} 
 terms_chp_17 <- c(terms_chp_17, "SE difference in proportions")
 ```
 
-### Confidence interval for the difference between two proportions
+### Хоёр пропорцийн зөрүүний итгэх завсар
 
 \index{Z-CI!difference in proportions}
-We can apply the generic confidence interval formula for a difference of two proportions, where we use $\hat{p}_1 - \hat{p}_2$ as the point estimate and substitute the $SE$ formula:
+Хоёр пропорцийн зөрүүнд итгэх завсрын ерөнхий томьёог хэрэглэж болох бөгөөд бид цэгэн үнэлгээ болгон $\hat{p}_1 - \hat{p}_2$-ийг ашиглаж, $SE$-ийн томьёог орлуулна:
 
 $$
 \begin{aligned}
@@ -517,43 +516,43 @@ $$
 $$
 
 ::: {.important data-latex=""}
-**Standard error of the difference in two proportions,** $\hat{p}_1 -\hat{p}_2.$
+**Хоёр пропорцийн зөрүү $\hat{p}_1 -\hat{p}_2$-ийн стандарт алдаа.**
 
-When the conditions for the normal model are are met, the **variability** of the difference in proportions, $\hat{p}_1 -\hat{p}_2,$ is well described by:
+Хэвийн загварын нөхцлүүд хангагдсан үед пропорцуудын зөрүү $\hat{p}_1 -\hat{p}_2$-ийн **хэлбэлзлийг** дараах томьёо сайн дүрсэлнэ:
 
 $$SE(\hat{p}_1 -\hat{p}_2) = \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}$$
 :::
 
 ::: {.workedexample data-latex=""}
-We reconsider the experiment for patients who underwent cardiopulmonary resuscitation (CPR) for a heart attack and were subsequently admitted to a hospital.
-These patients were randomly divided into a treatment group where they received a blood thinner or the control group where they did not receive a blood thinner.
-The outcome variable of interest was whether the patients survived for at least 24 hours.
-The results are shown in @tbl-cpr-summary.
-Check whether we can model the difference in sample proportions using the normal distribution.
+Зүрхний шигдээсийн улмаас зүрх уушгины сэхээн амьдруулалт (CPR) хийлгэж, дараа нь эмнэлэгт хэвтсэн өвчтөнүүдийн туршилтыг дахин авч үзье.
+Эдгээр өвчтөнүүдийг цус шингэрүүлэгч авсан эмчилгээний бүлэг, цус шингэрүүлэгч аваагүй хяналтын бүлэг гэж санамсаргүй хуваасан.
+Сонирхсон гарааны хувьсагч нь өвчтөнүүд дор хаяж 24 цагийн турш амьд үлдсэн эсэх байв.
+Үр дүнг @tbl-cpr-summary-д харуулав.
+Түүврийн пропорцуудын зөрүүг хэвийн тархалтаар загварчилж болох эсэхийг шалга.
 
 ------------------------------------------------------------------------
 
-We first check for independence: since this is a randomized experiment, it seems reasonable to assume that the observations are idependent.
-Next, we check the success-failure condition for each group.
-We have at least 10 successes and 10 failures in each experiment arm (11, 14, 39, 26), so this condition is also satisfied.
-With both conditions satisfied, the difference in sample proportions can be reasonably modeled using a normal distribution for these data.
+Эхлээд хараат бус байдлыг шалгана: энэ нь рандомчилсон туршилт тул ажиглалтууд хараат бус гэж үзэх нь үндэслэлтэй.
+Дараа нь бүлэг бүрийн амжилт-бүтэлгүйтлийн нөхцлийг шалгана.
+Туршилтын бүлэг бүрт дор хаяж 10 амжилт, 10 бүтэлгүйтэл бий (11, 14, 39, 26), иймд энэ нөхцөл мөн хангагдана.
+Хоёр нөхцөл хоёулаа хангагдсан тул эдгээр өгөгдлийн хувьд түүврийн пропорцуудын зөрүүг хэвийн тархалтаар үндэслэлтэйгээр загварчилж болно.
 :::
 
 ::: {.workedexample data-latex=""}
-Create and interpret a 90% confidence interval of the difference for the survival rates in the CPR study.
+CPR судалгааны амьд үлдэлтийн түвшний зөрүүний 90%-ийн итгэх завсрыг байгуулж, тайлбарла.
 
 ------------------------------------------------------------------------
 
-We'll use $p_T$ for the survival rate in the treatment group and $p_C$ for the control group:
+Эмчилгээний бүлгийн амьд үлдэлтийн түвшинд $p_T$, хяналтын бүлгийнхэд $p_C$-ийг ашиглана:
 
 $$\hat{p}_{T} - \hat{p}_{C} = \frac{14}{40} - \frac{11}{50}  = 0.35 - 0.22 = 0.13$$
 
-We use the standard error formula previously provided.
-As with the one-sample proportion case, we use the sample estimates of each proportion in the formula in the confidence interval context:
+Өмнө өгсөн стандарт алдааны томьёог ашиглана.
+Нэг түүврийн пропорцийн тохиолдлын адил итгэх завсрын нөхцөлд томьёонд пропорц бүрийн түүврийн үнэлгээг ашиглана:
 
 $$SE \approx \sqrt{\frac{0.35 (1 - 0.35)}{40} + \frac{0.22 (1 - 0.22)}{50}}  = 0.095$$
 
-For a 90% confidence interval, we use $z^{\star} = 1.65:$
+90%-ийн итгэх завсарт $z^{\star} = 1.65$-г ашиглана:
 
 $$
 \begin{aligned}
@@ -563,32 +562,32 @@ $$
 \end{aligned}
 $$
 
-We are 90% confident that individuals receiving blood thinners have between a 2.7% less chance of survival to a 28.7% greater chance of survival than those in the control group.
-Because 0% is contained in the interval, we do not have enough information to say whether blood thinners help or harm heart attack patients who have been admitted after they have undergone CPR.
+Цус шингэрүүлэгч авсан хүмүүсийн амьд үлдэх боломж хяналтын бүлгийнхээс 2.7%-иар бага байхаас 28.7%-иар их байх хүртэл завсарт оршино гэдэгт бид 90% итгэлтэй байна.
+Завсарт 0% агуулагдаж байгаа тул CPR хийлгэсний дараа эмнэлэгт хэвтсэн зүрхний шигдээстэй өвчтөнүүдэд цус шингэрүүлэгч тус болох уу, хор болох уу гэдгийг хэлэх хангалттай мэдээлэл бидэнд алга.
 
-Note, the problem was set up as 90% to indicate that there was not a need for a high level of confidence (such a 95% or 99%).
-A lower degree of confidence increases potential for error, but it also produces a more narrow interval.
+Бодлогыг 90% гэж өндөр итгэх түвшин (95% эсвэл 99% гэх мэт) шаардлагагүй гэдгийг заахын тулд тавьсныг анхаарна уу.
+Итгэх түвшин бага байх нь алдааны боломжийг нэмэгдүүлдэг ч завсрыг илүү нарийн болгодог.
 :::
 
 ::: {.guidedpractice data-latex=""}
-A 5-year experiment was conducted to evaluate the effectiveness of fish oils on reducing cardiovascular events, where each subject was randomized into one of two treatment groups [@Manson:2019].
-We'll consider heart attack outcomes in the patients listed in @tbl-fish-oil-data.
+Зүрх судасны үйл явдлыг бууруулахад загасны тосны үр дүнг үнэлэх 5 жилийн туршилт явуулсан бөгөөд субъект бүрийг хоёр эмчилгээний бүлгийн аль нэгэнд санамсаргүй хуваарилсан [@Manson:2019].
+Бид @tbl-fish-oil-data-д жагсаасан өвчтөнүүдийн зүрхний шигдээсийн гарааг авч үзнэ.
 
-Create a 95% confidence interval for the effect of fish oils on heart attacks for patients who are well-represented by those in the study.
-Also interpret the interval in the context of the study.[^17-inference-two-props-2]
+Судалгааны өвчтөнүүдээр сайн төлөөлөгдөх өвчтөнүүдийн хувьд загасны тосны зүрхний шигдээсэд үзүүлэх нөлөөний 95%-ийн итгэх завсрыг байгуул.
+Мөн завсрыг судалгааны нөхцөлд тайлбарла.[^17-inference-two-props-2]
 :::
 
-[^17-inference-two-props-2]: Because the patients were randomized, the subjects are independent, both within and between the two groups.
-    The success-failure condition is also met for both groups as all counts are at least 10.
-    This satisfies the conditions necessary to model the difference in proportions using a normal distribution.
-    Compute the sample proportions $(\hat{p}_{\text{fish oil}} = 0.0112,$ $\hat{p}_{\text{placebo}} = 0.0155),$ point estimate of the difference $(0.0112 - 0.0155 = -0.0043),$ and standard error $SE = \sqrt{\frac{0.0112 \times 0.9888}{12933} + \frac{0.0155 \times 0.9845}{12938}},$ $SE = 0.00145.$ Next, plug the values into the general formula for a confidence interval, where we'll use a 95% confidence level with $z^{\star} = 1.96:$ $-0.0043 \pm 1.96 \times 0.00145 = (-0.0071, -0.0015).$ We are 95% confident that fish oils decreases heart attacks by 0.15 to 0.71 percentage points (off of a baseline of about 1.55%) over a 5-year period for subjects who are similar to those in the study.
-    Because the interval is entirely below 0, and the treatment was randomly assigned the data provide strong evidence that fish oil supplements reduce heart attacks in patients like those in the study.
+[^17-inference-two-props-2]: Өвчтөнүүдийг рандомчилсан тул субъектууд хоёр бүлгийн дотор болон хооронд хараат бус.
+    Бүх тоо дор хаяж 10 тул амжилт-бүтэлгүйтлийн нөхцөл мөн хоёр бүлэгт хангагдана.
+    Энэ нь пропорцуудын зөрүүг хэвийн тархалтаар загварчлахад шаардлагатай нөхцлүүдийг хангана.
+    Түүврийн пропорцуудыг $(\hat{p}_{\text{fish oil}} = 0.0112,$ $\hat{p}_{\text{placebo}} = 0.0155),$ зөрүүний цэгэн үнэлгээг $(0.0112 - 0.0155 = -0.0043),$ мөн стандарт алдаа $SE = \sqrt{\frac{0.0112 \times 0.9888}{12933} + \frac{0.0155 \times 0.9845}{12938}},$ $SE = 0.00145$-ийг тооцоол. Дараа нь утгуудыг итгэх завсрын ерөнхий томьёонд орлуулна, энд 95%-ийн итгэх түвшин, $z^{\star} = 1.96$-г ашиглана: $-0.0043 \pm 1.96 \times 0.00145 = (-0.0071, -0.0015).$ Судалгааны өвчтөнүүдтэй төстэй субъектуудын хувьд 5 жилийн хугацаанд загасны тос зүрхний шигдээсийг (ойролцоогоор 1.55%-ийн суурь түвшнээс) 0.15-аас 0.71 хувийн пунктээр бууруулдаг гэдэгт бид 95% итгэлтэй байна.
+    Завсар бүхэлдээ 0-ээс доош, эмчилгээг санамсаргүй хуваарилсан тул өгөгдөл нь загасны тосны нэмэлт судалгааны өвчтөнүүдтэй төстэй өвчтөнүүдийн зүрхний шигдээсийг бууруулдаг гэсэн хүчтэй нотолгоо өгч байна.
 
 ```{r}
 #| label: tbl-fish-oil-data
 #| tbl-cap: |
-#|   Results for the study on n-3 fatty acid supplement and related
-#|   health benefits.
+#|   n-3 тосны хүчлийн нэмэлт болон холбогдох
+#|   эрүүл мэндийн ашгийн судалгааны үр дүн.
 #| tbl-pos: H
 fish_oil_18[[3]] |>
   as_tibble() |>
@@ -610,41 +609,41 @@ fish_oil_18[[3]] |>
 ```
 
 ::: {.data data-latex=""}
-The [`fish_oil_18`](http://openintrostat.github.io/openintro/reference/fish_oil.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`fish_oil_18`](http://openintrostat.github.io/openintro/reference/fish_oil.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 :::
 
-### Hypothesis test for the difference between two proportions {#sec-test-prop-pool}
+### Хоёр пропорцийн зөрүүний таамаглал шалгалт {#sec-test-prop-pool}
 
-The details for calculating a SE and for checking technical conditions are very similar to that of confidence intervals.
-However, when the null hypothesis is that $p_1 - p_2 = 0,$ we use a special proportion called the **pooled proportion**\index{pooled proportion} to estimate the SE and to check the success-failure condition.
+SE тооцоолох болон техникийн нөхцлүүдийг шалгах дэлгэрэнгүй нь итгэх завсрынхтай маш төстэй.
+Гэвч тэг таамаглал $p_1 - p_2 = 0$ байх үед бид SE-г үнэлэх болон амжилт-бүтэлгүйтлийн нөхцлийг шалгахад **нэгтгэсэн пропорц**\index{pooled proportion} хэмээх тусгай пропорцыг ашиглана.
 
 ::: {.important data-latex=""}
-**Use the pooled proportion when** $H_0$ is $p_1 - p_2 = 0.$
+**$H_0$ нь $p_1 - p_2 = 0$ үед нэгтгэсэн пропорцыг ашигла.**
 
-When the null hypothesis is that the proportions are equal, use the pooled proportion $(\hat{p}_{\textit{pool}})$ of successes to verify the success-failure condition and estimate the standard error:
+Тэг таамаглал нь пропорцууд тэнцүү гэсэн үед амжилт-бүтэлгүйтлийн нөхцлийг шалгах болон стандарт алдааг үнэлэхэд амжилтын нэгтгэсэн пропорц $(\hat{p}_{\textit{pool}})$-ийг ашигла:
 
 $$\hat{p}_{\textit{pool}} = \frac{\text{number of successes}}{\text{number of cases}} = \frac{\hat{p}_1 n_1 + \hat{p}_2 n_2}{n_1 + n_2}$$
 
-Here $\hat{p}_1 n_1$ represents the number of successes in sample 1 because $\hat{p}_1 = \frac{\text{number of successes in sample 1}}{n_1}.$
+Энд $\hat{p}_1 n_1$ нь 1-р түүвэрт байгаа амжилтын тоог илэрхийлнэ, учир нь $\hat{p}_1 = \frac{\text{number of successes in sample 1}}{n_1}.$
 
-Similarly, $\hat{p}_2 n_2$ represents the number of successes in sample 2.
+Үүнтэй адил $\hat{p}_2 n_2$ нь 2-р түүвэрт байгаа амжилтын тоог илэрхийлнэ.
 :::
 
 ::: {.important data-latex=""}
-**The test statistic for assessing two proportions is a Z.**
+**Хоёр пропорцийг үнэлэх шалгуур статистик нь Z байна.**
 
-The Z score\index{Z score!difference in proportions}\index{difference in proportions!Z score} is a ratio of how the two sample proportions differ as compared to the expected variability of difference between the proportions.
+Z оноо\index{Z score!difference in proportions}\index{difference in proportions!Z score} нь хоёр түүврийн пропорц хэр зөрж байгааг пропорцуудын зөрүүний хүлээгдэж буй хэлбэлзэлтэй харьцуулсан харьцаа юм.
 
 $$Z = \frac{(\hat{p}_1 - \hat{p}_2) - 0}{\sqrt{\hat{p}_{pool}(1-\hat{p}_{pool}) \bigg(\frac{1}{n_1} + \frac{1}{n_2} \bigg)}}$$
 
-When the null hypothesis is true and the conditions are met, Z has a standard normal distribution.
-See the box below for calculation of the pooled proportion of successes.
+Тэг таамаглал үнэн, нөхцлүүд хангагдсан үед Z нь стандарт хэвийн тархалттай байна.
+Амжилтын нэгтгэсэн пропорцийн тооцоог доорх хүрээнээс үзнэ үү.
 
-Conditions:
+Нөхцлүүд:
 
--   Independent observations
--   Large samples: $(n_1 p_1 \geq 10$ and $n_1 (1-p_1) \geq 10$ and $n_2 p_2 \geq 10$ and $n_2 (1-p_2) \geq 10)$
--   Check conditions using: $(n_1 \hat{p}_{\textit{pool}} \geq 10$ and $n_1 (1-\hat{p}_{\textit{pool}}) \geq 10$ and $n_2 \hat{p}_{\textit{pool}}\geq 10$ and $n_2 (1-\hat{p}_{\textit{pool}}) \geq 10)$
+-   Хараат бус ажиглалтууд
+-   Том түүвэр: $(n_1 p_1 \geq 10$ ба $n_1 (1-p_1) \geq 10$ ба $n_2 p_2 \geq 10$ ба $n_2 (1-p_2) \geq 10)$
+-   Нөхцлүүдийг дараахыг ашиглан шалга: $(n_1 \hat{p}_{\textit{pool}} \geq 10$ ба $n_1 (1-\hat{p}_{\textit{pool}}) \geq 10$ ба $n_2 \hat{p}_{\textit{pool}}\geq 10$ ба $n_2 (1-\hat{p}_{\textit{pool}}) \geq 10)$
 :::
 
 ```{r}
@@ -652,24 +651,24 @@ Conditions:
 terms_chp_17 <- c(terms_chp_17, "Z score two proportions")
 ```
 
-A mammogram is an X-ray procedure used to check for breast cancer.
-Whether mammograms should be used is part of a controversial discussion, and it's the topic of our next example where we learn about 2-proportion hypothesis tests when $H_0$ is $p_1 - p_2 = 0$ (or equivalently, $p_1 = p_2).$
+Маммограмм нь хөхний хорт хавдрыг шалгахад хэрэглэдэг рентген процедур юм.
+Маммограммыг ашиглах ёстой эсэх нь маргаантай хэлэлцүүлгийн нэг хэсэг бөгөөд энэ нь $H_0$ нь $p_1 - p_2 = 0$ (эсвэл адилхан хэлбэл $p_1 = p_2)$ үед 2 пропорцийн таамаглал шалгалтын талаар суралцах бидний дараагийн жишээний сэдэв юм.
 
-A 30-year study was conducted with nearly 90,000 participants who identified as female.
-During a 5-year screening period, each participant was randomized to one of two groups: in the first group, participants received regular mammograms to screen for breast cancer, and in the second group, participants received regular non-mammogram breast cancer exams.
-No intervention was made during the following 25 years of the study, and we'll consider death resulting from breast cancer over the full 30-year period.
-Results from the study are summarized in @tbl-mammogramStudySummaryTable.
+Эмэгтэй гэж тодорхойлсон бараг 90,000 оролцогчтой 30 жилийн судалгаа явуулсан.
+5 жилийн шинжилгээний хугацаанд оролцогч бүрийг хоёр бүлгийн аль нэгэнд санамсаргүй хуваарилсан: эхний бүлгийн оролцогчид хөхний хорт хавдрыг илрүүлэх тогтмол маммограмм хийлгэсэн бол хоёр дахь бүлгийн оролцогчид маммограмм биш, хөхний хорт хавдрын тогтмол үзлэгт хамрагдсан.
+Судалгааны дараагийн 25 жилд ямар ч оролцоо хийгээгүй бөгөөд бид 30 жилийн бүх хугацаанд хөхний хорт хавдраас үүдэлтэй нас баралтыг авч үзнэ.
+Судалгааны үр дүнг @tbl-mammogramStudySummaryTable-д нэгтгэв.
 
 ::: {.data data-latex=""}
-The [`mammogram`](http://openintrostat.github.io/openintro/reference/mammogram.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`mammogram`](http://openintrostat.github.io/openintro/reference/mammogram.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 :::
 
-If mammograms are much more effective than non-mammogram breast cancer exams, then we would expect to see additional deaths from breast cancer in the control group.
-On the other hand, if mammograms are not as effective as regular breast cancer exams, we would expect to see an increase in breast cancer deaths in the mammogram group.
+Хэрэв маммограмм нь маммограмм биш хөхний хорт хавдрын үзлэгээс хамаагүй үр дүнтэй бол хяналтын бүлэгт хөхний хорт хавдраас нэмэлт нас баралт гарна гэж бид хүлээнэ.
+Нөгөө талаас, маммограмм нь тогтмол хөхний хорт хавдрын үзлэгээс бага үр дүнтэй бол маммограммын бүлэгт хөхний хорт хавдрын нас баралт нэмэгдэнэ гэж бид хүлээнэ.
 
 ```{r}
 #| label: tbl-mammogramStudySummaryTable
-#| tbl-cap: Summary results for breast cancer study.
+#| tbl-cap: Хөхний хорт хавдрын судалгааны хураангуй үр дүн.
 #| tbl-pos: H
 mammogram |>
   mutate(breast_cancer_death = fct_rev(breast_cancer_death)) |>
@@ -690,22 +689,22 @@ mammogram |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-Is this study an experiment or an observational study?[^17-inference-two-props-3]
+Энэ судалгаа нь туршилт уу, эсвэл ажиглалтын судалгаа юу?[^17-inference-two-props-3]
 :::
 
-[^17-inference-two-props-3]: This is an experiment.
-    Patients were randomized to receive mammograms or a standard breast cancer exam.
-    We will be able to make causal conclusions based on this study.
+[^17-inference-two-props-3]: Энэ нь туршилт.
+    Өвчтөнүүдийг маммограмм эсвэл хөхний хорт хавдрын стандарт үзлэгт хамрагдахаар санамсаргүй хуваарилсан.
+    Бид энэ судалгаанд үндэслэн шалтгаант дүгнэлт хийх боломжтой.
 
 ::: {.guidedpractice data-latex=""}
-Set up hypotheses to test whether there was a difference in breast cancer deaths in the mammogram and control groups.[^17-inference-two-props-4]
+Маммограммын болон хяналтын бүлгүүдийн хөхний хорт хавдрын нас баралтад зөрүү байсан эсэхийг шалгах таамаглалуудыг тавь.[^17-inference-two-props-4]
 :::
 
-[^17-inference-two-props-4]: $H_0:$ the breast cancer death rate for patients screened using mammograms is the same as the breast cancer death rate for patients in the control, $p_{MGM} - p_{C} = 0.$ $H_A:$ the breast cancer death rate for patients screened using mammograms is different than the breast cancer death rate for patients in the control, $p_{MGM} - p_{C} \neq 0.$
+[^17-inference-two-props-4]: $H_0:$ маммограммаар шинжлүүлсэн өвчтөнүүдийн хөхний хорт хавдрын нас баралтын түвшин хяналтын бүлгийн өвчтөнүүдийнхтэй ижил, $p_{MGM} - p_{C} = 0.$ $H_A:$ маммограммаар шинжлүүлсэн өвчтөнүүдийн хөхний хорт хавдрын нас баралтын түвшин хяналтын бүлгийн өвчтөнүүдийнхээс өөр, $p_{MGM} - p_{C} \neq 0.$
 
-The research question describing mammograms is set up to address specific hypotheses (in contrast to a confidence interval for a parameter).
-In order to fully take advantage of the hypothesis testing structure, we assess the randomness under the condition that the null hypothesis is true (as we always do for hypothesis testing).
-Using the data from @tbl-mammogramStudySummaryTable, we will check the conditions for using a normal distribution to analyze the results of the study using a hypothesis test.
+Маммограммыг дүрсэлсэн судалгааны асуулт нь тодорхой таамаглалуудыг шийдвэрлэхээр (параметрийн итгэх завсраас ялгаатай нь) бүтээгдсэн.
+Таамаглал шалгалтын бүтцийг бүрэн ашиглахын тулд бид (таамаглал шалгалтад үргэлж хийдэг шиг) тэг таамаглал үнэн гэсэн нөхцөлд санамсаргүй байдлыг үнэлнэ.
+@tbl-mammogramStudySummaryTable-ийн өгөгдлийг ашиглан таамаглал шалгалтаар судалгааны үр дүнг шинжлэхэд хэвийн тархалтыг ашиглах нөхцлүүдийг шалгана.
 
 $$
 \begin{aligned}
@@ -718,7 +717,7 @@ $$
 \end{aligned} 
 $$
 
-This proportion is an estimate of the breast cancer death rate across the entire study, and it's our best estimate of the proportions $p_{MGM}$ and $p_{C}$ *if the null hypothesis is true that* $p_{MGM} = p_{C}.$ We will also use this pooled proportion when computing the standard error.
+Энэ пропорц нь судалгаа бүхэлдээ хөхний хорт хавдрын нас баралтын түвшний үнэлгээ бөгөөд *$p_{MGM} = p_{C}$ гэсэн тэг таамаглал үнэн бол* $p_{MGM}$ ба $p_{C}$ пропорцуудын бидний хамгийн сайн үнэлгээ юм. Бид мөн стандарт алдааг тооцоход энэхүү нэгтгэсэн пропорцыг ашиглана.
 
 ```{r}
 #| include: false
@@ -726,13 +725,13 @@ terms_chp_17 <- c(terms_chp_17, "pooled proportion")
 ```
 
 ::: {.workedexample data-latex=""}
-Is it reasonable to model the difference in proportions using a normal distribution in this study?
+Энэ судалгаанд пропорцуудын зөрүүг хэвийн тархалтаар загварчлах нь үндэслэлтэй юу?
 
 ------------------------------------------------------------------------
 
-Because the patients were randomized, observations can be assumed to be independent, both within each group and between treatment groups.
-We also must check the success-failure condition for each group.
-Under the null hypothesis, the proportions $p_{MGM}$ and $p_{C}$ are equal, so we check the success-failure condition with our best estimate of these values under $H_0,$ the pooled proportion from the two samples, $\hat{p}_{\textit{pool}} = 0.0112:$
+Өвчтөнүүдийг рандомчилсан тул ажиглалтууд бүлэг бүрийн дотор болон эмчилгээний бүлгүүдийн хооронд хараат бус гэж үзэж болно.
+Мөн бүлэг бүрийн амжилт-бүтэлгүйтлийн нөхцлийг шалгах ёстой.
+Тэг таамаглалын дор $p_{MGM}$ ба $p_{C}$ пропорцууд тэнцүү тул бид амжилт-бүтэлгүйтлийн нөхцлийг $H_0$-ийн дор эдгээр утгуудын хамгийн сайн үнэлгээгээр, өөрөөр хэлбэл хоёр түүврийн нэгтгэсэн пропорц $\hat{p}_{\textit{pool}} = 0.0112$-аар шалгана:
 
 $$
 \begin{aligned}
@@ -747,21 +746,21 @@ $$
 \end{aligned}
 $$
 
-The success-failure condition is satisfied since all values are at least 10.
-With both conditions satisfied, we can safely model the difference in proportions using a normal distribution.
+Бүх утга дор хаяж 10 тул амжилт-бүтэлгүйтлийн нөхцөл хангагдана.
+Хоёр нөхцөл хоёулаа хангагдсан тул бид пропорцуудын зөрүүг хэвийн тархалтаар найдвартай загварчилж болно.
 :::
 
-In the previous example, the pooled proportion was used to check the success-failure condition[^17-inference-two-props-5].
-In the next example, we see an additional place where the pooled proportion comes into play: the standard error calculation.
+Өмнөх жишээнд нэгтгэсэн пропорцыг амжилт-бүтэлгүйтлийн нөхцлийг шалгахад ашигласан[^17-inference-two-props-5].
+Дараагийн жишээнд нэгтгэсэн пропорц ашиглагддаг өөр нэг газрыг, өөрөөр хэлбэл стандарт алдааны тооцоог харна.
 
-[^17-inference-two-props-5]: For an example of a two-proportion hypothesis test that does not require the success-failure condition to be met, see @sec-two-prop-errors.
+[^17-inference-two-props-5]: Амжилт-бүтэлгүйтлийн нөхцөл хангагдахыг шаарддаггүй хоёр пропорцийн таамаглал шалгалтын жишээг @sec-two-prop-errors-аас үзнэ үү.
 
 ::: {.workedexample data-latex=""}
-Compute the point estimate of the difference in breast cancer death rates in the two groups, and use the pooled proportion $\hat{p}_{\textit{pool}} = 0.0112$ to calculate the standard error.
+Хоёр бүлгийн хөхний хорт хавдрын нас баралтын түвшний зөрүүний цэгэн үнэлгээг тооцоолж, стандарт алдааг тооцоолохдоо нэгтгэсэн пропорц $\hat{p}_{\textit{pool}} = 0.0112$-ийг ашигла.
 
 ------------------------------------------------------------------------
 
-The point estimate of the difference in breast cancer death rates is
+Хөхний хорт хавдрын нас баралтын түвшний зөрүүний цэгэн үнэлгээ нь
 
 \vspace{-2mm}
 
@@ -769,8 +768,8 @@ $$
 \hat{p}_{MGM} - \hat{p}_{C} = \frac{500}{500 + 44,425} - \frac{505}{505 + 44,405} = 0.01113 - 0.01125 = -0.00012
 $$
 
-The breast cancer death rate in the mammogram group was 0.012% less than in the control group.
-Next, the standard error is calculated *using the pooled proportion,* $\hat{p}_{\textit{pool}}:$
+Маммограммын бүлгийн хөхний хорт хавдрын нас баралтын түвшин хяналтын бүлгийнхээс 0.012%-иар бага байв.
+Дараа нь стандарт алдааг *нэгтгэсэн пропорц* $\hat{p}_{\textit{pool}}$*-ийг ашиглан* тооцно:
 
 \vspace{-2mm}
 
@@ -778,11 +777,11 @@ $$SE = \sqrt{\frac{\hat{p}_{\textit{pool}}(1-\hat{p}_{\textit{pool}})}{n_{MGM}} 
 :::
 
 ::: {.workedexample data-latex=""}
-Using the point estimate $\hat{p}_{MGM} - \hat{p}_{C} = -0.00012$ and standard error $SE = 0.00070,$ calculate a p-value for the hypothesis test and write a conclusion.
+Цэгэн үнэлгээ $\hat{p}_{MGM} - \hat{p}_{C} = -0.00012$ ба стандарт алдаа $SE = 0.00070$-ийг ашиглан таамаглал шалгалтын p-утгыг тооцоолж, дүгнэлт бич.
 
 ------------------------------------------------------------------------
 
-We first compute a test statistic and draw a picture:
+Эхлээд шалгуур статистикийг тооцоолж, зураг зурна:
 
 \vspace{-5mm}
 
@@ -796,54 +795,54 @@ par(mar = c(2, 0, 0, 0))
 normTail(L = -0.17, U = 0.17, col = IMSCOL["blue", "full"])
 ```
 
-The lower tail area is 0.4325, which we double to get the p-value: 0.8650.
-Because this p-value is larger than 0.05, we do not reject the null hypothesis.
-That is, the difference in breast cancer death rates is likely to have occurred just by chance, if the null hypothesis is true.
-Thus, we do not observe benefits or harm from mammograms relative to a regular breast exam.
+Доод сүүлийн талбай нь 0.4325 бөгөөд p-утгыг олохын тулд үүнийг хоёр дахин нэмэгдүүлж 0.8650 гэж авна.
+Энэ p-утга 0.05-аас их тул бид тэг таамаглалыг няцаахгүй.
+Өөрөөр хэлбэл, тэг таамаглал үнэн бол хөхний хорт хавдрын нас баралтын түвшний зөрүү зүгээр л санамсаргүй тохиолдлоор гарсан байх магадлалтай.
+Иймд бид маммограмм нь тогтмол хөхний үзлэгтэй харьцуулахад ашиг тус эсвэл хор хохирол үзүүлж байгааг ажиглахгүй байна.
 :::
 
-Can we conclude that mammograms have no benefits or harm?
-Here are a few considerations to keep in mind when reviewing the mammogram study as well as any other medical study:
+Маммограмм нь ашиг тус, хор хохиролгүй гэж дүгнэж болох уу?
+Маммограммын судалгааг мөн бусад эмнэлгийн судалгааг хянахад санаж байх хэдэн зүйл энд байна:
 
--   We do not reject the null hypothesis, which means we do not have sufficient evidence to conclude that mammograms reduce or increase breast cancer deaths.
--   If mammograms are helpful or harmful, the data suggest the effect isn't very large.
--   Are mammograms more or less expensive than a non-mammogram breast exam? If one option is much more expensive than the other and does not offer clear benefits, then we should lean towards the less expensive option.
--   The study's authors also found that mammograms led to over-diagnosis of breast cancer, which means some breast cancers were found (or thought to be found) but that these cancers would not cause symptoms during patients' lifetimes. That is, something else would kill the patient before breast cancer symptoms appeared. This means some patients may have been treated for breast cancer unnecessarily, and this treatment is another cost to consider. It is also important to recognize that over-diagnosis can cause unnecessary physical or emotional harm to patients.
+-   Бид тэг таамаглалыг няцаахгүй, энэ нь маммограмм хөхний хорт хавдрын нас баралтыг бууруулдаг эсвэл нэмэгдүүлдэг гэж дүгнэх хангалттай нотолгоо бидэнд байхгүй гэсэн үг.
+-   Хэрэв маммограмм тус болдог эсвэл хор болдог бол өгөгдөл нөлөө нь тийм ч том биш гэдгийг харуулж байна.
+-   Маммограмм нь маммограмм биш хөхний үзлэгээс илүү эсвэл бага үнэтэй юу? Хэрэв нэг сонголт нөгөөгөөсөө хамаагүй үнэтэй бөгөөд тодорхой ашиг өгөхгүй бол бид хямд сонголт руу хазайх ёстой.
+-   Судалгааны зохиогчид мөн маммограмм нь хөхний хорт хавдрыг хэт оношлоход хүргэдгийг олсон, энэ нь зарим хөхний хорт хавдар олдсон (эсвэл олдсон гэж үзсэн) боловч эдгээр хавдар өвчтөнүүдийн амьдралын туршид шинж тэмдэг үүсгэхгүй байсан гэсэн үг. Өөрөөр хэлбэл, хөхний хорт хавдрын шинж тэмдэг илрэхээс өмнө өөр зүйл өвчтөнийг үхүүлэх байсан. Энэ нь зарим өвчтөнүүд хөхний хорт хавдрын эмчилгээг шаардлагагүйгээр авсан байж болохыг, мөн энэ эмчилгээ нь харгалзах ёстой өөр нэг зардал гэсэн үг. Хэт оношлолт нь өвчтөнүүдэд шаардлагагүй бие махбодийн эсвэл сэтгэл санааны хор хохирол учруулж болохыг мөн хүлээн зөвшөөрөх нь чухал.
 
-These considerations highlight the complexity around medical care and treatment recommendations.
-Experts and medical boards who study medical treatments use considerations like those above to provide their best recommendation based on the current evidence.
+Эдгээр анхаарууштай зүйлс нь эмнэлгийн тусламж болон эмчилгээний зөвлөмжийн нарийн төвөгтэй байдлыг онцолж байна.
+Эмнэлгийн эмчилгээг судалдаг мэргэжилтнүүд болон эмнэлгийн зөвлөлүүд дээрх зэрэг анхаарууштай зүйлсийг ашиглан одоогийн нотолгоонд суурилсан хамгийн сайн зөвлөмжөө гаргадаг.
 
 \clearpage
 
-## Chapter review {#sec-chp17-review}
+## Бүлгийн тойм {#sec-chp17-review}
 
-### Summary
+### Хураангуй
 
-When the parameter of interest is the difference in population proportions across two groups, randomization tests, bootstrapping, and mathematical modeling can be applied.
-For confidence intervals, bootstrapping from each group separately will provide a sampling distribution for the difference in sample proportions; the mathematical model shows a similar distributional shape as long as the sample size is large enough to fulfill the success-failure conditions and so that the data are representative of the entire population.
-Keep in mind that some datasets will produce a confidence interval which does not capture the true parameter, this is the nature of variability!
-Over your lifetime, about 95% of the confidence intervals you create will capture the parameter of interest, and about 5% won't.
-For hypothesis testing, repeated randomization of the explanatory variable creates a null distribution of differences in sample proportions that could have occurred under the null hypothesis.
-Randomization and the mathematical model will have similar null distributions, as long as the sample size is large enough to fulfill the success-failure conditions.
+Сонирхож буй параметр нь хоёр бүлгийн нийтлэгийн пропорцуудын зөрүү байх үед рандомчлолын шалгалт, бутстрэп, математик загварчлалыг хэрэглэж болно.
+Итгэх завсрын хувьд бүлэг бүрээс тусад нь бутстрэп хийх нь түүврийн пропорцуудын зөрүүний түүврийн тархалтыг өгнө; түүврийн хэмжээ амжилт-бүтэлгүйтлийн нөхцлүүдийг хангахуйц, мөн өгөгдөл бүх нийтлэгийг төлөөлөхүйц том байвал математик загвар ижил төстэй тархалтын хэлбэрийг харуулна.
+Зарим өгөгдлийн багц жинхэнэ параметрийг агуулаагүй итгэх завсар гаргах нь хэлбэлзлийн мөн чанар гэдгийг санаарай!
+Насан туршдаа байгуулсан итгэх завсруудын ойролцоогоор 95% нь сонирхсон параметрийг агуулах бөгөөд ойролцоогоор 5% нь агуулахгүй.
+Таамаглал шалгалтын хувьд тайлбарлагч хувьсагчийг давтан рандомчилсноор тэг таамаглалын дор гарч болох түүврийн пропорцуудын зөрүүний тэг тархалтыг үүсгэнэ.
+Түүврийн хэмжээ амжилт-бүтэлгүйтлийн нөхцлүүдийг хангахуйц том бол рандомчлол болон математик загвар ижил төстэй тэг тархалттай байна.
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-17.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-17-д үзүүлсэн.
+Эдгээр нэр томьёоны зарим нь юу гэсэн утгатай болох нь тодорхойгүй байвал текст рүү буцаж тодорхойлолтуудыг нь дахин хянахыг зөвлөж байна.
+Тэдгээрийг **тод бичвэр** хэлбэрээр хялбархан олж харах боломжтой.
 
 ```{r}
 #| label: tbl-terms-chp-17
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: Энэ бүлэгт танилцуулсан нэр томьёо.
 #| tbl-pos: H
 make_terms_table(terms_chp_17)
 ```
 
 \clearpage
 
-## Exercises {#sec-chp17-exercises}
+## Дасгалууд {#sec-chp17-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-17].
+Сондгой дугаартай дасгалуудын хариултыг [Хавсралт -@sec-exercise-solutions-17]-аас олж болно.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_17-ex-inference-two-props.qmd >}}

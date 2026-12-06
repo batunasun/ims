@@ -1,4 +1,4 @@
-# Inference for a single proportion {#sec-inference-one-prop}
+# Нэг пропорцийн статистик дүгнэлт {#sec-inference-one-prop}
 
 ```{r}
 #| include: false
@@ -8,107 +8,108 @@ source("_common.R")
 \vspace{-10mm}
 
 ::: {.chapterintro data-latex=""}
-Focusing now on statistical inference for categorical data, we will revisit many of the foundational aspects of hypothesis testing from [Chapter -@sec-foundations-randomization].
+Одоо категорийн өгөгдлийн статистик дүгнэлт рүү шилжиж, [Бүлэг -@sec-foundations-randomization]-д үзсэн таамаглал шалгалтын олон үндсэн ойлголтыг дахин авч үзье.
 
-The three data structures we detail are one binary variable, summarized using a single proportion; two binary variables, summarized using a difference of two proportions; and two categorical variables, summarized using a two-way table.
-When appropriate, each of the data structures will be analyzed using the three methods from [Chapter -@sec-foundations-randomization], [Chapter -@sec-foundations-bootstrapping], and [Chapter -@sec-foundations-mathematical]: randomization test, bootstrapping, and mathematical models, respectively.
+Бид гурван өгөгдлийн бүтцийг нарийвчлан авч үзнэ: нэг хоёртын (binary) хувьсагчийг ганц пропорцоор нэгтгэх; хоёр хоёртын хувьсагчийг хоёр пропорцийн зөрүүгээр нэгтгэх; хоёр категорийн хувьсагчийг хоёр талт хүснэгтээр нэгтгэх.
+Тохирох үед өгөгдлийн бүтэц бүрийг [Бүлэг -@sec-foundations-randomization], [Бүлэг -@sec-foundations-bootstrapping], [Бүлэг -@sec-foundations-mathematical]-д үзсэн гурван аргаар, өөрөөр хэлбэл рандомчлолын шалгалт, бутстрэп, математик загвар гэсэн аргуудаар тус тус шинжилнэ.
 
-As we build on the inferential ideas, we will visit new foundational concepts in statistical inference.
-For example, we will cover the conditions for when a normal model is appropriate; the two different error rates in hypothesis testing; and choosing the confidence level for a confidence interval.
+Статистик дүгнэлтийн ойлголтууд дээр тулгуурлан хөгжихийн хэрээр статистик дүгнэлтийн шинэ суурь ойлголтуудтай танилцана.
+Жишээ нь, хэвийн загвар хэзээ тохиромжтой байх нөхцлүүд; таамаглал шалгалтын хоёр төрлийн алдааны түвшин; итгэх завсарт итгэх түвшнийг сонгох зэргийг авч үзнэ.
 :::
 
-We encountered inference methods for a single proportion in [Chapter -@sec-foundations-bootstrapping], exploring point estimates and confidence intervals.
-In this section, we'll do a review of these topics and how to choose an appropriate sample size when collecting data for single proportion contexts.
+Бид [Бүлэг -@sec-foundations-bootstrapping]-д нэг пропорцийн дүгнэлтийн аргуудтай танилцаж, цэгэн үнэлгээ болон итгэх завсрыг судалсан.
+Энэ хэсэгт эдгээр сэдвийг дахин сэргээж, нэг пропорцийн нөхцөлд өгөгдөл цуглуулахдаа түүврийн хэмжээг хэрхэн зөв сонгохыг авч үзнэ.
 
-Note that there is only one variable being measured in a study which focuses on one proportion.
-For each observational unit, the single variable is measured as either a success or failure (e.g., "surgical complication" vs. "no surgical complication").
-Because the nature of the research question at hand focuses on only a single variable, there is not a way to randomize the variable across a different (explanatory) variable.
-For this reason, we will not use randomization as an analysis tool when focusing on a single proportion.
-Instead, we will apply bootstrapping techniques to test a given hypothesis, and we will also revisit the associated mathematical models.
+Нэг пропорц дээр төвлөрсөн судалгаанд хэмжигдэж буй хувьсагч зөвхөн нэг байдгийг анхаарна уу.
+Ажиглалтын нэгж бүрийн хувьд тухайн ганц хувьсагчийг амжилт эсвэл бүтэлгүйтэл гэж хэмждэг (жишээ нь, "мэс заслын хүндрэл" ба "мэс заслын хүндрэлгүй").
+Судалгааны асуулт зөвхөн нэг хувьсагч дээр төвлөрч байгаа учир тухайн хувьсагчийг өөр (тайлбарлагч) хувьсагчийн дагуу рандомчлох боломжгүй.
+Иймээс бид нэг пропорц дээр төвлөрөхдөө рандомчлолыг шинжилгээний хэрэгсэл болгон ашиглахгүй.
+Үүний оронд өгөгдсөн таамаглалыг шалгахад бутстрэп аргуудыг хэрэглэх бөгөөд холбогдох математик загваруудыг дахин авч үзнэ.
 
 \vspace{-3mm}
 
-## Bootstrap test for a proportion {#sec-one-prop-null-boot}
+## Пропорцийн бутстрэп шалгалт {#sec-one-prop-null-boot}
 
-The bootstrap simulation concept when $H_0$ is true is similar to the ideas used in the case studies presented in [Chapter -@sec-foundations-bootstrapping] where we bootstrapped without an assumption about $H_0.$ Because we will be testing a hypothesized value of $p$ (referred to as $p_0),$ the bootstrap simulation for hypothesis testing has a fantastic advantage that it can be used for any sample size (a huge benefit for small samples, a nice alternative for large samples).
+$H_0$ үнэн байх үеийн бутстрэп симуляцийн ойлголт нь [Бүлэг -@sec-foundations-bootstrapping]-д үзүүлсэн, $H_0$-ийн талаар ямар ч таамаглалгүйгээр бутстрэп хийсэн тохиолдлын судалгаануудын санаатай төстэй.
+Бид $p$-ийн таамагласан утгыг ($p_0$ гэж нэрлэнэ) шалгах тул таамаглал шалгалтын бутстрэп симуляц нь дурын түүврийн хэмжээнд хэрэглэх боломжтой гэсэн сайн давуутай (жижиг түүвэрт маш том ашигтай, том түүвэрт сайн хувилбар болно).
 
-We expand on the medical consultant example from @sec-case-study-med-consult, but instead of finding an interval estimate for the true complication rate, we test a specific claim.
+Бид @sec-case-study-med-consult дахь эмнэлгийн зөвлөхийн жишээг өргөтгөнө. Харин хүндрэлийн жинхэнэ хувийн завсрын үнэлгээг олохын оронд тодорхой нэг мэдэгдлийг шалгана.
 
-### Observed data
+### Ажиглагдсан өгөгдөл
 
-Recall the set-up for the example:
-People providing an organ for donation sometimes seek the help of a special "medical consultant".
-These consultants assist the patient in all aspects of the surgery, with the goal of reducing the possibility of complications during the medical procedure and recovery.
-Patients might choose a consultant based in part on the historical complication rate of the consultant's clients.
-One consultant tried to attract patients by noting the average complication rate for liver donor surgeries in the US is about 10%, but her clients have only had 3 complications in the 62 liver donor surgeries she has facilitated.
-She claims this is strong evidence that her work meaningfully contributes to reducing complications (and therefore she should be hired!).
+Жишээний нөхцлийг эргэн санацгаая:
+Эрхтэн хандивлагчид заримдаа тусгай "эмнэлгийн зөвлөх"-ийн тусламж хүсдэг.
+Эдгээр зөвлөхүүд мэс заслын бүх талаар өвчтөнд тусалж, мэс засал болон нөхөн сэргэлтийн үеийн хүндрэлийн магадлалыг бууруулахыг зорьдог.
+Өвчтөнүүд зөвлөхийг сонгохдоо зарим талаар тухайн зөвлөхийн үйлчлүүлэгчдийн түүхэн хүндрэлийн түвшинг харгалзаж болно.
+Нэг зөвлөх АНУ-д элэг хандивлагчийн мэс заслын дундаж хүндрэлийн түвшин ойролцоогоор 10% байдаг ч өөрийнх нь зохион байгуулсан элэг хандивлагчийн 62 мэс заслын зөвхөн 3-т нь хүндрэл гарсан гэдгийг дурдан өвчтөн татахыг оролдсон.
+Тэрээр үүнийг өөрийн ажил хүндрэлийг бууруулахад мэдэгдэхүйц хувь нэмэр оруулдгийн хүчтэй нотолгоо гэж мэдэгддэг (иймээс түүнийг ажилд авах хэрэгтэй гэж үздэг!).
 
 ::: {.workedexample data-latex=""}
-Using the data, is it possible to assess the consultant's claim that her complication rate is less than 10%?
+Өгөгдлийг ашиглан түүний хүндрэлийн түвшин 10%-иас бага гэсэн мэдэгдлийг үнэлэх боломжтой юу?
 
 ------------------------------------------------------------------------
 
-No.
-The claim is that there is a causal connection, but the data are observational.
-Patients who hire this medical consultant may have lower complication rates for other reasons.
+Үгүй.
+Мэдэгдэл нь шалтгаант холбоо байна гэсэн үг боловч өгөгдөл нь ажиглалтын шинжтэй.
+Энэ зөвлөхийг ажилд авсан өвчтөнүүдийн хүндрэлийн түвшин өөр шалтгаанаар бага байж болно.
 
-While it is not possible to assess this causal claim, it is still possible to test for an association using these data.
-For this question we ask, could the low complication rate of $\hat{p} = 0.0484$ have simply occurred by chance, if her complication rate does not differ from the US standard rate?
+Энэ шалтгаант мэдэгдлийг үнэлэх боломжгүй ч эдгээр өгөгдлөөр холбоо байгаа эсэхийг шалгах боломжтой хэвээр байна.
+Үүний тулд бид дараах асуултыг тавина: хэрэв түүний хүндрэлийн түвшин АНУ-ын стандарт түвшингээс ялгаагүй бол $\hat{p} = 0.0484$ гэсэн бага хүндрэлийн түвшин зүгээр л санамсаргүй тохиолдлоор гарч болох уу?
 :::
 
 ::: {.guidedpractice data-latex=""}
-Write out hypotheses in both plain and statistical language to test for the association between the consultant's work and the true complication rate, $p,$ for the consultant's clients.[^16-inference-one-prop-1]
+Зөвлөхийн ажил болон түүний үйлчлүүлэгчдийн хүндрэлийн жинхэнэ түвшин $p$-ийн хоорондын холбоог шалгахын тулд таамаглалуудыг энгийн хэлээр болон статистикийн хэлээр бичнэ үү.[^16-inference-one-prop-1]
 :::
 
-[^16-inference-one-prop-1]: $H_0:$ There is no association between the consultant's contributions and the clients' complication rate.
-    In statistical language, $p = 0.10.$ $H_A:$ Patients who work with the consultant tend to have a complication rate lower than 10%, i.e., $p < 0.10.$
+[^16-inference-one-prop-1]: $H_0:$ Зөвлөхийн хувь нэмэр болон үйлчлүүлэгчдийн хүндрэлийн түвшний хооронд ямар ч холбоо байхгүй.
+    Статистикийн хэлээр бол $p = 0.10.$ $H_A:$ Зөвлөхтэй ажилласан өвчтөнүүдийн хүндрэлийн түвшин 10%-иас бага байх хандлагатай, өөрөөр хэлбэл $p < 0.10.$
 
-Because, as it turns out, the conditions of working with the normal distribution are not met (see @sec-one-prop-norm), the uncertainty associated with the sample proportion should not be modeled using the normal distribution, as doing so would underestimate the uncertainty associated with the sample statistic.
-However, we would still like to assess the hypotheses from the previous Guided Practice in absence of the normal framework.
-To do so, we need to evaluate the possibility of a sample value $(\hat{p})$ as far below the null value, $p_0 = 0.10$ as what was observed.
-The deviation of the sample value from the hypothesized parameter is usually quantified with a p-value.
+Хэвээр нь хэлэхэд, хэвийн тархалттай ажиллах нөхцлүүд хангагдахгүй байгаа тул (@sec-one-prop-norm-ийг үзнэ үү) түүврийн пропорцийн тодорхойгүй байдлыг хэвийн тархалтаар загварчилж болохгүй. Ингэвэл түүврийн статистикийн тодорхойгүй байдлыг дутуу үнэлэх болно.
+Гэсэн хэдий ч бид өмнөх Удирдамжтай дасгалын таамаглалуудыг хэвийн загваргүйгээр үнэлэхийг хүсч байна.
+Үүний тулд ажиглагдсан утга шиг, тэг утга $p_0 = 0.10$-аас доош зөрсөн түүврийн утга $(\hat{p})$ гарах боломжийг үнэлэх хэрэгтэй.
+Түүврийн утга нь таамагласан параметрээс хэр зөрж байгааг ихэвчлэн p-утгаар хэмждэг.
 
-The p-value is computed based on the null distribution, which is the distribution of the test statistic if the null hypothesis is true.
-Supposing the null hypothesis is true, we can compute the p-value by identifying the probability of observing a test statistic that favors the alternative hypothesis at least as strongly as the observed test statistic.
-Here we will use a bootstrap simulation to calculate the p-value.
+p-утгыг тэг тархалтад үндэслэн тооцдог бөгөөд тэг тархалт гэдэг нь тэг таамаглал үнэн үеийн шалгуур статистикийн тархалт юм.
+Тэг таамаглал үнэн гэж үзвэл, ажиглагдсан шалгуур статистикийн адил хүчтэй, эсвэл түүнээс ч хүчтэй байдлаар өөр таамаглалыг дэмжих шалгуур статистик ажиглагдах магадлалыг олох замаар p-утгыг тооцоолж болно.
+Энд бид p-утгыг тооцоолохдоо бутстрэп симуляц ашиглана.
 
-### Variability of the statistic
+### Статистикийн хэлбэлзэл
 
-We want to identify the sampling distribution of the test statistic $(\hat{p})$ if the null hypothesis was true.
-In other words, we want to see the variability we can expect from sample proportions if the null hypothesis was true.
-Then we plan to use this information to decide whether there is enough evidence to reject the null hypothesis.
+Тэг таамаглал үнэн байсан тохиолдолд шалгуур статистик $(\hat{p})$-ийн түүврийн тархалтыг тодорхойлохыг хүсч байна.
+Өөрөөр хэлбэл, тэг таамаглал үнэн бол түүврийн пропорцууд хэр хэлбэлзэхийг харахыг хүсч байна.
+Дараа нь энэ мэдээллийг ашиглан тэг таамаглалыг няцаахад хангалттай нотолгоо байгаа эсэхийг шийднэ.
 
-Under the null hypothesis, 10% of liver donors have complications during or after surgery.
-Suppose this rate was really no different for the consultant's clients (for *all* the consultant's clients, not just the 62 previously measured).
-If this was the case, we could *simulate* 62 clients to get a sample proportion for the complication rate from the null distribution.
-Simulating observations using a hypothesized null parameter value is often called a **parametric bootstrap simulation**\index{parametric bootstrap}, but we will refer to it descriptively as "simulating under the null hypothesis claim."
+Тэг таамаглалын дагуу элэг хандивлагчдын 10% нь мэс засал хийлгэх үед эсвэл дараа нь хүндрэлтэй байдаг.
+Энэ түвшин зөвлөхийн үйлчлүүлэгчдийн хувьд (өмнө хэмжигдсэн 62 биш, зөвлөхийн *бүх* үйлчлүүлэгчдийн хувьд) ялгаагүй гэж бодъё.
+Ийм тохиолдолд бид тэг тархалтаас хүндрэлийн түвшний түүврийн пропорцийг гаргахын тулд 62 үйлчлүүлэгчийг *симуляцлах* боломжтой.
+Таамагласан тэг параметрийн утгыг ашиглан ажиглалтуудыг симуляцлахыг ихэвчлэн **параметрийн бутстрэп симуляц**\index{parametric bootstrap} гэдэг боловч бид үүнийг "тэг таамаглалын мэдэгдлийн дагуу симуляцлах" гэж тайлбарлан нэрлэнэ.
 
 ```{r}
 #| include: false
 terms_chp_16 <- c("parametric bootstrap")
 ```
 
-Similar to the process described in [Chapter -@sec-foundations-bootstrapping], each client can be simulated using a bag of marbles with 10% red marbles and 90% white marbles.
-Sampling a marble from the bag (with 10% red marbles) is one way of simulating whether a patient has a complication *if the true complication rate is 10%*.
-If we select 62 marbles and then compute the proportion of patients with complications in the simulation, $\hat{p}_{sim1},$ then the resulting sample proportion is a sample from the null distribution.
+[Бүлэг -@sec-foundations-bootstrapping]-д тайлбарласантай адилаар үйлчлүүлэгч бүрийг 10% нь улаан, 90% нь цагаан гантиг чулуутай уутаар симуляцлах боломжтой.
+Уутнаас (10% улаан гантигтай) гантиг сугалах нь *жинхэнэ хүндрэлийн түвшин 10% байвал* өвчтөнд хүндрэл гарч байгааг симуляцлах нэг арга юм.
+Хэрэв бид 62 гантиг сонгоод симуляцид хүндрэлтэй өвчтөнүүдийн пропорцийг $\hat{p}_{sim1}$ гэж тооцвол гарсан түүврийн пропорц нь тэг тархалтаас авсан нэг түүвэр болно.
 
-There were 5 simulated cases with a complication and 57 simulated cases without a complication, i.e., $\hat{p}_{sim1} = 5/62 = 0.081.$
+Симуляцлагдсан тохиолдлуудаас 5 нь хүндрэлтэй, 57 нь хүндрэлгүй байсан, өөрөөр хэлбэл $\hat{p}_{sim1} = 5/62 = 0.081.$
 
 ::: {.workedexample data-latex=""}
-Is this one simulation enough to determine whether we should reject the null hypothesis?
+Тэг таамаглалыг няцаах эсэхээ шийдэхэд энэ нэг симуляц хангалттай юу?
 
 ------------------------------------------------------------------------
 
-No.
-To assess the hypotheses, we need to see a distribution of many values of $\hat{p}_{sim},$ not just a *single* draw from this sampling distribution.
+Үгүй.
+Таамаглалуудыг үнэлэхийн тулд энэ түүврийн тархалтаас авсан *ганц* утга биш, $\hat{p}_{sim}$-ийн олон утгын тархалтыг харах шаардлагатай.
 :::
 
-### Observed statistic vs. null statistics
+### Ажиглагдсан статистик ба тэг статистикууд
 
-One simulation isn't enough to get a sense of the null distribution; many simulation studies are needed.
-Roughly 10,000 seems sufficient.
-However, paying someone to simulate 10,000 studies by hand is a waste of time and money.
-Instead, simulations are typically programmed into a computer, which is much more efficient.
+Нэг симуляц нь тэг тархалтын талаар ойлголт өгөхөд хүрэлцэхгүй; олон симуляцийн судалгаа хэрэгтэй.
+Ойролцоогоор 10,000 хангалттай юм шиг санагддаг.
+Гэхдээ 10,000 судалгааг гараар симуляцлуулахаар хүн хөлслөх нь цаг хугацаа, мөнгийг дэмий үрэх явдал юм.
+Үүний оронд симуляцийг ихэвчлэн компьютерт програмчилдаг бөгөөд энэ нь хамаагүй үр ашигтай.
 
 ```{r}
 #| include: false
@@ -122,25 +123,25 @@ medical_consultant_n_sim <- medical_consultant_sim_dist |>
 medical_consultant_p_val <- round(medical_consultant_n_sim / 10000, 3)
 ```
 
-@fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful shows the results of 10,000 simulated studies.
-The proportions that are equal to or less than $\hat{p} = 0.0484$ are shaded.
-The shaded areas represent sample proportions under the null distribution that provide at least as much evidence as $\hat{p}$ favoring the alternative hypothesis.
-There were `r medical_consultant_n_sim` simulated sample proportions with $\hat{p}_{sim} \leq 0.0484.$ We use these to construct the null distribution's left-tail area and find the p-value:
+@fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful нь 10,000 симуляцлагдсан судалгааны үр дүнг харуулна.
+$\hat{p} = 0.0484$-тэй тэнцүү эсвэл түүнээс бага пропорцуудыг сүүдэрлэсэн.
+Сүүдэрлэсэн хэсгүүд нь тэг тархалтын доорх, $\hat{p}$-тэй дор хаяж адил хэмжээгээр өөр таамаглалыг дэмжих нотолгоо болох түүврийн пропорцуудыг илэрхийлнэ.
+$\hat{p}_{sim} \leq 0.0484$ байсан симуляцлагдсан түүврийн пропорц `r medical_consultant_n_sim` байлаа. Эдгээрийг ашиглан тэг тархалтын зүүн сүүлийн талбайг байгуулж, p-утгыг олно:
 
 $$\text{left tail area} = \frac{\text{Number of observed simulations with }\hat{p}_{sim} \leq \text{ 0.0484}}{10000}$$
 
-Of the 10,000 simulated $\hat{p}_{sim},$ `r medical_consultant_n_sim` were equal to or smaller than $\hat{p}.$ Since the hypothesis test is one-sided, the estimated p-value is equal to this tail area: `r medical_consultant_p_val`.
+Симуляцлагдсан 10,000 $\hat{p}_{sim}$-ийн `r medical_consultant_n_sim` нь $\hat{p}$-тэй тэнцүү эсвэл түүнээс бага байлаа. Таамаглал шалгалт нэг талт тул p-утгын үнэлгээ энэ сүүлийн талбайтай тэнцүү байна: `r medical_consultant_p_val`.
 
 ```{r}
 #| label: fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful
 #| fig-cap: |
-#|   The null distribution for $\hat{p},$ created from 10,000 simulated studies.
-#|   The left tail, representing the p-value for the hypothesis test is colored
-#|   in blue.
+#|   10,000 симуляцлагдсан судалгаанаас үүсгэсэн $\hat{p}$-ийн тэг тархалт.
+#|   Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр
+#|   өнгөөр харуулсан.
 #| fig-alt: |
-#|   Histogram of 10,000 simulated sample proportions,
-#|   from the null distribution, where the true proportion is 0.1. The left tail, representing the
-#|   p-value for the hypothesis test, is colored in blue.
+#|   Жинхэнэ пропорц нь 0.1 байх тэг тархалтаас авсан 10,000 симуляцлагдсан
+#|   түүврийн пропорцын гистограмм. Таамаглал шалгалтын p-утгыг илэрхийлэх
+#|   зүүн сүүлийг цэнхэр өнгөөр харуулсан.
 #| fig-asp: 0.4
 #| fig-width: 7
 ggplot(medical_consultant_sim_dist, aes(x = stat)) +
@@ -157,62 +158,62 @@ ggplot(medical_consultant_sim_dist, aes(x = stat)) +
 ```
 
 ::: {.guidedpractice data-latex=""}
-Because the estimated p-value is `r medical_consultant_p_val`, which is larger than the discernibility level 0.05, we cannot reject the null hypothesis.
-Explain what this means in plain language in the context of the problem.[^16-inference-one-prop-2]
+Тооцоолсон p-утга нь `r medical_consultant_p_val` бөгөөд ялгарах түвшин 0.05-аас их тул бид тэг таамаглалыг няцааж чадахгүй.
+Энэ нь юу гэсэн үг болохыг бодлогын нөхцөлд энгийн хэлээр тайлбарлана уу.[^16-inference-one-prop-2]
 :::
 
-[^16-inference-one-prop-2]: There is not enough evidence to reject the null hypothesis in favor of the alternative hypothesis.
-    We cannot conclude that there is evidence that the consultant's surgery complication rate is lower than the US standard rate of 10%.  That said, we also cannot conclude that there is evidence that the consultant's surgery complication rate is higher than the US standard rate of 10%.  When the p-value is larger than the discernibility level, we are unable to make conclusions about the research statement.
+[^16-inference-one-prop-2]: Тэг таамаглалыг няцааж, өөр таамаглалыг дэмжихэд хангалттай нотолгоо байхгүй.
+    Зөвлөхийн мэс заслын хүндрэлийн түвшин АНУ-ын стандарт 10%-иас бага гэсэн нотолгоо байна гэж дүгнэх боломжгүй.  Гэхдээ мөн зөвлөхийн мэс заслын хүндрэлийн түвшин АНУ-ын стандарт 10%-иас их гэсэн нотолгоо байна гэж дүгнэх боломжгүй.  p-утга ялгарах түвшингээс их үед бид судалгааны мэдэгдлийн талаар дүгнэлт хийж чадахгүй.
 
 ::: {.guidedpractice data-latex=""}
-Does the conclusion in the previous Guided Practice imply the consultant is good at their job?
-Explain.[^16-inference-one-prop-3]
+Өмнөх Удирдамжтай дасгал дахь дүгнэлт нь зөвлөх ажлаа сайн хийдэг гэсэн үг үү?
+Тайлбарла.[^16-inference-one-prop-3]
 :::
 
-[^16-inference-one-prop-3]: Not necessarily.
-    There is no evidence to make a claim in either direction, so we cannot make any claims about whether the consultant is good at their job.
+[^16-inference-one-prop-3]: Заавал биш.
+    Аль ч чиглэлд мэдэгдэл хийх нотолгоо байхгүй тул зөвлөх ажлаа сайн хийдэг эсэхийн талаар ямар ч мэдэгдэл хийж чадахгүй.
 
 ::: {.important data-latex=""}
-**Null distribution of** $\hat{p}$ **with bootstrap simulation.**
+**Бутстрэп симуляцтай $\hat{p}$-ийн тэг тархалт.**
 
-Regardless of the statistical method chosen, the p-value is always derived by analyzing the null distribution of the test statistic.
-The normal model poorly approximates the null distribution for $\hat{p}$ (the sample proportion) when the success-failure condition is not satisfied.
-As a substitute, we can generate the null distribution using simulated sample proportions and use this distribution to compute the tail area, i.e., the p-value.
+Статистикийн аргыг аль нь ч байсан p-утгыг үргэлж шалгуур статистикийн тэг тархалтыг шинжлэх замаар гаргадаг.
+Амжилт-бүтэлгүйтлийн нөхцөл хангагдаагүй үед хэвийн загвар нь $\hat{p}$ (түүврийн пропорц)-ийн тэг тархалтыг муу ойролцоолдог.
+Үүний оронд симуляцлагдсан түүврийн пропорцуудыг ашиглан тэг тархалтыг үүсгэж, энэ тархалтаар сүүлийн талбайг, өөрөөр хэлбэл p-утгыг тооцож болно.
 :::
 
 \vspace{-5mm}
 
-In the previous Guided Practice, the p-value is *estimated*.
-It is not exact because the simulated null distribution itself is only a close approximation of the sampling distribution of the sample statistic.
-An exact p-value can be generated using the binomial distribution, but that method will not be covered in this text.
+Өмнөх Удирдамжтай дасгалд p-утгыг *үнэлсэн*.
+Симуляцлагдсан тэг тархалт нь түүврийн статистикийн түүврийн тархалтыг ойролцоогоор л тодорхойлдог тул энэ нь яг нарийн биш.
+Нарийн p-утгыг биномиал тархалтыг ашиглан гаргаж болох ч тэр аргыг энэ номонд авч үзэхгүй.
 
-## Mathematical model for a proportion {#sec-one-prop-norm}
+## Пропорцийн математик загвар {#sec-one-prop-norm}
 
-### Conditions
+### Нөхцлүүд
 
-In @sec-normalDist, we introduced the normal distribution and showed how it can be used as a mathematical model to describe the variability of a statistic.
-There are conditions under which a sample proportion $\hat{p}$ is well modeled with a normal distribution.
-When the observations are independent and the sample size is sufficiently large, the normal model will describe the sampling distribution of the sample proportion quite well; when the observations violate the conditions, the normal model can be inaccurate.
-Particularly, it can underestimate the variability of the sample proportion.
+@sec-normalDist-д бид хэвийн тархалтыг танилцуулж, статистикийн хэлбэлзлийг дүрслэх математик загвар болгон хэрхэн ашиглахыг үзүүлсэн.
+Түүврийн пропорц $\hat{p}$-ийг хэвийн тархалтаар сайн загварчилж болох нөхцлүүд байдаг.
+Ажиглалтууд хараат бус, түүврийн хэмжээ хангалттай том үед хэвийн загвар түүврийн пропорцийн түүврийн тархалтыг нэлээд сайн дүрсэлнэ; харин ажиглалтууд нөхцлийг зөрчсөн үед хэвийн загвар нарийвчлалгүй байж болно.
+Ялангуяа, энэ нь түүврийн пропорцийн хэлбэлзлийг дутуу үнэлж болно.
 
 ::: {.important data-latex=""}
-**Sampling distribution of** $\hat{p}.$
+**$\hat{p}$-ийн түүврийн тархалт.**
 
-The sampling distribution for $\hat{p}$ (the sample proportion) based on a sample of size $n$ from a population with a true proportion $p$ is nearly normal when:
+Жинхэнэ пропорц нь $p$ байх нийтлэгээс авсан $n$ хэмжээтэй түүвэрт суурилсан $\hat{p}$ (түүврийн пропорц)-ийн түүврийн тархалт дараах үед бараг хэвийн байна:
 
-1.  The sample's observations are independent, e.g., are from a simple random sample.
-2.  We expected to see at least 10 successes and 10 failures in the sample, i.e., $np\geq10$ and $n(1-p)\geq10.$ This is called the **success-failure condition**.
+1.  Түүврийн ажиглалтууд хараат бус, жишээ нь энгийн санамсаргүй түүвэр байх.
+2.  Түүвэрт дор хаяж 10 амжилт, 10 бүтэлгүйтэл гарна гэж хүлээх, өөрөөр хэлбэл $np\geq10$ ба $n(1-p)\geq10.$ Үүнийг **амжилт-бүтэлгүйтлийн нөхцөл** гэнэ.
 
-When these conditions are met, then the sampling distribution of $\hat{p}$ is nearly normal with mean $p$ and standard error of $\hat{p}$ as $SE = \sqrt{\frac{\ \hat{p}(1-\hat{p})\ }{n}}.$
+Эдгээр нөхцөл хангагдсан үед $\hat{p}$-ийн түүврийн тархалт нь дундаж нь $p$, $\hat{p}$-ийн стандарт алдаа нь $SE = \sqrt{\frac{\ \hat{p}(1-\hat{p})\ }{n}}$ байх бараг хэвийн тархалттай байна.
 :::
 
-Recall that the margin of error is defined by the standard error.
-The margin of error for $\hat{p}$ can be directly obtained from $SE(\hat{p}).$
+Алдааны хязгаар нь стандарт алдаагаар тодорхойлогддогийг санаарай.
+$\hat{p}$-ийн алдааны хязгаарыг $SE(\hat{p})$-аас шууд олж болно.
 
 ::: {.important data-latex=""}
-**Margin of error for** $\hat{p}.$
+**$\hat{p}$-ийн алдааны хязгаар.**
 
-The margin of error is $z^\star \times \sqrt{\frac{\ \hat{p}(1-\hat{p})\ }{n}}$ where $z^\star$ is calculated from a specified percentile on the normal distribution.
+Алдааны хязгаар нь $z^\star \times \sqrt{\frac{\ \hat{p}(1-\hat{p})\ }{n}}$ бөгөөд энд $z^\star$-ийг хэвийн тархалтын заасан процентилээс тооцдог.
 :::
 
 \index{success-failure condition} \index{standard error (SE)!single proportion}\index{single proportion!standard error (SE)}
@@ -226,47 +227,47 @@ terms_chp_16 <- c(
 )
 ```
 
-Typically we do not know the true proportion $p,$ so we substitute some value to check conditions and estimate the standard error.
-For confidence intervals, the sample proportion $\hat{p}$ is used to check the success-failure condition and compute the standard error.
-For hypothesis tests, typically the null value -- that is, the proportion claimed in the null hypothesis -- is used in place of $p.$
+Бид ихэвчлэн жинхэнэ пропорц $p$-г мэддэггүй тул нөхцлүүдийг шалгах болон стандарт алдааг үнэлэхийн тулд түүний оронд зарим утгыг орлуулна.
+Итгэх завсрын хувьд амжилт-бүтэлгүйтлийн нөхцлийг шалгах болон стандарт алдааг тооцоход түүврийн пропорц $\hat{p}$-ийг ашиглана.
+Таамаглал шалгалтын хувьд ихэвчлэн $p$-ийн оронд тэг утгыг, өөрөөр хэлбэл тэг таамаглалд мэдэгдсэн пропорцыг ашиглана.
 
-The independence condition is a more nuanced requirement.
-When it isn't met, it is important to understand how and why it is violated.
-For example, there exist no statistical methods available to truly correct the inherent biases of data from a convenience sample.
-On the other hand, if we took a cluster sample (see @sec-samp-methods), the observations wouldn't be independent, but suitable statistical methods are available for analyzing the data (but they are beyond the scope of even most second or third courses in statistics).
+Хараат бус байх нөхцөл нь арай нарийн шаардлага юм.
+Энэ нь хангагдаагүй үед яагаад, хэрхэн зөрчигдсөнийг ойлгох нь чухал.
+Жишээ нь, ээлжийн түүврийн (convenience sample) өгөгдлийн угийн хазайлтыг үнэхээр засах статистикийн арга байдаггүй.
+Харин бид бөөгнөрлийн түүвэр (@sec-samp-methods-ийг үзнэ үү) авсан бол ажиглалтууд хараат бус байхгүй ч өгөгдлийг шинжлэх тохиромжтой статистикийн аргууд байдаг (гэхдээ тэдгээр нь статистикийн ихэнх хоёр, гурав дахь курсийн хүрээнээс ч давсан зүйл).
 
 ::: {.workedexample data-latex=""}
-In the examples based on large sample theory, we modeled $\hat{p}$ using the normal distribution.
-Why is this not appropriate for the case study on the medical consultant?
+Том түүврийн онолд суурилсан жишээнүүдэд бид $\hat{p}$-ийг хэвийн тархалтаар загварчилсан.
+Эмнэлгийн зөвлөхийн тохиолдлын судалгаанд энэ яагаад тохиромжгүй вэ?
 
 ------------------------------------------------------------------------
 
-The independence assumption may be reasonable if each of the surgeries is from a different surgical team.
-However, the success-failure condition is not satisfied.
-Under the null hypothesis, we would anticipate seeing $62 \times 0.10 = 6.2$ complications, not the 10 required for the normal approximation.
+Мэс засал бүр өөр өөр мэс заслын багаас хийгдсэн бол хараат бус гэсэн таамаглал үндэслэлтэй байж болно.
+Гэвч амжилт-бүтэлгүйтлийн нөхцөл хангагдаагүй.
+Тэг таамаглалын дагуу бид $62 \times 0.10 = 6.2$ хүндрэл гарна гэж хүлээх бөгөөд энэ нь хэвийн ойролцоололд шаардлагатай 10-аас бага байна.
 :::
 
-While this book is scoped to well-constrained statistical problems, do remember that this is just the first book in what is a large library of statistical methods that are suitable for a very wide range of data and contexts.
+Энэ ном нь сайн хязгаарлагдсан статистикийн бодлогод чиглэсэн ч энэ нь маш өргөн хүрээний өгөгдөл, нөхцөлд тохирох статистикийн аргуудын асар том сангийн зөвхөн эхний ном гэдгийг санаарай.
 
-### Confidence interval for a proportion
+### Пропорцийн итгэх завсар
 
 \index{point estimate!single proportion}
 \index{single proportion!point estimate}
 
-A confidence interval provides a range of plausible values for the parameter $p,$ and when $\hat{p}$ can be modeled using a normal distribution, the confidence interval for $p$ takes the form $\hat{p} \pm z^{\star} \times SE.$ We have seen $\hat{p}$ to be the sample proportion.
-The value $z^{\star}$ determines the confidence level (previously set to be 1.96) and will be discussed in detail in the examples following.
-The value of the standard error, $SE,$ depends heavily on the sample size.
+Итгэх завсар нь $p$ параметрийн боломжит утгуудын мужийг өгдөг бөгөөд $\hat{p}$-ийг хэвийн тархалтаар загварчилж болох үед $p$-ийн итгэх завсар $\hat{p} \pm z^{\star} \times SE$ хэлбэртэй байдаг. $\hat{p}$ нь түүврийн пропорц гэдгийг бид харсан.
+$z^{\star}$ утга нь итгэх түвшнийг тодорхойлох бөгөөд (өмнө нь 1.96 гэж авсан) доорх жишээнүүдэд нарийвчлан авч үзнэ.
+Стандарт алдаа $SE$-ийн утга нь түүврийн хэмжээнээс ихээхэн хамаарна.
 
 ::: {.important data-latex=""}
-**Standard error of one proportion,** $\hat{p}.$
+**Нэг пропорц $\hat{p}$-ийн стандарт алдаа.**
 
-When the conditions are met so that the distribution of $\widehat{p}$ (the sample proportion) is nearly normal, the **variability** of a single proportion, $\widehat{p}$ is well described by:
+$\widehat{p}$ (түүврийн пропорц)-ийн тархалт бараг хэвийн байх нөхцлүүд хангагдсан үед ганц пропорц $\widehat{p}$-ийн **хэлбэлзлийг** дараах томьёо сайн дүрсэлнэ:
 
 \vspace{-5mm}
 
 $$SE(\hat{p}) = \sqrt{\frac{p(1-p)}{n}}$$
 
-Note that we almost never know the true value of $p$ (the population probability or proportion). A more helpful formula to use is:
+Бид $p$ (нийтлэгийн магадлал буюу пропорц)-ийн жинхэнэ утгыг бараг хэзээ ч мэддэггүйг анхаарна уу. Илүү хэрэгтэй томьёо нь:
 
 \vspace{-5mm}
 
@@ -274,33 +275,33 @@ $$
 SE(\hat{p}) \approx \sqrt{\frac{(\mbox{best guess of }p)(1 - \mbox{best guess of }p)}{n}}
 $$
 
-For hypothesis testing, we use $p_0$ (the proportion specified in the null hypothesis) as the best guess of $p.$ For confidence intervals, we use $\widehat{p}$ as the best guess of $p.$
+Таамаглал шалгахдаа $p$-ийн хамгийн сайн таамаглал болгон $p_0$-ийг (тэг таамаглалд заасан пропорц) ашиглана. Итгэх завсрын хувьд $p$-ийн хамгийн сайн таамаглал болгон $\widehat{p}$-ийг ашиглана.
 :::
 
 ::: {.guidedpractice data-latex=""}
-Consider taking many polls of registered voters (i.e., random samples) of size 300 asking them if they support legalized marijuana.
-It is suspected that about 2/3 of all voters support legalized marijuana.
-To understand how the sample proportion $(\hat{p})$ would vary across the samples, calculate the standard error of $\hat{p}.$[^16-inference-one-prop-4]
+Бүртгэлтэй сонгогчдоос (өөрөөр хэлбэл санамсаргүй түүврээс) хууль ёсны марихуаныг дэмжих эсэхийг асууж, хэмжээ нь 300 байх олон санал асуулга авна гэж бодъё.
+Бүх сонгогчдын ойролцоогоор 2/3 нь хууль ёсны марихуаныг дэмждэг гэж таамаглаж байна.
+Түүврийн пропорц $(\hat{p})$ түүврээс түүвэрт хэрхэн өөрчлөгдөхийг ойлгохын тулд $\hat{p}$-ийн стандарт алдааг тооцоол.[^16-inference-one-prop-4]
 :::
 
-[^16-inference-one-prop-4]: Because the $p$ is unknown but expected to be around 2/3, we will use 2/3 in place of $p$ in the formula for the standard error.
+[^16-inference-one-prop-4]: $p$ үл мэдэгдэх боловч ойролцоогоор 2/3 байх төлөвтэй тул стандарт алдааны томьёонд $p$-ийн оронд 2/3-ийг ашиглана.
     $SE = \sqrt{\frac{p(1-p)}{n}} \approx \sqrt{\frac{2/3 (1 - 2/3)} {300}} = 0.027.$
 
-### Variability of the sample proportion
+### Түүврийн пропорцийн хэлбэлзэл
 
 ::: {.workedexample data-latex=""}
-A simple random sample of 826 payday loan borrowers was surveyed to better understand their interests around regulation and costs.
-70% of the responses supported new regulations on payday lenders.
+Богино хугацаат зээлийн (payday loan) 826 зээлдэгчийн энгийн санамсаргүй түүвэрт тэдний зохицуулалт, зардлын талаарх сонирхлыг илүү сайн ойлгохоор судалгаа явуулсан.
+Хариулагчдын 70% нь богино хугацаат зээл олгогчдод шинэ зохицуулалт тогтоохыг дэмжсэн.
 
-1.  Is it reasonable to model the distribution of $\hat{p}$ using a normal distribution?
+1.  $\hat{p}$-ийн тархалтыг хэвийн тархалтаар загварчлах нь үндэслэлтэй юу?
 
-2.  Estimate the standard error of $\hat{p}.$
+2.  $\hat{p}$-ийн стандарт алдааг үнэл.
 
-3.  Construct a 95% confidence interval for $p,$ the proportion of payday borrowers who support increased regulation for payday lenders.
+3.  Богино хугацаат зээл олгогчдод хатуу зохицуулалт тогтоохыг дэмждэг зээлдэгчдийн пропорц $p$-ийн 95%-ийн итгэх завсрыг байгуул.
 
 ------------------------------------------------------------------------
 
-1.  The data are a random sample, so it is reasonable to assume that the observations are independent and representative of the population of interest. We also must check the success-failure condition, using $\hat{p}$ in place of $p$ when computing a confidence interval. Since both values are at least 10, we can use the normal distribution to model $\hat{p}.$
+1.  Өгөгдөл нь санамсаргүй түүвэр тул ажиглалтууд хараат бус бөгөөд сонирхож буй нийтлэгийг төлөөлдөг гэж үзэх нь үндэслэлтэй. Мөн итгэх завсар тооцохдоо $p$-ийн оронд $\hat{p}$-ийг ашиглан амжилт-бүтэлгүйтлийн нөхцлийг шалгах ёстой. Хоёр утга хоёулаа дор хаяж 10 байгаа тул $\hat{p}$-ийг загварчлахдаа хэвийн тархалтыг ашиглаж болно.
 
 $$
 \begin{aligned}
@@ -314,11 +315,11 @@ $$
       = 248
 \end{aligned}
 $$
-2.  Because $p$ is unknown and the standard error is for a confidence interval, use $\hat{p}$ in place of $p$ in the formula.
+2.  $p$ үл мэдэгдэх ба стандарт алдаа нь итгэх завсарт зориулагдсан тул томьёонд $p$-ийн оронд $\hat{p}$-ийг ашиглана.
 
 $$SE = \sqrt{\frac{p(1-p)}{n}} \approx \sqrt{\frac{0.70 (1 - 0.70)} {826}} = 0.016.$$
 
-3.  Using $\hat{p} = 0.70$, $z^{\star} = 1.96$ for a 95% confidence interval, and the standard error $SE = 0.016$ from the previous Guided Practice, the confidence interval is
+3.  $\hat{p} = 0.70$, 95%-ийн итгэх завсарт $z^{\star} = 1.96$, өмнөх Удирдамжтай дасгалын стандарт алдаа $SE = 0.016$-ийг ашиглавал итгэх завсар нь
 
 $$ 
 \begin{aligned}
@@ -327,34 +328,34 @@ $$
 (0.669 \ &, \ 0.731)
 \end{aligned}
 $$
-We are 95% confident that the true proportion of payday borrowers who supported regulation at the time of the poll was between 0.669 and 0.731.
+Санал асуулга явуулах үед зохицуулалтыг дэмжиж байсан богино хугацаат зээлдэгчдийн жинхэнэ пропорц 0.669-өөс 0.731-ийн хооронд байна гэдэгт бид 95% итгэлтэй байна.
 :::
 
 ::: {.important data-latex=""}
-**Constructing a confidence interval for a single proportion.**
+**Нэг пропорцийн итгэх завсар байгуулах.**
 
-There are three steps to constructing a confidence interval for $p$ (the true population proportion or probability).
+$p$ (нийтлэгийн жинхэнэ пропорц буюу магадлал)-ийн итгэх завсар байгуулахад гурван алхам байна.
 
-1.  Check if it seems reasonable to assume the observations are independent and check the success-failure condition using $\hat{p}$ (the sample proportion). If the conditions are met, the sampling distribution of $\hat{p}$ may be well-approximated by the normal model.
-2.  Calculate the standard error using $\hat{p}$ instead of $p$.
-3.  Apply the general confidence interval formula.
+1.  Ажиглалтууд хараат бус гэж үзэх нь үндэслэлтэй эсэхийг шалгаж, $\hat{p}$ (түүврийн пропорц)-ийг ашиглан амжилт-бүтэлгүйтлийн нөхцлийг шалга. Нөхцлүүд хангагдсан бол $\hat{p}$-ийн түүврийн тархалтыг хэвийн загвараар сайн ойролцоолж болно.
+2.  $p$-ийн оронд $\hat{p}$-ийг ашиглан стандарт алдааг тооц.
+3.  Итгэх завсрын ерөнхий томьёог хэрэглэ.
 :::
 
-For additional one-proportion confidence interval examples, see @sec-ConfidenceIntervals.
+Нэг пропорцийн итгэх завсрын нэмэлт жишээнүүдийг @sec-ConfidenceIntervals-аас үзнэ үү.
 
 \clearpage
 
-### Changing the confidence level
+### Итгэх түвшнийг өөрчлөх
 
 \index{confidence level}
 
-Suppose we want to consider confidence intervals where the confidence level is somewhat higher than 95%: perhaps we would like a confidence level of 99%.
-Think back to the analogy about trying to catch a fish: if we want to be more sure that we will catch the fish, we should use a wider net.
-To create a 99% confidence level, we must also widen our 95% interval.
-On the other hand, if we want an interval with lower confidence, such as 90%, we could make our original 95% interval slightly slimmer.
+Итгэх түвшин 95%-иас арай өндөр, жишээ нь 99% байх итгэх завсруудыг авч үзье.
+Загас барих зүйрлэлийг санаарай: загасыг барих нь илүү эргэлзээгүй байхыг хүсвэл илүү өргөн тор хэрэглэх хэрэгтэй.
+99%-ийн итгэх түвшинд хүрэхийн тулд бид мөн 95%-ийн завсраа өргөсгөх ёстой.
+Харин итгэх түвшин нь доогуур, жишээ нь 90% байх завсар хүсвэл анхны 95%-ийн завсраа арай нарийсгаж болно.
 
-The 95% confidence interval structure provides guidance in how to make intervals with new confidence levels.
-Below is a general 95% confidence interval for a point estimate that comes from a nearly normal distribution:
+95%-ийн итгэх завсрын бүтэц нь шинэ итгэх түвшинтэй завсруудыг хэрхэн байгуулах талаар чиглэл өгдөг.
+Доор бараг хэвийн тархалтаас гарсан цэгэн үнэлгээний ерөнхий 95%-ийн итгэх завсрыг харуулав:
 
 \vspace{-5mm}
 
@@ -362,33 +363,32 @@ $$
 \text{point estimate} \ \pm \ 1.96 \ \times \ SE
 $$
 
-There are three components to this interval: the point estimate, "1.96", and the standard error.
-The choice of $1.96 \times SE$ was based on capturing 95% of the data since the estimate is within 1.96 standard errors of the true value about 95% of the time.
-1.96 corresponds to the 95% confidence level.
+Энэ завсар гурван бүрэлдэхүүнтэй: цэгэн үнэлгээ, "1.96", болон стандарт алдаа.
+Үнэлгээ нь жинхэнэ утгаас 1.96 стандарт алдааны дотор ойролцоогоор 95% тохиолдолд байдаг тул $1.96 \times SE$-ийг өгөгдлийн 95%-ийг хамруулахад үндэслэн сонгосон.
+1.96 нь 95%-ийн итгэх түвшинд харгалзана.
 
 ::: {.guidedpractice data-latex=""}
-If $X$ is a normally distributed random variable, how often will $X$ be within 2.58 standard deviations of the mean?[^16-inference-one-prop-5]
+Хэрэв $X$ нь хэвийн тархалттай санамсаргүй хэмжигдэхүүн бол $X$ нь дундажаасаа 2.58 стандарт хазайлтын дотор хэр олон тохиолдолд байх вэ?[^16-inference-one-prop-5]
 :::
 
-[^16-inference-one-prop-5]: This is equivalent to asking how often the $Z$ score will be larger than -2.58 but less than 2.58.
-    (For a picture, see @fig-choosingZForCI.) To determine this probability, look up -2.58 and 2.58 in the normal probability table (0.0049 and 0.9951).
-    Thus, there is a $0.9951-0.0049 \approx 0.99$ probability that the unobserved random variable $X$ will be within 2.58 standard deviations of the mean.
+[^16-inference-one-prop-5]: Энэ нь $Z$ оноо -2.58-аас их, 2.58-аас бага байх давтамжийг асуухтай адил.
+    (Зургийг @fig-choosingZForCI-аас үзнэ үү.) Энэ магадлалыг тодорхойлохын тулд хэвийн магадлалын хүснэгтээс -2.58 ба 2.58-ыг хайна (0.0049 ба 0.9951).
+    Иймд үл ажиглагдсан санамсаргүй хэмжигдэхүүн $X$ дундажаасаа 2.58 стандарт хазайлтын дотор байх магадлал $0.9951-0.0049 \approx 0.99$ байна.
 
 ```{r}
 #| label: fig-choosingZForCI
 #| fig-cap: |
-#|   The area between -$z^{\star}$ and $z^{\star}$ increases as $|z^{\star}|$
-#|   becomes larger. If the confidence level is 99%, we choose $z^{\star}$ such
-#|   that 99% of the normal curve is between -$z^{\star}$ and $z^{\star},$
-#|   which corresponds to 0.5% in the lower tail and 0.5% in the upper
-#|   tail: $z^{\star}=2.58.$
+#|   -$z^{\star}$ ба $z^{\star}$-ийн хоорондох талбай $|z^{\star}|$
+#|   нэмэгдэх тусам өснө. Итгэх түвшин 99% бол хэвийн муруйн 99% нь -$z^{\star}$ ба $z^{\star}$-ийн
+#|   хооронд байхаар $z^{\star}$-ийг сонгоно,
+#|   энэ нь доод сүүлд 0.5%, дээд
+#|   сүүлд 0.5% харгалзана: $z^{\star}=2.58.$
 #| fig-alt: |
-#|   A normal curve with 99% of the area between negative z star and positive z star.
-#|   The area between negative z star and positive z star increases as $| z star
-#|   becomes larger. If the confidence level is 99 percent, we choose z star such
-#|   that 99 percent of the normal curve is between negative z star and positive z star,
-#|   which corresponds to 0.5 percent  in the lower tail and 0.5 percent in the upper
-#|   tail.  The z star value is 2.58.
+#|   Талбайн 99% нь сөрөг z од ба эерэг z одны хооронд байх хэвийн муруй.
+#|   Сөрөг z од ба эерэг z одны хоорондох талбай $| z од
+#|   нэмэгдэх тусам өснө. Итгэх түвшин 99 хувь бол хэвийн муруйн 99 хувь нь сөрөг z од ба эерэг z одны хооронд байхаар z одыг сонгоно,
+#|   энэ нь доод сүүлд 0.5 хувь, дээд
+#|   сүүлд 0.5 хувь харгалзана.  z одны утга нь 2.58.
 #| fig-asp: 0.5
 par(mar = c(3.3, 1, .5, 1), mgp = c(2.1, 0.6, 0))
 X <- rev(seq(-4, 4, 0.025))
@@ -434,77 +434,77 @@ text(0, yMax, "99%, extends -2.58 to 2.58", pos = 3)
 
 \index{confidence interval}\index{Z-CI!single proportion}
 
-To create a 99% confidence interval, change 1.96 in the 95% confidence interval formula to be $2.58.$ The previous Guided Practice highlights that 99% of the time a normal random variable will be within 2.58 standard deviations of its mean.
-This approach -- using the Z scores in the normal model to compute confidence levels -- is appropriate when the point estimate is associated with a normal distribution and we can properly compute the standard error.
-Thus, the formula for a 99% confidence interval is:
+99%-ийн итгэх завсар байгуулахын тулд 95%-ийн итгэх завсрын томьёон дахь 1.96-г $2.58$ болгон өөрчилнө. Өмнөх Удирдамжтай дасгал нь хэвийн санамсаргүй хэмжигдэхүүн 99% тохиолдолд дундажаасаа 2.58 стандарт хазайлтын дотор байдгийг онцолсон.
+Хэвийн загвар дахь Z оноог ашиглан итгэх түвшнийг тооцох энэ арга нь цэгэн үнэлгээ хэвийн тархалттай холбоотой, мөн стандарт алдааг зөв тооцож чадах үед тохиромжтой.
+Иймд 99%-ийн итгэх завсрын томьёо нь:
 
 $$
 \text{point estimate} \ \pm \ 2.58 \ \times \ SE
 $$
 
-The normal approximation is crucial to the precision of the $z^\star$ confidence intervals (in contrast to the bootstrap percentile confidence intervals).
-When the normal model is not a good fit, we will use alternative distributions that better characterize the sampling distribution or we will use bootstrapping procedures.
+Хэвийн ойролцоолол нь $z^\star$ итгэх завсрын нарийвчлалд чухал (бутстрэп процентилийн итгэх завсраас ялгаатай нь).
+Хэвийн загвар сайн тохирохгүй үед бид түүврийн тархалтыг илүү сайн тодорхойлдог өөр тархалтуудыг эсвэл бутстрэп аргуудыг ашиглана.
 
 ::: {.guidedpractice data-latex=""}
-Create a 99% confidence interval for the impact of the stent on the risk of stroke using the data from @sec-case-study-stents-strokes.
-The point estimate is 0.090, and the standard error is $SE = 0.028.$ It has been verified for you that the point estimate can reasonably be modeled by a normal distribution.[^16-inference-one-prop-6]
+@sec-case-study-stents-strokes-ийн өгөгдлийг ашиглан стент тархинд тавихын харвалтын эрсдэлд үзүүлэх нөлөөний 99%-ийн итгэх завсрыг байгуул.
+Цэгэн үнэлгээ нь 0.090, стандарт алдаа нь $SE = 0.028.$ Цэгэн үнэлгээг хэвийн тархалтаар үндэслэлтэйгээр загварчилж болохыг чиний өмнөөс шалгасан.[^16-inference-one-prop-6]
 :::
 
-[^16-inference-one-prop-6]: Since the necessary conditions for applying the normal model have already been checked for us, we can go straight to the construction of the confidence interval: $\text{point estimate} \pm 2.58 \times SE$ Which gives an interval of (0.018, 0.162).\$ We are 99% confident that implanting a stent in the brain of a patient who is at risk of stroke increases the risk of stroke within 30 days by a rate of 0.018 to 0.162 (assuming the patients are representative of the population).
+[^16-inference-one-prop-6]: Хэвийн загвар хэрэглэх шаардлагатай нөхцлүүдийг бидний өмнөөс аль хэдийн шалгасан тул итгэх завсар байгуулахад шууд орж болно: $\text{point estimate} \pm 2.58 \times SE$ Үүнээс (0.018, 0.162) завсар гарна.\$ Харвах эрсдэлтэй өвчтөний тархинд стент суулгах нь 30 хоногийн дотор харвах эрсдэлийг 0.018-аас 0.162 хүртэл хувиар нэмэгдүүлдэг гэдэгт бид 99% итгэлтэй байна (өвчтөнүүд нийтлэгийг төлөөлдөг гэж үзвэл).
 
 ::: {.important data-latex=""}
-**Mathematical model confidence interval for any confidence level.**
+**Дурын итгэх түвшинд зориулсан математик загварын итгэх завсар.**
 
-If the point estimate follows the normal model with standard error $SE,$ then a confidence interval for the population parameter is
+Хэрэв цэгэн үнэлгээ нь стандарт алдаа $SE$-тэй хэвийн загварыг дагадаг бол нийтлэгийн параметрийн итгэх завсар нь
 
 $$
 \text{point estimate} \ \pm \ z^{\star} \ \times \ SE
 $$
 
-where $z^{\star}$ corresponds to the confidence level selected.
+байна, энд $z^{\star}$ нь сонгосон итгэх түвшинд харгалзана.
 :::
 
-@fig-choosingZForCI provides a picture of how to identify $z^{\star}$ based on a confidence level.
-We select $z^{\star}$ so that the area between -$z^{\star}$ and $z^{\star}$ in the normal model corresponds to the confidence level.
+@fig-choosingZForCI нь итгэх түвшинд үндэслэн $z^{\star}$-ийг хэрхэн тодорхойлохыг зургаар үзүүлнэ.
+Хэвийн загварт -$z^{\star}$ ба $z^{\star}$-ийн хоорондох талбай нь итгэх түвшинтэй тэнцэхээр $z^{\star}$-ийг сонгоно.
 
 ::: {.guidedpractice data-latex=""}
-Previously, we found that implanting a stent in the brain of a patient at risk for a stroke *increased* the risk of a stroke.
-The study estimated a 9% increase in the number of patients who had a stroke, and the standard error of this estimate was about $SE = 2.8%.$ Compute a 90% confidence interval for the effect.[^16-inference-one-prop-7]
+Өмнө нь бид харвах эрсдэлтэй өвчтөний тархинд стент суулгах нь харвах эрсдэлийг *нэмэгдүүлсэн* болохыг олсон.
+Судалгаагаар харвасан өвчтөнүүдийн тоо 9%-иар өссөн гэж үнэлсэн бөгөөд энэ үнэлгээний стандарт алдаа ойролцоогоор $SE = 2.8%$ байсан. Нөлөөний 90%-ийн итгэх завсрыг тооцоол.[^16-inference-one-prop-7]
 :::
 
-[^16-inference-one-prop-7]: We must find $z^{\star}$ such that 90% of the distribution falls between -$z^{\star}$ and $z^{\star}$ in the standard normal model, $N(\mu=0, \sigma=1).$ We can look up -$z^{\star}$ in the normal probability table by looking for a lower tail of 5% (the other 5% is in the upper tail), thus $z^{\star} = 1.65.$ The 90% confidence interval can then be computed as $\text{point estimate} \pm 1.65 \times SE \to (4.4\%, 13.6\%).$ (Note: the conditions for normality had earlier been confirmed for us.) That is, we are 90% confident that implanting a stent in a stroke patient's brain increased the risk of stroke within 30 days by 4.4% to 13.6%.\
-    Note, the problem was set up as 90% to indicate that there was not a need for a high level of confidence (such as 95% or 99%).
-    A lower degree of confidence increases potential for error, but it also produces a more narrow interval.
+[^16-inference-one-prop-7]: Стандарт хэвийн загвар $N(\mu=0, \sigma=1)$-д тархалтын 90% нь -$z^{\star}$ ба $z^{\star}$-ийн хооронд байхаар $z^{\star}$-ийг олох ёстой. Хэвийн магадлалын хүснэгтээс доод сүүл нь 5% байх -$z^{\star}$-ийг хайна (үлдсэн 5% нь дээд сүүлд), иймд $z^{\star} = 1.65.$ Дараа нь 90%-ийн итгэх завсрыг $\text{point estimate} \pm 1.65 \times SE \to (4.4\%, 13.6\%)$ гэж тооцож болно. (Тэмдэглэл: хэвийн байх нөхцлүүдийг өмнө нь бидний өмнөөс баталгаажуулсан.) Өөрөөр хэлбэл, харвалтын өвчтөний тархинд стент суулгах нь 30 хоногийн дотор харвах эрсдэлийг 4.4%-иас 13.6% хүртэл нэмэгдүүлсэн гэдэгт бид 90% итгэлтэй байна.\
+    Бодлогыг 90% гэж өндөр итгэх түвшин (95% эсвэл 99% гэх мэт) шаардлагагүй гэдгийг заахын тулд тавьсныг анхаарна уу.
+    Итгэх түвшин бага байх нь алдааны боломжийг нэмэгдүүлдэг ч завсрыг илүү нарийн болгодог.
 
-### Hypothesis test for a proportion
+### Пропорцийн таамаглал шалгалт
 
-One possible regulation for payday lenders is that they would be required to do a credit check and evaluate debt payments against the borrower's finances.
-We would like to know: would borrowers support this form of regulation?
+Богино хугацаат зээл олгогчдод тавьж болох нэг зохицуулалт нь зээлийн магадлал шалгаж, өрийн төлбөрийг зээлдэгчийн санхүүгийн байдалтай харьцуулан үнэлэх шаардлага тавих явдал юм.
+Бид зээлдэгчид энэ төрлийн зохицуулалтыг дэмжих эсэхийг мэдэхийг хүсч байна.
 
 ::: {.guidedpractice data-latex=""}
-Set up hypotheses to evaluate whether borrowers have a majority support for this type of regulation.[^16-inference-one-prop-8]
+Зээлдэгчид энэ төрлийн зохицуулалтыг олонхиороо дэмждэг эсэхийг үнэлэх таамаглалуудыг тавь.[^16-inference-one-prop-8]
 :::
 
-[^16-inference-one-prop-8]: $H_0:$ there is not support for the regulation; $H_0:$ $p \leq 0.50.$ $H_A:$ the majority of borrowers support the regulation; $H_A:$ $p > 0.50.$
+[^16-inference-one-prop-8]: $H_0:$ зохицуулалтыг дэмжихгүй; $H_0:$ $p \leq 0.50.$ $H_A:$ зээлдэгчдийн олонх нь зохицуулалтыг дэмждэг; $H_A:$ $p > 0.50.$
 
-To apply the normal distribution framework in the context of a hypothesis test for a proportion, the independence and success-failure conditions must be satisfied.
-In a hypothesis test, the success-failure condition is checked using the null proportion: we verify $np_0$ and $n(1-p_0)$ are at least 10, where $p_0$ is the null value.
+Пропорцийн таамаглал шалгалтад хэвийн тархалтын тогтолцоог хэрэглэхийн тулд хараат бус байх болон амжилт-бүтэлгүйтлийн нөхцлүүд хангагдсан байх ёстой.
+Таамаглал шалгалтад амжилт-бүтэлгүйтлийн нөхцлийг тэг пропорцыг ашиглан шалгана: $np_0$ ба $n(1-p_0)$ нь дор хаяж 10 эсэхийг шалгана, энд $p_0$ нь тэг утга юм.
 
 ::: {.important data-latex=""}
-**The test statistic for assessing a single proportion is a Z.**
+**Нэг пропорцийг үнэлэх шалгуур статистик нь Z байна.**
 
-The **Z score**\index{Z score}\index{Z score!single proportion}\index{single proportion!Z score} is a ratio of how the sample proportion differs from the hypothesized proportion $(p_0)$ as compared to the expected variability of the $\hat{p}$ (sample proportion) values.
+**Z оноо**\index{Z score}\index{Z score!single proportion}\index{single proportion!Z score} нь түүврийн пропорц нь таамагласан пропорц $(p_0)$-оос хэр зөрж байгааг $\hat{p}$ (түүврийн пропорц)-ийн утгуудын хүлээгдэж буй хэлбэлзэлтэй харьцуулсан харьцаа юм.
 
 $$
 Z = \frac{\hat{p} - p_0}{\sqrt{p_0(1 - p_0)/n}}
 $$
 
-When the null hypothesis is true and the conditions are met, Z has a standard normal distribution.
+Тэг таамаглал үнэн, нөхцлүүд хангагдсан үед Z нь стандарт хэвийн тархалттай байна.
 
-Conditions:
+Нөхцлүүд:
 
--   independent observations\
--   large samples $(n p_0 \geq 10$ and $n (1-p_0) \geq 10)$\
+-   хараат бус ажиглалтууд\
+-   том түүвэр $(n p_0 \geq 10$ ба $n (1-p_0) \geq 10)$\
 :::
 
 ```{r}
@@ -513,31 +513,31 @@ terms_chp_16 <- c(terms_chp_16, "Z score")
 ```
 
 ::: {.guidedpractice data-latex=""}
-Do payday loan borrowers support a regulation that would require lenders to pull their credit report and evaluate their debt payments?
-From a random sample of 826 borrowers, 51% said they would support such a regulation.
-Is it reasonable to use a normal distribution to model $\hat{p}$ for a hypothesis test here?[^16-inference-one-prop-9]
+Богино хугацаат зээлийн зээлдэгчид зээл олгогчдоос зээлийн тайлангийн мэдээллийг авч, өрийн төлбөрийг үнэлэх шаардлага тавих зохицуулалтыг дэмждэг үү?
+826 зээлдэгчийн санамсаргүй түүврээс 51% нь ийм зохицуулалтыг дэмжинэ гэж хариулсан.
+Энд таамаглал шалгалтад $\hat{p}$-ийг загварчлахдаа хэвийн тархалтыг ашиглах нь үндэслэлтэй юу?[^16-inference-one-prop-9]
 :::
 
-[^16-inference-one-prop-9]: Independence holds since the poll is based on a random sample.
-    The success-failure condition also holds, which is checked using the null value $(p_0 = 0.5)$ from $H_0:$ $np_0 = 826 \times 0.5 = 413,$ $n(1 - p_0) = 826 \times 0.5 = 413.$ Recall that here, the best guess for $p$ is $p_0$ which comes from the null hypothesis (because we assume the null hypothesis is true when performing the testing procedure steps).
-    $H_0:$ there is not support for the regulation; $H_0:$ $p \leq 0.50.$ $H_A:$ the majority of borrowers support the regulation; $H_A:$ $p > 0.50.$
+[^16-inference-one-prop-9]: Санал асуулга санамсаргүй түүвэрт суурилсан тул хараат бус байх нөхцөл хангагдана.
+    Амжилт-бүтэлгүйтлийн нөхцөл мөн хангагдах бөгөөд үүнийг $H_0$-ийн тэг утга $(p_0 = 0.5)$-оор шалгана: $np_0 = 826 \times 0.5 = 413,$ $n(1 - p_0) = 826 \times 0.5 = 413.$ Энд $p$-ийн хамгийн сайн таамаглал нь тэг таамаглалаас гарсан $p_0$ болохыг санаарай (учир нь шалгалтын алхмуудыг гүйцэтгэхдээ бид тэг таамаглал үнэн гэж үздэг).
+    $H_0:$ зохицуулалтыг дэмжихгүй; $H_0:$ $p \leq 0.50.$ $H_A:$ зээлдэгчдийн олонх нь зохицуулалтыг дэмждэг; $H_A:$ $p > 0.50.$
 
 ::: {.important data-latex=""}
-**Mathematical model hypothesis test for a proportion.**
+**Пропорцийн математик загварын таамаглал шалгалт.**
 
-Set up hypotheses and verify the conditions using the null value, $p_0,$ to ensure $\hat{p}$ (the sample proportion) is nearly normal under $H_0.$ If the conditions hold, calculate the standard error, again using $p_0,$ and show the p-value in a drawing.
-Lastly, compute the p-value and evaluate the hypotheses.
+Таамаглалуудыг тавьж, $\hat{p}$ (түүврийн пропорц) нь $H_0$-ийн дор бараг хэвийн гэдгийг баталгаажуулахын тулд тэг утга $p_0$-ийг ашиглан нөхцлүүдийг шалга. Нөхцлүүд хангагдсан бол дахин $p_0$-ийг ашиглан стандарт алдааг тооцож, p-утгыг зургаар харуул.
+Эцэст нь p-утгыг тооцоолж, таамаглалуудыг үнэл.
 :::
 
-For additional one-proportion hypothesis test examples, see @sec-HypothesisTesting.
+Нэг пропорцийн таамаглал шалгалтын нэмэлт жишээнүүдийг @sec-HypothesisTesting-аас үзнэ үү.
 
 ::: {.workedexample data-latex=""}
-Using the hypotheses and data from the previous Guided Practices, evaluate whether the poll on lending regulations provides convincing evidence that a majority of payday loan borrowers support a new regulation that would require lenders to pull credit reports and evaluate debt payments.
+Өмнөх Удирдамжтай дасгалуудын таамаглал, өгөгдлийг ашиглан зээлийн зохицуулалтын талаарх санал асуулга нь богино хугацаат зээлдэгчдийн олонх нь зээл олгогчдоос зээлийн тайлан авч, өрийн төлбөрийг үнэлэх шинэ зохицуулалтыг дэмждэг гэсэн үнэмшилтэй нотолгоо өгч байгаа эсэхийг үнэл.
 
 ------------------------------------------------------------------------
 
-With hypotheses already set up and conditions checked, we can move onto calculations.
-The standard error in the context of a one-proportion hypothesis test is computed using the null value, $p_0:$
+Таамаглалуудыг аль хэдийн тавьж, нөхцлүүдийг шалгасан тул тооцоолол руу шилжиж болно.
+Нэг пропорцийн таамаглал шалгалтын стандарт алдааг тэг утга $p_0$-ийг ашиглан тооцдог:
 
 \vspace{-5mm}
 
@@ -545,13 +545,13 @@ $$
 SE = \sqrt{\frac{p_0 (1 - p_0)}{n}} = \sqrt{\frac{0.5 (1 - 0.5)}{826}} = 0.017
 $$
 
-A picture of the normal model is shown below with the p-value represented by the shaded region.
+Хэвийн загварын зургийг доор үзүүлэв, p-утгыг сүүдэрлэсэн хэсгээр дүрсэлсэн.
 
 ```{r}
 #| label: normTail-51
 #| fig-alt: |
-#|   A normal curve centered at 0.5 with a standard deviation of 0.017.
-#|   The area to the right of 0.51 is shaded.
+#|   0.5 дээр төвтэй, стандарт хазайлт нь 0.017 байх хэвийн муруй.
+#|   0.51-ээс баруун талын талбайг сүүдэрлэсэн.
 #| fig-asp: 0.4
 #| out-width: 60%
 #| fig-align: center
@@ -559,7 +559,7 @@ par(mar = c(2, 0, 0, 0))
 normTail(0.5, 0.017, U = 0.51, col = IMSCOL["blue", "full"])
 ```
 
-Based on the normal model, the test statistic can be computed as the Z score of the point estimate:
+Хэвийн загварт үндэслэн шалгуур статистикийг цэгэн үнэлгээний Z оноо болгон тооцож болно:
 
 \vspace{-5mm}
 
@@ -567,58 +567,59 @@ $$
 Z = \frac{\text{point estimate} - \text{null value}}{SE} = \frac{0.51 - 0.50}{0.017} = 0.59
 $$
 
-The single tail area which represents the p-value is 0.2776.
-Because the p-value is larger than 0.05, we do not reject $H_0.$ The poll does not provide convincing evidence that a majority of payday loan borrowers support regulations around credit checks and evaluation of debt payments.
+p-утгыг илэрхийлэх нэг сүүлийн талбай нь 0.2776 байна.
+p-утга 0.05-аас их тул бид $H_0$-ийг няцаахгүй. Санал асуулга нь богино хугацаат зээлдэгчдийн олонх нь зээлийн магадлал шалгах болон өрийн төлбөрийг үнэлэх зохицуулалтыг дэмждэг гэсэн үнэмшилтэй нотолгоо өгөхгүй байна.
 
-In @sec-two-prop-errors we discuss two-sided hypothesis tests of which the payday example may have been better structured.
-That is, we might have wanted to ask whether the borrowers **support or oppose** the regulations (to study opinion in either direction away from the 50% benchmark).
-In that case, the p-value would have been doubled to 0.5552 (again, we would not reject $H_0).$ In the two-sided hypothesis setting, the appropriate conclusion would be to claim that the poll does not provide convincing evidence that a majority of payday loan borrowers support or oppose regulations around credit checks and evaluation of debt payments.
+@sec-two-prop-errors-д бид хоёр талт таамаглал шалгалтуудыг авч үздэг бөгөөд богино хугацаат зээлийн жишээг тэдгээрийн хэлбэрээр илүү зөв байгуулж болох байсан.
+Өөрөөр хэлбэл, бид зээлдэгчид зохицуулалтыг **дэмждэг эсвэл эсэргүүцдэг** эсэхийг (50%-ийн жишиг түвшингээс аль ч чиглэлд хазайсан үзэл бодлыг судлахын тулд) асуух нь зүйтэй байсан.
+Тэр тохиолдолд p-утга хоёр дахин нэмэгдэж 0.5552 болох байсан (дахин хэлэхэд бид $H_0$-ийг няцаахгүй).
+Хоёр талт таамаглалын нөхцөлд, санал асуулга нь богино хугацаат зээлдэгчдийн олонх нь зээлийн магадлал шалгах болон өрийн төлбөрийг үнэлэх зохицуулалтыг дэмждэг эсвэл эсэргүүцдэг гэсэн үнэмшилтэй нотолгоо өгөхгүй байна гэж дүгнэх нь зохистой.
 
-In both the one-sided or two-sided setting, the conclusion is somewhat unsatisfactory because there is no conclusion.
-That is, there is no resolution one way or the other about public opinion.
-We cannot claim that exactly 50% of people support the regulation, but we cannot claim a majority in either direction.
+Нэг талт ч, хоёр талт ч нөхцөлд дүгнэлт нь ямар нэг дүгнэлтгүй тул бага зэрэг сэтгэл ханамжгүй байдаг.
+Өөрөөр хэлбэл, олон нийтийн санал бодлын талаар аль ч талдаа шийдвэр гарахгүй.
+Хүмүүсийн яг 50% нь зохицуулалтыг дэмждэг гэж батлах боломжгүй ч аль ч чиглэлд олонх гэж батлах боломжгүй.
 :::
 
-### Violating conditions
+### Нөхцлийг зөрчих
 
-We've spent a lot of time discussing conditions for when $\hat{p}$ can be reasonably modeled by a normal distribution.
-What happens when the success-failure condition fails?
-What about when the independence condition fails?
-In either case, the general ideas of confidence intervals and hypothesis tests remain the same, but the strategy or technique used to generate the interval or p-value change.
+Бид $\hat{p}$-ийг хэвийн тархалтаар үндэслэлтэй загварчилж болох нөхцлүүдийн талаар их цаг зарцуулсан.
+Амжилт-бүтэлгүйтлийн нөхцөл хангагдахгүй бол яах вэ?
+Хараат бус байх нөхцөл хангагдахгүй бол яах вэ?
+Аль ч тохиолдолд итгэх завсар болон таамаглал шалгалтын ерөнхий санаанууд хэвээр байх боловч завсар эсвэл p-утгыг гаргахад хэрэглэх стратеги, техник өөрчлөгдөнө.
 
-When the success-failure condition isn't met for a hypothesis test, we can simulate the null distribution of $\hat{p}$ using the null value, $p_0,$ as seen in @sec-one-prop-null-boot.
-Unfortunately, methods for dealing with observations which are not independent (e.g., repeated measurements on subjects where measurements are taken pre and post study) are outside the scope of this book.
+Таамаглал шалгалтад амжилт-бүтэлгүйтлийн нөхцөл хангагдаагүй үед @sec-one-prop-null-boot-д үзсэнчлэн тэг утга $p_0$-ийг ашиглан $\hat{p}$-ийн тэг тархалтыг симуляцлах боломжтой.
+Харамсалтай нь хараат бус биш ажиглалтуудтай (жишээ нь, судалгааны өмнө ба дараа хэмжилт хийдэг, субъектууд дээрх давтан хэмжилтүүд) ажиллах аргууд энэ номын хүрээнээс гадуур юм.
 
 \clearpage
 
-## Chapter review {#sec-chp16-review}
+## Бүлгийн тойм {#sec-chp16-review}
 
-### Summary
+### Хураангуй
 
-Building on the foundational ideas from the previous few ideas, this chapter focused exclusively on the single population proportion as the parameter of interest.
-Note that it is not possible to do a randomization test with only one variable, so to do computational hypothesis testing, we applied a bootstrapping framework.
-The bootstrap confidence interval and the mathematical framework for both hypothesis testing and confidence intervals are similar to those applied to other data structures and parameters.
-When using the mathematical model, keep in mind the success-failure conditions.
-Additionally, know that bootstrapping is always more accurate with larger samples.
+Өмнөх хэдэн бүлгийн суурь санаануудад тулгуурлан энэ бүлэг нь нийтлэгийн ганц пропорцийг сонирхож буй параметр болгон онцгойлон авч үзсэн.
+Зөвхөн нэг хувьсагчтай үед рандомчлолын шалгалт хийх боломжгүй тул тооцооллын таамаглал шалгалтыг хийхдээ бид бутстрэпийн тогтолцоог хэрэглэсэн гэдгийг анхаарна уу.
+Бутстрэп итгэх завсар, мөн таамаглал шалгалт болон итгэх завсар хоёрын математик тогтолцоо нь бусад өгөгдлийн бүтэц, параметрүүдэд хэрэглэсэнтэй төстэй.
+Математик загварыг хэрэглэхдээ амжилт-бүтэлгүйтлийн нөхцлүүдийг санаарай.
+Мөн бутстрэп нь түүврийн хэмжээ том байх тусам үргэлж илүү нарийвчлалтай байдгийг мэдэж аваарай.
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-16.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-16-д үзүүлсэн.
+Эдгээр нэр томьёоны зарим нь юу гэсэн утгатай болох нь тодорхойгүй байвал текст рүү буцаж тодорхойлолтуудыг нь дахин хянахыг зөвлөж байна.
+Тэдгээрийг **тод бичвэр** хэлбэрээр хялбархан олж харах боломжтой.
 
 ```{r}
 #| label: tbl-terms-chp-16
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: Энэ бүлэгт танилцуулсан нэр томьёо.
 #| tbl-pos: H
 make_terms_table(terms_chp_16)
 ```
 
 \clearpage
 
-## Exercises {#sec-chp16-exercises}
+## Дасгалууд {#sec-chp16-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-16].
+Сондгой дугаартай дасгалуудын хариултыг [Хавсралт -@sec-exercise-solutions-16]-аас олж болно.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_16-ex-inference-one-prop.qmd >}}

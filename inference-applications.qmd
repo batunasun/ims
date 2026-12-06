@@ -1,4 +1,4 @@
-# Applications: Infer {#sec-inference-applications}
+# Хэрэглээ: Дүгнэлт {#sec-inference-applications}
 
 ```{r}
 #| include: false
@@ -7,76 +7,76 @@ source("_common.R")
 
 \vspace{-10mm}
 
-## Recap: Computational methods {#sec-comp-methods-summary}
+## Дүгнэлт: Тооцооллын аргууд {#sec-comp-methods-summary}
 
-The computational methods we have presented are used in two settings.
-First, in many real life applications (as in those covered here), the mathematical model and computational model give identical conclusions.
-When there are no differences in conclusions, the advantage of the computational method is that it gives the analyst a good sense for the logic of the statistical inference process.
-Second, when there is a difference in the conclusions (seen primarily in methods beyond the scope of this text), it is often the case that the computational method relies on fewer technical conditions and is therefore more appropriate to use.
+Бидний танилцуулсан тооцооллын аргуудыг хоёр тохиолдолд хэрэглэдэг.
+Нэгдүгээрт, бодит амьдралын олон хэрэглээнд (энд авч үзсэн хэрэглээнүүд шиг) математик загвар болон тооцооллын загвар ижил дүгнэлтэд хүрдэг.
+Дүгнэлтүүд ялгаагүй үед тооцооллын аргын давуу тал нь статистик дүгнэлт гаргах үйл явцын логикийг шинжээчид сайн ойлгуулдагт оршино.
+Хоёрдугаарт, дүгнэлтүүд ялгаатай байх үед (энэ нь голдуу энэ номын хүрээнээс гадуурх аргуудад ажиглагддаг) тооцооллын арга нь техникийн нөхцөл бага шаарддаг тул хэрэглэхэд илүү тохиромжтой байдаг.
 
-### Randomization
+### Рандомчлол
 
-An important feature of randomization tests is that the data are permuted in such a way that the null hypothesis is true.
-The randomization distribution provides a distribution of the statistic of interest under the null hypothesis, which is exactly the information needed to calculate a p-value --- where the p-value is the probability of obtaining the observed data or more extreme when the null hypothesis is true.
-Although there are ways to adjust the randomization for settings other than the null hypothesis being true, they are not covered in this book and they are not used widely.
-In approaching research questions with a randomization test, be sure to ask yourself what the null hypothesis represents and how it is that permuting the data is creating different possible null data representations.
+Рандомчлолын шинжилгээний чухал онцлог нь өгөгдлийг тэг таамаглал үнэн байхаар сэлгэдэгт оршино.
+Рандомчлолын тархалт нь тэг таамаглалын үед сонирхож буй статистикийн тархалтыг өгдөг бөгөөд энэ нь p-утгыг тооцоолоход яг хэрэгтэй мэдээлэл юм --- p-утга нь тэг таамаглал үнэн үед ажиглагдсан өгөгдөл эсвэл түүнээс илүү туйлын өгөгдөл гарах магадлал юм.
+Тэг таамаглал үнэн байх нөхцөлөөс өөр тохиолдолд зориулж рандомчлолыг тохируулах арга байдаг боловч тэдгээрийг энэ номд авч үзээгүй бөгөөд өргөн хэрэглэгддэггүй.
+Судалгааны асуултад рандомчлолын шинжилгээгээр хандахдаа тэг таамаглал юуг илэрхийлж байгааг, мөн өгөгдлийг сэлгэх нь тэг таамаглалын дор боломжит өгөгдлийн янз бүрийн дүрслэлийг хэрхэн үүсгэж байгааг өөрөөсөө асуугаарай.
 
-**Hypothesis tests.** When using a randomization test, we proceed as follows:
+**Таамаглал шалгалт.** Рандомчлолын шинжилгээг хэрэглэхдээ дараах дарааллаар явна:
 
--   Write appropriate hypotheses.
+-   Тохирох таамаглалуудыг бичнэ.
 
--   Compute the observed statistic of interest.
+-   Сонирхож буй ажиглагдсан статистикийг тооцоолно.
 
--   Permute the data repeatedly, each time, recalculating the statistic of interest.
+-   Өгөгдлийг олон удаа сэлгэж, тухай бүрт сонирхож буй статистикийг дахин тооцоолно.
 
--   Compute the proportion of times the permuted statistics are as extreme as or more extreme than the observed statistic, this is the p-value.
+-   Сэлгэсэн статистикууд ажиглагдсан статистиктай адил буюу түүнээс илүү туйлын байсан тохиолдлын хувийг тооцоолно, энэ нь p-утга юм.
 
--   Make a conclusion based on the p-value, and write the conclusion in context and in plain language so anyone can understand the result.
+-   p-утгад үндэслэн дүгнэлт гаргаж, дүгнэлтийг хэн ч ойлгохоор контекстэд нь, энгийн хэлээр бичнэ.
 
-### Bootstrapping
+### Бутстрап
 
-Bootstrapping, in contrast to randomization tests, represents a proxy sampling of the original population.
-With bootstrapping, the analyst is not forcing the null hypothesis to be true (or false, for that matter), but instead, they are replicating the variability seen in taking repeated samples from a population.
-Because there is no underlying true (or false) null hypothesis, bootstrapping is typically used for creating confidence intervals for the parameter of interest.
-Bootstrapping can be used to test particular values of a parameter (e.g., by evaluating whether a particular value of interest is contained in the confidence interval), but generally, bootstrapping is used for interval estimation instead of testing.
+Бутстрап нь рандомчлолын шинжилгээнээс ялгаатай нь анхны популяцийн төлөөлөх түүвэр юм.
+Бутстрапаар шинжээч тэг таамаглалыг үнэн (эсвэл худал) байхыг албадахгүй, харин популяциас давтан түүвэр авахад ажиглагддаг өөрчлөлтийг дахин үүсгэдэг.
+Үндсэн үнэн (эсвэл худал) тэг таамаглал байдаггүй тул бутстрапыг ихэвчлэн сонирхож буй параметрийн итгэх интервал байгуулахад хэрэглэдэг.
+Бутстрапыг параметрийн тодорхой утгуудыг шалгахад хэрэглэж болох ч (жишээлбэл, сонирхож буй утга итгэх интервалд багтаж байгаа эсэхийг үнэлэх замаар) ерөнхийдөө бутстрапыг шалгалт биш, интервал үнэлгээнд хэрэглэдэг.
 
 \clearpage
 
-**Confidence intervals.** The following is how we generally computed a confidence interval using bootstrapping:
+**Итгэх интервал.** Бутстрап ашиглан итгэх интервалыг ерөнхийдөө дараах байдлаар тооцоолсон:
 
--   Repeatedly resample the original data, with replacement, using the same sample size as the original data.
+-   Анхны өгөгдлөөс анхны өгөгдөлтэй ижил хэмжээтэйгээр буцаан оруулан давтан түүвэрлэнэ.
 
--   For each resample, calculate the statistic of interest.
+-   Давтан түүвэр бүрт сонирхож буй статистикийг тооцоолно.
 
--   Calculate the confidence interval using one of the following methods:
+-   Итгэх интервалыг дараах аргуудын аль нэгээр тооцоолно:
 
-    -   Bootstrap percentile interval: Obtain the endpoints representing the middle (e.g., 95%) of the bootstrapped statistics.
-        The endpoints will be the confidence interval.
+    -   Бутстрапын перцентилийн интервал: Бутстрапын статистикуудын дунд хэсгийг (жишээлбэл, 95%) илэрхийлэх төгсгөлийн цэгүүдийг олно.
+        Эдгээр төгсгөлийн цэгүүд нь итгэх интервал болно.
 
-    -   Bootstrap standard error (SE) interval: Find the SE of the bootstrapped statistics.
-        The confidence interval will be given by the original observed statistic plus or minus some multiple (e.g., 2) of SEs.
+    -   Бутстрапын стандарт алдааны (SE) интервал: Бутстрапын статистикуудын SE-г олно.
+        Итгэх интервал нь анхны ажиглагдсан статистик дээр SE-ийн тодорхой үржвэрийг (жишээлбэл, 2) нэмэх ба хасах замаар гарна.
 
--   Put the conclusions in context and in plain language so even non-statisticians and data scientists can understand the results.
+-   Статистикч болон өгөгдлийн эрдэмтэн биш хүмүүс ч үр дүнг ойлгохоор дүгнэлтийг контекстэд нь, энгийн хэлээр бичнэ.
 
-## Recap: Mathematical models {#sec-math-models-summary}
+## Дүгнэлт: Математик загварууд {#sec-math-models-summary}
 
-The mathematical models which have been used to produce inferential analyses follow a consistent framework for different parameters of interest.
-As a way to contrast and compare the mathematical approach, we offer the following summaries in @tbl-zcompare and @tbl-tcompare.
+Дүгнэлт хийх шинжилгээнд хэрэглэсэн математик загварууд сонирхож буй өөр өөр параметрүүдэд нэг ижил тогтвортой хүрээг баримталдаг.
+Математик аргыг харьцуулан харуулахын тулд @tbl-zcompare болон @tbl-tcompare дахь дүгнэлтүүдийг толилуулж байна.
 
-### z-procedures
+### z-процедурууд
 
-Generally, when the response variable is categorical (or binary), the summary statistic is a proportion and the model used to describe the proportion is the standard normal curve (also referred to as a $z$-curve or a $z$-distribution).
-We provide @tbl-zcompare partly as a mechanism for understanding $z$-procedures and partly to highlight the extremely common usage of the $z$-distribution in practice.
+Ерөнхийдөө хариу хувьсагч категори (эсвэл хоёртын) үед дүгнэлтийн статистик нь харьцаа байх ба харьцааг дүрслэх загвар нь стандарт нормаль муруй (мөн $z$-муруй эсвэл $z$-тархалт гэж нэрлэдэг) байна.
+Бид @tbl-zcompare-г нэг талаас $z$-процедурыг ойлгох хэрэгсэл, нөгөө талаас $z$-тархалтыг практикт маш түгээмэл хэрэглэдгийг онцлох зорилгоор өгч байна.
 
 ```{r}
 #| label: tbl-zcompare
 #| tbl-cap: |
-#|   Similarities of z-methods across one sample and two independent samples
-#|   analysis of a binary response variable. $p$ represents the population
-#|   proportion, $\hat{p}$ represents the sample proportion, $p_0$ represents
-#|   the null hypothesized proportion, $\hat{p}_{pool}$ represents the pooled
-#|   proportion, and $n$ represents the sample size. The subscripts of 1 and 2
-#|   indicate that the values are measured separately for samples 1 and 2.
+#|   Хоёртын хариу хувьсагчийн нэг түүвэр болон хоёр бие даасан түүврийн
+#|   шинжилгээнд хэрэглэх z-аргуудын ижил төстэй талууд. $p$ нь популяцийн
+#|   харьцааг, $\hat{p}$ нь түүврийн харьцааг, $p_0$ нь тэг таамаглалын
+#|   харьцааг, $\hat{p}_{pool}$ нь нэгтгэсэн харьцааг, $n$ нь түүврийн
+#|   хэмжээг илэрхийлнэ. 1 ба 2 дэд тэмдэгтүүд нь утгуудыг 1 ба 2-р түүвэрт
+#|   тусад нь хэмжсэнийг заана.
 #| tbl-pos: H
 zsim_table <- tribble(
   ~variable               , ~col1                                               , ~col2                                                                                                             ,
@@ -120,45 +120,45 @@ zsim_table |>
 #column_spec(1, width = "10em")
 ```
 
-**Hypothesis tests.** When applying the $z$-distribution for a hypothesis test, we proceed as follows:
+**Таамаглал шалгалт.** Таамаглал шалгахад $z$-тархалтыг хэрэглэхдээ дараах дарааллаар явна:
 
--   Write appropriate hypotheses.
+-   Тохирох таамаглалуудыг бичнэ.
 
--   Verify conditions for using the $z$-distribution.
+-   $z$-тархалтыг хэрэглэх нөхцөлүүдийг шалгана.
 
-    -   One-sample: the observations (or differences) must be independent. The success-failure condition of at least 10 success and at least 10 failures should hold.
-    -   For a difference of proportions: each sample must separately satisfy the success-failure conditions, and the data in the groups must also be independent.
+    -   Нэг түүвэр: ажиглалтууд (эсвэл зөрүүнүүд) бие даасан байх ёстой. Хамгийн багадаа 10 амжилт ба хамгийн багадаа 10 бүтэлгүйтэлтэй байх амжилт-бүтэлгүйтлийн нөхцөл биелсэн байх ёстой.
+    -   Харьцааны зөрүүний хувьд: түүвэр бүр амжилт-бүтэлгүйтлийн нөхцөлийг тусад нь хангасан байх ёстой бөгөөд бүлгүүдийн өгөгдөл мөн бие даасан байх ёстой.
 
--   Compute the point estimate of interest and the standard error.
+-   Сонирхож буй цэгэн үнэлгээ болон стандарт алдааг тооцоолно.
 
--   Compute the Z score and p-value.
+-   Z оноо болон p-утгыг тооцоолно.
 
--   Make a conclusion based on the p-value, and write a conclusion in context and in plain language so anyone can understand the result.
+-   p-утгад үндэслэн дүгнэлт гаргаж, дүгнэлтийг хэн ч ойлгохоор контекстэд нь, энгийн хэлээр бичнэ.
 
-**Confidence intervals.** Similarly, the following is how we generally computed a confidence interval using a $z$-distribution:
+**Итгэх интервал.** Үүний нэгэн адил, $z$-тархалт ашиглан итгэх интервалыг ерөнхийдөө дараах байдлаар тооцоолсон:
 
--   Verify conditions for using the $z$-distribution. (See above.)
--   Compute the point estimate of interest, the standard error, and $z^{\star}.$
--   Calculate the confidence interval using the general formula:\
-    point estimate $\pm\ z^{\star} SE.$
--   Put the conclusions in context and in plain language so even non-statisticians and data scientists can understand the results.
+-   $z$-тархалтыг хэрэглэх нөхцөлүүдийг шалгана. (Дээрхийг үзнэ үү.)
+-   Сонирхож буй цэгэн үнэлгээ, стандарт алдаа, $z^{\star}$-г тооцоолно.
+-   Дараах ерөнхий томьёогоор итгэх интервалыг тооцоолно:\
+    цэгэн үнэлгээ $\pm\ z^{\star} SE.$
+-   Статистикч болон өгөгдлийн эрдэмтэн биш хүмүүс ч үр дүнг ойлгохоор дүгнэлтийг контекстэд нь, энгийн хэлээр бичнэ.
 
-### t-procedures
+### t-процедурууд
 
-With quantitative response variables, the $t$-distribution was applied as the appropriate mathematical model in three distinct settings.
-Although the three data structures are different, their similarities and differences are worth pointing out.
-We provide @tbl-tcompare partly as a mechanism for understanding $t$-procedures and partly to highlight the extremely common usage of the $t$-distribution in practice.
+Тоон хариу хувьсагчийн хувьд $t$-тархалтыг гурван өөр тохиолдолд тохиромжтой математик загвар болгон хэрэглэсэн.
+Эдгээр гурван өгөгдлийн бүтэц өөр боловч тэдгээрийн ижил төстэй болон ялгаатай талуудыг дурдах нь зүйтэй.
+Бид @tbl-tcompare-г нэг талаас $t$-процедурыг ойлгох хэрэгсэл, нөгөө талаас $t$-тархалтыг практикт маш түгээмэл хэрэглэдгийг онцлох зорилгоор өгч байна.
 
 ```{r}
 #| label: tbl-tcompare
 #| tbl-cap: |
-#|   Similarities of $t$-methods across one sample, paired sample, and
-#|   two independent samples analysis of a numeric response variable. $\mu$
-#|   represents the population mean, $\bar{x}$ represents the sample mean,
-#|   $s$ represents the standard deviation, and $n$ represents the sample size.
-#|   The subscript of $diff$ indicates that the values are measured on the
-#|   paired differences. The subscripts of $1$ and $2$ indicate that the
-#|   values are measured separately on sample $1$ and sample $2$.
+#|   Тоон хариу хувьсагчийн нэг түүвэр, хос түүвэр болон хоёр бие даасан
+#|   түүврийн шинжилгээнд хэрэглэх $t$-аргуудын ижил төстэй талууд. $\mu$
+#|   нь популяцийн дундажийг, $\bar{x}$ нь түүврийн дундажийг,
+#|   $s$ нь стандарт хазайлтыг, $n$ нь түүврийн хэмжээг илэрхийлнэ.
+#|   $diff$ дэд тэмдэгт нь утгуудыг хосолсон зөрүүнүүд дээр хэмжсэнийг заана.
+#|   $1$ ба $2$ дэд тэмдэгтүүд нь утгуудыг $1$-р түүвэр болон $2$-р түүвэрт
+#|   тусад нь хэмжсэнийг заана.
 #| tbl-pos: H
 tsim_table <- tribble(
   ~variable               , ~col1                                            , ~col2                                            , ~col3                                               ,
@@ -207,51 +207,51 @@ tsim_table |>
 
 \clearpage
 
-**Hypothesis tests.** When applying the $t$-distribution for a hypothesis test, we proceed as follows:
+**Таамаглал шалгалт.** Таамаглал шалгахад $t$-тархалтыг хэрэглэхдээ дараах дарааллаар явна:
 
--   Write appropriate hypotheses.
+-   Тохирох таамаглалуудыг бичнэ.
 
--   Verify conditions for using the $t$-distribution.
+-   $t$-тархалтыг хэрэглэх нөхцөлүүдийг шалгана.
 
-    -   One-sample or differences from paired data: the observations (or differences) must be independent and nearly normal. For larger sample sizes, we can relax the nearly normal requirement, e.g., slight skew is okay for sample sizes of 15, moderate skew for sample sizes of 30, and strong skew for sample sizes of 60.
-    -   For a difference of means when the data are not paired: each sample mean must separately satisfy the one-sample conditions for the $t$-distribution, and the data in the groups must also be independent.
+    -   Нэг түүвэр эсвэл хосолсон өгөгдлийн зөрүүнүүд: ажиглалтууд (эсвэл зөрүүнүүд) бие даасан бөгөөд бараг нормаль байх ёстой. Түүврийн хэмжээ том үед бараг нормаль байх шаардлагыг сулруулж болно, жишээлбэл, түүврийн хэмжээ 15 үед бага зэргийн гүдгэр хазайлт, 30 үед дунд зэргийн хазайлт, 60 үед хүчтэй хазайлт зөвшөөрөгдөнө.
+    -   Хосолсон биш өгөгдлийн дундажуудын зөрүүний хувьд: түүврийн дундаж бүр $t$-тархалтын нэг түүврийн нөхцөлүүдийг тусад нь хангасан байх ёстой бөгөөд бүлгүүдийн өгөгдөл мөн бие даасан байх ёстой.
 
--   Compute the point estimate of interest, the standard error, and the degrees of freedom. For $df,$ use $n-1$ for one sample, and for two samples use either statistical software or the smaller of $n_1 - 1$ and $n_2 - 1.$
+-   Сонирхож буй цэгэн үнэлгээ, стандарт алдаа, чөлөөний зэргийг тооцоолно. $df$-ийн хувьд нэг түүвэрт $n-1$-ийг, хоёр түүвэрт статистик программ хангамжийг эсвэл $n_1 - 1$ ба $n_2 - 1$-ийн жижгийг хэрэглэнэ.
 
--   Compute the T score and p-value.
+-   T оноо болон p-утгыг тооцоолно.
 
--   Make a conclusion based on the p-value, and write a conclusion in context and in plain language so anyone can understand the result.
+-   p-утгад үндэслэн дүгнэлт гаргаж, дүгнэлтийг хэн ч ойлгохоор контекстэд нь, энгийн хэлээр бичнэ.
 
-**Confidence intervals.** Similarly, the following is how we generally computed a confidence interval using a $t$-distribution:
+**Итгэх интервал.** Үүний нэгэн адил, $t$-тархалт ашиглан итгэх интервалыг ерөнхийдөө дараах байдлаар тооцоолсон:
 
--   Verify conditions for using the $t$-distribution. (See above.)
--   Compute the point estimate of interest, the standard error, the degrees of freedom, and $t^{\star}_{df}.$
--   Calculate the confidence interval using the general formula:
+-   $t$-тархалтыг хэрэглэх нөхцөлүүдийг шалгана. (Дээрхийг үзнэ үү.)
+-   Сонирхож буй цэгэн үнэлгээ, стандарт алдаа, чөлөөний зэрэг, $t^{\star}_{df}$-г тооцоолно.
+-   Дараах ерөнхий томьёогоор итгэх интервалыг тооцоолно:
     $$\mbox{point estimate } \pm\ t_{df}^{\star} SE.$$
--   Put the conclusions in context and in plain language so even non-statisticians and data scientists can understand the results.
+-   Статистикч болон өгөгдлийн эрдэмтэн биш хүмүүс ч үр дүнг ойлгохоор дүгнэлтийг контекстэд нь, энгийн хэлээр бичнэ.
 
-## Case study: Redundant adjectives {#sec-case-study-redundant-adjectives}
+## Кейс судалгаа: Илүүц тодотгол {#sec-case-study-redundant-adjectives}
 
-Take a look at the images in @fig-blue-triangle-shapes.
-How would you describe the circled item in @fig-blue-triangle-shapes-1?
-Would you call it "the triangle"?
-Or "the blue triangle"?
-How about in @fig-blue-triangle-shapes-2?
-Does your answer change?
+@fig-blue-triangle-shapes дахь зургуудыг хараарай.
+@fig-blue-triangle-shapes-1 дахь тойруулсан дүрсийг та хэрхэн тайлбарлах вэ?
+Та үүнийг "гурвалжин" гэж нэрлэх үү?
+Эсвэл "цэнхэр гурвалжин" гэх үү?
+@fig-blue-triangle-shapes-2 дээр яах вэ?
+Таны хариулт өөрчлөгдөх үү?
 
 ```{r}
 #| label: fig-blue-triangle-shapes
 #| fig-cap: |
-#|   Two sets of four shapes.
+#|   Дөрвөн дүрсээс бүрдсэн хоёр багц.
 #| fig-subcap:
-#|   - The circled triangle is the only triangle.
-#|   - The circled triangle is the only blue triangle.
+#|   - Тойруулсан гурвалжин нь цорын ганц гурвалжин юм.
+#|   - Тойруулсан гурвалжин нь цорын ганц цэнхэр гурвалжин юм.
 #| fig-alt: |
-#|   Four shapes are presented twice. In the first set the shapes and colors are
-#|   all different -- pink circle, yellow square, red diamond, blue triangle.
-#|   In the second set the colors are all different but the triangle shape is
-#|   repeated -- pink circle, yellow square, red triangle, blue triangle.
-#|   In each set, the blue triangle is circled.
+#|   Дөрвөн дүрсийг хоёр удаа үзүүлсэн. Эхний багцад дүрс болон өнгө бүгд
+#|   өөр өөр -- ягаан тойрог, шар дөрвөлжин, улаан ромб, цэнхэр гурвалжин.
+#|   Хоёр дахь багцад өнгө бүгд өөр боловч гурвалжин дүрс давтагдсан --
+#|   ягаан тойрог, шар дөрвөлжин, улаан гурвалжин, цэнхэр гурвалжин.
+#|   Багц бүрт цэнхэр гурвалжин тойруулагдсан.
 #| fig-asp: 0.15
 shape_names <- c(
   "circle filled",
@@ -313,29 +313,29 @@ ggplot(shapes |> filter(figure == 2), aes(x, y)) +
   )
 ```
 
-In @fig-blue-triangle-shapes-1 the circled item is the only triangle, but in the bottom image the circled item is one of two triangles.
-While in @fig-blue-triangle-shapes-1 "the triangle" is a sufficient description for the circled item, many of us might choose to refer to it as the "blue triangle" anyway.
-In @fig-blue-triangle-shapes-1 there are two triangles, so "the triangle" is no longer sufficient, and to describe the circled item we must qualify it with the color as well, as "the blue triangle".
+@fig-blue-triangle-shapes-1 дээр тойруулсан дүрс нь цорын ганц гурвалжин боловч доод зураг дээр тойруулсан дүрс нь хоёр гурвалжны нэг юм.
+@fig-blue-triangle-shapes-1 дээр тойруулсан дүрсийг "гурвалжин" гэж тайлбарлахад хангалттай боловч бидний олонх нь үүнийг ямар ч тохиолдолд "цэнхэр гурвалжин" гэж нэрлэхээр сонгож магадгүй.
+@fig-blue-triangle-shapes-1 дээр хоёр гурвалжин байгаа тул "гурвалжин" гэдэг нь цаашид хангалттай биш болж, тойруулсан дүрсийг тайлбарлахдаа "цэнхэр гурвалжин" гэж өнгөөр нь мөн тодотгох шаардлагатай болно.
 
-Your answers to the above questions might be different if you're answering in a different language than English.
-For example, in Spanish, the adjective comes after the noun (e.g., "el triángulo azul") therefore the incremental value of the additional adjective might be different for @fig-blue-triangle-shapes-1.
+Дээрх асуултуудад таны хариулт англи хэлээс өөр хэлээр хариулж байгаа бол өөр байж магадгүй.
+Жишээлбэл, испани хэлэнд тэмдэг нэр нь нэр үгийн ард ордог тул (жишээлбэл, "el triángulo azul") нэмэлт тэмдэг нэрийн нэмэгдэл үнэ цэнэ @fig-blue-triangle-shapes-1 дээр өөр байж магадгүй.
 
-Researchers studying frequent use of redundant adjectives (e.g., referring to a single triangle as "the blue triangle") and incrementality of language processing designed an experiment where they showed the following two images to 22 native English speakers (undergraduates from University College London) and 22 native Spanish speakers (undergraduates from the Universidad de las Islas Baleares).
-They found that in both languages, the subjects used more redundant color adjectives in denser displays where it would be more efficient. [@rubio-fernandez2021]
-One of the displays from the study is shown in @fig-redundant-adjectives-blue-triangle.
+Илүүц тэмдэг нэрийн (жишээлбэл, ганц гурвалжинг "цэнхэр гурвалжин" гэж нэрлэх) байнгын хэрэглээ болон хэл боловсруулалтын нэмэгдэлт байдлыг судалж буй судлаачид дараах хоёр зургийг Лондонгийн Их Сургуулийн Коллежийн (University College London) бакалаврын 22 төрөлх англи хэлтэн болон Балеарын Арлуудын Их Сургуулийн (Universidad de las Islas Baleares) бакалаврын 22 төрөлх испани хэлтэнд үзүүлсэн туршилт зохион байгуулжээ.
+Тэд хоёр хэлэнд үйлчлүүлэгчид илүү үр дүнтэй байх нягт дэлгэцүүдэд илүүц өнгөний тэмдэг нэрийг илүү их хэрэглэсэн болохыг олжээ. [@rubio-fernandez2021]
+Судалгааны дэлгэцүүдийн нэгийг @fig-redundant-adjectives-blue-triangle-д үзүүлэв.
 
 ```{r}
 #| label: fig-redundant-adjectives-blue-triangle
-#| fig-cap: Images used in one of the experiments described in @rubio-fernandez2021.
+#| fig-cap: Туршилтуудын нэгэнд хэрэглэсэн зургууд, @rubio-fernandez2021-д тайлбарласан.
 #| fig-alt: |
-#|   Two presentations of shapes. In each presentation all of the shapes and their
-#|   colors are unique. In the left presentation, the blue triangle is circled and is
-#|   one of four shapes. In the right presentation, the blue triangle is circled and
-#|   is one of sixteen shapes.
+#|   Дүрсүүдийн хоёр үзүүлэн. Үзүүлэн бүрт бүх дүрс болон тэдгээрийн өнгө
+#|   өвөрмөц. Зүүн үзүүлэнд цэнхэр гурвалжин тойруулагдсан бөгөөд дөрвөн
+#|   дүрсийн нэг юм. Баруун үзүүлэнд цэнхэр гурвалжин тойруулагдсан бөгөөд
+#|   арван зургаан дүрсийн нэг юм.
 knitr::include_graphics("images/redundant-adjectives-blue-triangle.png")
 ```
 
-In this case study we will examine data from redundant adjective study, which the authors have made available on Open Science Framework at [osf.io/9hw68](https://osf.io/9hw68/).
+Энэ кейс судалгаанд бид судлаачдын Open Science Framework дээр нийтэлсэн илүүц тэмдэг нэрийн судалгааны өгөгдлийг шинжилнэ: [osf.io/9hw68](https://osf.io/9hw68/).
 
 ```{r}
 # analysis based on
@@ -361,19 +361,19 @@ redundant <- redundant_individual |>
   )
 ```
 
-@tbl-redundant-data shows the top six rows of the data.
-The full dataset has `r nrow(redundant)` rows.
-Remember that there are a total of 44 subjects in the study (22 English and 22 Spanish speakers).
-There are two rows in the dataset for each of the subjects: one representing data from when they were shown an image with 4 items on it and the other with 16 items on it.
-Each subject was asked 10 questions for each type of image (with a different layout of items on the image for each question).
-The variable of interest to us is `redundant_perc`, which gives the percentage of questions the subject used a redundant adjective to identify "the blue triangle".
-Note that the variable is "percentage", and we are interested in the average percentage.
-Therefore, we will use methods for means.
-If the variable had been "success or failure" (e.g., "used redundant or didn't"), we would have used methods for proportions.
+@tbl-redundant-data нь өгөгдлийн эхний зургаан мөрийг харуулж байна.
+Бүтэн өгөгдөл `r nrow(redundant)` мөртэй.
+Судалгаанд нийт 44 субъект (22 англи, 22 испани хэлтэн) оролцсныг санаарай.
+Өгөгдөлд субъект бүрт хоёр мөр байна: нэг нь тэдэнд 4 зүйлтэй зураг үзүүлсэн үеийн, нөгөө нь 16 зүйлтэй зураг үзүүлсэн үеийн өгөгдлийг илэрхийлнэ.
+Субъект бүрээс зургийн төрөл тус бүрт 10 асуулт асуусан (асуулт бүрт зүйлсийн байрлал өөр).
+Бидний сонирхож буй хувьсагч нь `redundant_perc` бөгөөд энэ нь субъект "цэнхэр гурвалжин"-г тодорхойлоход илүүц тэмдэг нэр хэрэглэсэн асуултуудын хувийг өгдөг.
+Хувьсагч нь "хувь" бөгөөд бид дундаж хувийг сонирхож байгааг анхаараарай.
+Тиймээс бид дундажийн аргуудыг хэрэглэнэ.
+Хэрэв хувьсагч "амжилт эсвэл бүтэлгүйтэл" (жишээлбэл, "илүүц хэрэглэсэн эсвэл хэрэглээгүй") байсан бол бид харьцааны аргуудыг хэрэглэх байсан.
 
 ```{r}
 #| label: tbl-redundant-data
-#| tbl-cap: Top six rows of the data collected in the study.
+#| tbl-cap: Судалгаанд цуглуулсан өгөгдлийн эхний зургаан мөр.
 #| tbl-pos: H
 redundant |>
   slice_head(n = 6) |>
@@ -391,27 +391,27 @@ redundant |>
   column_spec(4:5, width = "8em")
 ```
 
-### Exploratory analysis
+### Эрэл хайгуулын шинжилгээ
 
-In one of the images shown to the subjects, there are 4 items, and in the other, there are 16 items.
-In each of the images the circled item is the only triangle, therefore referring to it as "the blue triangle" or as "el triángulo azul" is considered redundant.
-If the subject's response was "the triangle", they were recorded to have not used a redundant adjective.
-If the response was "the blue triangle", they were recorded to have used a redundant adjective.
-@fig-reduntant-bar shows the results of the experiment.
-We can see that English speakers are more likely than Spanish speakers to use redundant adjectives, and that in both languages, subjects are more likely to use a redundant adjective when there are more items in the image (i.e., in a denser display).
+Субъектуудад үзүүлсэн зургуудын нэгэнд 4 зүйл, нөгөөд нь 16 зүйл байна.
+Зураг бүрт тойруулсан зүйл нь цорын ганц гурвалжин тул үүнийг "цэнхэр гурвалжин" эсвэл "el triángulo azul" гэж нэрлэх нь илүүц гэж тооцогдоно.
+Хэрэв субъектийн хариулт "гурвалжин" байсан бол тэд илүүц тэмдэг нэр хэрэглээгүй гэж бүртгэгдсэн.
+Хэрэв хариулт "цэнхэр гурвалжин" байсан бол тэд илүүц тэмдэг нэр хэрэглэсэн гэж бүртгэгдсэн.
+@fig-reduntant-bar туршилтын үр дүнг харуулж байна.
+Англи хэлтэн испани хэлтнээс илүүц тэмдэг нэрийг илүү их хэрэглэдэг, мөн хоёр хэлэнд зурагт илүү олон зүйл байх үед (өөрөөр хэлбэл, нягт дэлгэцэнд) субъектууд илүүц тэмдэг нэрийг илүү их хэрэглэдгийг бид харж болно.
 
 ```{r}
 #| label: fig-reduntant-bar
 #| fig-cap: |
-#|   Results of redundant adjective usage experiment from @rubio-fernandez2021.
-#|   English speakers are more likely than Spanish speakers to use redundant adjectives,
-#|   regardless of number of items in image. For both images, respondents are more likely
-#|   to use a redundant adjective when there are more items in the image.
+#|   @rubio-fernandez2021-ийн илүүц тэмдэг нэр хэрэглээний туршилтын үр дүн.
+#|   Зурагт байгаа зүйлсийн тооноос үл хамааран англи хэлтэн испани хэлтнээс
+#|   илүүц тэмдэг нэрийг илүү их хэрэглэдэг. Хоёр зургийн хувьд хариулагчид
+#|   зурагт илүү олон зүйл байх үед илүүц тэмдэг нэрийг илүү их хэрэглэдэг.
 #| fig-alt: |
-#|   Results of redundant adjective usage experiment from @rubio-fernandez2021.
-#|   English speakers are more likely than Spanish speakers to use redundant adjectives,
-#|   regardless of number of items in image. For both images, respondents are more likely
-#|   to use a redundant adjective when there are more items in the image.
+#|   @rubio-fernandez2021-ийн илүүц тэмдэг нэр хэрэглээний туршилтын үр дүн.
+#|   Зурагт байгаа зүйлсийн тооноос үл хамааран англи хэлтэн испани хэлтнээс
+#|   илүүц тэмдэг нэрийг илүү их хэрэглэдэг. Хоёр зургийн хувьд хариулагчид
+#|   зурагт илүү олон зүйл байх үед илүүц тэмдэг нэрийг илүү их хэрэглэдэг.
 #| fig-asp: 0.45
 redundant_summary <- redundant |>
   group_by(language, items) |>
@@ -439,7 +439,7 @@ redundant_summary |>
   theme(legend.position = c(0.9, 0.2))
 ```
 
-### Confidence interval for a single mean
+### Нэг дундажийн итгэх интервал
 
 ```{r}
 xbar_eng_4 <- redundant_summary |>
@@ -448,8 +448,8 @@ xbar_eng_4 <- redundant_summary |>
   round(2)
 ```
 
-In this experiment, the average percentage of redundant adjective usage among subjects who responded in English when presented with an image with 4 items in it is `r xbar_eng_4`.
-Along with the sample average as a point estimate, however, we can construct a confidence interval for the true mean redundant adjective usage of English speakers who use redundant color adjectives when describing items in an image that is not very dense.
+Энэ туршилтад англиар хариулсан, 4 зүйлтэй зураг үзсэн субъектуудын илүүц тэмдэг нэр хэрэглэсэн дундаж хувь `r xbar_eng_4` байна.
+Гэхдээ түүврийн дундажийг цэгэн үнэлгээ болгон хэрэглэхийн зэрэгцээ, нягт биш зурган дахь зүйлсийг тайлбарлахдаа илүүц өнгөний тэмдэг нэр хэрэглэдэг англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний жинхэнэ дундажийн итгэх интервалыг бид байгуулж болно.
 
 ```{r}
 #| label: boot-eng-4-construct
@@ -467,23 +467,23 @@ ci_eng_4_lower <- as.numeric(ci_eng_4)[1]
 ci_eng_4_upper <- as.numeric(ci_eng_4)[2]
 ```
 
-Using a computational method, we can construct the interval via bootstrapping.
-@fig-boot-eng-4-viz shows the distribution of 1,000 bootstrapped means from this sample.
-The 95% confidence interval (that is calculated by taking the 2.5th and 97.5th percentile of the bootstrap distribution is `r round(ci_eng_4_lower,1)`% to `r round(ci_eng_4_upper,1)`%.
-Note that this interval for the true population parameter is only valid if we can assume that the sample of English speakers are representative of the population of all English speakers.
+Тооцооллын аргаар бид интервалыг бутстрапаар байгуулж болно.
+@fig-boot-eng-4-viz энэ түүврээс гаргасан 1,000 бутстрап дундажийн тархалтыг харуулж байна.
+95%-ийн итгэх интервал (бутстрап тархалтын 2.5 болон 97.5-р перцентилийг авч тооцоолсон) нь `r round(ci_eng_4_lower,1)`%-иас `r round(ci_eng_4_upper,1)`% байна.
+Популяцийн жинхэнэ параметрийн энэ интервал нь англи хэлтнүүдийн түүвэр бүх англи хэлтнүүдийн популяцийг төлөөлж байна гэж үзэж чадах тохиолдолд л хүчинтэй гэдгийг анхаараарай.
 
 ```{r}
 #| label: fig-boot-eng-4-viz
 #| fig-cap: |
-#|   Distribution of 1,000 bootstrapped means of redundant adjective usage
-#|   percentage among English speakers who were shown four items in images.
-#|   Overlaid on the distribution is the 95% bootstrap percentile interval
-#|   that ranges from 19.1% to 56.4%.
+#|   Зурагт дөрвөн зүйл үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний
+#|   хувийн 1,000 бутстрап дундажийн тархалт. Тархалт дээр 19.1%-иас 56.4%
+#|   хүртэл хүрээтэй 95%-ийн бутстрап перцентилийн интервалыг давхарлан
+#|   харуулав.
 #| fig-alt: |
-#|   Distribution of 1,000 bootstrapped means of redundant adjective usage
-#|   percentage among English speakers who were shown four items in images.
-#|   Overlaid on the distribution is the 95% bootstrap percentile interval
-#|   that ranges from 19.1% to 56.4%.
+#|   Зурагт дөрвөн зүйл үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний
+#|   хувийн 1,000 бутстрап дундажийн тархалт. Тархалт дээр 19.1%-иас 56.4%
+#|   хүртэл хүрээтэй 95%-ийн бутстрап перцентилийн интервалыг давхарлан
+#|   харуулав.
 boot_eng_4 |>
   ggplot(aes(x = stat)) +
   geom_histogram(binwidth = 5, fill = IMSCOL["green", "full"]) +
@@ -518,11 +518,11 @@ boot_eng_4 |>
   scale_x_continuous(labels = label_percent(scale = 1))
 ```
 
-Using a similar technique, we can also construct confidence intervals for the true mean redundant adjective usage percentage for English speakers who are shown dense (16 item) displays and for Spanish speakers with both types (4 and 16 items) displays.
-However, these confidence intervals are not very meaningful to compare to one another as the interpretation of the "true mean redundant adjective usage percentage" is quite an abstract concept.
-Instead, we might be more interested in comparative questions such as "Does redundant adjective usage differ between dense and sparse displays among English speakers and among Spanish speakers?" or "Does redundant adjective usage differ between English speakers and Spanish speakers?" To answer either of these questions we need to conduct a hypothesis test.
+Үүнтэй төстэй аргаар бид нягт (16 зүйлтэй) дэлгэц үзсэн англи хэлтнүүд болон хоёр төрлийн (4 ба 16 зүйлтэй) дэлгэц үзсэн испани хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний жинхэнэ дундаж хувийн итгэх интервалуудыг мөн байгуулж болно.
+Гэвч "илүүц тэмдэг нэр хэрэглээний жинхэнэ дундаж хувь" гэдгийн утга нэлээд хийсвэр ойлголт тул эдгээр итгэх интервалуудыг бие биетэй харьцуулах нь тийм ч утга учиртай биш.
+Үүний оронд бид "Англи хэлтнүүдийн дунд болон испани хэлтнүүдийн дунд илүүц тэмдэг нэр хэрэглээ нягт болон сийрэг дэлгэцүүдийн хооронд ялгаатай юу?" эсвэл "Илүүц тэмдэг нэр хэрэглээ англи хэлтэн ба испани хэлтнүүдийн хооронд ялгаатай юу?" гэх мэт харьцуулсан асуултуудыг илүү сонирхож магадгүй. Эдгээр асуултын аль алинд хариулахын тулд бид таамаглал шалгалт хийх шаардлагатай.
 
-### Paired mean test
+### Хосолсон дундажийн шалгалт
 
 ```{r}
 redundant_paired <- redundant |>
@@ -542,16 +542,16 @@ redundant_paired_mean <- redundant_paired |>
   round(2)
 ```
 
-Let's start with the following question: "Do the data provide convincing evidence of a difference in mean redundant adjective usage percentages between sparse (4 item) and dense (16 item) displays for English speakers?" Note that the English speaking participants were each evaluated on both the 4 item and the 16 item displays.
-Therefore, the variable of interest is the difference in redundant percentage.
-The statistic of interest will be the average of the differences, here $\bar{x}_{diff} =$ `r redundant_paired_mean`.
+Дараах асуултаас эхэлье: "Өгөгдөл нь англи хэлтнүүдийн сийрэг (4 зүйлтэй) болон нягт (16 зүйлтэй) дэлгэцүүдийн илүүц тэмдэг нэр хэрэглээний дундаж хувь хоорондоо ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо өгч байна уу?" Англиар ярьдаг оролцогч бүрийг 4 зүйлтэй болон 16 зүйлтэй дэлгэц хоёр дээр аль алинд нь үнэлсэн гэдгийг анхаараарай.
+Иймд сонирхож буй хувьсагч нь илүүц хувийн зөрүү юм.
+Сонирхож буй статистик нь зөрүүнүүдийн дундаж бөгөөд энд $\bar{x}_{diff} =$ `r redundant_paired_mean`.
 
-Data from the first six English speaking participants are seen in @tbl-redundant-data-paired.
-Although the redundancy percentages seem higher in the 16 item task, a hypothesis test will tell us whether the differences observed in the data could be due to natural variability.
+Англиар ярьдаг эхний зургаан оролцогчийн өгөгдлийг @tbl-redundant-data-paired-д харуулав.
+Илүүц хувь 16 зүйлтэй даалгаварт илүү өндөр харагдаж байгаа ч, өгөгдөлд ажиглагдсан зөрүүнүүд байгалийн хувьсах чанараас үүдсэн байж болох эсэхийг таамаглал шалгалт хэлж өгнө.
 
 ```{r}
 #| label: tbl-redundant-data-paired
-#| tbl-cap: Six participants who speak English with redundancy difference.
+#| tbl-cap: Англиар ярьдаг зургаан оролцогч ба илүүцийн зөрүү.
 #| tbl-pos: H
 redundant_paired |>
   slice_head(n = 6) |>
@@ -569,31 +569,31 @@ redundant_paired |>
   column_spec(2:4, width = "12em")
 ```
 
-We can answer the research question using a hypothesis test with the following hypotheses:
+Бид судалгааны асуултад дараах таамаглалтай таамаглал шалгалтаар хариулж болно:
 
 $$H_0: \mu_{diff} = 0$$ $$H_A: \mu_{diff} \ne 0$$
 
-where $\mu_{diff}$ is the true difference in redundancy percentages when comparing a 16 item display with a 4 item display.
-Recall that the computational method used to assess a hypothesis pertaining to the true average of a paired difference shuffles the observed percentage across the two groups (4 item vs 16 item) but **within** a single participant.
-The shuffling process allows for repeated calculations of potential sample differences under the condition that the null hypothesis is true.
+энд $\mu_{diff}$ нь 16 зүйлтэй дэлгэцийг 4 зүйлтэй дэлгэцтэй харьцуулсан үеийн илүүц хувийн жинхэнэ зөрүү юм.
+Хосолсон зөрүүний жинхэнэ дундажтай холбоотой таамаглалыг үнэлэхэд хэрэглэдэг тооцооллын арга нь ажиглагдсан хувийг хоёр бүлгийн (4 зүйлтэй ба 16 зүйлтэй) хооронд, гэхдээ нэг оролцогчийн **дотор** сэлгэдэг гэдгийг санаарай.
+Сэлгэх үйл явц нь тэг таамаглал үнэн байх нөхцөлд түүврийн боломжит зөрүүнүүдийг давтан тооцоолох боломжийг олгодог.
 
-@fig-eng-viz shows the distribution of 1,000 mean differences from redundancy percentages permuted across the two conditions.
-Note that the distribution is centered at 0, since the structure of randomly assigning redundancy percentages to each item display will balance the data out such that the average of any differences will be zero.
+@fig-eng-viz нь хоёр нөхцөлийн хооронд сэлгэсэн илүүц хувиудын 1,000 дундаж зөрүүний тархалтыг харуулж байна.
+Зүйлсийн дэлгэц бүрт илүүц хувийг санамсаргүй оноох бүтэц нь өгөгдлийг тэнцвэржүүлж, ямар ч зөрүүнүүдийн дундаж тэг болох тул тархалт 0 дээр төвлөрч байгааг анхаараарай.
 
 ```{r}
 #| label: fig-eng-viz
 #| fig-cap: |
-#|   Distribution of 1,000 mean differences of redundant adjective usage percentage
-#|   among English speakers who were shown images with 4 and 16 items. Overlaid on the
-#|   distribution is the observed average difference in the sample (solid line) as well
-#|   as the difference in the other direction (dashed line), which is far out in the
-#|   tail, yielding a p-value that is approximately 0.
+#|   4 ба 16 зүйлтэй зураг үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний
+#|   хувийн 1,000 дундаж зөрүүний тархалт. Тархалт дээр түүвэр дэх ажиглагдсан
+#|   дундаж зөрүүг (тасралтгүй шугам), мөн эсрэг чиглэлийн зөрүүг (тасархай
+#|   шугам) давхарлан харуулав. Эсрэг чиглэлийн зөрүү нь сүүлд маш хол оршиж,
+#|   p-утгыг ойролцоогоор 0 болгож байна.
 #| fig-alt: |
-#|   Distribution of 1,000 mean differences of redundant adjective usage percentage
-#|   among English speakers who were shown images with 4 and 16 items. Overlaid on the
-#|   distribution is the observed average difference in the sample (solid line) as well
-#|   as the difference in the other direction (dashed line), which is far out in the
-#|   tail, yielding a p-value that is approximately 0.
+#|   4 ба 16 зүйлтэй зураг үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний
+#|   хувийн 1,000 дундаж зөрүүний тархалт. Тархалт дээр түүвэр дэх ажиглагдсан
+#|   дундаж зөрүүг (тасралтгүй шугам), мөн эсрэг чиглэлийн зөрүүг (тасархай
+#|   шугам) давхарлан харуулав. Эсрэг чиглэлийн зөрүү нь сүүлд маш хол оршиж,
+#|   p-утгыг ойролцоогоор 0 болгож байна.
 set.seed(74)
 null_eng <- redundant_paired |>
   specify(response = diff_redundant_perc) |>
@@ -632,18 +632,18 @@ null_eng |>
   scale_x_continuous(labels = label_percent(scale = 1))
 ```
 
-With such a small p-value, we reject the null hypothesis and conclude that the data provide convincing evidence of a difference in mean redundant adjective usage percentages across different displays for English speakers.
+p-утга ийм бага тул бид тэг таамаглалыг няцааж, өгөгдөл нь англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний дундаж хувь өөр өөр дэлгэцүүдийн хооронд ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо өгч байна гэж дүгнэнэ.
 
-### Two independent means test
+### Хоёр бие даасан дундажийн шалгалт
 
-Finally, let's consider the question "How does redundant adjective usage differ between English speakers and Spanish speakers?" The English speakers are independent from the Spanish speakers, but since the same subjects were shown the two types of displays, we can't combine data from the two display types (4 objects and 16 objects) together while maintaining independence of observations.
-Therefore, to answer questions about language differences, we will need to conduct two hypothesis tests, one for sparse displays and the other for dense displays.
-In each of the tests, the hypotheses are as follows:
+Эцэст нь "Илүүц тэмдэг нэр хэрэглээ англи хэлтэн ба испани хэлтнүүдийн хооронд хэрхэн ялгаатай вэ?" гэсэн асуултыг авч үзье. Англи хэлтнүүд испани хэлтнүүдээс бие даасан боловч нэг ижил субъектуудад хоёр төрлийн дэлгэцийг үзүүлсэн тул ажиглалтуудын бие даасан байдлыг хадгалах хэрээр хоёр төрлийн дэлгэцийн (4 ба 16 зүйлтэй) өгөгдлийг нэгтгэж болохгүй.
+Иймд хэлний ялгааны талаарх асуултуудад хариулахын тулд бид хоёр таамаглал шалгалт хийх хэрэгтэй: нэг нь сийрэг дэлгэцэд, нөгөө нь нягт дэлгэцэд.
+Шалгалт бүрд таамаглалууд дараах байдалтай байна:
 
 $$H_0: \mu_{English} = \mu_{Spanish}$$ $$H_A: \mu_{English} \ne \mu_{Spanish}$$
 
-Here, the randomization process is slightly different than the paired setting (because the English and Spanish speakers do not have a natural pairing across the two groups).
-To answer the research question using a computational method, we can use a randomization test where we permute the data across all participants under the assumption that the null hypothesis is true (no difference in mean redundant adjective usage percentages across English vs Spanish speakers).
+Энд рандомчлолын үйл явц хосолсон тохиолдлоос арай өөр байна (учир нь англи болон испани хэлтнүүд хоёр бүлгийн хооронд байгалийн хосолсон байдалгүй).
+Судалгааны асуултад тооцооллын аргаар хариулахын тулд бид тэг таамаглал үнэн (англи ба испани хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний дундаж хувь хооронд ялгаагүй) гэсэн таамаглалын дор бүх оролцогчдын өгөгдлийг сэлгэдэг рандомчлолын шинжилгээг хэрэглэж болно.
 
 ```{r}
 # 4 item
@@ -685,29 +685,29 @@ pval_16 <- null_16 |>
   as.numeric()
 ```
 
-@fig-compare-lang-viz shows the null distributions for each of the two hypothesis tests.
-The p-value for the 4 item display comparison is very small (`r pval_4`) while the p-value for the 16 item display is much larger (`r pval_16`).
+@fig-compare-lang-viz хоёр таамаглал шалгалт тус бүрийн тэг тархалтыг харуулж байна.
+4 зүйлтэй дэлгэцийн харьцуулалтын p-утга маш бага (`r pval_4`) харин 16 зүйлтэй дэлгэцийн p-утга хамаагүй том (`r pval_16`) байна.
 
 ```{r}
 #| label: fig-compare-lang-viz
 #| fig-cap: |
-#|   Distributions of 1,000 differences in randomized means of redundant adjective
-#|   usage percentage between English and Spanish speakers. In each
-#|   plot, the observed differences in the sample (solid line) and the
-#|   differences in the other direction (dashed line) are overlaid.
+#|   Англи ба испани хэлтнүүдийн хоорондох илүүц тэмдэг нэр хэрэглээний хувийн
+#|   рандомчлогдсон дундажуудын 1,000 зөрүүний тархалт. График бүрт түүвэр дэх
+#|   ажиглагдсан зөрүүнүүд (тасралтгүй шугам) болон эсрэг чиглэлийн зөрүүнүүдийг
+#|   (тасархай шугам) давхарлан харуулав.
 #| fig-subcap:
-#|   - The differences in 4 item displays.
-#|   - The differences in 16 item displays.
+#|   - 4 зүйлтэй дэлгэцийн зөрүүнүүд.
+#|   - 16 зүйлтэй дэлгэцийн зөрүүнүүд.
 #| fig-alt: |
-#|   Distributions of 1,000 differences in randomized means of redundant adjective
-#|   usage percentage between English and Spanish speakers. Plot A shows the
-#|   differences in 4 item displays and Plot B shows the differences in 16 item
-#|   displays. In each plot, the observed differences in the sample (solid line)
-#|   and the differences in the other direction (dashed line) are overlaid. In
-#|   the 4 item display the observed value is not seen as a potential observation
-#|   from the randomized mean distribution. In the 16 item display, the observed
-#|   value is a possible value on the randomized mean distribution, but it still
-#|   falls in the tail of the distribution.
+#|   Англи ба испани хэлтнүүдийн хоорондох илүүц тэмдэг нэр хэрэглээний хувийн
+#|   рандомчлогдсон дундажуудын 1,000 зөрүүний тархалт. График А нь 4 зүйлтэй
+#|   дэлгэцийн зөрүүнүүдийг, график Б нь 16 зүйлтэй дэлгэцийн зөрүүнүүдийг
+#|   харуулна. График бүрт түүвэр дэх ажиглагдсан зөрүүнүүд (тасралтгүй шугам)
+#|   болон эсрэг чиглэлийн зөрүүнүүд (тасархай шугам) давхарлан харуулагдсан.
+#|   4 зүйлтэй дэлгэцэд ажиглагдсан утга рандомчлогдсон дундажийн тархалтаас
+#|   гарч болох ажиглалт гэж харагдахгүй байна. 16 зүйлтэй дэлгэцэд ажиглагдсан
+#|   утга рандомчлогдсон дундажийн тархалт дээрх боломжит утга боловч тархалтын
+#|   сүүлд оршсоор байна.
 #| fig-asp: 0.5
 null_4 |>
   ggplot(aes(x = stat)) +
@@ -762,18 +762,18 @@ null_16 |>
   scale_x_continuous(labels = label_percent(scale = 1))
 ```
 
-Based on the p-values (a measure of deviation from the null claim), we can conclude that the data provide convincing evidence of a difference in mean redundant adjective usage percentages between languages in 4 item displays (small p-value) but not in 16 item displays (not small p-value).
-The results suggests that language patterns around redundant adjective usage might be more similar for denser displays than sparser displays across English and Spanish speakers.
+p-утгуудад (тэг мэдэгдлээс хазайлтын хэмжүүр) үндэслэн, өгөгдөл нь 4 зүйлтэй дэлгэцэд (бага p-утга) хэл хоорондын илүүц тэмдэг нэр хэрэглээний дундаж хувь ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо өгч байгаа ч 16 зүйлтэй дэлгэцэд (бага биш p-утга) өгөхгүй байна гэж бид дүгнэж болно.
+Үр дүн нь англи ба испани хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний хэлний хэв шинж нягт дэлгэцэд сийрэг дэлгэцээс илүү төстэй байж болохыг санал болгож байна.
 
 \clearpage
 
-## Interactive R tutorials {#sec-inference-tutorials}
+## Интерактив R хичээлүүд {#sec-inference-tutorials}
 
-Navigate the concepts you've learned in this part in R using the following self-paced tutorials.
-All you need is your browser to get started!
+Энэ хэсэгт сурсан ойлголтуудаа дараах өөрийн хурдаар үзэх хичээлүүдээр R дээр судлаарай.
+Эхлэхэд танд зөвхөн вэб хөтөч хэрэгтэй!
 
 ::: {.alltutorials data-latex=""}
-[Tutorial 5: Statistical inference](https://openintrostat.github.io/ims-tutorials/05-infer/)
+[Хичээл 5: Статистик дүгнэлт](https://openintrostat.github.io/ims-tutorials/05-infer/)
 
 ::: {.content-hidden unless-format="pdf"}
 https://openintrostat.github.io/ims-tutorials/05-infer
@@ -782,7 +782,7 @@ https://openintrostat.github.io/ims-tutorials/05-infer
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 5 - Lesson 1: Inference for a single proportion](https://openintro.shinyapps.io/ims-05-infer-01/)
+[Хичээл 5 - Хичээл 1: Нэг харьцааны дүгнэлт](https://openintro.shinyapps.io/ims-05-infer-01/)
 
 ::: {.content-hidden unless-format="pdf"}
 https://openintro.shinyapps.io/ims-05-infer-01
@@ -791,7 +791,7 @@ https://openintro.shinyapps.io/ims-05-infer-01
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 5 - Lesson 2: Hypothesis tests to compare proportions](https://openintro.shinyapps.io/ims-05-infer-02/)
+[Хичээл 5 - Хичээл 2: Харьцаануудыг харьцуулах таамаглал шалгалт](https://openintro.shinyapps.io/ims-05-infer-02/)
 
 ::: {.content-hidden unless-format="pdf"}
 https://openintro.shinyapps.io/ims-05-infer-02
@@ -800,7 +800,7 @@ https://openintro.shinyapps.io/ims-05-infer-02
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 5 - Lesson 3: Chi-squared test of independence](https://openintro.shinyapps.io/ims-05-infer-03/)
+[Хичээл 5 - Хичээл 3: Бие даасан байдлын хи-квадрат шалгалт](https://openintro.shinyapps.io/ims-05-infer-03/)
 
 ::: {.content-hidden unless-format="pdf"}
 https://openintro.shinyapps.io/ims-05-infer-03
@@ -809,7 +809,7 @@ https://openintro.shinyapps.io/ims-05-infer-03
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 5 - Lesson 4: Chi-squared goodness of fit Test](https://openintro.shinyapps.io/ims-05-infer-04/)
+[Хичээл 5 - Хичээл 4: Хи-квадрат тохироодын шалгалт](https://openintro.shinyapps.io/ims-05-infer-04/)
 
 ::: {.content-hidden unless-format="pdf"}
 https://openintro.shinyapps.io/ims-05-infer-04
@@ -818,7 +818,7 @@ https://openintro.shinyapps.io/ims-05-infer-04
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 5 - Lesson 5: Bootstrapping for estimating a parameter](https://openintro.shinyapps.io/ims-05-infer-05/)
+[Хичээл 5 - Хичээл 5: Параметр үнэлэх бутстрап](https://openintro.shinyapps.io/ims-05-infer-05/)
 
 ::: {.content-hidden unless-format="pdf"}
 https://openintro.shinyapps.io/ims-05-infer-05
@@ -827,7 +827,7 @@ https://openintro.shinyapps.io/ims-05-infer-05
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 5 - Lesson 6: Introducing the t-distribution](https://openintro.shinyapps.io/ims-05-infer-06/)
+[Хичээл 5 - Хичээл 6: t-тархалттай танилцах нь](https://openintro.shinyapps.io/ims-05-infer-06/)
 
 ::: {.content-hidden unless-format="pdf"}
 https://openintro.shinyapps.io/ims-05-infer-06
@@ -836,7 +836,7 @@ https://openintro.shinyapps.io/ims-05-infer-06
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 5 - Lesson 7: Inference for difference in two means](https://openintro.shinyapps.io/ims-05-infer-07/)
+[Хичээл 5 - Хичээл 7: Хоёр дундажийн зөрүүний дүгнэлт](https://openintro.shinyapps.io/ims-05-infer-07/)
 
 ::: {.content-hidden unless-format="pdf"}
 https://openintro.shinyapps.io/ims-05-infer-07
@@ -845,7 +845,7 @@ https://openintro.shinyapps.io/ims-05-infer-07
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 5 - Lesson 8: Comparing many means](https://openintro.shinyapps.io/ims-05-infer-08/)
+[Хичээл 5 - Хичээл 8: Олон дундажийг харьцуулах нь](https://openintro.shinyapps.io/ims-05-infer-08/)
 
 ::: {.content-hidden unless-format="pdf"}
 https://openintro.shinyapps.io/ims-05-infer-08
@@ -854,20 +854,20 @@ https://openintro.shinyapps.io/ims-05-infer-08
 :::
 
 ::: {.content-hidden unless-format="pdf"}
-You can also access the full list of tutorials supporting this book at\
+Энэ номыг дэмжих хичээлүүдийн бүрэн жагсаалтыг дараах хаягаар мөн үзэх боломжтой\
 <https://openintrostat.github.io/ims-tutorials>.
 :::
 
 ::: {.content-visible when-format="html"}
-You can also access the full list of tutorials supporting this book [here](https://openintrostat.github.io/ims-tutorials).
+Энэ номыг дэмжих хичээлүүдийн бүрэн жагсаалтыг [энд](https://openintrostat.github.io/ims-tutorials) мөн үзэх боломжтой.
 :::
 
-## R labs {#sec-inference-labs}
+## R лабораторийн ажлууд {#sec-inference-labs}
 
-Further apply the concepts you've learned in this part in R with computational labs that walk you through a data analysis case study.
+Өгөгдлийн шинжилгээний кейс судалгаагаар чиглүүлдэг тооцооллын лабораторийн ажлуудаар энэ хэсэгт сурсан ойлголтуудаа R дээр цаашид хэрэгжүүлээрэй.
 
 ::: {.singlelab data-latex=""}
-[Inference for categorical responses - Texting while driving](https://www.openintro.org/go?id=ims-r-lab-infer-1)
+[Категори хариултуудын дүгнэлт - Жолоо барихдаа мессеж бичих нь](https://www.openintro.org/go?id=ims-r-lab-infer-1)
 
 ::: {.content-hidden unless-format="pdf"}
 https://www.openintro.org/go?id=ims-r-lab-infer-1
@@ -876,7 +876,7 @@ https://www.openintro.org/go?id=ims-r-lab-infer-1
 :::
 
 ::: {.singlelab data-latex=""}
-[Inference for numerical responses - Youth Risk Behavior Surveillance System](https://www.openintro.org/go?id=ims-r-lab-infer-2)
+[Тоон хариултуудын дүгнэлт - Залуучуудын эрсдэлтэй зан үйлийн тандан судалгааны систем](https://www.openintro.org/go?id=ims-r-lab-infer-2)
 
 ::: {.content-hidden unless-format="pdf"}
 https://www.openintro.org/go?id=ims-r-lab-infer-2
@@ -885,10 +885,10 @@ https://www.openintro.org/go?id=ims-r-lab-infer-2
 :::
 
 ::: {.content-hidden unless-format="pdf"}
-You can also access the full list of labs supporting this book at\
+Энэ номыг дэмжих лабораторийн ажлуудын бүрэн жагсаалтыг дараах хаягаар мөн үзэх боломжтой\
 <https://www.openintro.org/go?id=ims-r-labs>.
 :::
 
 ::: {.content-visible when-format="html"}
-You can also access the full list of labs supporting this book [here](https://www.openintro.org/go?id=ims-r-labs).
+Энэ номыг дэмжих лабораторийн ажлуудын бүрэн жагсаалтыг [энд](https://www.openintro.org/go?id=ims-r-labs) мөн үзэх боломжтой.
 :::

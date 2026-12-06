@@ -1,4 +1,4 @@
-# Inference for two-way tables {#sec-inference-tables}
+# Хоёр талт хүснэгтийн статистик дүгнэлт {#sec-inference-tables}
 
 ```{r}
 #| include: false
@@ -6,40 +6,40 @@ source("_common.R")
 ```
 
 ::: {.chapterintro data-latex=""}
-In [Chapter -@sec-inference-two-props] our focus was on the difference in proportions, a statistic calculated from finding the success proportions (from the binary response variable) measured across two groups (the binary explanatory variable).
-As we will see in the examples below, sometimes the explanatory or response variables have more than two possible options.
-In that setting, a difference across two groups is not sufficient, and the proportion of "success" is not well defined if there are 3 or 4 or more possible response levels.
-The primary way to summarize categorical data where the explanatory and response variables both have 2 or more levels is through a two-way table as in @tbl-ipod-ask-data-summary.
+[-@sec-inference-two-props]-р бүлэгт бид пропорцуудын зөрүүнд анхаарлаа хандуулсан. Энэ нь хоёр бүлэг (хоёртын тайлбарлагч хувьсагч) дахь амжилтын пропорцыг (хоёртын хариу хувьсагчаас) олох замаар тооцсон статистик юм.
+Доорх жишээнүүдээс харахад тайлбарлагч эсвэл хариу хувьсагч заримдаа хоёроос олон боломжит утгатай байдаг.
+Ийм тохиолдолд хоёр бүлгийн зөрүү хангалттай биш бөгөөд хариуны түвшин 3, 4 эсвэл түүнээс олон байвал "амжилтын" пропорц тодорхойлогдохгүй.
+Тайлбарлагч болон хариу хувьсагч хоёулаа 2 буюу түүнээс олон түвшинтэй категорийн өгөгдлийг нэгтгэн харуулах үндсэн арга нь @tbl-ipod-ask-data-summary-д үзүүлснээр хоёр талт хүснэгт юм.
 
-Note that with two-way tables, there is not an obvious single parameter of interest.
-Instead, research questions usually focus on how the proportions of the response variable changes (or not) across the different levels of the explanatory variable.
-Because there is not a population parameter to estimate, bootstrapping to find the standard error of the estimate is not meaningful.
-As such, for two-way tables, we will focus on the randomization test and corresponding mathematical approximation (and not bootstrapping).
+Хоёр талт хүснэгтийн хувьд сонирхох ганц тодорхой параметр байдаггүйг анхаараарай.
+Үүний оронд судалгааны асуултууд голдуу тайлбарлагч хувьсагчийн түвшин бүрээр хариу хувьсагчийн пропорц хэрхэн өөрчлөгдөж (эсвэл өөрчлөгдөхгүй) байгаад төвлөрдөг.
+Үнэлэх популяцийн параметр байхгүй тул үнэлгээний стандарт алдааг олохын тулд бутстрэп хийх нь утгагүй.
+Иймээс хоёр талт хүснэгтийн хувьд бид рандомчлолын тест болон түүнтэй холбоотой математик ойролцоололд (бутстрэпд биш) анхаарлаа хандуулна.
 :::
 
-## Randomization test of independence
+## Хамааралгүй байдлын рандомчлолын тест
 
-We all buy used products -- cars, computers, textbooks, and so on -- and we sometimes assume the sellers of those products will be forthright about any underlying problems with what they're selling.
-This is not something we should take for granted.
-Researchers recruited 219 participants in a study where they would sell a used iPod[^18-inference-tables-1] that was known to have frozen twice in the past.
-The participants were incentivized to get as much money as they could for the iPod since they would receive a 5% cut of the sale on top of \$10 for participating.
-The researchers wanted to understand what types of questions would elicit the seller to disclose the freezing issue.
+Бид бүгд хэрэглэсэн бараа -- машин, компьютер, сурах бичиг гэх мэт -- худалдан авдаг бөгөөд заримдаа худалдагч нар зарж буй барааныхаа далд согогийн талаар шудрага хэлнэ гэж боддог.
+Үүнийг заавал ингэнэ гэж үзэж болохгүй.
+Судлаачид 219 оролцогчийг сонгон, өмнө нь хоёр удаа гацаж байсан нь мэдэгдэж буй хэрэглэсэн iPod[^18-inference-tables-1] зарах судалгаа явуулсан.
+Оролцогчид iPod-оо аль болох өндөр үнээр зарахад урамшуулагдсан бөгөөд оролцсоныхоо \$10-оос гадна борлуулалтын 5%-ийг авах байсан.
+Судлаачид ямар төрлийн асуулт худалдагчийг гацдаг асуудлыг ил дэлгэхэд хүргэдгийг ойлгохыг хүссэн.
 
-[^18-inference-tables-1]: For readers not as old as the authors, an iPod is basically an iPhone without any cellular service, assuming it was one of the later generations.
-    Earlier generations were more basic.
+[^18-inference-tables-1]: Бидэн шиг настай биш уншигчдад: iPod бол сүүлийн үеийн загваруудын хувьд үүрэн холбооны үйлчилгээгүй iPhone-той үндсэндээ адил зүйл юм.
+    Эхний үеийн загварууд нь илүү энгийн байсан.
 
 \clearpage
 
-Unbeknownst to the participants who were the sellers in the study, the buyers were collaborating with the researchers to evaluate the influence of different questions on the likelihood of getting the sellers to disclose the past issues with the iPod.
-The scripted buyers started with "Okay, I guess I'm supposed to go first. So you've had the iPod for 2 years ..." and ended with one of three questions:
+Судалгаанд худалдагчаар оролцсон хүмүүст үл мэдэгдэх байдлаар худалдан авагчид нь судлаачидтай хамтран ажиллаж, өөр өөр асуулт худалдагчид iPod-ын өмнөх асуудлыг ил дэлгэхэд хэрхэн нөлөөлөхийг үнэлж байв.
+Сценарийн дагуу ажилласан худалдан авагчид "За, би эхлээд ярих ёстой бололтой. Тэгэхээр та iPod-оо 2 жил хэрэглэсэн байна шүү дээ ..." гэж эхлээд гурван асуултын аль нэгээр төгсгөсөн:
 
--   General: What can you tell me about it?
--   Positive Assumption: It does not have any problems, does it?
--   Negative Assumption: What problems does it have?
+-   Ерөнхий: Энэ тухай надад юу хэлж чадах вэ?
+-   Эерэг таамаглал: Энэ нь ямар ч асуудалгүй, тийм ээ?
+-   Сөрөг таамаглал: Энэ нь ямар асуудалтай вэ?
 
-The question is the treatment given to the sellers, and the response is whether the question prompted them to disclose the freezing issue with the iPod.
-The results are shown in @tbl-ipod-ask-data-summary, and the data suggest that asking the, *What problems does it have?*, was the most effective at getting the seller to disclose the past freezing issues.
-However, you should also be asking yourself: could we see these results due to chance alone if there really is no difference in the question asked, or is this in fact evidence that some questions are more effective for getting at the truth?
+Асуулт нь худалдагчдад өгөгдсөн нөлөөлөл бөгөөд хариу нь тухайн асуулт тэднийг iPod-ын гацдаг асуудлыг ил дэлгэхэд хүргэсэн эсэх юм.
+Үр дүнг @tbl-ipod-ask-data-summary-д үзүүлсэн бөгөөд өгөгдлөөс харахад *Энэ нь ямар асуудалтай вэ?* гэж асуух нь худалдагчийг өмнөх гацалтын асуудлыг ил дэлгэхэд хамгийн үр дүнтэй байсныг харуулж байна.
+Гэсэн хэдий ч өөрөөсөө дараахыг асуух хэрэгтэй: асуусан асуултуудын хооронд үнэхээр ялгаа байхгүй бол эдгээр үр дүнг зөвхөн санамсаргүй байдлаас болж харах боломжтой юу, эсвэл зарим асуулт үнэнийг олж авахад илүү үр дүнтэй гэсэн нотолгоо мөн үү?
 
 ```{r}
 #| label: ask-data-prep
@@ -67,8 +67,7 @@ ask <- ask |>
 ```{r}
 #| label: tbl-ipod-ask-data-summary
 #| tbl-cap: |
-#|   Summary of the iPod study, where a question was posed to the study
-#|   participant who acted.
+#|   Судалгааны оролцогчид асуулт тавьсан iPod-ын судалгааны хураангуй.
 #| tbl-pos: H
 ask |>
   count(question_class, response) |>
@@ -87,43 +86,43 @@ ask |>
 ```
 
 ::: {.data data-latex=""}
-The [`ask`](http://openintrostat.github.io/openintro/reference/ask.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`ask`](http://openintrostat.github.io/openintro/reference/ask.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 :::
 
-The hypothesis test for the iPod experiment is really about assessing whether there is convincing evidence that there was a difference in the success rates that each question had on getting the participant to disclose the problem with the iPod.
-In other words, the goal is to check whether the buyer's question was independent\index{independence} of whether the seller disclosed a problem.
+iPod-ын туршилтын таамаглалын тест нь асуулт бүр оролцогчийг iPod-ын асуудлыг ил дэлгэхэд хүргэх амжилтын түвшинд ялгаа байгаа эсэхийг батлах хангалттай нотолгоо байгаа эсэхийг үнэлэхэд чиглэгдэнэ.
+Өөрөөр хэлбэл, зорилго нь худалдан авагчийн асуулт нь худалдагч асуудлыг ил дэлгэсэн эсэхээс хамааралгүй\index{independence} эсэхийг шалгах явдал юм.
 
 ```{r}
 #| include: false
 terms_chp_18 <- c("independence")
 ```
 
-### Expected counts in two-way tables
+### Хоёр талт хүснэгтийн хүлээгдэж буй давтамж
 
-While we would not expect the number of disclosures to be exactly the same across the three question classes, the rate of disclosure seems substantially different across the three groups.
-In order to investigate whether the differences in rates is due to natural variability in people's honesty or due to a treatment effect (i.e., the question causing the differences), we need to compute estimated counts for each cell in a two-way table.
+Ил дэлгэсэн тооны хувьд гурван асуултын ангилалд яг ижил байна гэж хүлээхгүй ч ил дэлгэх түвшин гурван бүлгийн хооронд мэдэгдэхүйц өөр байх шиг байна.
+Түвшний ялгаа нь хүмүүсийн шудрагын төрөлхийн хэлбэлзлээс үү, эсвэл нөлөөллийн үр дүнгээс (өөрөөр хэлбэл ялгааг асуулт үүсгэсэн) үү гэдгийг судлахын тулд бид хоёр талт хүснэгтийн нүд бүрийн тооцоолсон давтамжийг олох хэрэгтэй.
 
 ::: {.workedexample data-latex=""}
-From the experiment, we can compute the proportion of all sellers who disclosed the freezing problem as $61/219 = 0.2785.$ If there really is no difference among the questions and 27.85% of sellers were going to disclose the freezing problem no matter the question they were asked, how many of the 73 people in the `General` group would we have expected to disclose the freezing problem?
+Туршилтаас бид гацдаг асуудлыг ил дэлгэсэн бүх худалдагчийн пропорцыг $61/219 = 0.2785$ гэж тооцоолж болно. Хэрэв асуултуудын хооронд үнэхээр ялгаа байхгүй, ямар асуулт асуусан ч худалдагчдын 27.85% нь гацдаг асуудлыг ил дэлгэх байсан бол `General` бүлгийн 73 хүнээс хэд нь гацдаг асуудлыг ил дэлгэнэ гэж хүлээх байсан бэ?
 
 ------------------------------------------------------------------------
 
-We would predict that $0.2785 \times 73 = 20.33$ sellers would disclose the problem.
-Obviously we observed fewer than this, though it is not yet clear if that is due to chance variation or whether that is because the questions vary in how effective they are at getting to the truth.
+Бид $0.2785 \times 73 = 20.33$ худалдагч асуудлыг ил дэлгэнэ гэж таамаглана.
+Мэдээж бидний ажигласан тоо үүнээс бага байсан ч энэ нь санамсаргүй хэлбэлзлээс үү, эсвэл асуултууд үнэнд хүрэх үр дүнгээрээ ялгаатай учраас юу гэдэг нь одоохондоо тодорхойгүй байна.
 :::
 
 ::: {.guidedpractice data-latex=""}
-If the questions were actually equally effective, meaning about 27.85% of respondents would disclose the freezing issue regardless of what question they were asked, about how many sellers would we expect to *hide* the freezing problem from the Positive Assumption group?[^18-inference-tables-2]
+Хэрэв асуултууд үнэхээр адил үр дүнтэй, өөрөөр хэлбэл ямар асуулт асуусан ч хариулагчдын ойролцоогоор 27.85% нь гацдаг асуудлыг ил дэлгэх байсан бол Positive Assumption бүлгээс хэдэн худалдагч гацдаг асуудлыг *нуух* вэ?[^18-inference-tables-2]
 :::
 
-[^18-inference-tables-2]: We would expect $(1 - 0.2785) \times 73 = 52.67.$ It is okay that this result, like the result from the Example above, is a fraction.
+[^18-inference-tables-2]: Бид $(1 - 0.2785) \times 73 = 52.67$ гэж хүлээнэ. Дээрх жишээний үр дүнгийн адил энэ үр дүн бутархай тоо байх нь зүгээр.
 
-We can compute the expected number of sellers who we would expect to disclose or hide the freezing issue for all groups, if the questions had no impact on what they disclosed, using the same strategies employed in the previous Example and Guided Practice to compute expected counts.
-These expected counts were used to construct @tbl-ipod-ask-data-summary-expected, which is the same as @tbl-ipod-ask-data-summary, except now the expected counts have been added in parentheses.
+Асуултууд ил дэлгэсэн зүйлд нөлөөгүй байсан гэж үзвэл, бүх бүлгийн хувьд гацдаг асуудлыг ил дэлгэх эсвэл нуух худалдагчийн хүлээгдэж буй тоог өмнөх Жишээ болон Хөтөлсөн дасгалд хэрэглэсэн аргаар тооцоолж болно.
+Эдгээр хүлээгдэж буй давтамжаар @tbl-ipod-ask-data-summary-expected-ийг байгуулсан бөгөөд энэ нь @tbl-ipod-ask-data-summary-тэй адил боловч хаалтанд хүлээгдэж буй давтамжийг нэмсэн.
 
 ```{r}
 #| label: tbl-ipod-ask-data-summary-expected
-#| tbl-cap: The observed counts and the expected counts for the iPod experiment.
+#| tbl-cap: iPod-ын туршилтын ажиглагдсан болон хүлээгдэж буй давтамж.
 #| tbl-pos: H
 ask_chi_sq <- chisq.test(ask$response, ask$question_class)
 
@@ -186,9 +185,9 @@ ask_chi_sq_tabs |>
   )
 ```
 
-The examples and exercises above provided some help in computing expected counts.
-In general, expected counts for a two-way table may be computed using the row totals, column totals, and the table total.
-For instance, if there was no difference between the groups, then about 27.85% of each row should be in the first column:
+Дээрх жишээ, дасгалууд хүлээгдэж буй давтамжийг тооцоолоход тусалсан.
+Ерөнхийдөө хоёр талт хүснэгтийн хүлээгдэж буй давтамжийг мөрийн нийлбэр, баганын нийлбэр, хүснэгтийн нийт нийлбэрийг ашиглан тооцоолж болно.
+Жишээлбэл, бүлгүүдийн хооронд ялгаа байхгүй бол мөр бүрийн ойролцоогоор 27.85% нь эхний баганад орох ёстой:
 
 $$
 \begin{aligned}
@@ -198,7 +197,7 @@ $$
 \end{aligned} 
 $$
 
-Looking back to how 0.2785 was computed -- as the fraction of sellers who disclosed the freezing issue $(61/219)$ -- these three expected counts could have been computed as
+0.2785-ыг гацдаг асуудлыг ил дэлгэсэн худалдагчдын эзлэх хувь $(61/219)$ гэж тооцсон гэдгийг эргэн санавал эдгээр гурван хүлээгдэж буй давтамжийг дараах байдлаар ч тооцоолж болох байсан:
 
 $$
 \begin{aligned}
@@ -211,14 +210,14 @@ $$
 \end{aligned} 
 $$
 
-This leads us to a general formula for computing expected counts in a two-way table when we would like to test whether there is strong evidence of an association between the column variable and row variable.
+Эндээс баганын хувьсагч ба мөрийн хувьсагчийн хооронд холбоо байгаа эсэхийг батлах хүчтэй нотолгоо байгаа эсэхийг шалгахыг хүссэн үед хоёр талт хүснэгтийн хүлээгдэж буй давтамжийг тооцоолох ерөнхий томьёо гарна.
 
 ::: {.important data-latex=""}
-**Computing expected counts in a two-way table.**
+**Хоёр талт хүснэгтийн хүлээгдэж буй давтамжийг тооцоолох.**
 
 \index{expected counts}
 
-To calculate the expected count for the $i^{th}$ row and $j^{th}$ column, compute
+$i$-р мөр, $j$-р баганын хүлээгдэж буй давтамжийг тооцоолохын тулд дараахыг бодно
 
 $$\text{Expected Count}_{\text{row }i,\text{ col }j} = \frac{(\text{row $i$ total}) \times (\text{column $j$ total})}{\text{table total}}$$
 :::
@@ -228,10 +227,10 @@ $$\text{Expected Count}_{\text{row }i,\text{ col }j} = \frac{(\text{row $i$ tota
 terms_chp_18 <- c(terms_chp_18, "expected counts")
 ```
 
-### The observed chi-squared statistic
+### Ажиглагдсан хи-квадрат статистик
 
-The chi-squared test statistic for a two-way table is found by finding the ratio of how far the observed counts are from the expected counts, as compared to the expected counts, for every cell in the table.
-For each table count, compute:
+Хоёр талт хүснэгтийн хи-квадрат тест статистикийг хүснэгтийн нүд бүрийн хувьд ажиглагдсан давтамж хүлээгдэж буй давтамжаас хэр хол байгааг хүлээгдэж буй давтамжтай харьцуулсан харьцааг олох замаар тооцдог.
+Хүснэгтийн давтамж бүрийн хувьд дараахыг бодно:
 
 $$
 \begin{aligned}
@@ -249,25 +248,25 @@ $$
 \end{aligned}
 $$
 
-Adding the computed value for each cell gives the chi-squared test statistic $X^2:$
+Нүд бүрийн тооцоолсон утгыг нэмснээр хи-квадрат тест статистик $X^2:$ гарна
 
 $$X^2 = 16.53 + 0.35 + \dots + 4.66 = 40.13$$
 
-Is 40.13 a big number?
-That is, does it indicate that the observed and expected values are really different?
-Or is 40.13 a value of the statistic that we would expect to see just due to natural variability?
-Previously, we applied the randomization test to the setting where the research question investigated a difference in proportions.
-The same idea of shuffling the data under the null hypothesis can be used in the setting of the two-way table.
+40.13 нь том тоо юу?
+Өөрөөр хэлбэл, энэ нь ажиглагдсан болон хүлээгдэж буй утгууд үнэхээр өөр байгааг илтгэж байна уу?
+Эсвэл 40.13 нь зөвхөн төрөлхийн хэлбэлзлээс болж харах төлөвтэй статистикийн утга уу?
+Өмнө нь бид судалгааны асуулт пропорцуудын зөрүүг судалдаг тохиолдолд рандомчлолын тестийг хэрэглэсэн.
+Нөхцөлт таамаглал (null hypothesis) үнэн гэж үзээд өгөгдлийг хольж сэлгэх ижил санааг хоёр талт хүснэгтэд ч хэрэглэж болно.
 
-### Variability of the statistic
+### Статистикийн хэлбэлзэл
 
-Assuming that the individuals would disclose or hide the problems **regardless** of the question they are given (i.e., that the null hypothesis is true), we can randomize the data by reassigning the 61 disclosed problems and 158 hidden problems to the three groups at random.
-@tbl-ipod-ask-data-summary-rand shows a possible randomization of the observed data under the condition that the null hypothesis is true (in contrast to the original observed data in @tbl-ipod-ask-data-summary).
+Хувь хүмүүс өөрсдөд тавьсан асуултаас **үл хамааран** асуудлыг ил дэлгэх эсвэл нуух байсан (өөрөөр хэлбэл нөхцөлт таамаглал үнэн) гэж үзвэл, ил дэлгэсэн 61 асуудал болон нуусан 158 асуудлыг гурван бүлэгт санамсаргүйгээр дахин хуваарилах замаар өгөгдлийг рандомчилж болно.
+@tbl-ipod-ask-data-summary-rand нь нөхцөлт таамаглал үнэн гэсэн нөхцөлд ажиглагдсан өгөгдлийн боломжит нэг рандомчлолыг үзүүлнэ (анхны ажиглагдсан өгөгдөл болох @tbl-ipod-ask-data-summary-тэй харьцуул).
 
 ```{r}
 #| label: tbl-ipod-ask-data-summary-rand
 #| tbl-cap: |
-#|   Summary of the iPod study.
+#|   iPod-ын судалгааны хураангуй.
 #| tbl-pos: H
 set.seed(4747)
 
@@ -291,9 +290,9 @@ ask_rand |>
   )
 ```
 
-As before, the randomized data is used to find a single value for the test statistic (here a chi-squared statistic).
-The chi-squared statistic for the randomized two-way table is found by comparing the observed and expected counts for each cell in the *randomized* table.
-For each cell, compute:
+Өмнөхийн адил рандомчилсон өгөгдлийг ашиглан тест статистикийн (энд хи-квадрат статистикийн) ганц утгыг олно.
+Рандомчилсон хоёр талт хүснэгтийн хи-квадрат статистикийг *рандомчилсон* хүснэгтийн нүд бүрийн ажиглагдсан ба хүлээгдэж буй давтамжийг харьцуулан олно.
+Нүд бүрийн хувьд дараахыг бодно:
 
 $$
 \begin{aligned}
@@ -311,7 +310,7 @@ $$
 \end{aligned} 
 $$
 
-Adding the computed value for each cell gives the chi-squared test statistic $X^2:$ \index{chi-squared statistic}
+Нүд бүрийн тооцоолсон утгыг нэмснээр хи-квадрат тест статистик $X^2:$ \index{chi-squared statistic} гарна
 
 $$X^2 = 3.7 + 1.4 + \dots + 0.211 = 8$$
 
@@ -320,31 +319,31 @@ $$X^2 = 3.7 + 1.4 + \dots + 0.211 = 8$$
 terms_chp_18 <- c(terms_chp_18, "chi-squared statistic")
 ```
 
-### Observed statistic vs. null chi-squared statistics
+### Ажиглагдсан статистик ба нөхцөлт таамаглалын хи-квадрат статистикууд
 
-As before, one randomization will not be sufficient for understanding if the observed data are particularly different from the expected chi-squared statistics when $H_0$ is true.
-To investigate whether 40.13 is large enough to indicate the observed and expected counts are substantially different, we need to understand the variability in the values of the chi-squared statistic we would expect to see if the null hypothesis was true.
-@fig-ipodRandDotPlot plots 1,000 chi-squared statistics generated under the null hypothesis.
-We can see that the observed value is so far from the null statistics that the simulated p-value is zero.
-That is, the probability of seeing the observed statistic when the null hypothesis is true is virtually zero.
-In this case we can conclude that the decision of whether to disclose the iPod's problem is changed by the question asked.
-We use the causal language of "changed" because the study was an experiment.
-Note that with a chi-squared test, we only know that the two variables (`question_class` and `response`) are related (i.e., not independent).
-We are not able to claim which type of question causes which type of response.
+Өмнөхийн адил нэг рандомчлол нь $H_0$ үнэн үед ажиглагдсан өгөгдөл хүлээгдэж буй хи-квадрат статистикуудаас онцгой ялгаатай эсэхийг ойлгоход хангалтгүй.
+40.13 нь ажиглагдсан болон хүлээгдэж буй давтамж мэдэгдэхүйц өөр гэдгийг илтгэхүйц хангалттай том эсэхийг судлахын тулд нөхцөлт таамаглал үнэн бол харах төлөвтэй хи-квадрат статистикийн утгуудын хэлбэлзлийг ойлгох хэрэгтэй.
+@fig-ipodRandDotPlot нь нөхцөлт таамаглалын дор үүсгэсэн 1,000 хи-квадрат статистикийг дүрслэнэ.
+Ажиглагдсан утга нөхцөлт таамаглалын статистикуудаас маш хол байгаа тул симуляцийн p-утга тэг байгааг харж болно.
+Өөрөөр хэлбэл нөхцөлт таамаглал үнэн үед ажиглагдсан статистикийг харах магадлал бараг тэг байна.
+Энэ тохиолдолд iPod-ын асуудлыг ил дэлгэх эсэх шийдвэр асуусан асуултаас шалтгаалан өөрчлөгддөг гэж дүгнэж болно.
+Судалгаа нь туршилт байсан тул бид "өөрчлөгддөг" гэсэн шалтгаант хэллэгийг ашигласан.
+Хи-квадрат тестээр бид зөвхөн хоёр хувьсагч (`question_class` ба `response`) хоорондоо хамааралтай (өөрөөр хэлбэл бие даасан биш) гэдгийг л мэднэ.
+Аль төрлийн асуулт аль төрлийн хариуг үүсгэдэг гэж нотлох боломжгүй.
 
 ```{r}
 #| label: fig-ipodRandDotPlot
 #| fig-cap: |
-#|   A histogram of chi-squared statistics from 1,000 simulations produced under
-#|   the null hypothesis, $H_0,$ where the question is independent of the response. The
-#|   observed statistic of 40.13 is marked by the red line. None of the 1,000 simulations
-#|   had a chi-squared value of at least 40.13. In fact, none of the simulated chi-squared
-#|   statistics came anywhere close to the observed statistic!
+#|   Асуулт нь хариултаас хамааралгүй гэсэн нөхцөлт таамаглал $H_0,$-ийн дор
+#|   гүйцэтгэсэн 1,000 симуляцийн хи-квадрат статистикуудын гистограмм. Ажиглагдсан
+#|   40.13 статистикийг улаан шугамаар тэмдэглэв. 1,000 симуляцийн аль нь ч
+#|   40.13-аас багагүй хи-квадрат утгатай байгаагүй. Үнэндээ симуляцийн хи-квадрат
+#|   статистикуудын аль нь ч ажиглагдсан статистиктай ойртсонгүй!
 #| fig-alt: |
-#|   A histogram of chi-squared statistics from 1,000 simulations produced under
-#|   the null hypothesis, where the question is independent of the response. The
-#|   observed statistic of 40.13 is marked by the red line. None of the 1,000 simulations
-#|   had a chi-squared value of at least 40.13.
+#|   Асуулт нь хариултаас хамааралгүй гэсэн нөхцөлт таамаглалын дор гүйцэтгэсэн
+#|   1,000 симуляцийн хи-квадрат статистикуудын гистограмм. Ажиглагдсан
+#|   40.13 статистикийг улаан шугамаар тэмдэглэв. 1,000 симуляцийн аль нь ч
+#|   40.13-аас багагүй хи-квадрат утгатай байгаагүй.
 #| fig-asp: 0.6
 set.seed(4747)
 
@@ -369,26 +368,26 @@ ggplot(ask_rand_dist, aes(x = stat)) +
   )
 ```
 
-## Mathematical model for test of independence {#sec-mathchisq}
+## Хамааралгүй байдлын тестийн математик загвар {#sec-mathchisq}
 
-### The chi-squared test of independence
+### Хамааралгүй байдлын хи-квадрат тест
 
-Previously, in @sec-math-2prop, we applied the Central Limit Theorem to the sampling variability of $\hat{p}_1 - \hat{p}_2.$ The result was that we could use the normal distribution (e.g., $z^*$ values (see @fig-choosingZForCI) and p-values from $Z$ scores) to complete the mathematical inferential procedure.
-The chi-squared test statistic has a different mathematical distribution called the Chi-squared distribution.
-The important specification to make in describing the chi-squared distribution is something called degrees of freedom.
-The degrees of freedom change the shape of the chi-squared distribution to fit the problem at hand.
-@fig-chisqDistDF visualizes different chi-squared distributions corresponding to different degrees of freedom.
+Өмнө нь @sec-math-2prop-д бид $\hat{p}_1 - \hat{p}_2.$-ийн түүврийн хэлбэлзэлд Төвийн хязгаарын теоремыг хэрэглэсэн. Үр дүнд нь математик дүгнэлтийн процедурыг гүйцэтгэхийн тулд хэвийн тархалтыг (жишээ нь $z^*$ утгууд (@fig-choosingZForCI-г үз) ба $Z$ оноонуудаас p-утга) ашиглаж болсон.
+Хи-квадрат тест статистик нь Хи-квадрат тархалт гэгддэг өөр математик тархалттай.
+Хи-квадрат тархалтыг тодорхойлоход чухал зүйл бол чөлөөний зэрэг гэж нэрлэгддэг зүйлийг тодорхойлох явдал юм.
+Чөлөөний зэрэг нь хи-квадрат тархалтын хэлбэрийг тухайн бодлогод тохируулан өөрчилдөг.
+@fig-chisqDistDF нь өөр өөр чөлөөний зэрэгт харгалзах хи-квадрат тархалтуудыг дүрслэнэ.
 
 ```{r}
 #| label: fig-chisqDistDF
 #| fig-cap: |
-#|   The chi-squared distribution for differing degrees of freedom. The larger
-#|   the degrees of freedom, the longer the right tail extends. The smaller the degrees
-#|   of freedom, the more peaked the mode on the left becomes.
+#|   Янз бүрийн чөлөөний зэрэгтэй хи-квадрат тархалт. Чөлөөний зэрэг том байх
+#|   тусам баруун сүүл урт болно. Чөлөөний зэрэг бага байх тусам зүүн талын
+#|   моод илүү хурц болно.
 #| fig-alt: |
-#|   The chi-squared distribution for differing degrees of freedom. The larger
-#|   the degrees of freedom, the longer the right tail extends. The smaller the degrees
-#|   of freedom, the more peaked the mode on the left becomes.
+#|   Янз бүрийн чөлөөний зэрэгтэй хи-квадрат тархалт. Чөлөөний зэрэг том байх
+#|   тусам баруун сүүл урт болно. Чөлөөний зэрэг бага байх тусам зүүн талын
+#|   моод илүү хурц болно.
 #| fig-asp: 0.5
 x <- c(0, seq(0.0000001, 40, 0.05))
 DF <- c(2.0000001, 4, 9)
@@ -429,52 +428,52 @@ legend(
 )
 ```
 
-### Variability of the chi-squared statistic
+### Хи-квадрат статистикийн хэлбэлзэл
 
-As it turns out, the chi-squared test statistic follows a **Chi-squared distribution**\index{Chi-squared distribution} when the null hypothesis is true.
-For two way tables, the degrees of freedom is equal to: $df = \text{(number of rows minus 1)}\times \text{(number of columns minus 1)}$.
-In our example, the degrees of freedom parameter is $df = (2-1)\times (3-1) = 2$.
+Нөхцөлт таамаглал үнэн үед хи-квадрат тест статистик нь **Хи-квадрат тархалтыг**\index{Chi-squared distribution} дагадаг нь тогтоогдсон.
+Хоёр талт хүснэгтийн хувьд чөлөөний зэрэг нь $df = \text{(number of rows minus 1)}\times \text{(number of columns minus 1)}$-тэй тэнцүү.
+Манай жишээнд чөлөөний зэргийн параметр нь $df = (2-1)\times (3-1) = 2$ байна.
 
 ```{r}
 #| include: false
 terms_chp_18 <- c(terms_chp_18, "Chi-squared distribution")
 ```
 
-### Observed statistic vs. null chi-squared statistics
+### Ажиглагдсан статистик ба нөхцөлт таамаглалын хи-квадрат статистикууд
 
 ::: {.important data-latex=""}
-**The test statistic for assessing the independence between two categorical variables is a** $X^2.$
+**Хоёр категорийн хувьсагчийн хамааралгүй байдлыг үнэлэх тест статистик нь** $X^2.$
 
-The $X^2$ statistic is a ratio of how the observed counts vary from the expected counts as compared to the expected counts (which are a measure of how large the sample size is).
+$X^2$ статистик нь ажиглагдсан давтамж хүлээгдэж буй давтамжаас хэрхэн ялгаатай байгааг хүлээгдэж буй давтамжтай (энэ нь түүврийн хэмжээ хэр том байгааг хэмжинэ) харьцуулсан харьцаа юм.
 
 $$X^2 = \sum_{i,j} \frac{(\text{observed count} - \text{expected count})^2}{\text{expected count}}$$
 
-When the null hypothesis is true and the conditions are met, $X^2$ has a Chi-squared distribution with $df = (r-1) \times (c-1).$
+Нөхцөлт таамаглал үнэн бөгөөд нөхцөлүүд биелж байвал $X^2$ нь $df = (r-1) \times (c-1)$ чөлөөний зэрэгтэй Хи-квадрат тархалттай байна.
 
-Conditions:
+Нөхцөлүүд:
 
--   Independent observations
--   Large samples: 5 expected counts in each cell
+-   Бие даасан ажиглалтууд
+-   Том түүвэр: нүд бүрт хүлээгдэж буй давтамж 5-аас багагүй
 :::
 
-To bring it back to the example, we can safely assume that the observations are independent, as the question groups were randomly assigned.
-Additionally, there are over 5 expected counts in each cell, so the conditions for using the Chi-square distribution are met.
-If the null hypothesis is true (i.e., the questions had no impact on the sellers in the experiment), then the test statistic $X^2 = 40.13$ is expected to follow a Chi-squared distribution with 2 degrees of freedom.
-Using this information, we can compute the p-value for the test, which is depicted in @fig-iPodChiSqTail.
+Жишээндээ эргэн орвол, асуултын бүлгүүдийг санамсаргүйгээр хуваарилсан тул ажиглалтуудыг бие даасан гэж найдвартай үзэж болно.
+Түүнчлэн нүд бүрт хүлээгдэж буй давтамж 5-аас их тул Хи-квадрат тархалтыг ашиглах нөхцөлүүд биелж байна.
+Хэрэв нөхцөлт таамаглал үнэн бол (өөрөөр хэлбэл асуултууд туршилтын худалдагчдад нөлөөлөөгүй бол) $X^2 = 40.13$ тест статистик нь 2 чөлөөний зэрэгтэй Хи-квадрат тархалтыг дагана гэж хүлээгдэнэ.
+Энэ мэдээллийг ашиглан тестийн p-утгыг тооцоолж болох бөгөөд үүнийг @fig-iPodChiSqTail-д дүрсэлсэн.
 
 ::: {.important data-latex=""}
-**Computing degrees of freedom for a two-way table.**
+**Хоёр талт хүснэгтийн чөлөөний зэргийг тооцоолох.**
 
 \index{degrees of freedom!chi-squared test}
-When applying the chi-squared test to a two-way table, we use $df = (R-1)\times (C-1)$ where $R$ is the number of rows in the table and $C$ is the number of columns.
+Хи-квадрат тестийг хоёр талт хүснэгтэд хэрэглэхдээ $df = (R-1)\times (C-1)$-ийг ашиглана. Энд $R$ нь хүснэгтийн мөрийн тоо, $C$ нь баганын тоо юм.
 :::
 
 ```{r}
 #| label: fig-iPodChiSqTail
-#| fig-cap: Visualization of the p-value for $X^2 = 40.13$ when $df = 2$.
+#| fig-cap: $df = 2$ үед $X^2 = 40.13$-ын p-утгын дүрслэл.
 #| fig-alt: |
-#|   Chi-square distribution (with df = 2) curve, shaded for p-value for
-#|   X2 = 40.13. The p-value is so small that it is not visible on the plot.
+#|   $X^2 = 40.13$-ын p-утгыг будсан Хи-квадрат тархалтын
+#|   (df = 2) муруй. P-утга маш бага тул графикт харагдахгүй байна.
 #| fig-asp: 0.5
 par(mar = c(2, 0, 0, 0))
 x <- 40.13
@@ -488,9 +487,9 @@ text(x, 0, "Tail area (1 / 500 million)\nis too small to see", pos = 3)
 lines(c(x, 1000 * x), rep(0, 2), col = IMSCOL["blue", "full"], lwd = 3)
 ```
 
-The software R can be used to find the p-value with the function `pchisq()`.
-Just like `pnorm()`, `pchisq()` always gives the area to the left of the cutoff value.
-Because, in this example, the p-value is represented by the area to the right of 40.13, we subtract the output of `pchisq()` from 1.
+R программ хангамжид p-утгыг `pchisq()` функцээр олж болно.
+`pnorm()`-ийн адил `pchisq()` нь үргэлж таслах утгын зүүн талын талбайг өгдөг.
+Энэ жишээнд p-утга нь 40.13-аас баруун талын талбайгаар илэрхийлэгддэг тул бид `pchisq()`-ийн гаралтыг 1-ээс хасна.
 
 ```{r}
 #| echo: true
@@ -498,31 +497,31 @@ Because, in this example, the p-value is represented by the area to the right of
 ```
 
 ::: {.workedexample data-latex=""}
-Find the p-value and draw a conclusion about whether the question affects the sellers likelihood of reporting the freezing problem.
+P-утгыг олж, асуулт нь худалдагчдын гацдаг асуудлыг мэдээлэх магадлалд нөлөөлдөг эсэх талаар дүгнэлт хий.
 
 ------------------------------------------------------------------------
 
-Using a computer, we can compute a very precise value for the tail area above $X^2 = 40.13$ for a chi-squared distribution with 2 degrees of freedom: 0.000000002.
+Компьютер ашиглан 2 чөлөөний зэрэгтэй хи-квадрат тархалтын $X^2 = 40.13$-аас дээших сүүлийн талбайг маш нарийвчлалтай тооцоолж болно: 0.000000002.
 
-Using a discernibility level of $\alpha=0.05,$ the null hypothesis is rejected since the p-value is smaller.
-That is, the data provide convincing evidence that the question asked did affect a seller's likelihood to tell the truth about problems with the iPod.
+$\alpha=0.05$ ялгагдах түвшинд p-утга нь үүнээс бага тул нөхцөлт таамаглалыг няцаана.
+Өөрөөр хэлбэл, өгөгдөл нь асуусан асуулт худалдагчийн iPod-ын асуудлын талаар үнэнээ хэлэх магадлалд нөлөөлсөн гэдгийг итгэлтэй нотолж байна.
 :::
 
 ::: {.workedexample data-latex=""}
-@tbl-diabetes2ExpMetRosiLifestyleSummary summarizes the results of an experiment evaluating three treatments for Type 2 Diabetes in patients aged 10-17 who were being treated with metformin.
-The three treatments considered were continued treatment with metformin (`met`), treatment with metformin combined with rosiglitazone (`rosi`), or a `lifestyle` intervention program.
-Each patient had a primary outcome, which was either lacked glycemic control (failure) or did not lack that control (success).
-What are appropriate hypotheses for this test?
+@tbl-diabetes2ExpMetRosiLifestyleSummary нь метформинээр эмчлүүлж буй 10-17 насны өвчтөнд 2-р хэлбэрийн чихрийн шижингийн гурван эмчилгээг үнэлсэн туршилтын үр дүнг нэгтгэн харуулна.
+Авч үзсэн гурван эмчилгээ нь метформинээр үргэлжлүүлэн эмчлэх (`met`), метформиныг росиглитазонтой хослуулан эмчлэх (`rosi`) эсвэл амьдралын хэв маягийн хөтөлбөр (`lifestyle`) байв.
+Өвчтөн бүрийн үндсэн үр дүн нь гликемийн хяналт дутсан (бүтэлгүйтэл) эсвэл тэр хяналт дутаагүй (амжилт) гэсэн хоёрын аль нэг байв.
+Энэ тестийн тохиромжтой таамаглалууд юу вэ?
 
 ------------------------------------------------------------------------
 
--   $H_0:$ There is no difference in the effectiveness of the three treatments.
--   $H_A:$ There is some difference in effectiveness between the three treatments, e.g., perhaps the `rosi` treatment performed better than `lifestyle`.
+-   $H_0:$ Гурван эмчилгээний үр дүнд ялгаа байхгүй.
+-   $H_A:$ Гурван эмчилгээний үр дүнд ямар нэг ялгаа байна, жишээлбэл `rosi` эмчилгээ `lifestyle`-аас илүү сайн үр дүнтэй байж магадгүй.
 :::
 
 ```{r}
 #| label: tbl-diabetes2ExpMetRosiLifestyleSummary
-#| tbl-cap: Results for the Type 2 Diabetes study.
+#| tbl-cap: 2-р хэлбэрийн чихрийн шижингийн судалгааны үр дүн.
 #| tbl-pos: H
 diabetes2 |>
   count(outcome, treatment) |>
@@ -542,54 +541,54 @@ diabetes2 |>
 ```
 
 ::: {.data data-latex=""}
-The [`diabetes2`](http://openintrostat.github.io/openintro/reference/diabetes2.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`diabetes2`](http://openintrostat.github.io/openintro/reference/diabetes2.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 :::
 
-Typically we will use a computer to do the computational work of finding the chi-squared statistic.
-However, it is always good to have a sense for what the computer is doing, and in particular, calculating the values which would be expected if the null hypothesis is true can help to understand the null hypothesis claim.
-Additionally, comparing the expected and observed values by eye often gives the researcher some insight into why or why not the null hypothesis for a given test is rejected or not.
+Ихэвчлэн бид хи-квадрат статистикийг олох тооцооллын ажлыг компьютерээр хийнэ.
+Гэсэн хэдий ч компьютер юу хийж байгааг ойлгох нь үргэлж чухал бөгөөд ялангуяа нөхцөлт таамаглал үнэн бол хүлээгдэх утгуудыг тооцоолох нь нөхцөлт таамаглалын мэдэгдлийг ойлгоход тусалдаг.
+Нэмж хэлэхэд, хүлээгдэж буй болон ажиглагдсан утгуудыг нүдээр харьцуулах нь тухайн тестийн нөхцөлт таамаглалыг яагаад няцаасан эсвэл няцаалгүй орхисон талаар судлаачид ойлголт өгдөг.
 
 ::: {.guidedpractice data-latex=""}
-A chi-squared test for a two-way table may be used to test the hypotheses in the diabetes Example above.
-To get a sense for the statistic used in the chi-squared test, first compute the expected values for each of the six table cells.[^18-inference-tables-3]
+Дээрх чихрийн шижингийн Жишээн дэх таамаглалуудыг шалгахад хоёр талт хүснэгтийн хи-квадрат тестийг ашиглаж болно.
+Хи-квадрат тестэд хэрэглэх статистикийн талаар ойлголт авахын тулд эхлээд хүснэгтийн зургаан нүд бүрийн хүлээгдэж буй утгыг тооц.[^18-inference-tables-3]
 :::
 
-[^18-inference-tables-3]: The expected count for row one / column one is found by multiplying the row one total (234) and column one total (319), then dividing by the table total (699): $\frac{234\times 319}{699} = 106.8.$ Similarly for the second column and the first row: $\frac{234\times 380}{699} = 127.2.$ Row 2: 105.9 and 126.1.
-    Row 3: 106.3 and 126.7.
+[^18-inference-tables-3]: Эхний мөр / эхний баганын хүлээгдэж буй давтамжийг эхний мөрийн нийлбэр (234) ба эхний баганын нийлбэр (319)-ийг үржүүлж, хүснэгтийн нийт нийлбэр (699)-д хуваан олно: $\frac{234\times 319}{699} = 106.8.$ Үүний нэгэн адил эхний мөр, хоёр дахь баганад: $\frac{234\times 380}{699} = 127.2.$ 2-р мөр: 105.9 ба 126.1.
+    3-р мөр: 106.3 ба 126.7.
 
-Note, when analyzing 2-by-2 contingency tables (that is, when both variables only have two possible options), one guideline is to use the two-proportion methods introduced in [Chapter -@sec-inference-two-props].
+2-оос 2 хэмжээст ажиглалтын хүснэгтийг (өөрөөр хэлбэл хоёр хувьсагч хоёулаа ердөө хоёр боломжит утгатай үед) шинжлэхэд [-@sec-inference-two-props]-р бүлэгт танилцуулсан хоёр пропорцын аргуудыг ашиглах нь нэг удирдамж гэдгийг анхаараарай.
 
 \clearpage
 
-## Chapter review {#sec-chp18-review}
+## Бүлгийн тойм {#sec-chp18-review}
 
-### Summary
+### Хураангуй
 
-In this chapter we extended the randomization / bootstrap / mathematical model paradigm to research questions involving categorical variables.
-We continued working with one population proportion as well as the difference in populations proportions, but the test of independence allowed for hypothesis testing on categorical variables with more than two levels.
-We note that the normal model was an excellent mathematical approximation to the sampling distribution of sample proportions (or differences in sample proportions), but that the questions with categorical variables with more than 2 levels required a new mathematical model, the chi-squared distribution.
-As seen in [Chapter -@sec-foundations-randomization], [Chapter -@sec-foundations-bootstrapping] and [Chapter -@sec-foundations-mathematical], almost all the research questions can be approached using computational methods (e.g., randomization tests or bootstrapping) or using mathematical models.
-We continue to emphasize the importance of experimental design in making conclusions about research claims.
-In particular, recall that variability can come from different sources (e.g., random sampling vs. random allocation, see @fig-randsampValloc).
+Энэ бүлэгт бид рандомчлол / бутстрэп / математик загварын парадигмыг категорийн хувьсагч агуулсан судалгааны асуултууд руу өргөтгөсөн.
+Бид нэг популяцийн пропорц болон популяцийн пропорцуудын зөрүүтэй үргэлжлүүлэн ажилласан бөгөөд хамааралгүй байдлын тест нь хоёроос олон түвшинтэй категорийн хувьсагчдад таамаглал шалгах боломжийг олгосон.
+Хэвийн загвар нь түүврийн пропорцуудын (эсвэл түүврийн пропорцуудын зөрүүний) түүврийн тархалтын маш сайн математик ойролцоолол байсан боловч 2-оос олон түвшинтэй категорийн хувьсагчтай асуултуудад шинэ математик загвар буюу хи-квадрат тархалт шаардлагатай болсныг тэмдэглэе.
+[-@sec-foundations-randomization]-р бүлэг, [-@sec-foundations-bootstrapping]-р бүлэг болон [-@sec-foundations-mathematical]-р бүлэгт үзсэнчлэн судалгааны бараг бүх асуултад тооцооллын аргууд (жишээ нь рандомчлолын тест эсвэл бутстрэп) эсвэл математик загваруудыг ашиглан хандаж болно.
+Судалгааны мэдэгдлийн талаар дүгнэлт хийхэд туршилтын загварчлалын ач холбогдлыг бид үргэлжлүүлэн онцолж байна.
+Ялангуяа хэлбэлзэл нь янз бүрийн эх үүсвэрээс (жишээ нь санамсаргүй түүвэрлэлт ба санамсаргүй хуваарилалт, @fig-randsampValloc-г үз) үүсч болохыг санаарай.
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-18.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-18-д үзүүлэв.
+Эдгээр нэр томьёоны зарим нь юу гэсэн утгатай болохыг сайн мэдэхгүй байвал текст рүү буцаж тодорхойлолтуудыг нь дахин судлахыг зөвлөж байна.
+Тэдгээрийг **тод бичвэр** хэлбэрээр хялбархан олж болно.
 
 ```{r}
 #| label: tbl-terms-chp-18
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: Энэ бүлэгт танилцуулсан нэр томьёо.
 #| tbl-pos: H
 make_terms_table(terms_chp_18)
 ```
 
 \clearpage
 
-## Exercises {#sec-chp18-exercises}
+## Дасгалууд {#sec-chp18-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-18].
+Сондгой дугаартай дасгалуудын хариултыг [Хавсралт -@sec-exercise-solutions-18]-аас олж болно.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_18-ex-inference-tables.qmd >}}
