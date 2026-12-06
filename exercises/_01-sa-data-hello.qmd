@@ -1,29 +1,29 @@
-1.  23 observations and 7 variables.
+1.  23 ажиглалт, 7 хувьсагч.
 \addtocounter{enumi}{1}
 
-1.  \(a\) "Is there an association between air pollution exposure and preterm births?" (b) 143,196 births in Southern California between 1989 and 1993. (c) Concentrations of carbon monoxide, nitrogen dioxide, ozone, and particulate matter with an aerodynamic diameter of 10 micrometres or less (PM$_{10}$) measured at air quality monitoring stations as well as length of gestation. Continuous numerical variables.
+1.  \(a\) «Агаарын бохирдолд өртөх нь дутуу төрөлттэй хамааралтай юу?» (b) 1989–1993 онд Өмнөд Калифорнид бүртгэгдсэн 143,196 төрөлт. (c) Агаарын чанарын хяналтын станцуудаар хэмжсэн нүүрстөрөгчийн дутуу исэл, азотын давхар исэл, озон, аэродинамик диаметр нь 10 микрометр буюу түүнээс бага тоосонцрын (PM$_{10}$) агууламж, мөн жирэмсний хугацаа. Эдгээр нь бүгд тасралтгүй тоон хувьсагч.
 \addtocounter{enumi}{1}
 
-1.  \(a\) "What is the effect of gamification on learning outcomes compared to traditional teaching methods?" (b) 365 college students taking a statistics course (c) Gender (categorical), level of studies (categorical, ordinal), academic major (categorical), expertise in English language (categorical, ordinal), use of personal computers and games (categorical, ordinal), treatment group (categorical), score (numerical, discrete).
+1.  \(a\) «Тоглоомжуулалт уламжлалт заах аргатай харьцуулахад сургалтын үр дүнд хэрхэн нөлөөлдөг вэ?» (b) Статистикийн хичээл үзэж буй 365 оюутан. (c) Хүйс (ангиллын), дамжаа (эрэмбэтэй ангиллын), мэргэжил (ангиллын), англи хэлний чадвар (эрэмбэтэй ангиллын), хувийн компьютер болон тоглоом ашиглах чадвар (эрэмбэтэй ангиллын), туршилтын бүлэг (ангиллын), оноо (дискрет тоон).
 \addtocounter{enumi}{1}
 
-1.  \(a\) Treatment: $10/43 = 0.23 \rightarrow 23\%$. (b) Control: $2/46 = 0.04 \rightarrow 4\%$. (c) A higher percentage of patients in the treatment group were pain free 24 hours after receiving acupuncture. (d) It is possible that the observed difference between the two group percentages is due to chance. (e) Explanatory: acupuncture or not. Response: if the patient was pain free or not.
+1.  \(a\) Эмчилгээний бүлэг: $10/43 = 0.23 \rightarrow 23\%$. (b) Хяналтын бүлэг: $2/46 = 0.04 \rightarrow 4\%$. (c) Зүү эмчилгээ хийлгэснээс 24 цагийн дараа өвдөлт нь арилсан өвчтөний хувь эмчилгээний бүлэгт өндөр байжээ. (d) Хоёр бүлгийн хувийн ажиглагдсан зөрүү санамсаргүй тохиолдлоос үүссэн байж болно. (e) Тайлбарлагч хувьсагч нь зүү эмчилгээ хийлгэсэн эсэх, хариу хувьсагч нь өвдөлт арилсан эсэх.
 \addtocounter{enumi}{1}
 
-1.  \(a\) Experiment; researchers are evaluating the effect of fines on parents' behavior related to picking up their children late from daycare. (b) 200 cases: the weekly observations of the 10 daycare centers over the 20 weeks. (c) Number of late pickups (discrete numerical). (d) Week (numerical, discrete), group (categorical, nominal), and study period (categorical, ordinal).
+1.  \(a\) Туршилт. Судлаачид торгууль нь хүүхдээ асрах төвөөс оройтож авдаг эцэг эхийн зан үйлд хэрхэн нөлөөлөхийг үнэлсэн. (b) 200 ажиглалтын нэгж. 10 төвийг 20 долоо хоногийн турш долоо хоног бүр ажигласан. (c) Хүүхдээ оройтож авсан тохиолдлын тоо (дискрет тоон). (d) Долоо хоног (дискрет тоон), бүлэг (эрэмбэгүй ангиллын), судалгааны үе (эрэмбэтэй ангиллын).
 \addtocounter{enumi}{1}
 
-1.  \(a\) 344 cases (penguins) are included in the data. (b) There are 4 numerical variables in the data: bill length, bill depth, and flipper length (measured in millimeters) and body mass (measured in grams). They are all continuous. (c) There are 3 categorical variables in the data: species (Adelie, Chinstrap, Gentoo), island (Torgersen, Biscoe, and Dream), and sex (female and male).
+1.  \(a\) Өгөгдөлд 344 нэгж (оцон шувуу) багтсан. (b) Хошууны урт, хошууны гүн, сэлүүрийн урт (миллиметрээр), биеийн масс (граммаар) гэсэн 4 тоон хувьсагчтай. Бүгд тасралтгүй. (c) Зүйл (Adelie, Chinstrap, Gentoo), арал (Торгерсен, Биско, Дрим), хүйс (эм, эр) гэсэн 3 ангиллын хувьсагчтай.
 \addtocounter{enumi}{1}
 
-1.  \(a\) Airport ownership status (public/private), airport usage status (public/private), region (Central, Eastern, Great Lakes, New England, Northwest Mountain, Southern, Southwest, Western Pacific), latitude, and longitude. (b) Airport ownership status: categorical, not ordinal. Airport usage status: categorical, not ordinal. Region: categorical, not ordinal. Latitude: numerical, continuous. Longitude: numerical, continuous.
+1.  \(a\) Нисэх онгоцны буудлын өмчийн хэлбэр (нийтийн/хувийн), ашиглалтын хэлбэр (нийтийн/хувийн), бүс (Төв, Зүүн, Их нуурууд, Шинэ Англи, Баруун хойд уулын бүс, Өмнөд, Баруун өмнөд, Номхон далайн баруун бүс), өргөрөг, уртраг. (b) Өмчийн хэлбэр, ашиглалтын хэлбэр, бүс нь бүгд эрэмбэгүй ангиллын хувьсагч. Өргөрөг, уртраг хоёул тасралтгүй тоон хувьсагч.
 \addtocounter{enumi}{1}
 
-1.  \(a\) Year, number of baby girls named Fiona born in that year, nation. (b) Year (numerical, discrete), number of baby girls named Fiona born in that year (numerical, discrete), nation (categorical, nominal).
+1.  \(a\) Он, тухайн онд төрсөн Фиона нэртэй охидын тоо, улс. (b) Он (дискрет тоон), тухайн онд төрсөн Фиона нэртэй охидын тоо (дискрет тоон), улс (эрэмбэгүй ангиллын).
 \addtocounter{enumi}{1}
 
-1.  \(a\) County, state, driver's race, whether the car was searched or not, and whether the driver was arrested or not. (b) All categorical, non-ordinal. (c) Response: whether the car was searched or not. Explanatory: race of the driver.
+1.  \(a\) Тойрог, муж, жолоочийн арьс өнгө, машиныг нэгжсэн эсэх, жолоочийг баривчилсан эсэх. (b) Бүгд эрэмбэгүй ангиллын хувьсагч. (c) Хариу хувьсагч нь машиныг нэгжсэн эсэх, тайлбарлагч хувьсагч нь жолоочийн арьс өнгө.
 \addtocounter{enumi}{1}
 
-1.  \(a\) Observational study. (b) Dog: Lucy. Cat: Luna. (c) Oliver and Lily. (d) Positive, as the popularity of a name for dogs increases, so does the popularity of that name for cats.
+1.  \(a\) Ажиглалтын судалгаа. (b) Нохой: Люси. Муур: Луна. (c) Оливер, Лили. (d) Эерэг. Тухайн нэрийг нохойд өгөх нь түгээмэл байх тусам мууранд өгөх нь мөн түгээмэл байна.
 \addtocounter{enumi}{1}

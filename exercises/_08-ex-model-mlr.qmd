@@ -1,22 +1,22 @@
-1.  **High correlation, good or bad?** Two friends, Frances and Annika, are in disagreement about whether high correlation values are *always* good in the context of regression.
-    Frances claims that it's desirable for all variables in the dataset to be highly correlated to each other when building linear models.
-    Annika claims that while it's desirable for each of the predictors to be highly correlated with the outcome, it is not desirable for the predictors to be highly correlated with each other.
-    Who is right: Frances, Annika, both, or neither?
-    Explain your reasoning using appropriate terminology.
+1.  **Өндөр корреляц сайн уу, муу юу?** Фрэнсис, Анника хоёр регресст корреляцын утга өндөр байх нь *үргэлж* сайн эсэх дээр санал зөржээ.
+    Фрэнсис шугаман загвар байгуулахад өгөгдлийн багцын бүх хувьсагч хоорондоо хүчтэй корреляцтай байх нь сайн гэж үзэж байна.
+    Анника таамаглагч бүр хариу хувьсагчтай хүчтэй корреляцтай байх нь сайн боловч таамаглагчид хоорондоо хүчтэй корреляцтай байх нь зохимжгүй гэж үзэж байна.
+    Хэн нь зөв бэ? Фрэнсис үү, Анника юу, хоёулаа юу, эсвэл аль нь ч биш үү?
+    Тохирох нэр томьёо ашиглан хариултаа тайлбарла.
 
-2.  **Dealing with categorical predictors.** Two friends, Elliott and Adrian, want to build a model predicting typing speed (average number of words typed per minute) from whether the person wears glasses or not.
-    Before building the model they want to conduct some exploratory analysis to evaluate the strength of the association between these two variables, but they're in disagreement about how to evaluate how strongly a categorical predictor is associated with a numerical outcome.
-    Elliott claims that it is not possible to calculate a correlation coefficient to summarize the relationship between a categorical predictor and a numerical outcome, however they're not sure what a better alternative is.
-    Adrian claims that you can recode a binary predictor as a 0/1 variable (assign one level to be 0 and the other to be 1), thus converting it to a numerical variable.
-    According to Adrian, you can then calculate the correlation coefficient between the predictor and the outcome.
-    Who is right: Elliott or Adrian?
-    If you pick Elliott, can you suggest a better alternative for evaluating the association between the categorical predictor and the numerical outcome?
+2.  **Ангиллын таамаглагчтай ажиллах нь.** Эллиотт, Адриан хоёр нүдний шил зүүдэг эсэхээр нь тухайн хүний бичих хурдыг (минутад шивдэг үгийн дундаж тоо) таамаглах загвар байгуулахыг хүсэж байна.
+    Загвар байгуулахаасаа өмнө хоёр хувьсагчийн хамаарлын хүчийг тандалтын шинжилгээгээр үнэлэхийг хүсжээ. Гэхдээ ангиллын таамаглагч ба тоон хариу хувьсагчийн хамаарал хэр хүчтэйг яаж үнэлэх дээр санал зөрөв.
+    Эллиотт ангиллын таамаглагч ба тоон хариу хувьсагчийн хамаарлыг корреляцын коэффициентоор хэмжих боломжгүй гэж үзсэн ч өөр ямар арга илүү тохиромжтойг мэдэхгүй байна.
+    Адриан хоёр түвшинтэй таамаглагчийн нэг түвшинд 0, нөгөөд нь 1 оноож, тоон хувьсагч болгож болно гэж үзэж байна.
+    Адрианы үзсэнээр дараа нь таамаглагч ба хариу хувьсагчийн корреляцын коэффициентийг тооцож болно.
+    Эллиотт, Адриан хоёрын хэн нь зөв бэ?
+    Эллиоттын зөв гэж үзвэл ангиллын таамаглагч болон тоон хариу хувьсагчийн хамаарлыг үнэлэх өөр, илүү тохиромжтой арга санал болгож чадах уу?
 
-3.  **Meat consumption and life expectancy.** In data collected for @You:2022, total meat intake is associated with life expectancy (at birth) in 175 countries.
-    Meat intake is measured in kg per capita per year (averaged over 2011 to 2013).
-    The scatterplot on the top left displays the relationship between life expectancy at birth vs. per capita meat consumption.
-    The scatterplot on the top right displays the same relationship colored by income status of the country.
-    The set of scatterplots across the bottom display the same relationship by income status of the country.
+3.  **Махны хэрэглээ ба дундаж наслалт.** @You:2022 судалгаанд зориулж цуглуулсан 175 улсын өгөгдөлд махны нийт хэрэглээ нь төрөх үеийн дундаж наслалттай хамааралтай байна.
+    Махны хэрэглээг нэг хүнд жилд ногдох килограммаар хэмжсэн (2011–2013 оны дундаж).
+    Зүүн дээд талын цэгэн графикт төрөх үеийн дундаж наслалт ба нэг хүнд ногдох махны хэрэглээний хамаарлыг харуулжээ.
+    Баруун дээд талын цэгэн графикт ижил хамаарлыг харуулж, улс бүрийг орлогын түвшнээр нь өнгөөр ялгажээ.
+    Доод талын цэгэн графикууд ижил хамаарлыг улсын орлогын түвшин тус бүрээр харуулна.
 
     ```{r}
     #| fig-asp: 0.6
@@ -67,18 +67,18 @@
       theme(legend.position='bottom')
     ```
 
-    a.  Describe the relationship between meat consumption and life expectancy.
+    a.  Махны хэрэглээ ба дундаж наслалтын хамаарлыг дүрсэл.
 
-    b.  Why do you think the variables are positively associated?
+    b.  Хоёр хувьсагч яагаад эерэг хамааралтай гэж та бодож байна вэ?
 
-    c.  Is the relationship between meat consumption and life expectancy stronger, similar, or weaker when broken down by income bracket in the separate plots along the bottom (as compared with the relationship when combined in the top left figure)?
+    c.  Зүүн дээд талын нэгтгэсэн графиктай харьцуулахад доод талд орлогын түвшин тус бүрээр салгаж зурсан графикуудад махны хэрэглээ ба дундаж наслалтын хамаарал илүү хүчтэй, ойролцоо, эсвэл сул байна уу?
 
 \clearpage
     
-4.  **Arrival delays.** Consider all of the flights out of New York City in 2013 that flew into Puerto Rico (BQN) or San Francisco (SFO) on the following two airlines: JetBlue (B6) or United Airlines (UA).
-    We consider the relationship between day of the year and arrival delay (in minutes).
-    Note that a negative arrival delay means that the flight arrived early.
-    The figures display a least squares regression line for arrival delay versus time (day of the year).[^_08-ex-model-mlr-1]
+4.  **Нислэгийн хоцролт.** 2013 онд Нью-Йорк хотоос Пуэрто Рико (BQN) эсвэл Сан-Франциско (SFO) руу ниссэн JetBlue (B6) болон United Airlines (UA)-ийн бүх нислэгийг авч үзье.
+    Жилийн хэд дэх өдөр болох болон нислэгийн ирэх үеийн хоцролт (минутаар) хоорондын хамаарлыг авч үзнэ.
+    Хоцролтын утга сөрөг бол нислэг товлосон цагаасаа эрт ирснийг анхаар.
+    Зурагт ирэх үеийн хоцролтыг хугацаатай (жилийн хэд дэх өдөр) харьцуулсан хамгийн бага квадратын регрессийн шулууныг харуулжээ.[^_08-ex-model-mlr-1]
 
     ```{r}
     #| fig-asp: 0.4
@@ -118,21 +118,21 @@
     p_delay + p_delay_city
     ```
 
-    a.  Does it seem like there are differences in arrival delays across time when looking at BQN and SFO airports combined (left figure)?
-        Explain.
+    a.  BQN болон SFO буудлын нислэгийг нэгтгэж үзэхэд (зүүн талын зураг) хугацааны явцад ирэх үеийн хоцролт өөрчлөгдөж байна уу?
+        Хариултаа тайлбарла.
 
-    b.  Does it seem like there are difference in arrival delays across time when looking at BQN and SFO airports separately (right figure)?
-        Explain.
+    b.  BQN болон SFO буудлын нислэгийг тусад нь үзэхэд (баруун талын зураг) хугацааны явцад ирэх үеийн хоцролт өөрчлөгдөж байна уу?
+        Хариултаа тайлбарла.
 
-    c.  Would it be more appropriate to display the combined plot or the plots which display the airports separately?
-        Explain.
+    c.  Хоёр буудлыг нэгтгэсэн график эсвэл тус тусад нь дүрсэлсэн графикийн аль нь илүү тохиромжтой вэ?
+        Хариултаа тайлбарла.
 
-5.  **Training for a 5K.** Nico signs up for a 5K (a 5,000 metre running race) 30 days prior to the race.
-    They decide to run a 5K every day to train for it, and each day they record the following information: `days_since_start` (number of days since starting training), `days_till_race` (number of days left until the race), `mood` (poor, good, awesome), `tiredness` (1-not tired to 10-very tired), and `time` (time it takes to run 5K, recorded as mm:ss).
-    Top few rows of the data they collect is shown below.
-    Using these data Nico wants to build a model predicting `time` from the other variables.
-    Should they include all variables shown above in their model?
-    Why or why not?
+5.  **5 км-ийн гүйлтэд бэлтгэх нь.** Нико уралдаан эхлэхээс 30 хоногийн өмнө 5 км-ийн (5,000 метрийн) гүйлтэд бүртгүүлжээ.
+    Нико бэлтгэл хийхийн тулд өдөр бүр 5 км гүйж, дараах мэдээллийг бүртгэхээр шийджээ. `days_since_start` (бэлтгэл эхэлснээс хойших хоног), `days_till_race` (уралдаан хүртэл үлдсэн хоног), `mood` (сэтгэл санааны байдал: муу, сайн, маш сайн), `tiredness` (ядралтын түвшин: 1 буюу ядраагүйгээс 10 буюу маш их ядарсан хүртэл), `time` (5 км гүйхэд зарцуулсан хугацаа, минут:секунд хэлбэрээр).
+    Цуглуулсан өгөгдлийн эхний хэдэн мөрийг доор харуулав.
+    Нико энэ өгөгдлөөр `time`-ийг бусад хувьсагчаас таамаглах загвар байгуулахыг хүсэж байна.
+    Дээрх бүх хувьсагчийг загварт оруулах хэрэгтэй юу?
+    Яагаад?
 
     ```{r}
     tribble(
@@ -148,24 +148,24 @@
                     full_width = FALSE)
     ```
 
-6.  **Multiple regression fact checking.** Determine which of the following statements are true and false.
-    For each statement that is false, explain why it is false.
+6.  **Олон хувьсагчтай регрессийн тухай өгүүлбэрүүдийг шалгах нь.** Дараах өгүүлбэрүүд үнэн эсвэл худал эсэхийг тодорхойл.
+    Худал өгүүлбэр бүр яагаад худал болохыг тайлбарла.
 
-    a.  If predictors are collinear, then removing one variable will have no influence on the point estimate of another variable's coefficient.
+    a.  Таамаглагчид шугаман хамааралтай бол нэг хувьсагчийг хасахад нөгөө хувьсагчийн коэффициентийн цэгэн үнэлгээ өөрчлөгдөхгүй.
 
-    b.  Suppose a numerical variable $x$ has a coefficient of $b_1 = 2.5$ in the multiple regression model.
-        Suppose also that the first observation has $x_1 = 7.2$, the second observation has a value of $x_1 = 8.2$, and these two observations have the same values for all other predictors.
-        Then the predicted value of the second observation will be 2.5 higher than the prediction of the first observation based on the multiple regression model.
+    b.  Олон хувьсагчтай регрессийн загварт тоон хувьсагч $x$-ийн коэффициент $b_1 = 2.5$ гэж үзье.
+        Мөн эхний ажиглалтад $x_1 = 7.2$, хоёр дахь ажиглалтад $x_1 = 8.2$ бөгөөд бусад бүх таамаглагчийн утга хоёр ажиглалтад адил гэж үзье.
+        Тэгвэл уг загвараар хоёр дахь ажиглалтын таамагласан утга эхний ажиглалтынхаас 2.5-аар их гарна.
 
-    c.  If a regression model's first variable has a coefficient of $b_1 = 5.7$, then if we are able to influence the data so that an observation will have its $x_1$ be 1 larger than it would otherwise, the value $y_1$ for this observation would increase by 5.7.
+    c.  Регрессийн загварын эхний хувьсагчийн коэффициент $b_1 = 5.7$ бол нэг ажиглалтын $x_1$-ийг өөрөөр авах байсан утгаас нь 1-ээр их болгож чадвал тухайн ажиглалтын $y_1$ утга 5.7-оор өснө.
 
 \clearpage
 
-7.  **Baby weights and smoking.** US Department of Health and Human Services, Centers for Disease Control and Prevention collect information on births recorded in the country.
-    The data used here are a random sample of 1,000 births from 2014.
-    Here, we study the relationship between smoking and weight of the baby.
-    The variable `smoke` is coded 1 if the mother is a smoker, and 0 if not.
-    The summary table below shows the results of a linear regression model for predicting the average birth weight of babies, measured in pounds, based on the smoking status of the mother.[^_08-ex-model-mlr-2]
+7.  **Нярайн жин ба тамхидалт.** АНУ-ын Эрүүл мэнд, нийгмийн үйлчилгээний яамны Өвчний хяналт, урьдчилан сэргийлэх төв тус улсад бүртгэгдсэн төрөлтийн мэдээллийг цуглуулдаг.
+    Энд 2014 оны төрөлтөөс санамсаргүй сонгосон 1,000 төрөлтийн өгөгдлийг ашиглав.
+    Эхийн тамхидалт ба нярайн жингийн хамаарлыг судална.
+    Эх тамхи татдаг бол `smoke` хувьсагчийг 1, татдаггүй бол 0 гэж кодолжээ.
+    Доорх хураангуй хүснэгтэд эх тамхи татдаг эсэхээр нярайн төрөх үеийн дундаж жинг (фунтээр) таамаглах шугаман регрессийн загварын үр дүнг үзүүлжээ.[^_08-ex-model-mlr-2]
     [@data:births14]
 
     ```{r}
@@ -183,13 +183,13 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  Write the equation of the regression model.
+    a.  Регрессийн загварын тэгшитгэлийг бич.
 
-    b.  Interpret the slope in this context, and calculate the predicted birth weight of babies born to smoker and non-smoker mothers.
+    b.  Налалтыг тухайн нөхцөлд тайлбарлаж, тамхи татдаг болон татдаггүй эхчүүдээс төрсөн хүүхдийн төрөх үеийн таамагласан жинг тооц.
 
 \vfill
 
-8.  **Baby weights and mature moms.** The following is a model for predicting baby weight from whether the mom is classified as a `mature` mom (35 years or older at the time of pregnancy).
+8.  **Нярайн жин ба ахимаг насны эхчүүд.** Доорх загвар нь эхийг `mature` буюу ахимаг настай (жирэмсэн үедээ 35 ба түүнээс дээш настай) гэж ангилсан эсэхээр нярайн жинг таамаглана.
     [@data:births14]
 
     ```{r}
@@ -206,14 +206,14 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  Write the equation of the regression model.
+    a.  Регрессийн загварын тэгшитгэлийг бич.
 
-    b.  Interpret the slope in this context, and calculate the predicted birth weight of babies born to mature and younger mothers.
+    b.  Налалтыг тухайн нөхцөлд тайлбарлаж, ахимаг болон залуу эхчүүдээс төрсөн хүүхдийн төрөх үеийн таамагласан жинг тооц.
 
 \vfill
 
-9.  **Movie returns, prediction.** A model was fit to predict return-on-investment (ROI) on movies based on release year and genre (Adventure, Action, Drama, Horror, and Comedy).
-    The model output is shown below.
+9.  **Киноны өгөөжийг таамаглах нь.** Кино нээлтээ хийсэн он болон төрлөөр нь (адал явдалт, тулаант, драм, аймшгийн, инээдмийн) хөрөнгө оруулалтын өгөөжийг (ROI) таамаглах загвар тохируулжээ.
+    Загварын үр дүнг доор үзүүлэв.
     [@webpage:horrormovies]
 
     ```{r}
@@ -248,19 +248,19 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  For a given release year, which genre of movies are predicted, on average, to have the highest predicted return on investment?
+    a.  Нээлт хийсэн он ижил бол аль төрлийн киноны хөрөнгө оруулалтын өгөөж дунджаар хамгийн өндөр гэж загвар таамаглаж байна вэ?
 
-    b.  The adjusted $R^2$ of this model is `r m_movie_small_adj_rsq`%.
-        Adding the production budget of the movie to the model increases the adjusted $R^2$ to `r m_movie_large_adj_rsq`%.
-        Should production budget be added to the model?
+    b.  Энэ загварын засварласан $R^2$ нь `r m_movie_small_adj_rsq`%.
+        Киноны үйлдвэрлэлийн төсвийг загварт нэмэхэд засварласан $R^2$ нь `r m_movie_large_adj_rsq`% болж өснө.
+        Үйлдвэрлэлийн төсвийг загварт нэмэх хэрэгтэй юу?
 
 \vfill
 
 \clearpage
 
-10. **Movie returns by genre.** A model was fit to predict return-on-investment (ROI) on movies based on release year and genre (Adventure, Action, Drama, Horror, and Comedy).
-    The plots below show the predicted ROI vs. actual ROI for each of the genres separately.
-    Do these figures support the comment in the FiveThirtyEight.com article that states, "The return-on-investment potential for horror movies is absurd." Note that the x-axis range varies for each plot.
+10. **Киноны өгөөжийг төрлөөр нь харьцуулах нь.** Кино нээлтээ хийсэн он болон төрлөөр нь (адал явдалт, тулаант, драм, аймшгийн, инээдмийн) хөрөнгө оруулалтын өгөөжийг (ROI) таамаглах загвар тохируулжээ.
+    Доорх графикуудад таамагласан ROI-г бодит ROI-той киноны төрөл тус бүрээр харьцуулжээ.
+    FiveThirtyEight.com-ын өгүүлэлд «Аймшгийн киноны хөрөнгө оруулалтын боломжит өгөөж санаанд оромгүй өндөр» гэжээ. Эдгээр график уг дүгнэлтийг дэмжиж байна уу? График бүрийн x тэнхлэгийн муж өөр болохыг анхаар.
     [@webpage:horrormovies]
 
     ```{r}
@@ -293,9 +293,9 @@
 
 \vfill
 
-11. **Predicting baby weights.** A more realistic approach to modeling baby weights is to consider all possibly related variables at once.
-    Other variables of interest include length of pregnancy in weeks (`weeks`), mother's age in years (`mage`), the sex of the baby (`sex`), smoking status of the mother (`habit`), and the number of hospital (`visits`) visits during pregnancy.
-    Below are three observations from this dataset.
+11. **Нярайн жинг таамаглах нь.** Нярайн жинг загварчлахдаа хамааралтай байж болох бүх хувьсагчийг нэгэн зэрэг авч үзэх нь бодит байдалд илүү нийцнэ.
+    Сонирхож буй бусад хувьсагч гэвэл жирэмсний хугацаа (долоо хоногоор, `weeks`), эхийн нас (жилээр, `mage`), хүүхдийн хүйс (`sex`), эх тамхи татдаг эсэх (`habit`), жирэмсний хугацаанд эмнэлэгт үзүүлсэн тоо (`visits`) юм.
+    Доор энэ өгөгдлийн багцын гурван ажиглалтыг үзүүлэв.
 
     ```{r}
     births14 |>
@@ -312,7 +312,7 @@
 
     \vspace{-5mm}
 
-    The summary table below shows the results of a regression model for predicting the average birth weight of babies based on all of the variables presented above.
+    Доорх хураангуй хүснэгтэд дээрх бүх хувьсагчаар нярайн төрөх үеийн дундаж жинг таамаглах регрессийн загварын үр дүнг үзүүлжээ.
 
     ```{r}
     lm(weight ~ weeks + mage + sex + visits + habit, births14) |>
@@ -328,19 +328,19 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  Write the equation of the regression model that includes all of the variables.
+    a.  Бүх хувьсагчийг багтаасан регрессийн загварын тэгшитгэлийг бич.
 
-    b.  Interpret the slopes of `weeks` and `habit` in this context.
+    b.  `weeks` болон `habit`-ийн налалтыг тухайн нөхцөлд тайлбарла.
 
-    c.  If we fit a model predicting baby weight from only `habit` (whether the mom smokes), we observe a difference in the slope coefficient for `habit` in this small model and the slope coefficient for `habit` in the larger model.
-        Why might there be a difference?
+    c.  Нярайн жинг зөвхөн `habit`-аар (эх тамхи татдаг эсэхээр) таамаглах загвар тохируулбал жижиг загварын `habit`-ийн налалтын коэффициент том загварын `habit`-ийн коэффициентоос ялгаатай гарна.
+        Яагаад ийм ялгаа гарч болох вэ?
 
-    d.  Calculate the residual for the first observation in the dataset.
+    d.  Өгөгдлийн багцын эхний ажиглалтын үлдэгдлийг тооц.
 
 \clearpage
 
-12. **Palmer penguins, predicting body mass.** Researchers studying a community of Antarctic penguins collected body measurement (bill length, bill depth, and flipper length measured in millimeters and body mass, measured in grams), species (*Adelie*, *Chinstrap*, or *Gentoo*), and sex (female or male) data on 344 penguins living on three islands (Torgersen, Biscoe, and Dream) in the Palmer Archipelago, Antarctica.[^_08-ex-model-mlr-3]
-    The summary table below shows the results of a linear regression model for predicting body mass (which is more difficult to measure) from the other variables in the dataset.
+12. **Палмерын оцон шувуудын биеийн массыг таамаглах нь.** Судлаачид Антарктидын Палмерын олтригийн Торгерсен, Биско, Дрим гэсэн гурван аралд амьдардаг 344 оцон шувууны биеийн хэмжээс (хошууны урт, гүн, сэлүүрийн урт миллиметрээр, биеийн масс граммаар), зүйл (*Adelie*, *Chinstrap* эсвэл *Gentoo*), хүйсийг (эм эсвэл эр) бүртгэжээ.[^_08-ex-model-mlr-3]
+    Доорх хураангуй хүснэгтэд хэмжихэд илүү хэцүү биеийн массыг өгөгдлийн бусад хувьсагчаар таамаглах шугаман регрессийн загварын үр дүнг үзүүлжээ.
     [@palmerpenguins]
 
     ```{r}
@@ -362,24 +362,24 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  Write the equation of the regression model.
+    a.  Регрессийн загварын тэгшитгэлийг бич.
 
-    b.  Interpret each one of the slopes in this context.
+    b.  Налалт бүрийг тухайн нөхцөлд тайлбарла.
 
-    c.  Calculate the residual for a male Adelie penguin that weighs 3,750 grams with the following body measurements: 
+    c.  3,750 грамм жинтэй, доорх биеийн хэмжээс бүхий эр Adelie оцон шувууны үлдэгдлийг тооц:
     
         - `bill_length_mm` = 39.1
         - `bill_depth_mm` = 18.7
         - `flipper_length_mm` = 181
         
-        Does the model overpredict or underpredict this penguin's weight?
+        Загвар уг оцон шувууны жинг хэтрүүлж эсвэл дутуу таамагласан уу?
 
-    d.  The $R^2$ of this model is `r m_full_penguins_rsq`%.
-        Interpret this value in context of the data and the model.
+    d.  Энэ загварын $R^2$ нь `r m_full_penguins_rsq`%.
+        Уг утгыг өгөгдөл болон загварын нөхцөлд тайлбарла.
 
 \vspace{10mm}
 
-13. **Baby weights, backwards elimination.** Let's consider a model that predicts `weight` of newborns using several predictors: whether the mother is considered `mature`, number of `weeks` of gestation, number of hospital `visits` during pregnancy, weight `gained` by the mother during pregnancy, `sex` of the baby, and whether the mother smoke cigarettes during pregnancy (`habit`).
+13. **Нярайн жин, хойш чиглэсэн хасалт.** Нярайн жин `weight`-ийг хэд хэдэн хувьсагчаар таамаглах загварыг авч үзье. Таамаглагчид нь эхийн насны ангилал `mature`, жирэмсний долоо хоногийн тоо `weeks`, жирэмсэн үед эмнэлэгт үзүүлсэн тоо `visits`, эхийн нэмсэн жин `gained`, хүүхдийн хүйс `sex`, жирэмсэн үедээ эх тамхи татсан эсэх `habit` юм.
     [@data:births14]
 
     ```{r}
@@ -387,9 +387,9 @@
     m_full_adj_rsq <- round(glance(m_full)$adj.r.squared, 4)
     ```
 
-    The adjusted $R^2$ of the full model is `r m_full_adj_rsq`.
-    We remove each variable one by one, refit the model, and record the adjusted $R^2$.
-    Which, if any, variable should be removed from the model?
+    Бүрэн загварын засварласан $R^2$ нь `r m_full_adj_rsq`.
+    Хувьсагчдыг нэг нэгээр нь хасаж, загварыг дахин тохируулаад засварласан $R^2$-ыг бүртгэнэ.
+    Загвараас ямар нэг хувьсагч хасах хэрэгтэй юу? Тийм бол алийг нь хасах вэ?
 
     ```{r}
     m_m <- update(m_full, . ~ . - mature, data = births14) |>
@@ -414,15 +414,15 @@
       round(3)
     ```
 
-    -   Drop `mature`: `r m_m`
-    -   Drop `weeks`: `r m_w`
-    -   Drop `visits`: `r m_v`
-    -   Drop `gained`: `r m_g`
-    -   Drop `sex`: `r m_s`
+    -   `mature`-ийг хасахад: `r m_m`
+    -   `weeks`-ийг хасахад: `r m_w`
+    -   `visits`-ийг хасахад: `r m_v`
+    -   `gained`-ийг хасахад: `r m_g`
+    -   `sex`-ийг хасахад: `r m_s`
 
 \clearpage
 
-14. **Palmer penguins, backwards elimination.** The following full model is built to predict the weights of three species (*Adelie*, *Chinstrap*, or *Gentoo*) of penguins living in the Palmer Archipelago, Antarctica.
+14. **Палмерын оцон шувууд, хойш чиглэсэн хасалт.** Антарктидын Палмерын олтригт амьдардаг гурван зүйл (*Adelie*, *Chinstrap* эсвэл *Gentoo*) оцон шувууны жинг таамаглахаар дараах бүрэн загварыг байгуулжээ.
     [@palmerpenguins]
 
     ```{r}
@@ -444,9 +444,9 @@
       column_spec(2:5, width = "5em")
     ```
 
-    The adjusted $R^2$ of the full model is `r m_full_penguins_rsq_adj`.
-    In order to evaluate whether any of the predictors can be dropped from the model without losing predictive performance of the model, the researchers dropped one variable at a time, refit the model, and recorded the adjusted $R^2$ of the smaller model.
-    These values are given below.
+    Бүрэн загварын засварласан $R^2$ нь `r m_full_penguins_rsq_adj`.
+    Загварын таамаглах чадварыг сулруулахгүйгээр ямар нэг таамаглагч хасаж болох эсэхийг үнэлэхийн тулд судлаачид нэг удаад нэг хувьсагч хасаж, загварыг дахин тохируулаад жижиг загвар тус бүрийн засварласан $R^2$-ыг бүртгэжээ.
+    Эдгээр утгыг доор үзүүлэв.
 
     ```{r}
     m_bl <- update(m_full_penguins, . ~ . - bill_length_mm, data = penguins) |>
@@ -471,20 +471,20 @@
       round(3)
     ```
 
-    -   Drop `bill_length_mm`: `r m_bl`
-    -   Drop `bill_depth_mm`: `r m_bd`
-    -   Drop `flipper_length_mm`: `r m_fl`
-    -   Drop `sex`: `r m_sex`
-    -   Drop `species`: `r m_sp`
+    -   `bill_length_mm`-ийг хасахад: `r m_bl`
+    -   `bill_depth_mm`-ийг хасахад: `r m_bd`
+    -   `flipper_length_mm`-ийг хасахад: `r m_fl`
+    -   `sex`-ийг хасахад: `r m_sex`
+    -   `species`-ийг хасахад: `r m_sp`
 
-    Which, if any, variable should be removed from the model first?
+    Загвараас ямар нэг хувьсагч хасах хэрэгтэй юу? Тийм бол алийг нь эхэлж хасах вэ?
 
 \vfill
 
-15. **Baby weights, forward selection.** Using information on the mother and the sex of the baby (which can be determined prior to birth), we want to build a model that predicts the birth weight of babies.
-    In order to do so, we will evaluate six candidate predictors: whether the mother is considered `mature`, number of `weeks` of gestation, number of hospital `visits` during pregnancy, weight `gained` by the mother during pregnancy, `sex` of the baby, and whether the mother smoke cigarettes during pregnancy (`habit`).
-    And we will make a decision about including them in the model using forward selection and adjusted $R^2$.
-    Below are the six models we evaluate and their adjusted $R^2$ values.
+15. **Нярайн жин, урагш чиглэсэн сонголт.** Эхийн мэдээлэл болон төрөхөөс өмнө тодорхойлох боломжтой хүүхдийн хүйсийг ашиглан нярайн төрөх үеийн жинг таамаглах загвар байгуулахыг хүсэж байна.
+    Үүний тулд дараах зургаан таамаглагчийг үнэлнэ. Эхийн ахимаг насны ангилал `mature`, жирэмсний долоо хоногийн тоо `weeks`, жирэмсэн үед эмнэлэгт үзүүлсэн тоо `visits`, эхийн нэмсэн жин `gained`, хүүхдийн хүйс `sex`, жирэмсэн үедээ эх тамхи татсан эсэх `habit`.
+    Тэдгээрийг загварт оруулах эсэхийг урагш чиглэсэн сонголт болон засварласан $R^2$-аар шийднэ.
+    Доор үнэлэх зургаан загвар болон тэдгээрийн засварласан $R^2$ утгыг үзүүлэв.
     [@data:births14]
 
     ```{r}
@@ -514,20 +514,20 @@
       round(3)
     ```
 
-    -   Predict `weight` from `mature`: `r m_mature`
-    -   Predict `weight` from `weeks`: `r m_weeks`
-    -   Predict `weight` from `visits`: `r m_visits`
-    -   Predict `weight` from `gained`: `r m_gained`
-    -   Predict `weight` from `sex`: `r m_sex`
-    -   Predict `weight` from `habit`: `r m_habit`
+    -   `weight`-ийг `mature`-аар таамаглахад: `r m_mature`
+    -   `weight`-ийг `weeks`-аар таамаглахад: `r m_weeks`
+    -   `weight`-ийг `visits`-аар таамаглахад: `r m_visits`
+    -   `weight`-ийг `gained`-аар таамаглахад: `r m_gained`
+    -   `weight`-ийг `sex`-аар таамаглахад: `r m_sex`
+    -   `weight`-ийг `habit`-аар таамаглахад: `r m_habit`
 
-    Which variable should be added to the model first?
+    Загварт аль хувьсагчийг эхэлж нэмэх вэ?
 
 \vfill
 
-16. **Palmer penguins, forward selection.** Using body measurement and other relevant data on three species (*Adelie*, *Chinstrap*, or *Gentoo*) of penguins living in the Palmer Archipelago, Antarctica, we want to predict their body mass.
-    In order to do so, we will evaluate five candidate predictors and make a decision about including them in the model using forward selection and adjusted $R^2$.
-    Below are the five models we evaluate and their adjusted $R^2$ values:
+16. **Палмерын оцон шувууд, урагш чиглэсэн сонголт.** Антарктидын Палмерын олтригт амьдардаг гурван зүйл (*Adelie*, *Chinstrap* эсвэл *Gentoo*) оцон шувууны биеийн хэмжээс болон холбогдох бусад мэдээллээр биеийн массыг нь таамаглахыг хүсэж байна.
+    Үүний тулд таван боломжит таамаглагчийг үнэлж, урагш чиглэсэн сонголт болон засварласан $R^2$-аар тэдгээрийг загварт оруулах эсэхийг шийднэ.
+    Доор үнэлэх таван загвар болон тэдгээрийн засварласан $R^2$ утгыг үзүүлэв:
 
     ```{r}
     m_bl  <- lm(body_mass_g ~ bill_length_mm, data = penguins) |>
@@ -552,16 +552,16 @@
       round(3)
     ```
 
-    -   Predict body mass from `bill_length_mm`: `r m_bl`
-    -   Predict body mass from `bill_depth_mm`: `r m_bd`
-    -   Predict body mass from `flipper_length_mm`: `r m_fl`
-    -   Predict body mass from `sex`: `r m_sex`
-    -   Predict body mass from `species`: `r m_sp`
+    -   Биеийн массыг `bill_length_mm`-ээр таамаглахад: `r m_bl`
+    -   Биеийн массыг `bill_depth_mm`-ээр таамаглахад: `r m_bd`
+    -   Биеийн массыг `flipper_length_mm`-ээр таамаглахад: `r m_fl`
+    -   Биеийн массыг `sex`-ээр таамаглахад: `r m_sex`
+    -   Биеийн массыг `species`-ээр таамаглахад: `r m_sp`
 
-    Which variable should be added to the model first?
+    Загварт аль хувьсагчийг эхэлж нэмэх вэ?
 
-[^_08-ex-model-mlr-1]: The `flights` data used in this exercise can be found in the [**nycflights13**](https://github.com/tidyverse/nycflights13) R package.
+[^_08-ex-model-mlr-1]: Энэ дасгалд ашигласан `flights` өгөгдөл [**nycflights13**](https://github.com/tidyverse/nycflights13) R багцад бий.
 
-[^_08-ex-model-mlr-2]: The [`births14`](http://openintrostat.github.io/openintro/reference/births14.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_08-ex-model-mlr-2]: Энэ дасгалд ашигласан [`births14`](http://openintrostat.github.io/openintro/reference/births14.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_08-ex-model-mlr-3]: The [`penguins`](https://allisonhorst.github.io/palmerpenguins/reference/penguins.html) data used in this exercise can be found in the [**palmerpenguins**](https://allisonhorst.github.io/palmerpenguins/) R package.
+[^_08-ex-model-mlr-3]: Энэ дасгалд ашигласан [`penguins`](https://allisonhorst.github.io/palmerpenguins/reference/penguins.html) өгөгдөл [**palmerpenguins**](https://allisonhorst.github.io/palmerpenguins/) R багцад бий.

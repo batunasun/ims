@@ -1,8 +1,8 @@
-1.  \(a\) Positive association: mammals with longer gestation periods tend to live longer as well. (b) Association would still be positive. (c) No, they are not independent. See part (a).
+1.  \(a\) Эерэг хамааралтай. Хээл тээх хугацаа урт хөхтөн амьтад урт наслах хандлагатай. (b) Хамаарал эерэг хэвээр байна. (c) Үгүй, үл хамаарах биш. (a) хэсгийг үз.
 
     \addtocounter{enumi}{1}
 
-1.  The graph below shows a ramp up period. There may also be a period of exponential growth at the start before the size of the petri dish becomes a factor in slowing growth.
+1.  Доорх графикт өсөлт эрчимжих үеийг харуулжээ. Петрийн аяганы хэмжээ өсөлтийг хязгаарлаж эхлэхээс өмнө эхний үед экспоненциал өсөлт ч ажиглагдаж болно.
 
     ```{r}
     #| out-width: 30%
@@ -14,46 +14,46 @@
 
     \addtocounter{enumi}{1}
 
-1.  \(a\) Decrease: the new score is smaller than the mean of the 24 previous scores. (b) Calculate a weighted mean. Use a weight of 24 for the old mean and 1 for the new mean: $(24\times 74 + 1\times64)/(24+1) = 73.6$. (c) The new score is more than 1 standard deviation away from the previous mean, so increase.
+1.  \(a\) Дундаж буурна. Шинэ оноо өмнөх 24 онооны дунджаас бага. (b) Жигнэсэн дундаж тооцно. Өмнөх дундажид 24, шинэ оноонд 1 гэсэн жин өгнө: $(24\times 74 + 1\times64)/(24+1) = 73.6$. (c) Шинэ оноо өмнөх дунджаас нэгээс олон стандарт хазайлтаар зөрж байгаа тул стандарт хазайлт өснө.
 
     \addtocounter{enumi}{1}
 
-1.  Any 10 employees whose average number of days off is between the minimum and the mean number of days off for the entire workforce at this plant.
+1.  Амралтын хоногийн дундаж нь уурхайн нийт ажилтнуудын амралтын хоногийн хамгийн бага утга болон дунджийн хооронд байх дурын 10 ажилтан.
 
     \addtocounter{enumi}{1}
 
-1.  \(a\) Dist B has a higher mean since $20 > 13$, and a higher standard deviation since 20 is further from the rest of the data than 13. (b) Dist A has a higher mean since $-20 > -40$, and Dist B has a higher standard deviation since -40 is farther away from the rest of the data than -20. (c) Dist B has a higher mean since all values in this Dist Are higher than those in Dist A, but both distribution have the same standard deviation since they are equally variable around their respective means. (d) Both distributions have the same mean since they're both centered at 300, but Dist B has a higher standard deviation since the observations are farther from the mean than in Dist A.
+1.  \(a\) $20 > 13$ тул B тархалтын дундаж их. Мөн 20 нь 13-аас бусад өгөгдлөөс илүү хол тул стандарт хазайлт их. (b) $-20 > -40$ тул A тархалтын дундаж их. Харин -40 нь -20-оос бусад өгөгдлөөс илүү хол тул B тархалтын стандарт хазайлт их. (c) B тархалтын утга бүр A тархалтын харгалзах утгаас их учраас B-ийн дундаж их. Гэхдээ утгууд өөр өөрийн дунджийн орчимд ижил хэмжээгээр тархсан тул стандарт хазайлт нь адил. (d) Хоёр тархалт хоёулаа 300-д төвлөрсөн учраас дундаж нь адил. B тархалтын ажиглалтууд дунджаасаа A тархалтынхаас хол тул стандарт хазайлт нь их.
 
     \addtocounter{enumi}{1}
 
-1.  \(a\) About 26. (b) Since the distribution is right skewed the mean is higher than the median. (c) Q1: between 15 and 20, Q3: between 35 and 40, IQR: about 20. (d) Values that are considered to be unusually low or high lie more than 1.5$\times$IQR away from the quartiles. Upper fence: Q3 + 1.5 $\times$ IQR = $37.5 + 1.5 \times 20 = 67.5$; Lower fence: Q1 - 1.5 $\times$ IQR = $17.5 + 1.5 \times 20 =  -12.5$; The lowest AQI recorded is not lower than 5 and the highest AQI recorded is not higher than 65, which are both within the fences. Therefore none of the days in this sample would be considered to have an unusually low or high AQI.
+1.  \(a\) Ойролцоогоор 26. (b) Тархалт баруун тийш хазайлттай тул дундаж нь медианаас их. (c) Q1 нь 15–20, Q3 нь 35–40, IQR нь ойролцоогоор 20. (d) Квартилаас 1.5$\times$IQR-аас хол орших утгыг ер бусын бага эсвэл их гэж үзнэ. Дээд хязгаар: Q3 + 1.5 $\times$ IQR = $37.5 + 1.5 \times 20 = 67.5$. Доод хязгаар: Q1 - 1.5 $\times$ IQR = $17.5 + 1.5 \times 20 =  -12.5$. Бүртгэгдсэн хамгийн бага AQI 5-аас багагүй, хамгийн их нь 65-аас ихгүй тул хоёулаа хязгаар дотроо байна. Иймээс түүвэрт AQI нь ер бусын бага эсвэл их өдөр байхгүй.
 
     \addtocounter{enumi}{1}
 
-1.  The histogram shows that the distribution is bimodal, which is not apparent in the box plot. The box plot makes it easy to identify more precise values of observations outside of the whiskers.
+1.  Гистограммаас тархалт хоёр оргилтойг харж болно. Энэ шинж хайрцган диаграммаас харагдахгүй. Харин хайрцган диаграммаас сахлын гаднах ажиглалтын утгыг илүү нарийн тодорхойлоход хялбар.
 
     \addtocounter{enumi}{1}
 
-1.  \(a\) Right skewed, there is a natural boundary at 0 and only a few people have many pets. Center: median, variability: IQR. (b) Right skewed, there is a natural boundary at 0 and only a few people live a very long distance from work. Center: median, variability: IQR. (c) Symmetric. Center: mean, variability: standard deviation. (d) Left skewed. Center: median, variability: IQR. (e) Left skewed. Center: median, variability: IQR.
+1.  \(a\) Баруун тийш хазайлттай. Доод хязгаар нь 0 бөгөөд олон тэжээвэр амьтантай хүн цөөн. Төвийг медианаар, хувьсамтгай чанарыг IQR-аар илэрхийлнэ. (b) Баруун тийш хазайлттай. Доод хязгаар нь 0 бөгөөд ажлаасаа маш хол амьдардаг хүн цөөн. Төвийг медианаар, хувьсамтгай чанарыг IQR-аар илэрхийлнэ. (c) Тэгш хэмтэй. Төвийг дунджаар, хувьсамтгай чанарыг стандарт хазайлтаар илэрхийлнэ. (d) Зүүн тийш хазайлттай. Төвийг медианаар, хувьсамтгай чанарыг IQR-аар илэрхийлнэ. (e) Зүүн тийш хазайлттай. Төвийг медианаар, хувьсамтгай чанарыг IQR-аар илэрхийлнэ.
 
     \addtocounter{enumi}{1}
 
-1.  No, we would expect this distribution to be right skewed. There are two reasons for this: there is a natural boundary at 0 (it is not possible to watch less than 0 hours of TV) and the standard deviation of the distribution is very large compared to the mean.
+1.  Үгүй, баруун тийш хазайлттай тархалт хүлээгдэнэ. Хоёр шалтгаан бий. Доод хязгаар нь 0 (0 цагаас бага хугацаагаар телевиз үзэх боломжгүй), мөн тархалтын стандарт хазайлт дундажтай харьцуулахад их.
 
     \addtocounter{enumi}{1}
 
-1.  No, the outliers are likely the maximum and the minimum of the distribution so a statistic based on these values cannot be robust to outliers.
+1.  Үгүй. Тархалтын хамгийн их ба хамгийн бага утга нь алслагдсан утга байх магадлалтай тул тэдгээрт тулгуурласан статистик алслагдсан утгын нөлөөнд тэсвэртэй байж чадахгүй.
 
     \addtocounter{enumi}{1}
 
-1.  The 75th percentile is 82.5, so 5 students will get an A. Also, by definition 25% of students will be above the 75th percentile.
+1.  75-р перцентиль 82.5 тул 5 оюутан A дүн авна. Тодорхойлолтоор оюутнуудын 25% нь 75-р перцентилээс дээш оноотой байна.
 
     \addtocounter{enumi}{1}
 
-1.  \(a\) If $\frac{\bar{x}}{median} = 1$, then $\bar{x} = median$. This is most likely to be the case for symmetric distributions. (b) If $\frac{\bar{x}}{median} < 1$, then $\bar{x} < median$. This is most likely to be the case for left skewed distributions, since the mean is affected (and pulled down) by the lower values more so than the median. (c) If $\frac{\bar{x}}{median} > 1$, then $\bar{x} > median$. This is most likely to be the case for right skewed distributions, since the mean is affected (and pulled up) by the higher values more so than the median.
+1.  \(a\) $\frac{\bar{x}}{median} = 1$ бол $\bar{x} = median$. Энэ нь тэгш хэмтэй тархалтад хамгийн түгээмэл. (b) $\frac{\bar{x}}{median} < 1$ бол $\bar{x} < median$. Энэ нь зүүн тийш хазайлттай тархалтад түгээмэл. Учир нь бага утгууд медианаас илүүтэйгээр дунджийг доош татдаг. (c) $\frac{\bar{x}}{median} > 1$ бол $\bar{x} > median$. Энэ нь баруун тийш хазайлттай тархалтад түгээмэл. Учир нь өндөр утгууд медианаас илүүтэйгээр дунджийг дээш татдаг.
 
     \addtocounter{enumi}{1}
 
-1.  \(a\) The distribution of percentage of population that is Hispanic is extremely right skewed with majority of counties with less than 10% Hispanic residents. However there are a few counties that have more than 90% Hispanic population. It might be preferable to, in certain analyses, to use the log-transformed values since this distribution is much less skewed. (b) The map reveals that counties with higher proportions of Hispanic residents are clustered along the Southwest border, all of New Mexico, a large swath of Southwest Texas, the bottom two-thirds of California, and in Southern Florida. In the map all counties with more than 40% of Hispanic residents are indicated by the darker shading, so it is impossible to discern how high Hispanic percentages go. The histogram reveals that there are counties with over 90% Hispanic residents. The histogram is also useful for estimating measures of center and spread. (c) Both visualizations are useful, but if we could only examine one, we should examine the map since it explicitly ties geographic data to each county's percentage.
+1.  \(a\) Испани гаралтай иргэдийн хүн амд эзлэх хувийн тархалт баруун тийш хүчтэй хазайлттай. Ихэнх тойрогт тэдний эзлэх хувь 10%-аас бага боловч цөөн хэдэн тойрогт 90%-аас их байна. Логарифмаар хувиргасан утгын тархалт мэдэгдэхүйц бага хазайлттай тул зарим шинжилгээнд хувиргасан утгыг хэрэглэх нь тохиромжтой байж болно. (b) Газрын зургаас харахад испани гаралтай иргэдийн эзлэх хувь өндөр тойргууд баруун өмнөд хил дагуу, Нью-Мексико муж даяар, Техасын баруун өмнөд хэсгийн өргөн бүс, Калифорнийн өмнөд гуравны хоёр, Флоридагийн өмнөд хэсэгт төвлөрчээ. Газрын зурагт энэ хувь 40%-аас их бүх тойргийг бараан өнгөөр тэмдэглэсэн тул хэд хүртэл өсөж байгааг ялгах боломжгүй. Гистограммаас 90%-аас давсан тойрог байгааг харж болно. Мөн гистограмм нь төв ба тархалтын хэмжигдэхүүнийг ойролцоогоор үнэлэхэд тустай. (c) Хоёр дүрслэл хоёулаа тустай. Зөвхөн нэгийг сонгох бол тойрог бүрийн хувийг газар зүйн байршилтай нь шууд холбодог газрын зургийг сонгоно.
 
     \addtocounter{enumi}{1}

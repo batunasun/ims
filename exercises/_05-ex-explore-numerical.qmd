@@ -1,16 +1,16 @@
-1.  **Mammal life spans.** Data were collected on life spans (in years) and gestation lengths (in days) for 62 mammals.
-    A scatterplot of life span versus length of gestation is shown below.[^_05-ex-explore-numerical-1]
+1.  **Хөхтөн амьтдын наслалт.** 62 хөхтөн амьтны наслалт (жилээр) болон хээл тээх хугацааны (хоногоор) өгөгдлийг цуглуулжээ.
+    Доорх цэгэн графикт наслалтыг хээл тээх хугацаатай харьцуулжээ.[^_05-ex-explore-numerical-1]
     [@Allison+Cicchetti:1975]
 
     :::: {layout="[-0.05, 0.5, -0.02, 0.43]"}
     
     :::{#questions}
-    a.  What type of an association is apparent between life span and length of gestation?
+    a.  Наслалт ба хээл тээх хугацааны хооронд ямар төрлийн хамаарал ажиглагдаж байна вэ?
 
-    b.  What type of an association would you expect to see if the axes of the plot were reversed, i.e., if we plotted length of gestation versus life span?
+    b.  Графикийн тэнхлэгүүдийг сольж, хээл тээх хугацааг наслалттай харьцуулан дүрсэлбэл ямар төрлийн хамаарал харагдах вэ?
 
-    c.  Are life span and length of gestation independent?
-        Explain your reasoning.
+    c.  Наслалт ба хээл тээх хугацаа үл хамаарах уу?
+        Хариултаа тайлбарла.
     :::
 
     :::{#plot}
@@ -28,9 +28,9 @@
 
 \vfill
 
-2.  **Associations.** Indicate which of the plots show (a) a positive association, (b) a negative association, or (c) no association.
-    Also determine if the positive and negative associations are linear or nonlinear.
-    Each part may refer to more than one plot.
+2.  **Хамаарал.** Аль графикт (a) эерэг, (b) сөрөг хамаарал, (c) хамааралгүй байдал харагдаж байгааг тэмдэглэ.
+    Эерэг болон сөрөг хамаарал нь шугаман эсвэл шугаман бус аль нь болохыг мөн тодорхойл.
+    Асуулт бүрд нэгээс олон график хамаарч болно.
 
     ```{r}
     #| fig-asp: 0.25
@@ -86,43 +86,43 @@
 
 \vfill
 
-3.  **Reproducing bacteria.** Suppose that there is only sufficient space and nutrients to support one million bacterial cells in a petri dish.
-    You place a few bacterial cells in this petri dish, allow them to reproduce freely, and record the number of bacterial cells in the dish over time.
-    Sketch a plot representing the relationship between number of bacterial cells and time.
+3.  **Бактерийн үржил.** Петрийн аяганд нэг сая бактерийн эс амьдрахад л хүрэлцэх орон зай, шим тэжээл бий гэж бодъё.
+    Уг аяганд цөөн хэдэн бактерийн эс хийж, чөлөөтэй үржүүлээд, эсийн тоог хугацааны явцад бүртгэнэ.
+    Бактерийн эсийн тоо ба хугацааны хоорондын хамаарлыг харуулах графикийн тойм зур.
 
 \vfill
 
-4.  **Office productivity.** Office productivity is relatively low when the employees feel no stress about their work or job security.
-    However, high levels of stress can also lead to reduced employee productivity.
-    Sketch a plot to represent the relationship between stress and productivity.
+4.  **Ажлын бүтээмж.** Ажилтнууд ажил, ажлын байрны тогтвортой байдалдаа огт санаа зовдоггүй үед оффисын бүтээмж харьцангуй бага байдаг.
+    Стресс хэт их байхад ч ажилтнуудын бүтээмж буурч болно.
+    Стресс ба бүтээмжийн хоорондын хамаарлыг харуулах графикийн тойм зур.
 
 \vfill
 
-5.  **Make-up exam.** In a class of 25 students, 24 of them took an exam in class and 1 student took a make-up exam the following day.
-    The professor graded the first batch of 24 exams and found an average score of 74 points with a standard deviation of 8.9 points.
-    The student who took the make-up the following day scored 64 points on the exam.
+5.  **Нөхөж өгсөн шалгалт.** 25 сурагчтай ангийн 24 нь ангидаа шалгалт өгч, нэг сурагч маргааш нь нөхөж өгчээ.
+    Багш эхний 24 шалгалтыг засахад дундаж оноо 74, стандарт хазайлт 8.9 оноо гарчээ.
+    Маргааш нь нөхөж өгсөн сурагч 64 оноо авсан.
 
-    a.  Does the new student's score increase or decrease the average score?
+    a.  Нэмж оруулсан оноо дунджийг өсгөх үү, бууруулах уу?
 
-    b.  What is the new average?
+    b.  Шинэ дундаж хэд вэ?
 
-    c.  Does the new student's score increase or decrease the standard deviation of the scores?
+    c.  Нэмж оруулсан оноо стандарт хазайлтыг өсгөх үү, бууруулах уу?
 
 \vfill
 
 \clearpage
 
-6.  **Infant mortality.** The infant mortality rate is defined as the number of infant deaths per 1,000 live births.
-    This rate is often used as an indicator of the level of health in a country.
-    The relative frequency histogram below shows the distribution of estimated infant death rates for 224 countries for which such data were available in 2014.[^_05-ex-explore-numerical-2]
+6.  **Нялхсын эндэгдэл.** Нялхсын эндэгдлийн түвшин гэдэг нь 1,000 амьд төрөлтөд ногдох нэг хүртэлх насны хүүхдийн эндэгдлийн тоо юм.
+    Энэ түвшнийг улсын хүн амын эрүүл мэндийн үзүүлэлт болгон түгээмэл ашигладаг.
+    Доорх харьцангуй давтамжийн гистограммд 2014 онд өгөгдөл нь олдсон 224 улсын нялхсын эндэгдлийн тооцоолсон түвшний тархалтыг харуулав.[^_05-ex-explore-numerical-2]
 
     :::: {layout="[-0.05, 0.5, -0.02, 0.43]"}
     
     :::{#questions}
-    a.  Estimate Q1, the median, and Q3 from the histogram.
+    a.  Гистограммаас Q1, медиан, Q3-ыг ойролцоогоор ол.
 
-    b.  Would you expect the mean of this dataset to be smaller or larger than the median?
-        Explain your reasoning.
+    b.  Энэ өгөгдлийн дундаж медианаас бага эсвэл их байх уу?
+        Хариултаа тайлбарла.
     :::
 
     :::{#plot}
@@ -144,16 +144,16 @@
     
     ::::
 
-7.  **Days off at a mining plant.** Workers at a particular mining site receive an average of 35 days paid vacation, which is lower than the national average.
-    The manager of this plant is under pressure from a local union to increase the amount of paid time off.
-    However, he does not want to give more days off to the workers because that would be costly.
-    Instead he decides he should fire 10 employees in such a way as to raise the average number of days off that are reported by his employees.
-    In order to achieve this goal, should he fire employees who have the most number of days off, least number of days off, or those who have about the average number of days off?
+7.  **Уурхайн ажилтнуудын амралтын хоног.** Нэг уурхайн ажилтнууд жилд дунджаар 35 хоногийн цалинтай амралт авдаг нь улсын дунджаас бага юм.
+    Орон нутгийн үйлдвэрчний эвлэл цалинтай амралтын хоногийг нэмэхийг уурхайн менежерээс шаардаж байна.
+    Менежер нэмэлт зардал гарах тул амралтын хоногийг нэмэхийг хүсэхгүй байна.
+    Харин ажилтнуудын мэдээлдэг амралтын хоногийн дунджийг өсгөхийн тулд 10 ажилтныг ажлаас чөлөөлөхөөр шийджээ.
+    Энэ зорилгод хүрэхийн тулд хамгийн олон, хамгийн цөөн, эсвэл дундажтай ойролцоо амралтын хоногтой ажилтнуудын алийг нь чөлөөлөх хэрэгтэй вэ?
 
-8.  **Medians and IQRs.** For each part, compare distributions A and B based on their medians and IQRs.
-    You do not need to calculate these statistics; simply state how the medians and IQRs compare.
-    Make sure to explain your reasoning.
-    *Hint:* It may be useful to sketch dot plots of the distributions.
+8.  **Медиан ба квартил хоорондын далайц.** Хэсэг бүрд A ба B тархалтыг медиан болон квартил хоорондын далайцаар (IQR) харьцуул.
+    Эдгээр статистикийг тооцох шаардлагагүй. Медианууд болон IQR-ууд хэрхэн ялгаатайг л бич.
+    Хариултаа тайлбарла.
+    *Санамж:* Тархалт тус бүрийн цэгэн диаграммыг тоймлон зурах нь тустай байж болно.
 
     a.  **A:** 3, 5, 6, 7, 9; **B:** 3, 5, 6, 7, 20
 
@@ -163,10 +163,10 @@
 
     d.  **A:** 0, 10, 50, 60, 100; **B:** 0, 100, 500, 600, 1000
 
-9.  **Means and SDs.** For each part, compare distributions A and B based on their means and standard deviations.
-    You do not need to calculate these statistics; simply state how the means and the standard deviations compare.
-    Make sure to explain your reasoning.
-    *Hint:* It may be useful to sketch dot plots of the distributions.
+9.  **Дундаж ба стандарт хазайлт.** Хэсэг бүрд A ба B тархалтыг дундаж болон стандарт хазайлтаар нь харьцуул.
+    Эдгээр статистикийг тооцох шаардлагагүй. Дундаж болон стандарт хазайлтууд хэрхэн ялгаатайг л бич.
+    Хариултаа тайлбарла.
+    *Санамж:* Тархалт тус бүрийн цэгэн диаграммыг тоймлон зурах нь тустай байж болно.
 
     a.  **A:** 3, 5, 5, 5, 8, 11, 11, 11, 13; **B:** 3, 5, 5, 5, 8, 11, 11, 11, 20
 
@@ -176,7 +176,7 @@
 
     d.  **A:** 100, 200, 300, 400, 500; **B:** 0, 50, 300, 550, 600
 
-10. **Histograms and box plots.** Describe (in words) the distribution in the histograms below and match them to the box plots.
+10. **Гистограмм ба хайрцган диаграмм.** Доорх гистограмм бүрийн тархалтыг үгээр тайлбарлаж, тохирох хайрцган диаграммтай нь хослуул.
 
     ```{r}
     #| out-width: 90%
@@ -225,10 +225,10 @@
 
 \clearpage
 
-11. **Air quality.** Daily air quality is measured by the air quality index (AQI) reported by the Environmental Protection Agency.
-    This index reports the pollution level and what associated health effects might be a concern.
-    The index is calculated for five major air pollutants regulated by the Clean Air Act and takes values from 0 to 300, where a higher value indicates lower air quality.
-    AQI was reported for a 356 days in 2022 in Durham, NC. The histogram below shows the distribution of the AQI values on these days.[^_05-ex-explore-numerical-3]
+11. **Агаарын чанар.** Өдөр тутмын агаарын чанарыг Байгаль орчныг хамгаалах агентлагийн мэдээлдэг агаарын чанарын индексээр (AQI) хэмждэг.
+    Энэ индекс нь бохирдлын түвшин болон түүнтэй холбоотой эрүүл мэндийн эрсдэлийг харуулдаг.
+    Цэвэр агаарын тухай хуулиар зохицуулдаг агаар бохирдуулах үндсэн таван бодисоор индексийг тооцдог. Индекс 0–300 утга авах бөгөөд өндөр утга нь агаарын чанар муу байгааг илэрхийлнэ.
+    2022 онд Хойд Каролина мужийн Дарем хотод 356 өдрийн AQI-г мэдээлжээ. Доорх гистограмм эдгээр өдрийн индексийн утгын тархалтыг харуулна.[^_05-ex-explore-numerical-3]
 
     ```{r}
     #| fig-asp: 0.35
@@ -238,19 +238,19 @@
       labs(x = "Daily AQI", y = "Proportion")
     ```
 
-    a.  Estimate the median AQI value of this sample.
+    a.  Энэ түүврийн AQI-ийн медианыг ойролцоогоор ол.
 
-    b.  Would you expect the mean AQI value of this sample to be higher or lower than the median?
-        Explain your reasoning.
+    b.  Түүврийн AQI-ийн дундаж медианаас их эсвэл бага байх уу?
+        Хариултаа тайлбарла.
 
-    c.  Estimate Q1, Q3, and IQR for the distribution.
+    c.  Тархалтын Q1, Q3, IQR-ыг ойролцоогоор ол.
 
-    d.  Would any of the days in this sample be considered to have an unusually low or high AQI?
-        Explain your reasoning.
+    d.  Энэ түүвэрт AQI нь ер бусын бага эсвэл их өдөр байна уу?
+        Хариултаа тайлбарла.
 
 \vfill
 
-12. **Median vs. mean.** Estimate the median for the 400 observations shown in the histogram, and note whether you expect the mean to be higher or lower than the median.
+12. **Медиан ба дундаж.** Гистограммд үзүүлсэн 400 ажиглалтын медианыг ойролцоогоор олж, дундаж нь медианаас их эсвэл бага байхыг бич.
 
     ```{r}
     #| fig-asp: 0.35
@@ -265,9 +265,9 @@
 
 \vfill
 
-13. **Histograms vs. box plots.** Compare the two plots below.
-    What characteristics of the distribution are apparent in the histogram and not in the box plot?
-    What characteristics are apparent in the box plot but not in the histogram?
+13. **Гистограмм ба хайрцган диаграммын харьцуулалт.** Доорх хоёр дүрслэлийг харьцуул.
+    Тархалтын ямар шинж зөвхөн гистограммаас харагдаж байна вэ?
+    Ямар шинж зөвхөн хайрцган диаграммаас харагдаж байна вэ?
 
     ```{r}
     #| fig-asp: 0.35
@@ -299,72 +299,72 @@
 
 \clearpage
 
-14. **Facebook friends.** Facebook data indicate that 50% of Facebook users have 100 or more friends, and that the average friend count of users is 190.
-    What do these findings suggest about the shape of the distribution of number of friends of Facebook users?
+14. **Facebook-ийн найзууд.** Facebook-ийн өгөгдлөөр хэрэглэгчдийн 50% нь 100 ба түүнээс олон найзтай бөгөөд нэг хэрэглэгч дунджаар 190 найзтай.
+    Эдгээр үр дүн Facebook хэрэглэгчдийн найзын тооны тархалтын хэлбэрийн талаар юу өгүүлж байна вэ?
     [@Backstrom:2011]
 
 \vfill
 
-15. **Distributions and appropriate statistics.** For each of the following, state whether you expect the distribution to be symmetric, right skewed, or left skewed.
-    Also specify whether the mean or median would best represent a typical observation in the data, and whether the variability of observations would be best represented using the standard deviation or IQR.
-    Explain your reasoning.
+15. **Тархалт ба тохирох статистик.** Дараах нөхцөл бүрийн тархалтыг тэгш хэмтэй, баруун тийш хазайлттай эсвэл зүүн тийш хазайлттай гэж үзэхийн алийг бич.
+    Өгөгдлийн ердийн нэг ажиглалтыг дундаж эсвэл медианы аль нь илүү сайн төлөөлөх, ажиглалтуудын хувьсамтгай чанарыг стандарт хазайлт эсвэл IQR-ын аль нь илүү сайн илэрхийлэхийг мөн бич.
+    Хариултаа тайлбарла.
 
-    a.  Number of pets per household.
+    a.  Нэг өрхөд ногдох тэжээвэр амьтдын тоо.
 
-    b.  Distance to work, i.e., number of miles between work and home.
+    b.  Ажилдаа явах зай буюу ажил, гэр хоёрын хоорондох милийн тоо.
 
-    c.  Heights of adult males.
+    c.  Насанд хүрсэн эрэгтэйчүүдийн өндөр.
 
-    d.  Age at death.
+    d.  Нас барах үеийн нас.
 
-    e.  Exam grade on an easy test.
-
-\vfill
-
-16. **Distributions and appropriate statistics.** For each of the following, state whether you expect the distribution to be symmetric, right skewed, or left skewed.
-    Also specify whether the mean or median would best represent a typical observation in the data, and whether the variability of observations would be best represented using the standard deviation or IQR.
-    Explain your reasoning.
-
-    a.  Housing prices in a country where 25% of the houses cost below \$350,000, 50% of the houses cost below \$450,000, 75% of the houses cost below \$1,000,000, and there are a meaningful number of houses that cost more than \$6,000,000.
-
-    b.  Housing prices in a country where 25% of the houses cost below \$300,000, 50% of the houses cost below \$600,000, 75% of the houses cost below \$900,000, and very few houses that cost more than \$1,200,000.
-
-    c.  Number of alcoholic drinks consumed by college students in a given week.
-        Assume that most of these students don't drink since they are under 21 years old, and only a few drink excessively.
-
-    d.  Annual salaries of the employees at a Fortune 500 company where only a few high level executives earn much higher salaries than all the other employees.
-
-    e.  Gestation time in humans where 25% of the babies are born by 38 weeks of gestation, 50% of the babies are born by 39 weeks, 75% of the babies are born by 40 weeks, and the maximum gestation length is 46 weeks.
+    e.  Хялбар шалгалтын оноо.
 
 \vfill
 
-17. **TV watchers.** College students in a statistics class were asked how many hours of television they watch per week, including online streaming services.
-    This sample yielded an average of 8.28 hours, with a standard deviation of 7.18 hours.
-    Is the distribution of number of hours students watch television weekly symmetric?
-    If not, what shape would you expect this distribution to have?
-    Explain your reasoning.
+16. **Тархалт ба тохирох статистик.** Дараах нөхцөл бүрийн тархалтыг тэгш хэмтэй, баруун тийш хазайлттай эсвэл зүүн тийш хазайлттай гэж үзэхийн алийг бич.
+    Өгөгдлийн ердийн нэг ажиглалтыг дундаж эсвэл медианы аль нь илүү сайн төлөөлөх, ажиглалтуудын хувьсамтгай чанарыг стандарт хазайлт эсвэл IQR-ын аль нь илүү сайн илэрхийлэхийг мөн бич.
+    Хариултаа тайлбарла.
+
+    a.  Нэг улсын орон сууцны үнэ. Сууцны 25% нь \$350,000-аас, 50% нь \$450,000-аас, 75% нь \$1,000,000-аас хямд бөгөөд \$6,000,000-аас үнэтэй сууц нэлээд бий.
+
+    b.  Нэг улсын орон сууцны үнэ. Сууцны 25% нь \$300,000-аас, 50% нь \$600,000-аас, 75% нь \$900,000-аас хямд бөгөөд \$1,200,000-аас үнэтэй сууц маш цөөн.
+
+    c.  Их сургуулийн оюутнуудын нэг долоо хоногт уусан согтууруулах ундааны тоо.
+        Ихэнх оюутан 21 нас хүрээгүй учраас огт уудаггүй, цөөн хэд нь хэтрүүлж уудаг гэж үз.
+
+    d.  Fortune 500 жагсаалтад багтсан аж ахуйн нэгжийн ажилтнуудын жилийн цалин. Цөөн тооны дээд шатны удирдах ажилтан бусад бүх ажилтнаас хавьгүй өндөр цалин авдаг.
+
+    e.  Хүний жирэмсний хугацаа. Хүүхдүүдийн 25% нь 38 долоо хоног гэхэд, 50% нь 39 долоо хоног гэхэд, 75% нь 40 долоо хоног гэхэд төрдөг бөгөөд жирэмсний хамгийн урт хугацаа 46 долоо хоног.
 
 \vfill
 
-18. **Exam scores.** The average on a history exam (scored out of 100 points) was 85, with a standard deviation of 15.
-    Is the distribution of the scores on this exam symmetric?
-    If not, what shape would you expect this distribution to have?
-    Explain your reasoning.
+17. **Телевиз үзэх хугацаа.** Статистикийн хичээл үзэж буй оюутнуудаас цахим стриминг үйлчилгээг оролцуулан долоо хоногт хэдэн цаг телевиз үздэгийг асуужээ.
+    Энэ түүврийн дундаж 8.28 цаг, стандарт хазайлт 7.18 цаг гарчээ.
+    Оюутнуудын долоо хоногт телевиз үзэх цагийн тархалт тэгш хэмтэй юу?
+    Тэгш хэмгүй бол ямар хэлбэртэй байх вэ?
+    Хариултаа тайлбарла.
 
 \vfill
 
-19. **Midrange.** The *midrange* of a distribution is defined as the average of the maximum and the minimum of that distribution.
-    Is this statistic robust to outliers and extreme skew?
-    Explain your reasoning.
+18. **Шалгалтын оноо.** Түүхийн шалгалтын (100 оноотой) дундаж 85, стандарт хазайлт 15 байв.
+    Энэ шалгалтын онооны тархалт тэгш хэмтэй юу?
+    Тэгш хэмгүй бол ямар хэлбэртэй байх вэ?
+    Хариултаа тайлбарла.
+
+\vfill
+
+19. **Хязгаарын дундаж.** Тархалтын хамгийн их ба хамгийн бага утгын дунджийг *хязгаарын дундаж* гэнэ.
+    Энэ статистик алслагдсан утга болон хүчтэй хазайлттай тархалтын нөлөөнд тэсвэртэй юу?
+    Хариултаа тайлбарла.
 
 \vfill
 
 \clearpage
 
-20. **Oscar winners.** The first Oscar awards for best actor and best actress were given out in 1929.
-    The histograms below show the age distribution for all of the best actor and best actress winners from 1929 to 2019.
-    Summary statistics for these distributions are also provided.
-    Compare the distributions of ages of best actor and actress winners.[^_05-ex-explore-numerical-4]
+20. **Оскарын шагналтнууд.** Шилдэг эрэгтэй ба эмэгтэй жүжигчний Оскарын шагналыг анх 1929 онд олгожээ.
+    Доорх гистограммууд 1929–2019 оны шилдэг эрэгтэй, эмэгтэй жүжигчний шагнал авсан бүх хүний насны тархалтыг харуулна.
+    Эдгээр тархалтын хураангуй статистикийг мөн өгсөн.
+    Шилдэг эрэгтэй болон эмэгтэй жүжигчний шагналтнуудын насны тархалтыг харьцуул.[^_05-ex-explore-numerical-4]
 
     :::: {layout="[-0.05, 0.6, 0.35]"}
 
@@ -396,16 +396,16 @@
 
 \vfill
 
-21. **Stats scores.** The final exam scores of twenty introductory statistics students, arranged in ascending order, as as follows: 57, 66, 69, 71, 72, 73, 74, 77, 78, 78, 79, 79, 81, 81, 82, 83, 83, 88, 89, 94.
-    Suppose students who score above the 75th percentile on the final exam get an A in the class.
-    How many students will get an A in this class?
+21. **Статистикийн шалгалтын оноо.** Статистикийн удиртгал хичээл үзсэн 20 оюутны эцсийн шалгалтын оноог өсөх дарааллаар жагсаав: 57, 66, 69, 71, 72, 73, 74, 77, 78, 78, 79, 79, 81, 81, 82, 83, 83, 88, 89, 94.
+    Эцсийн шалгалтаар 75-р перцентилээс дээш оноо авсан оюутнуудад A дүн тавина гэж үзье.
+    Хэдэн оюутан энэ хичээлд A дүн авах вэ?
 
 \vfill
 
-22. **Income at the coffee shop.** The first histogram below shows the distribution of the yearly incomes of 40 patrons at a college coffee shop.
-    Suppose two new people walk into the coffee shop: one making \$225,000 and the other \$250,000.
-    The second histogram shows the new income distribution.
-    Summary statistics are also provided, rounded to the nearest whole number.
+22. **Кофе шопын үйлчлүүлэгчдийн орлого.** Доорх эхний гистограмм их сургуулийн кофе шопын 40 үйлчлүүлэгчийн жилийн орлогын тархалтыг харуулна.
+    Кофе шопт жилийн \$225,000 болон \$250,000 орлоготой хоёр хүн шинээр орж ирлээ гэж бодъё.
+    Хоёр дахь гистограмм орлогын шинэ тархалтыг харуулна.
+    Хураангуй статистикуудыг хамгийн ойрын бүхэл тоонд тоймлон өгсөн.
 
     ```{r}
     set.seed(956)
@@ -459,20 +459,20 @@
                     full_width = FALSE)
     ```
 
-    a.  Would the mean or the median best represent what we might think of as a typical income for the 42 patrons at this coffee shop?
-        What does this say about the robustness of the two measures?
+    a.  Дундаж эсвэл медианы аль нь кофе шопын 42 үйлчлүүлэгчийн ердийн орлогыг илүү сайн төлөөлөх вэ?
+        Энэ нь хоёр хэмжигдэхүүний тэсвэртэй байдлын талаар юу хэлж байна вэ?
 
-    b.  Would the standard deviation or the IQR best represent the amount of variability in the incomes of the 42 patrons at this coffee shop?
-        What does this say about the robustness of the two measures?
+    b.  Стандарт хазайлт эсвэл IQR-ын аль нь кофе шопын 42 үйлчлүүлэгчийн орлогын хувьсамтгай чанарыг илүү сайн илэрхийлэх вэ?
+        Энэ нь хоёр хэмжигдэхүүний тэсвэртэй байдлын талаар юу хэлж байна вэ?
 
 \vfill
 
 \clearpage
 
-23. **A new statistic.** The statistic $\frac{\bar{x}}{median}$ can be used as a measure of skewness.
-    Suppose we have a distribution where all observations are greater than 0, $x_i > 0$.
-    What is the expected shape of the distribution under the following conditions?
-    Explain your reasoning.
+23. **Шинэ статистик.** $\frac{\bar{x}}{median}$ статистикийг тархалтын хазайлтыг хэмжихэд ашиглаж болно.
+    Бүх ажиглалт нь тэгээс их буюу $x_i > 0$ байх тархалтыг авч үзье.
+    Дараах нөхцөл бүрд тархалт ямар хэлбэртэй байх вэ?
+    Хариултаа тайлбарла.
 
     a.  $\frac{\bar{x}}{median} = 1$
 
@@ -482,9 +482,9 @@
 
 \vfill
 
-24. **Commute times.** The US census collects data on the time it takes Americans to commute to work, among many other variables.
-    The histogram below shows the distribution of mean commute times in 3,142 US counties in 2017.
-    Also shown below is a spatial intensity map of the same data.[^_05-ex-explore-numerical-5]
+24. **Ажилдаа явах хугацаа.** АНУ-ын хүн амын тооллогоор олон хувьсагчийн зэрэгцээ хүмүүс ажилдаа явахад хэр хугацаа зарцуулдгийг бүртгэдэг.
+    Доорх гистограмм 2017 онд АНУ-ын 3,142 тойрогт ажилдаа явах дундаж хугацааны тархалтыг харуулна.
+    Мөн уг өгөгдлийн орон зайн эрчимжилтийн газрын зургийг доор үзүүлэв.[^_05-ex-explore-numerical-5]
 
     ```{r}
     #| out-width: 95%
@@ -535,15 +535,15 @@
     p_hist + p_map + guide_area() + plot_layout(ncol = 3, widths = c(2, 3, 0.5), guides = "collect", axis_titles = "collect")
     ```
 
-    a.  Describe the numerical distribution and comment on whether a log transformation may be advisable for these data.
+    a.  Тоон тархалтыг дүрсэлж, эдгээр өгөгдөлд логарифмын хувиргалт хэрэглэх нь тохиромжтой эсэхийг тайлбарла.
 
-    b.  Describe the spatial distribution of commuting times using the map.
+    b.  Газрын зургийг ашиглан ажилдаа явах хугацааны орон зайн тархалтыг дүрсэл.
 
 \vfill
 
-25. **Hispanic population.** The US census collects data on race and ethnicity of Americans, among many other variables.
-    The histogram below shows the distribution of the percentage of the population that is Hispanic in 3,142 counties in the US in 2010.
-    Also shown is a histogram of logs of these values.[^_05-ex-explore-numerical-6]
+25. **Испани гаралтай хүн ам.** АНУ-ын хүн амын тооллогоор олон хувьсагчийн зэрэгцээ америкчуудын арьс өнгө, угсаа гарлын мэдээллийг цуглуулдаг.
+    Доорх гистограммд 2010 онд АНУ-ын 3,142 тойрогт испани гаралтай иргэдийн хүн амд эзлэх хувийн тархалтыг харуулав.
+    Мөн эдгээр утгын логарифмын гистограммыг үзүүлэв.[^_05-ex-explore-numerical-6]
 
     ```{r}
     #| out-width: 95%
@@ -599,17 +599,17 @@
     p_hist + p_hist_log + p_map + plot_layout(widths = c(1, 1, 2))
     ```
 
-    a.  Describe the numerical distribution and comment on why we might want to use log-transformed values in analyzing or modeling these data.
+    a.  Тоон тархалтыг дүрсэлж, өгөгдлийг шинжлэх эсвэл загварчлахдаа логарифмаар хувиргасан утгыг яагаад ашиглаж болохыг тайлбарла.
 
-    b.  What features of the distribution of the Hispanic population in US counties are apparent in the map but not in the histogram?
-        What features are apparent in the histogram but not the map?
+    b.  АНУ-ын тойргууд дахь испани гаралтай хүн амын тархалтын ямар шинж зөвхөн газрын зургаас харагдаж байна вэ?
+        Ямар шинж зөвхөн гистограммаас харагдаж байна вэ?
 
-    c.  Is one visualization more appropriate or helpful than the other?
-        Explain your reasoning.
+    c.  Аль нэг дүрслэл нь нөгөөгөөсөө илүү тохиромжтой эсвэл тустай юу?
+        Хариултаа тайлбарла.
 
 \clearpage
 
-26. **NYC marathon winners.** The histogram and box plots below show the distribution of finishing times for male and female (combined) winners of the New York City Marathon between 1970 and 2023.[^_05-ex-explore-numerical-7]
+26. **Нью-Йорк хотын марафоны ялагчид.** Доорх гистограмм болон хайрцган диаграммууд 1970–2023 оны Нью-Йорк хотын марафонд түрүүлсэн эрэгтэй, эмэгтэй тамирчдын барианд орсон хугацааны нэгтгэсэн тархалтыг харуулна.[^_05-ex-explore-numerical-7]
 
     ```{r}
     #| fig-asp: 0.5
@@ -631,13 +631,13 @@
     p_hist / p_box
     ```
 
-    a.  What features of the distribution are apparent in the histogram and not the box plot?
-        What features are apparent in the box plot but not in the histogram?
+    a.  Тархалтын ямар шинж зөвхөн гистограммаас харагдаж байна вэ?
+        Ямар шинж зөвхөн хайрцган диаграммаас харагдаж байна вэ?
 
-    b.  What may be the reason for the bimodal distribution?
-        Explain.
+    b.  Тархалт хоёр оргилтой байгаагийн шалтгаан юу байж болох вэ?
+        Хариултаа тайлбарла.
 
-    c.  Compare the distribution of marathon times for men and women based on the box plot shown below.
+    c.  Доорх хайрцган диаграммд тулгуурлан эрэгтэй, эмэгтэй тамирчдын марафоны хугацааны тархалтыг харьцуул.
 
     ```{r}
     #| out-width: 95%
@@ -649,7 +649,7 @@
       scale_color_manual(values = c(IMSCOL["blue","full"], IMSCOL["red","full"]))
     ```
 
-    d.  The time series plot shown below is another way to look at these data. Describe what is visible in this plot but not in the others.
+    d.  Доорх хугацааны цувааны график нь эдгээр өгөгдлийг харах өөр нэг арга юм. Энэ графикаас харагдах ч бусад дүрслэлээс харагдахгүй зүйлийг тайлбарла.
 
     ```{r}
     #| out-width: 95%
@@ -661,16 +661,16 @@
       scale_color_manual(values = c(IMSCOL["blue","full"], IMSCOL["red","full"]))
     ```
 
-[^_05-ex-explore-numerical-1]: The [`mammals`](http://openintrostat.github.io/openintro/reference/mammals.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_05-ex-explore-numerical-1]: Энэ дасгалд ашигласан [`mammals`](http://openintrostat.github.io/openintro/reference/mammals.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_05-ex-explore-numerical-2]: The [`cia_factbook`](http://openintrostat.github.io/openintro/reference/cia_factbook.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_05-ex-explore-numerical-2]: Энэ дасгалд ашигласан [`cia_factbook`](http://openintrostat.github.io/openintro/reference/cia_factbook.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_05-ex-explore-numerical-3]: The [`pm25_2022_durham`](http://openintrostat.github.io/openintro/reference/pm25_2022_durham.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_05-ex-explore-numerical-3]: Энэ дасгалд ашигласан [`pm25_2022_durham`](http://openintrostat.github.io/openintro/reference/pm25_2022_durham.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_05-ex-explore-numerical-4]: The [`oscars`](http://openintrostat.github.io/openintro/reference/oscars.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_05-ex-explore-numerical-4]: Энэ дасгалд ашигласан [`oscars`](http://openintrostat.github.io/openintro/reference/oscars.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_05-ex-explore-numerical-5]: The [`county_complete`](http://openintrostat.github.io/openintro/reference/county_complete.html) data used in this exercise can be found in the [**usdata**](http://openintrostat.github.io/usdata) R package.
+[^_05-ex-explore-numerical-5]: Энэ дасгалд ашигласан [`county_complete`](http://openintrostat.github.io/openintro/reference/county_complete.html) өгөгдөл [**usdata**](http://openintrostat.github.io/usdata) R багцад бий.
 
-[^_05-ex-explore-numerical-6]: The [`county_complete`](http://openintrostat.github.io/openintro/reference/county_complete.html) data used in this exercise can be found in the [**usdata**](http://openintrostat.github.io/usdata) R package.
+[^_05-ex-explore-numerical-6]: Энэ дасгалд ашигласан [`county_complete`](http://openintrostat.github.io/openintro/reference/county_complete.html) өгөгдөл [**usdata**](http://openintrostat.github.io/usdata) R багцад бий.
 
-[^_05-ex-explore-numerical-7]: The [`nyc_marathon`](http://openintrostat.github.io/openintro/reference/nyc_marathon.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_05-ex-explore-numerical-7]: Энэ дасгалд ашигласан [`nyc_marathon`](http://openintrostat.github.io/openintro/reference/nyc_marathon.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.

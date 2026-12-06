@@ -1,42 +1,42 @@
-1.  **True / False.** Determine which of the following statements are true and false.
-    For each statement that is false, explain why it is false.
+1.  **Үнэн / худал.** Дараах өгүүлбэрүүдийн аль нь үнэн, аль нь худал болохыг тодорхойл.
+    Худал өгүүлбэр бүр яагаад худал болохыг тайлбарла.
 
-    a.  In logistic regression we fit a line to model the relationship between the predictor(s) and the binary outcome.
+    a.  Логистик регресст таамаглагч хувьсагчид болон хоёр утгатай хариу хувьсагчийн хамаарлыг загварчлахын тулд шулуун тохируулдаг.
 
-    b.  In logistic regression, we expect the residuals to be even scattered on either side of zero, just like with linear regression.
+    b.  Шугаман регрессийн адил логистик регресст үлдэгдлүүд тэгийн хоёр талд жигд тархана гэж үздэг.
 
-    c.  In logistic regression, the outcome variable is binary but the predictor variable(s) can be either binary or continuous.
-
-\vfill
-
-2.  **Logistic regression fact checking.** Determine which of the following statements are true and false.
-    For each statement that is false, explain why it is false.
-
-    a.  Suppose we consider the first two observations based on a logistic regression model, where the first variable in observation 1 takes a value of $x_1 = 6$ and observation 2 has $x_1 = 4$.
-        Suppose we realized we made an error for these two observations, and the first observation was actually $x_1 = 7$ (instead of 6) and the second observation actually had $x_1 = 5$ (instead of 4).
-        Then the predicted probability from the logistic regression model would increase the same amount for each observation after we correct these variables.
-
-    b.  When using a logistic regression model, it is impossible for the model to predict a probability that is negative or a probability that is greater than 1.
-
-    c.  Because logistic regression predicts probabilities of outcomes, observations used to build a logistic regression model need not be independent.
-
-    d.  When fitting logistic regression, we typically complete model selection using adjusted $R^2$.
+    c.  Логистик регрессийн хариу хувьсагч хоёр утгатай, харин таамаглагч хувьсагчид хоёр утгатай эсвэл тасралтгүй байж болно.
 
 \vfill
 
-3.  **Possum classification, comparing models.** The common brushtail possum of the Australia region is a bit cuter than its distant cousin, the American opossum (see @fig-brushtail-possum).
-    We consider 104 brushtail possums from two regions in Australia, where the possums may be considered a random sample from the population.
-    The first region is Victoria, which is in the eastern half of Australia and traverses the southern coast.
-    The second region consists of New South Wales and Queensland, which make up eastern and northeastern Australia.[^_09-ex-model-logistic-1]
+2.  **Логистик регрессийн тухай өгүүлбэрүүдийг шалгах нь.** Дараах өгүүлбэрүүдийн аль нь үнэн, аль нь худал болохыг тодорхойл.
+    Худал өгүүлбэр бүр яагаад худал болохыг тайлбарла.
 
-    We use logistic regression to differentiate between possums in these two regions.
-    The outcome variable, called `pop`, takes value 1 when a possum is from Victoria and 0 when it is from New South Wales or Queensland.
-    We consider five predictors: `sex` (an indicator for a possum being male), `head_l` (head length), `skull_w` (skull width), `total_l` (total length), and `tail_l` (tail length).
-    Each variable is summarized in a histogram.
-    The full logistic regression model and a reduced model after variable selection are summarized in the tables below.
+    a.  Логистик регрессийн загварын эхний хоёр ажиглалтыг авч үзье. Нэгдүгээр ажиглалтын эхний хувьсагчийн утга $x_1 = 6$, хоёрдугаар ажиглалтынх $x_1 = 4$ гэж бодъё.
+        Дараа нь эдгээр хоёр ажиглалтын утгыг буруу тэмдэглэснээ мэджээ. Нэгдүгээр ажиглалт үнэндээ $x_1 = 7$ (6 биш), хоёрдугаар ажиглалт $x_1 = 5$ (4 биш) байв.
+        Тэгвэл эдгээр утгыг зассаны дараа логистик регрессийн загвараар таамагласан магадлал хоёр ажиглалтад ижил хэмжээгээр өснө.
+
+    b.  Логистик регрессийн загвар сөрөг эсвэл 1-ээс их магадлал таамаглах боломжгүй.
+
+    c.  Логистик регресс үр дүнгийн магадлалыг таамагладаг тул загвар байгуулахад ашиглах ажиглалтууд үл хамаарах шаардлагагүй.
+
+    d.  Логистик регресс тохируулахдаа загварыг ихэвчлэн засварласан $R^2$-аар сонгодог.
+
+\vfill
+
+3.  **Поссумыг ангилах нь, загварын харьцуулалт.** Австралид тархсан ердийн сойзон сүүлт поссум нь алсын төрөл болох Америкийн опоссумаас арай өхөөрдөм (зургийг үзнэ үү: @fig-brushtail-possum).
+    Австралийн хоёр бүс нутгаас авсан 104 сойзон сүүлт поссумыг авч үзье. Эдгээрийг эх олонлогоос авсан санамсаргүй түүвэр гэж үзэж болно.
+    Эхний бүс нутаг нь Австралийн зүүн хагаст, өмнөд эрэг дагуу орших Викториа муж юм.
+    Хоёр дахь бүс нутаг нь Австралийн зүүн болон зүүн хойд хэсгийг бүрдүүлдэг Шинэ Өмнөд Уэльс, Квинслэнд мужаас тогтоно.[^_09-ex-model-logistic-1]
+
+    Энэ хоёр бүсийн поссумыг ялгахдаа логистик регресс ашиглана.
+    `pop` хэмээх хариу хувьсагч поссум Викториагаас бол 1, Шинэ Өмнөд Уэльс эсвэл Квинслэндээс бол 0 утга авна.
+    Таван таамаглагчийг авч үзнэ. Үүнд `sex` (эрэгчин эсэхийн заагч), `head_l` (толгойн урт), `skull_w` (гавлын өргөн), `total_l` (нийт урт), `tail_l` (сүүлний урт) багтана.
+    Хувьсагч бүрийг гистограммаар хураангуйлжээ.
+    Логистик регрессийн бүрэн загвар болон хувьсагч сонгосны дараах цөөн хувьсагчтай загварыг доорх хүснэгтүүдэд нэгтгэн харуулав.
     
     ::: {.content-visible when-format="pdf"}
-    *See the next page for the questions.*
+    *Асуултуудыг дараагийн хуудаснаас үзнэ үү.*
     :::
 
     \clearpage
@@ -125,20 +125,20 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  Examine each of the predictors given by the individual graphs.
-        Are there any outliers that are likely to have a very large influence on the logistic regression model?
+    a.  Таамаглагч тус бүрийн графикийг судал.
+        Логистик регрессийн загварт маш их нөлөө үзүүлж болзошгүй алслагдсан утга байна уу?
 
-    b.  Two models are provided above for predicting the region of the possum.
-        (In @sec-inf-model-logistic we will cover a method for deciding between the models based on p-values.) The first model includes `head_l` and the second model does not.
-        Explain why the remaining estimates (model coefficients) change between the two models.
+    b.  Поссум аль бүсээс гаралтайг таамаглах хоёр загварыг дээр үзүүлсэн.
+        (@sec-inf-model-logistic хэсэгт p-утгаар загвар сонгох аргыг үзнэ.) Эхний загварт `head_l` орсон бөгөөд хоёр дахь загварт ороогүй.
+        Бусад үнэлгээ (загварын коэффициентүүд) хоёр загварт яагаад ялгаатай болсныг тайлбарла.
 
 \clearpage
 
-4.  **Challenger disaster and model building.** On January 28, 1986, a routine launch was anticipated for the Challenger space shuttle.
-    Seventy-three seconds into the flight, disaster happened: the shuttle broke apart, killing all seven crew members on board.
-    An investigation into the cause of the disaster focused on a critical seal called an O-ring, and it is believed that damage to these O-rings during a shuttle launch may be related to the ambient temperature during the launch.
-    The table below summarizes observational data on O-rings for 23 shuttle missions, where the mission order is based on the temperature at the time of the launch.
-    `temperature` gives the temperature in Fahrenheit, `damaged` represents the number of damaged O-rings, and `undamaged` represents the number of O-rings that were not damaged.[^_09-ex-model-logistic-2]
+4.  **Челленжерийн осол ба загвар байгуулах нь.** 1986 оны 1-р сарын 28-нд Челленжер сансрын хөлгийг төлөвлөсөн ёсоор хөөргөх гэж байв.
+    Нислэг эхэлснээс 73 секундын дараа хөлөг задарч, багийн долоон гишүүн бүгд амь үрэгджээ.
+    Ослын шалтгааныг тогтоох шалгалт O-цагираг хэмээх чухал битүүмжлэгчид төвлөрчээ. Хөөрөх үед O-цагираг гэмтэх нь тухайн үеийн орчны температуртай холбоотой байж болзошгүй гэж үзсэн.
+    Доорх хүснэгтэд сансрын хөлгийн 23 нислэгийн O-цагирагийн ажиглалтын өгөгдлийг нэгтгэв. Нислэгүүдийг хөөргөх үеийн температураар эрэмбэлсэн.
+    `temperature` нь Фаренгейтийн градусаар хэмжсэн температур, `damaged` нь гэмтсэн O-цагирагийн тоо, `undamaged` нь гэмтээгүй O-цагирагийн тоо юм.[^_09-ex-model-logistic-2]
     
     ```{r}
     orings |>
@@ -182,22 +182,22 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  Each column of the table above represents a different shuttle mission.
-        Examine these data and describe what you observe with respect to the relationship between temperatures and damaged O-rings.
+    a.  Дээрх хүснэгтийн багана бүр нэг нислэгийг төлөөлнө.
+        Өгөгдлийг судалж, температур ба гэмтсэн O-цагирагийн хамаарлын талаар юу ажиглагдаж байгааг дүрсэл.
 
-    b.  Failures have been coded as 1 for a damaged O-ring and 0 for an undamaged O-ring, and a logistic regression model was fit to these data.
-        The regression output for this model is given above.
-        Describe the key components of the output in words.
+    b.  Гэмтсэн O-цагирагийг 1, гэмтээгүйг 0 гэж кодлоод өгөгдөлд логистик регрессийн загвар тохируулжээ.
+        Энэ загварын регрессийн үр дүнг дээр үзүүлэв.
+        Үр дүнгийн гол үзүүлэлтүүдийг үгээр тайлбарла.
 
-    c.  Write out the logistic model using the point estimates of the model parameters.
+    c.  Загварын параметрүүдийн цэгэн үнэлгээг ашиглан логистик загварыг бич.
 
-    d.  Based on the model, do you think concerns regarding O-rings are justified?
-        Explain.
+    d.  Загварын үр дүнд тулгуурлан O-цагирагийн талаарх болгоомжлол үндэслэлтэй гэж үзэж байна уу?
+        Хариултаа тайлбарла.
 
 \vfill
 
-5.  **Possum classification, prediction.** A logistic regression model was proposed for classifying common brushtail possums into their two regions.
-    The outcome variable took value 1 if the possum was from Victoria and 0 otherwise.
+5.  **Поссумыг ангилах нь, таамаглал.** Ердийн сойзон сүүлт поссумыг хоёр бүсийн аль нэгэнд ангилах логистик регрессийн загвар санал болгожээ.
+    Поссум Викториагаас бол хариу хувьсагч 1, бусад тохиолдолд 0 утга авна.
 
     ```{r}
     openintro::possum |>
@@ -220,20 +220,20 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  Write out the form of the model.
-        Also identify which of the variables are positively associated with the outcome of living in Victoria, when controlling for other variables.
+    a.  Загварын хэлбэрийг бич.
+        Мөн бусад хувьсагчийг тогтмол байлгахад Викториагаас гаралтай байхтай эерэг хамааралтай хувьсагчдыг тодорхойл.
 
-    b.  Suppose we see a brushtail possum at a zoo in the US, and a sign says the possum had been captured in the wild in Australia, but it doesn't say which part of Australia.
-        However, the sign does indicate that the possum is male, its skull is about 63 mm wide, its tail is 37 cm long, and its total length is 83 cm.
-        What is the reduced model's computed probability that this possum is from Victoria?
-        How confident are you in the model's accuracy of this probability calculation?
+    b.  АНУ-ын амьтны хүрээлэнд нэг сойзон сүүлт поссум харлаа гэж бодъё. Тайлбар самбарт түүнийг Австралийн зэрлэг байгалиас барьсан гэж бичсэн боловч яг аль нутгаас гэдгийг дурдаагүй.
+        Самбарт уг поссум эрэгчин, гавал нь ойролцоогоор 63 мм өргөн, сүүл нь 37 см, нийт урт нь 83 см гэж бичжээ.
+        Цөөн хувьсагчтай загвараар уг поссумыг Викториагаас гаралтай гэж тооцсон магадлал хэд вэ?
+        Энэ магадлалын тооцоо үнэн зөв гэдэгт хэр итгэлтэй байна вэ?
 
 \clearpage
 
-6.  **Challenger disaster and prediction.** On January 28, 1986, a routine launch was anticipated for the Challenger space shuttle.
-    Seventy-three seconds into the flight, disaster happened: the shuttle broke apart, killing all seven crew members on board.
-    An investigation into the cause of the disaster focused on a critical seal called an O-ring, and it is believed that damage to these O-rings during a shuttle launch may be related to the ambient temperature during the launch.
-    The investigation found that the ambient temperature at the time of the shuttle launch was closely related to the damage of O-rings, which are a critical component of the shuttle.
+6.  **Челленжерийн осол ба таамаглал.** 1986 оны 1-р сарын 28-нд Челленжер сансрын хөлгийг төлөвлөсөн ёсоор хөөргөх гэж байв.
+    Нислэг эхэлснээс 73 секундын дараа хөлөг задарч, багийн долоон гишүүн бүгд амь үрэгджээ.
+    Ослын шалтгааныг тогтоох шалгалт O-цагираг хэмээх чухал битүүмжлэгчид төвлөрчээ. Хөөрөх үед O-цагираг гэмтэх нь тухайн үеийн орчны температуртай холбоотой байж болзошгүй гэж үзсэн.
+    Шалгалтаар хөөргөх үеийн орчны температур нь хөлгийн чухал бүрэлдэхүүн болох O-цагираг гэмтэхтэй нягт холбоотой байсныг тогтоожээ.
 
     ```{r}
     orings |>
@@ -250,13 +250,13 @@
         lims(x = c(50,85))
     ```
 
-    a.  The data provided in the previous exercise are shown in the plot. The logistic model fit to these data may be written as
+    a.  Өмнөх дасгалын өгөгдлийг графикт харуулав. Эдгээр өгөгдөлд тохируулсан логистик загварыг дараах байдлаар бичиж болно.
 
     $$\log\left( \frac{\hat{p}}{1 - \hat{p}} \right) = 11.6630 - 0.2162\times \texttt{temperature}$$
 
-    where $\hat{p}$ is the model-estimated probability that an O-ring will become damaged.
-    Use the model to calculate the probability that an O-ring will become damaged at each of the following ambient temperatures: 51, 53, and 55 degrees Fahrenheit.
-    The model-estimated probabilities for several additional ambient temperatures are provided below, where subscripts indicate the temperature:
+    Энд $\hat{p}$ нь O-цагираг гэмтэх загвараар үнэлсэн магадлал юм.
+    Загварыг ашиглан орчны температур Фаренгейтийн 51, 53, 55 градус байх тус бүрд O-цагираг гэмтэх магадлалыг тооц.
+    Орчны өөр хэдэн температурт загвараар үнэлсэн магадлалыг доор өгсөн. Доод индекс нь температурыг заана.
 
     $$
     \begin{aligned}
@@ -271,15 +271,15 @@
     \end{aligned}
     $$
 
-    b.  Add the model-estimated probabilities from part (a) on the plot, then connect these dots using a smooth curve to represent the model-estimated probabilities.
+    b.  (a) хэсгийн загвараар үнэлсэн магадлалуудыг графикт нэмж тэмдэглээд, тэдгээрийг жигд муруйгаар холбо.
 
-    c.  Describe any concerns you may have regarding applying logistic regression in this application, and note any assumptions that are required to accept the model's validity.
+    c.  Энэ нөхцөлд логистик регресс хэрэглэхэд анхаарах зүйлсийг дүрсэлж, загварыг хүчинтэй гэж үзэхэд шаардлагатай нөхцөлүүдийг нэрлэ.
 
 \clearpage
 
-7.  **Spam filtering, model selection.** Spam filters are built on principles similar to those used in logistic regression.
-    Using characteristics of individual emails, we fit a probability that each message is spam or not spam.
-    We have several email variables for this problem, and we won't describe what each variable means here for the sake of brevity, but each is either a numerical or indicator variable.[^_09-ex-model-logistic-3]
+7.  **Спам шүүлтүүр, загвар сонголт.** Спам шүүлтүүрүүдийг логистик регресстэй төстэй зарчмаар байгуулдаг.
+    Цахим шуудан бүрийн шинжид үндэслэн тухайн зурвас спам байх эсэхийн магадлалыг таамаглах загвар тохируулна.
+    Энэ бодлогод цахим шуудангийн хэд хэдэн хувьсагч ашиглана. Товч байлгахын тулд утгыг нь тус бүрд нь тайлбарлахгүй. Хувьсагч бүр тоон эсвэл заагч хувьсагч юм.[^_09-ex-model-logistic-3]
 
     ```{r}
     m_full <- glm(spam ~ to_multiple + cc + attach + dollar +
@@ -303,8 +303,8 @@
       column_spec(2:5, width = "5em")
     ```
 
-    The AIC of the full model is `r m_full_aic`.
-    We remove each variable one by one, refit the model, and record the updated AIC.
+    Бүрэн загварын AIC нь `r m_full_aic`.
+    Хувьсагчдыг нэг нэгээр нь хасаж, загварыг дахин тохируулаад шинэ AIC-г бүртгэнэ.
 
     ```{r}
     m_tm <- update(m_full, . ~ . - to_multiple, data = email) |>
@@ -353,28 +353,28 @@
       round(1)
     ```
 
-    a.  For variable selection, we fit the full model, which includes all variables, and then we also fit each model where we've dropped exactly one of the variables. In each of these reduced models, the AIC value for the model is reported below. Based on these results, which variable, if any, should we drop as part of model selection? Explain.
+    a.  Хувьсагч сонгохдоо бүх хувьсагчийг багтаасан бүрэн загварыг тохируулаад, яг нэг хувьсагч хассан загвар бүрийг мөн тохируулна. Цөөн хувьсагчтай эдгээр загварын AIC утгыг доор харуулжээ. Үр дүнд үндэслэн ямар нэг хувьсагч хасах уу? Хасвал алийг нь сонгох вэ? Хариултаа тайлбарла.
 
     :::: {layout="[-0.05, 0.45, 0.5]"}
     :::{#list1}
-    -   None Dropped: `r m_full_aic`
-    -   Drop `to_multiple`: `r m_tm`
-    -   Drop `cc`: `r m_cc`
-    -   Drop `attach`: `r m_a`
-    -   Drop `dollar`: `r m_d`
-    -   Drop `winner`: `r m_w`
+    -   Хувьсагч хасаагүй: `r m_full_aic`
+    -   `to_multiple`-ийг хассан: `r m_tm`
+    -   `cc`-ийг хассан: `r m_cc`
+    -   `attach`-ийг хассан: `r m_a`
+    -   `dollar`-ийг хассан: `r m_d`
+    -   `winner`-ийг хассан: `r m_w`
     :::
     :::{#list2}
-    -   Drop `inherit`: `r m_i`
-    -   Drop `password`: `r m_p`
-    -   Drop `format`: `r m_f`
-    -   Drop `re_subj`: `r m_re`
-    -   Drop `exclaim_subj`: `r m_ex`
-    -   Drop `sent_email`: `r m_se`
+    -   `inherit`-ийг хассан: `r m_i`
+    -   `password`-ийг хассан: `r m_p`
+    -   `format`-ийг хассан: `r m_f`
+    -   `re_subj`-ийг хассан: `r m_re`
+    -   `exclaim_subj`-ийг хассан: `r m_ex`
+    -   `sent_email`-ийг хассан: `r m_se`
     :::
     ::::
 
-    b.  Consider the subsequent model selection stage (where the variable from part (a) has been removed, and we are considering removal of a second variable). Here again we've computed the AIC for each leave-one-variable-out model. Based on the results, which variable, if any, should we drop as part of model selection? Explain.
+    b.  Загвар сонголтын дараагийн алхмыг авч үзье. (a) хэсэгт сонгосон хувьсагчийг хассан бөгөөд одоо хоёр дахь хувьсагчийг хасах эсэхийг шийднэ. Дахин нэг хувьсагч хассан загвар бүрийн AIC-г тооцжээ. Үр дүнд үндэслэн ямар нэг хувьсагч хасах уу? Хасвал алийг нь сонгох вэ? Хариултаа тайлбарла.
 
     ```{r}
     m_full2 <- glm(spam ~ to_multiple + cc + attach + dollar + 
@@ -427,23 +427,23 @@
 
     :::: {layout="[-0.05, 0.45, 0.5]"}
     :::{#list1}
-    -   None dropped: `r m_full2_aic`
-    -   Drop `to_multiple`: `r m_tm_no_ex`
-    -   Drop `cc`: `r m_cc_no_ex`
-    -   Drop `attach`: `r m_a_no_ex`
-    -   Drop `dollar`: `r m_d_no_ex`
-    -   Drop `winner`: `r m_w_no_ex`
+    -   Нэмэлт хувьсагч хасаагүй: `r m_full2_aic`
+    -   `to_multiple`-ийг хассан: `r m_tm_no_ex`
+    -   `cc`-ийг хассан: `r m_cc_no_ex`
+    -   `attach`-ийг хассан: `r m_a_no_ex`
+    -   `dollar`-ийг хассан: `r m_d_no_ex`
+    -   `winner`-ийг хассан: `r m_w_no_ex`
     :::
     :::{#list1}
-    -   Drop `inherit`: `r m_i_no_ex`
-    -   Drop `password`: `r m_p_no_ex`
-    -   Drop `format`: `r m_f_no_ex`
-    -   Drop `re_subj`: `r m_re_no_ex`
-    -   Drop `sent_email`: `r m_se_no_ex`
+    -   `inherit`-ийг хассан: `r m_i_no_ex`
+    -   `password`-ийг хассан: `r m_p_no_ex`
+    -   `format`-ийг хассан: `r m_f_no_ex`
+    -   `re_subj`-ийг хассан: `r m_re_no_ex`
+    -   `sent_email`-ийг хассан: `r m_se_no_ex`
     :::
     ::::
 
-    c.  Consider one more step in the process. Here again we've computed the AIC for each leave-one-variable-out model. Based on the results, which variable, if any, should we drop as part of model selection? Explain.
+    c.  Дахин нэг алхам хийе. Энд бас нэг хувьсагч хассан загвар бүрийн AIC-г тооцжээ. Үр дүнд үндэслэн ямар нэг хувьсагч хасах уу? Хасвал алийг нь сонгох вэ? Хариултаа тайлбарла.
 
     ```{r}
     m_full3 <- glm(spam ~ to_multiple + attach + dollar + 
@@ -492,25 +492,25 @@
 
     :::: {layout="[-0.05, 0.45, 0.5]"}
     :::{#list1}
-    -   None Dropped: `r m_full3_aic`
-    -   Drop `to_multiple`: `r m_tm_no_ex_no_cc`
-    -   Drop `attach`: `r m_a_no_ex_no_cc`
-    -   Drop `dollar`: `r m_d_no_ex_no_cc`
-    -   Drop `winner`: `r m_w_no_ex_no_cc`
+    -   Нэмэлт хувьсагч хасаагүй: `r m_full3_aic`
+    -   `to_multiple`-ийг хассан: `r m_tm_no_ex_no_cc`
+    -   `attach`-ийг хассан: `r m_a_no_ex_no_cc`
+    -   `dollar`-ийг хассан: `r m_d_no_ex_no_cc`
+    -   `winner`-ийг хассан: `r m_w_no_ex_no_cc`
     :::
     :::{#list2}
-    -   Drop `inherit`: `r m_i_no_ex_no_cc`
-    -   Drop `password`: `r m_p_no_ex_no_cc`
-    -   Drop `format`: `r m_f_no_ex_no_cc`
-    -   Drop `re_subj`: `r m_re_no_ex_no_cc`
-    -   Drop `sent_email`: `r m_se_no_ex_no_cc`
+    -   `inherit`-ийг хассан: `r m_i_no_ex_no_cc`
+    -   `password`-ийг хассан: `r m_p_no_ex_no_cc`
+    -   `format`-ийг хассан: `r m_f_no_ex_no_cc`
+    -   `re_subj`-ийг хассан: `r m_re_no_ex_no_cc`
+    -   `sent_email`-ийг хассан: `r m_se_no_ex_no_cc`
     :::
     ::::
 
 \clearpage
 
-8.  **Spam filtering, prediction.** Recall running a logistic regression to aid in spam classification for individual emails.
-    In this exercise, we've taken a small set of the variables and fit a logistic model with the following output:
+8.  **Спам шүүлтүүр, таамаглал.** Цахим шуудан бүрийг спам эсэхээр ангилахад логистик регресс ашигласныг сана.
+    Энэ дасгалд цөөн хувьсагч сонгож, логистик загвар тохируулахад дараах үр дүн гарчээ.
 
     ```{r}
     glm(spam ~ to_multiple + winner + format + re_subj,
@@ -530,24 +530,24 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  Write down the model using the coefficients from the model fit.
+    a.  Тохируулсан загварын коэффициентүүдийг ашиглан загварыг бич.
 
-    b.  Suppose we have an observation where $\texttt{to\_multiple} = 0$, $\texttt{winner}= 1$, $\texttt{format} = 0$, and $\texttt{re\_subj} = 0$.
-        What is the predicted probability that this message is spam?
+    b.  Нэг ажиглалтад $\texttt{to\_multiple} = 0$, $\texttt{winner}= 1$, $\texttt{format} = 0$, мөн $\texttt{re\_subj} = 0$ гэж үзье.
+        Энэ зурвас спам байх таамагласан магадлал хэд вэ?
 
-    c.  Put yourself in the shoes of a data scientist working on a spam filter.
-        For a given message, how high must the probability a message is spam be before you think it would be reasonable to put it in a *spambox* (which the user is unlikely to check)?
-        What tradeoffs might you consider?
-        Any ideas about how you might make your spam-filtering system even better from the perspective of someone using your email service?
+    c.  Спам шүүлтүүр дээр ажилладаг өгөгдлийн шинжээч гэж өөрийгөө төсөөл.
+        Хэрэглэгч бараг шалгадаггүй *спам хавтаст* зурвасыг оруулахын тулд спам байх магадлал нь хэр өндөр байх ёстой гэж үзэж байна вэ?
+        Аль төрлийн алдааг багасгахад нөгөө төрлийн алдаа хэр нэмэгдэж болохыг яаж харгалзах вэ?
+        Цахим шуудангийн үйлчилгээ хэрэглэгчийн хувьд спам шүүлтүүрийг илүү сайн болгох ямар санаа байна вэ?
 
 \vfill
 
-9.  **Possum classification, model selection via AIC.** A logistic regression model was proposed for classifying common brushtail possums into their two regions.
-    The outcome variable took value 1 if the possum was from Victoria and 0 otherwise.
+9.  **Поссумыг ангилах нь, AIC-аар загвар сонгох.** Ердийн сойзон сүүлт поссумыг хоёр бүсийн аль нэгэнд ангилах логистик регрессийн загвар санал болгожээ.
+    Поссум Викториагаас бол хариу хувьсагч 1, бусад тохиолдолд 0 утга авна.
 
-    We use logistic regression to classify the 104 possums in our dataset in these two regions.
-    The outcome variable, called `pop`, takes value 1 when the possum is from Victoria and 0 when it is from New South Wales or Queensland.
-    We consider five predictors: `sex` (an indicator for a possum being male), `head_l` (head length), `skull_w` (skull width), `total_l` (total length), and `tail_l` (tail length).
+    Өгөгдлийн багцын 104 поссумыг эдгээр хоёр бүсээр ангилахын тулд логистик регресс ашиглана.
+    `pop` хэмээх хариу хувьсагч поссум Викториагаас бол 1, Шинэ Өмнөд Уэльс эсвэл Квинслэндээс бол 0 утга авна.
+    Таван таамаглагчийг авч үзнэ. Үүнд `sex` (эрэгчин эсэхийн заагч), `head_l` (толгойн урт), `skull_w` (гавлын өргөн), `total_l` (нийт урт), `tail_l` (сүүлний урт) багтана.
 
     ```{r}
     possum <- openintro::possum |>
@@ -555,7 +555,7 @@
       mutate(pop = as.factor(ifelse(pop == "Vic", "Victoria", "other")))
     ```
 
-    A summary of the three models we fit and their AIC values are given below:
+    Тохируулсан гурван загвар болон AIC утгуудын хураангуйг доор харуулав.
 
     ```{r}
     pop_m1 <- glm(pop ~ sex + head_l + skull_w + total_l + tail_l, data = possum, family = "binomial")
@@ -588,24 +588,24 @@
       column_spec(2, width = "5em") 
     ```
 
-    a.  Using the AIC metric, which of the three models would be best to report?
+    a.  AIC шалгуураар гурван загварын алийг нь тайлагнах нь хамгийн тохиромжтой вэ?
 
-    b.  If, for example, the AIC is virtually equivalent for two models that have differing numbers of variables, which model would be prefered: the model with more variables or the model with fewer variables?
-        Explain.
-
-\vfill
-
-10. **Model selection.** An important aspect of building a logistic regression model is figuring out which variables to include in the model.
-    In @sec-model-logistic we covered using AIC to choose between variable subsets.
-    In @sec-inf-model-logistic we will cover using something called p-values to choose between variables subsets.
-    Alternatively, you might hope that a model gave the smallest number of false positives, the smallest number of false negatives, or the highest overall accuracy.
-    If different criteria produce outcomes of *different variable subsets* for the final model, how might you decide which model to put forward?
-    (Hint: There is no single correct answer to this question.)
+    b.  Хувьсагчийн тоо өөр хоёр загварын AIC бараг тэнцүү бол олон эсвэл цөөн хувьсагчтай загварын алийг нь сонгох вэ?
+        Хариултаа тайлбарла.
 
 \vfill
 
-[^_09-ex-model-logistic-1]: The [`possum`](http://openintrostat.github.io/openintro/reference/possum.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+10. **Загвар сонголт.** Логистик регрессийн загвар байгуулахад ямар хувьсагч оруулахаа шийдэх нь чухал.
+    @sec-model-logistic хэсэгт хувьсагчдын дэд багцаас AIC-аар хэрхэн сонгохыг үзсэн.
+    @sec-inf-model-logistic хэсэгт хувьсагчдын дэд багцаас p-утга ашиглан хэрхэн сонгохыг үзнэ.
+    Мөн хуурамч эерэг эсвэл хуурамч сөрөг дүн хамгийн цөөн, эсвэл ангиллын нийт нарийвчлал хамгийн өндөр байх загварыг сонгож болно.
+    Өөр өөр шалгуураар эцсийн загварт *өөр өөр хувьсагчдын дэд багц* сонгогдвол аль загварыг санал болгохоо хэрхэн шийдэх вэ?
+    (Санамж: Энэ асуултад ганц зөв хариулт байхгүй.)
 
-[^_09-ex-model-logistic-2]: The [`orings`](http://openintrostat.github.io/openintro/reference/orings.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+\vfill
 
-[^_09-ex-model-logistic-3]: The [`email`](http://openintrostat.github.io/openintro/reference/email.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_09-ex-model-logistic-1]: Энэ дасгалд ашигласан [`possum`](http://openintrostat.github.io/openintro/reference/possum.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
+
+[^_09-ex-model-logistic-2]: Энэ дасгалд ашигласан [`orings`](http://openintrostat.github.io/openintro/reference/orings.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
+
+[^_09-ex-model-logistic-3]: Энэ дасгалд ашигласан [`email`](http://openintrostat.github.io/openintro/reference/email.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.

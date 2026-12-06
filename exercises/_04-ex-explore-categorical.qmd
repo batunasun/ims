@@ -1,4 +1,4 @@
-1.  **Antibiotic use in children.** The bar plot and the pie chart below show the distribution of pre-existing medical conditions of children involved in a study on the optimal duration of antibiotic use in treatment of tracheitis, which is an upper respiratory infection.[^_04-ex-explore-categorical-1]
+1.  **Хүүхдийн антибиотик хэрэглээ.** Амьсгалын дээд замын халдвар болох цагаан мөгөөрсөн хоолойн үрэвслийг антибиотикоор эмчлэх тохиромжтой хугацааг тогтоох судалгаанд хүүхдүүд хамрагджээ. Доорх баганан болон дугуй диаграмм нь тэдгээр хүүхдэд өмнө нь байсан өвчлөлийн тархалтыг харуулна.[^_04-ex-explore-categorical-1]
 
     ```{r}
     #| out-width: 95%
@@ -28,16 +28,16 @@
       theme(legend.position = "bottom")
     ```
 
-    a.  What features are apparent in the bar plot but not in the pie chart?
+    a.  Баганан диаграммаас ямар шинж тодорхой харагдаж байна вэ? Уг шинж дугуй диаграммаас харагдаж байна уу?
 
-    b.  What features are apparent in the pie chart but not in the bar plot?
+    b.  Дугуй диаграммаас ямар шинж тодорхой харагдаж байна вэ? Уг шинж баганан диаграммаас харагдаж байна уу?
 
-    c.  Which graph would you prefer to use for displaying these categorical data?
+    c.  Эдгээр ангиллын өгөгдлийг дүрслэхэд аль диаграммыг илүүд үзэх вэ?
 
 \vfill
 
-2.  **Views on immigration.** Nine-hundred and ten (910) randomly sampled registered voters from Tampa, FL were asked if they thought workers who have illegally entered the US should be (i) allowed to keep their jobs and apply for US citizenship, (ii) allowed to keep their jobs as temporary guest workers but not allowed to apply for US citizenship, or (iii) lose their jobs and have to leave the country.
-    The results of the survey by political ideology are shown below.[^_04-ex-explore-categorical-2]
+2.  **Цагаачлалын талаарх үзэл бодол.** Флорида мужийн Тампа хотоос санамсаргүй сонгосон бүртгэлтэй есөн зуун арван (910) сонгогчоос АНУ-д хууль бусаар орж ирсэн ажилчдын талаар асуужээ. Сонголт нь (i) ажлаа хадгалж, АНУ-ын иргэншил хүсэхийг зөвшөөрөх, (ii) түр ажилчнаар ажлаа үргэлжлүүлэхийг зөвшөөрөх ч иргэншил хүсэхийг зөвшөөрөхгүй байх, эсвэл (iii) ажлаа алдаж, улсаас гарах ёстой гэж үзэх гэсэн гурван хувилбартай байв.
+    Доор асуулгын үр дүнг улс төрийн үзэл баримтлалаар ангилан харуулав.[^_04-ex-explore-categorical-2]
 
     ```{r}
     immigration |>
@@ -54,28 +54,28 @@
       )
     ```
 
-    a.  What percent of these Tampa, FL voters identify themselves as conservatives?
+    a.  Тампа хотын эдгээр сонгогчийн хэдэн хувь нь өөрийгөө консерватив үзэлтэй гэж тодорхойлсон бэ?
 
-    b.  What percent of these Tampa, FL voters are in favor of the citizenship option?
+    b.  Тампа хотын эдгээр сонгогчийн хэдэн хувь нь иргэншил хүсэхийг зөвшөөрөх хувилбарыг дэмжсэн бэ?
 
-    c.  What percent of these Tampa, FL voters identify themselves as conservatives and are in favor of the citizenship option?
+    c.  Тампа хотын эдгээр сонгогчийн хэдэн хувь нь өөрийгөө консерватив гэж тодорхойлсон бөгөөд иргэншил хүсэхийг зөвшөөрөх хувилбарыг дэмжсэн бэ?
 
-    d.  What percent of these Tampa, FL voters who identify themselves as conservatives are also in favor of the citizenship option?
-        What percent of moderates share this view?
-        What percent of liberals share this view?
+    d.  Тампа хотын консерватив гэж өөрийгөө тодорхойлсон сонгогчдын хэдэн хувь нь иргэншил хүсэхийг зөвшөөрөх хувилбарыг дэмжсэн бэ?
+        Төвийг баримтлагчдын хэдэн хувь нь уг хувилбарыг дэмжсэн бэ?
+        Либерал үзэлтнүүдийн хэдэн хувь нь уг хувилбарыг дэмжсэн бэ?
 
-    e.  Do political ideology and views on immigration appear to be associated?
-        Explain your reasoning.
+    e.  Улс төрийн үзэл баримтлал ба цагаачлалын талаарх үзэл бодол хоорондоо хамааралтай харагдаж байна уу?
+        Хариултаа тайлбарла.
 
-    f.  Conjecture other variables that might explain the potential relationship between these two variables.
+    f.  Хоёр хувьсагчийн боломжит хамаарлыг тайлбарлаж болох бусад хувьсагчийг таамагла.
 
 \vfill
 
 \clearpage
 
-3.  **Black Lives Matter.** A Washington Post-Schar School poll conducted in the United States in June 2020, among a random national sample of 1,006 adults, asked respondents whether they support or oppose protests following George Floyd's killing that have taken place in cities across the US.
-    The survey also collected information on the age of the respondents.
-    [@survey:blmWaPoScar:2020] The results are summarized in the stacked bar plot below.
+3.  **Black Lives Matter.** 2020 оны зургаадугаар сард АНУ даяар Washington Post болон Schar сургуулийн явуулсан санал асуулгад санамсаргүй сонгосон 1,006 насанд хүрэгч хамрагджээ. Жорж Флойд амиа алдсаны дараа АНУ-ын хотуудад өрнөсөн эсэргүүцлийн жагсаалыг дэмжиж эсвэл эсэргүүцэж буй эсэхийг оролцогчдоос асуусан.
+    Асуулгаар оролцогчдын насны мэдээллийг мөн цуглуулсан.
+    [@survey:blmWaPoScar:2020] Үр дүнг доорх давхарласан баганан диаграммд нэгтгэв.
 
     ```{r}
     #| fig-asp: 0.4
@@ -116,15 +116,15 @@
       theme(legend.position = "bottom")
     ```
 
-    a.  Based on the stacked bar plot, do views on the protests and age appear to be associated?
-        Explain your reasoning.
+    a.  Давхарласан баганан диаграммаас үзвэл жагсаалын талаарх үзэл бодол ба нас хамааралтай харагдаж байна уу?
+        Хариултаа тайлбарла.
 
-    b.  Conjecture other possible variables that might explain the potential association between these two variables.
+    b.  Хоёр хувьсагчийн боломжит хамаарлыг тайлбарлаж болох бусад хувьсагчийг таамагла.
 
 \vfill
 
-4.  **Raise taxes.** A random sample of registered voters nationally were asked whether they think it's better to raise taxes on the rich or raise taxes on the poor.
-    The survey also collected information on the political party affiliation of the respondents.
+4.  **Татвар нэмэх.** Улс даяарх бүртгэлтэй сонгогчдын санамсаргүй түүврээс чинээлэг хүмүүсийн эсвэл ядуу хүмүүсийн татварыг нэмэхийн аль нь дээр гэж үзэж байгааг асуужээ.
+    Асуулгаар оролцогчид аль улс төрийн намыг дэмждэгийг мөн бүртгэсэн.
     [@survey:raiseTaxes:2015]
 
     ```{r}
@@ -161,20 +161,20 @@
       theme_minimal(base_size = 13)
     ```
 
-    a.  Based on the stacked bar plot shown above, do views on raising taxes and political affiliation appear to be associated?
-        Explain your reasoning.
+    a.  Дээрх давхарласан баганан диаграммаас үзвэл татвар нэмэх талаарх байр суурь ба намын харьяалал хоорондоо хамааралтай харагдаж байна уу?
+        Хариултаа тайлбарла.
 
-    b.  Conjecture other possible variables that might explain the potential association between these two variables.
+    b.  Хоёр хувьсагчийн боломжит хамаарлыг тайлбарлаж болох бусад хувьсагчийг таамагла.
 
 \vfill
 
 \clearpage
 
-5.  **Heart transplant data display.** The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan.
-    Each patient entering the program was officially designated a heart transplant candidate, meaning that they were gravely ill and might benefit from a new heart.
-    Patients were randomly assigned into treatment and control groups.
-    Patients in the treatment group received a transplant, and those in the control group did not.
-    The visualizations below display two different versions of the study results.[^_04-ex-explore-categorical-3]
+5.  **Зүрх шилжүүлэн суулгах судалгааны дүрслэл.** Стэнфордын их сургуулийн зүрх шилжүүлэн суулгах судалгаа туршилтын хөтөлбөр өвчтөний амьдрах хугацааг уртасгасан эсэхийг тогтоох зорилготой байв.
+    Хөтөлбөрт орсон өвчтөн бүрийг зүрх шилжүүлэн суулгах албан ёсны нэр дэвшигчээр бүртгэжээ. Өөрөөр хэлбэл, тэдний биеийн байдал хүнд байсан бөгөөд шинэ зүрх суулгах нь тустай байж болох байв.
+    Өвчтөнүүдийг эмчилгээний болон хяналтын бүлэгт санамсаргүй хуваарилсан.
+    Эмчилгээний бүлгийн хүмүүст зүрх шилжүүлэн суулгасан бол хяналтын бүлгийн хүмүүст суулгаагүй.
+    Доорх дүрслэлүүд судалгааны үр дүнг хоёр өөр байдлаар харуулна.[^_04-ex-explore-categorical-3]
     [@Turnbull+Brown+Hu:1974]
 
     ```{r}
@@ -206,17 +206,17 @@
       theme(legend.position = "right")
     ```
 
-    a.  Provide one aspect of the two group comparison that is easier to see from the stacked bar plot (left)?
+    a.  Хоёр бүлгийг харьцуулахад давхарласан баганан диаграммаас (зүүн) илүү хялбар харагдах нэг зүйлийг нэрлэ.
 
-    b.  Provide one aspect of the two group comparison that is easeir to see from the standardized bar plot (right)?
+    b.  Хоёр бүлгийг харьцуулахад хувиар стандартчилсан баганан диаграммаас (баруун) илүү хялбар харагдах нэг зүйлийг нэрлэ.
 
-    c.  For the Heart Transplant Study which of those aspects would be more important to display?
-        That is, which bar plot would be better as a data visualization?
+    c.  Зүрх шилжүүлэн суулгах судалгаанд эдгээрийн алийг нь харуулах нь илүү чухал вэ?
+        Өөрөөр хэлбэл, өгөгдлийг дүрслэхэд аль баганан диаграмм илүү тохиромжтой вэ?
 
 \vfill
 
-6.  **Shipping holiday gifts data display.** A local news survey asked 500 randomly sampled Los Angeles residents which shipping carrier they prefer to use for shipping holiday gifts.
-    The bar plots below show the distribution of responses by age group as well as distribution of responses by shipping method.
+6.  **Баярын бэлэг илгээх сонголтын дүрслэл.** Орон нутгийн мэдээллийн байгууллага Лос-Анжелес хотын санамсаргүй сонгосон 500 оршин суугчаас баярын бэлэг илгээхдээ аль хүргэлтийн компанийг илүүд үздгийг асуужээ.
+    Доорх баганан диаграммууд хариултын тархалтыг насны бүлгээр болон хүргэлтийн сонголтоор тус тус харуулна.
 
     ```{r}
     #| out-width: 95%
@@ -259,26 +259,26 @@
     p1 / p2 
     ```
 
-    a.  Which graph (top or bottom) would you use to understand the shipping choices of people of different ages?
-        Explain.
+    a.  Өөр өөр насны хүмүүс ямар хүргэлт сонгодгийг ойлгохын тулд аль графикийг (дээд эсвэл доод) ашиглах вэ?
+        Хариултаа тайлбарла.
 
-    b.  Which graph (top or bottom) would you use to understand the age distribution across different types of shipping choices?
-        Explain.
+    b.  Хүргэлтийн сонголт бүр дэх насны тархалтыг ойлгохын тулд аль графикийг (дээд эсвэл доод) ашиглах вэ?
+        Хариултаа тайлбарла.
 
-    c.  A new shipping company would like to market to people over the age of 55.
-        Who will be their biggest competitor?
-        Explain.
+    c.  Шинэ хүргэлтийн компани 55-аас дээш насныханд үйлчилгээгээ сурталчлахыг хүсэж байна.
+        Тэдний хамгийн том өрсөлдөгч аль компани байх вэ?
+        Хариултаа тайлбарла.
 
-    d.  FedEx would like to reach out to grow their market share so as to balance the age demographics of FedEx users.
-        To what age group should FedEx market?
+    d.  FedEx зах зээлд эзлэх хувиа нэмэгдүүлж, хэрэглэгчдийнхээ насны бүлгүүдийн эзлэх хувийг тэнцвэржүүлэхийг хүсэж байна.
+        FedEx аль насны бүлэгт үйлчилгээгээ сурталчлах хэрэгтэй вэ?
 
 \vfill
 
 \clearpage
 
-7.  **Meat consumption and life expectancy.** In data collected for @You:2022, total meat intake is associated with life expectancy (at birth) in 175 countries.
-    Meat intake is measured in kg per capita per year (averaged over 2011 to 2013).
-    The two ridge plots show an association between income and meat consumption (higher income countries tend to eat more meat) and an association between income and life expectancy (higher income countries have higher life expectancy).
+7.  **Махны хэрэглээ ба дундаж наслалт.** @You:2022 судалгаанд зориулж цуглуулсан 175 улсын өгөгдөлд махны нийт хэрэглээ нь төрөх үеийн дундаж наслалттай хамааралтай байна.
+    Махны хэрэглээг нэг хүнд жилд ногдох килограммаар хэмжсэн (2011–2013 оны дундаж).
+    Хоёр давхарласан тархалтын график нь орлого ба махны хэрэглээ (өндөр орлоготой улсад мах илүү хэрэглэдэг), мөн орлого ба дундаж наслалт (өндөр орлоготой улсад дундаж наслалт өндөр) хоорондын хамаарлыг тус тус харуулна.
 
     ```{r}
     #| out-width: 95%
@@ -330,38 +330,38 @@
     p_meat / p_life
     ```
 
-    a.  Do the graphs above demonstrate that meat consumption and life expectancy are associated?
-        That is, can you tell if countries with low meat consumption have low life expectancy?
-        Explain.
+    a.  Дээрх графикууд махны хэрэглээ ба дундаж наслалт хамааралтайг харуулж байна уу?
+        Өөрөөр хэлбэл, мах бага хэрэглэдэг улсуудад дундаж наслалт бага эсэхийг эдгээр графикаас мэдэж болох уу?
+        Хариултаа тайлбарла.
 
-    b.  Let's assume that you had a plot comparing meat consumption and life expectancy, and they *do* seem associated.
-        Your friend says that the plot shows that high meat consumption leads to a longer life.
-        You correctly say, no, we can't tell if there is a causal realtionship because the relationship is confounded by income level.
-        Explain what you mean.
+    b.  Махны хэрэглээ ба дундаж наслалтыг харьцуулсан графиктай бөгөөд тэдгээр нь *үнэхээр* хамааралтай харагдаж байна гэж бодъё.
+        Найз тань графикаас үзэхэд мах их хэрэглэх нь урт наслахад хүргэдэг гэжээ.
+        Орлогын түвшин төөрөгдүүлэгч хувьсагч тул шалтгаан-үр дагаврын хамаарал байгаа эсэхийг тогтоох боломжгүй гэж та зөв хариулжээ.
+        Хариултаа тайлбарла.
 
-    c.  How can you investigate the relationship between meat consumption and life expectancy in the presence of confounding variables (like income)?
+    c.  Орлого зэрэг төөрөгдүүлэгч хувьсагч байгаа үед махны хэрэглээ ба дундаж наслалтын хамаарлыг хэрхэн судалж болох вэ?
 
 \vfill
 
-8.  **Florence Nightingale.** Florence Nightingale was a nurse in the Crimean War and an early statistician.
-    In her notes, she opined, "In comparing the deaths of one hospital with those of another, any statistics are justly considered absolutely valueless which do not give the ages, the sexes, and the diseases of all the cases." [@nightingale:1859]
+8.  **Флоренс Найтингейл.** Флоренс Найтингейл Крымийн дайнд сувилагчаар ажиллаж байсан бөгөөд статистикийн анхдагчдын нэг юм.
+    Тэрээр тэмдэглэлдээ «Нэг эмнэлгийн нас баралтыг нөгөө эмнэлгийнхтэй харьцуулахдаа бүх тохиолдлын нас, хүйс, өвчнийг харуулаагүй статистикийг ямар ч үнэ цэнгүй гэж үзэх нь зүйтэй» гэж бичжээ. [@nightingale:1859]
 
-    a.  Nightingale describes three confounding variables to consider when comparing death rates across hospitals.
-        What are they?
-        Describe what makes each variable potentially confounding.
+    a.  Найтингейл эмнэлгүүдийн нас баралтын түвшнийг харьцуулахдаа харгалзах гурван төөрөгдүүлэгч хувьсагчийг дурджээ.
+        Тэдгээр нь юу вэ?
+        Хувьсагч тус бүр яагаад төөрөгдүүлэгч байж болохыг тайлбарла.
 
-    b.  Provide two additional potential confounding variables for this situation.
-        Check to make sure that the variables are associated with both the explanatory variable (hospital) and the response variable (death).
+    b.  Энэ нөхцөлд төөрөгдүүлэгч байж болох өөр хоёр хувьсагчийг нэрлэ.
+        Хоёулаа тайлбарлагч хувьсагч (эмнэлэг) болон хариу хувьсагчтай (нас баралт) хамааралтай эсэхийг шалга.
 
-    c.  Why does Nightingale say that the statistics are "valueless" if given without being broken down by age, sex, and disease?
-        Explain.
+    c.  Нас, хүйс, өвчнөөр ангилж өгөөгүй статистикийг Найтингейл яагаад «үнэ цэнгүй» гэж үзсэн бэ?
+        Хариултаа тайлбарла.
 
 \vfill
 
 \clearpage
 
-9.  **On-time arrivals.** Consider all of the flights out of New York City in 2013 that flew into Puerto Rico (BQN), Los Angeles (LAX), or San Francisco (SFO) on the following two airlines: JetBlue (B6) or United Airlines (UA).
-    Below are the tabulated counts for the number of flights `delayed` and `on time` for each airline into each city.[^_04-ex-explore-categorical-4]
+9.  **Цагтаа ирсэн нислэгүүд.** 2013 онд Нью-Йорк хотоос Пуэрто Рико (BQN), Лос-Анжелес (LAX) эсвэл Сан-Франциско (SFO) руу ниссэн JetBlue (B6) болон United Airlines (UA)-ийн бүх нислэгийг авч үзье.
+    Доорх хүснэгтэд агаарын тээврийн компани болон очих хот тус бүрээр хоцорсон (`delayed`) болон цагтаа ирсэн (`on time`) нислэгийн тоог харуулав.[^_04-ex-explore-categorical-4]
 
     ```{r}
     flights |>
@@ -379,41 +379,41 @@
       )
     ```
 
-    a.  What percent of all JetBlue flights were delayed?
-        What percent of all United Airlines flights were delayed?
-        (Note, the overall delay proportions are typically what would be reported and associated with an airline.)
+    a.  JetBlue-ийн бүх нислэгийн хэдэн хувь нь хоцорсон бэ?
+        United Airlines-ийн бүх нислэгийн хэдэн хувь нь хоцорсон бэ?
+        (Агаарын тээврийн компанийн тухай тайланд ихэвчлэн нийт нислэгт хоцорсон нислэгийн эзлэх хувийг мэдээлдэг.)
 
-    b.  For each of the three airports, find the percent of delayed flights for each of JetBlue and United (you should have 6 numbers).
+    b.  Гурван буудал тус бүрээр JetBlue болон United-ийн хоцорсон нислэгийн хувийг ол (нийт зургаан тоо гарна).
 
-    c.  United has a higher proportion of delayed flights for each of the three cities, yet JetBlue has a higher proportion of delayed flights overall.
-        Explain, using the data counts provided, how the seeming paradox could happen.[^_04-ex-explore-categorical-5]
+    c.  Гурван хот тус бүрд United-ийн хоцорсон нислэгийн хувь өндөр ч бүх нислэгийг нэгтгэвэл JetBlue-ийн хоцорсон нислэгийн хувь өндөр байна.
+        Өгсөн давтамжийн тоон мэдээллийг ашиглан зөрчилтэй мэт энэ үр дүн хэрхэн гарч болохыг тайлбарла.[^_04-ex-explore-categorical-5]
 
-10. **US House of Representatives.** The US House of Representatives is dominated by two political parties: Democrats and Republicans.
-    Democrats are thought to be the more liberal party and Republicans are considered to be the more conservative party.
-    However, within each party there is an internal spectrum of liberal to conservative.
-    For example, conservative Democrats and liberal Republicans would be labeled moderate.
-    Consider an election where the only change in membership is that the most conservative Democrats are replaced by a set of liberal Republicans who are more liberal than the incumbent Republicans but more conservative than the Democrats they replaced.
+10. **АНУ-ын Төлөөлөгчдийн танхим.** АНУ-ын Төлөөлөгчдийн танхимд Ардчилсан нам болон Бүгд найрамдах нам давамгайлдаг.
+    Ардчилсан намыг илүү либерал, Бүгд найрамдах намыг илүү консерватив гэж үздэг.
+    Гэхдээ нам бүрийн дотор либералаас консерватив хүртэлх үзэл баримтлалын хүрээ бий.
+    Жишээлбэл, консерватив ардчилагчид ба либерал бүгд найрамдахчуудыг төвийг баримтлагч гэж үзэж болно.
+    Нэг сонгуулийн дараа танхимын бүрэлдэхүүнд гарсан ганц өөрчлөлтөөр хамгийн консерватив ардчилагчдыг либерал бүгд найрамдахчууд сольсон гэж бодъё. Шинээр сонгогдсон эдгээр гишүүн өмнө нь сууж байсан бүгд найрамдахчуудаас илүү либерал боловч сольсон ардчилагчдаасаа илүү консерватив.
 
-    a.  After the election, is the Democratic wing of the House more conservative or more liberal?
-        Explain.
+    a.  Сонгуулийн дараа танхим дахь Ардчилсан намын бүлэг илүү консерватив болсон уу, илүү либерал болсон уу?
+        Хариултаа тайлбарла.
 
-    b.  After the election, is the Republican wing of the House more conservative or more liberal?
-        Explain.
+    b.  Сонгуулийн дараа танхим дахь Бүгд найрамдах намын бүлэг илүү консерватив болсон уу, илүү либерал болсон уу?
+        Хариултаа тайлбарла.
 
-    c.  After the election, is the overall House membership more conservative or more liberal?
-        Explain.
+    c.  Сонгуулийн дараа танхимын нийт бүрэлдэхүүн илүү консерватив болсон уу, илүү либерал болсон уу?
+        Хариултаа тайлбарла.
 
-    d.  In what settings would you report the outcome of the change in House membership to be more conservative?
-        And in what settings would you report the outcome of the change in House membership to be more liberal?[^_04-ex-explore-categorical-6]
+    d.  Ямар нөхцөлд танхимын бүрэлдэхүүний өөрчлөлтийг илүү консерватив болсон гэж мэдээлэх вэ?
+        Ямар нөхцөлд илүү либерал болсон гэж мэдээлэх вэ?[^_04-ex-explore-categorical-6]
 
-[^_04-ex-explore-categorical-1]: The [`antibiotics`](http://openintrostat.github.io/openintro/reference/antibiotics.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_04-ex-explore-categorical-1]: Энэ дасгалд ашигласан [`antibiotics`](http://openintrostat.github.io/openintro/reference/antibiotics.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_04-ex-explore-categorical-2]: The [`immigration`](http://openintrostat.github.io/openintro/reference/immigration.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_04-ex-explore-categorical-2]: Энэ дасгалд ашигласан [`immigration`](http://openintrostat.github.io/openintro/reference/immigration.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_04-ex-explore-categorical-3]: The [`heart_transplant`](http://openintrostat.github.io/openintro/reference/heart_transplant.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_04-ex-explore-categorical-3]: Энэ дасгалд ашигласан [`heart_transplant`](http://openintrostat.github.io/openintro/reference/heart_transplant.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_04-ex-explore-categorical-4]: The `flights` data used in this exercise can be found in the [**nycflights13**](https://github.com/tidyverse/nycflights13) R package.
+[^_04-ex-explore-categorical-4]: Энэ дасгалд ашигласан `flights` өгөгдөл [**nycflights13**](https://github.com/tidyverse/nycflights13) R багцад бий.
 
-[^_04-ex-explore-categorical-5]: The conundrum is known as Simpson's Paradox and is explored in @sec-data-applications.
+[^_04-ex-explore-categorical-5]: Энэ үзэгдлийг Симпсоны парадокс гэдэг бөгөөд @sec-data-applications\-д авч үзсэн.
 
-[^_04-ex-explore-categorical-6]: The conundrum is known as Simpson's Paradox and is explored in @sec-data-applications.
+[^_04-ex-explore-categorical-6]: Энэ үзэгдлийг Симпсоны парадокс гэдэг бөгөөд @sec-data-applications\-д авч үзсэн.

@@ -1,6 +1,6 @@
-1.  **Outside YouTube videos.** Let's say that you want to estimate the proportion of YouTube videos which take place outside (define "outside" to be if any part of the video takes place outdoors).
-    You take a random sample of 128 YouTube videos[^_12-ex-foundations-bootstrapping-1] and determine that 37 of them take place outside.
-    You'd like to estimate the proportion of all YouTube videos which take place outside, so you decide to create a bootstrap interval from the original sample of 128 videos.
+1.  **Гадаа авсан YouTube бичлэгүүд.** YouTube-ийн бичлэгүүдийн хэдэн хувийг гадаа авсныг үнэлэхийг хүсэж байна гэж бодъё. Бичлэгийн аль нэг хэсгийг гадаа авсан бол «гадаа авсан» гэж үзнэ.
+    YouTube-ийн 128 бичлэгийг санамсаргүй сонгоод[^_12-ex-foundations-bootstrapping-1] тэдгээрийн 37-г нь гадаа авсныг тогтоожээ.
+    YouTube-ийн бүх бичлэгт гадаа авсан бичлэгийн эзлэх хувийг үнэлэхийн тулд анхны 128 бичлэгийн түүврээс бутстрэп интервал байгуулахаар шийджээ.
 
     ```{r}
     #| fig-asp: 0.4
@@ -17,28 +17,28 @@
       )
     ```
 
-    a.  Describe in words the relevant statistic and parameter for this problem.
-        If you know the numerical value for either one, provide it.
-        If you don't know the numerical value, explain why the value is unknown.
+    a.  Энэ бодлогод хамаарах статистик болон параметрийг үгээр тайлбарла.
+        Аль нэгнийх нь тоон утгыг мэдэж байвал бич.
+        Тоон утгыг мэдэхгүй бол яагаад мэдэгдэхгүй байгааг тайлбарла.
 
-    b.  What notation is used to describe, respectively, the statistic and the parameter?
+    b.  Статистик болон параметрийг тус тус ямар тэмдэглэгээгээр илэрхийлдэг вэ?
 
-    c.  If using software to bootstrap the original dataset, what is the statistic calculated on each bootstrap sample?
+    c.  Анхны өгөгдлийн багцад программаар бутстрэп хийхэд бутстрэп түүвэр бүрд ямар статистик тооцох вэ?
 
-    d.  When creating a bootstrap sampling distribution (histogram) of the bootstrapped sample proportions, where should the center of the histogram lie?
+    d.  Бутстрэп түүврүүдийн хувиар түүврийн тархалт (гистограмм) байгуулахад гистограммын төв хаана байх ёстой вэ?
 
-    e.  The histogram provides a bootstrap sampling distribution for the sample proportion (with 1000 bootstrap repetitions).
-        Using the histogram, estimate a 90% confidence interval for the proportion of YouTube videos which take place outdoors.
+    e.  Гистограммд 1,000 удаа давтан бутстрэп хийж олсон түүврийн хувийн тархалтыг харуулжээ.
+        Гистограммыг ашиглан гадаа авсан YouTube бичлэгийн хувийн 90%-ийн итгэлцлийн интервалыг ойролцоогоор ол.
 
-    f.  Interpret the confidence interval in context of the data.
+    f.  Итгэлцлийн интервалыг өгөгдлийн нөхцөлд тайлбарла.
     
 \vfill
 
-2.  **Chronic illness.** In 2012 the Pew Research Foundation reported that "45% of US adults report that they live with one or more chronic conditions." However, this value was based on a sample, so it may not be a perfect estimate for the population parameter of interest on its own.
-    The study was based on a sample of 3014 adults.
-    Below is a distribution of 1000 bootstrapped sample proportions from the Pew dataset.
+2.  **Архаг өвчин.** Pew Research Foundation 2012 онд «АНУ-ын насанд хүрэгчдийн 45% нь нэг буюу хэд хэдэн архаг өвчтэй гэж мэдээлсэн» гэж тайлагнажээ. Энэ утгыг түүврээс тооцсон тул дангаараа сонирхож буй эх олонлогийн параметрийг яг таг үнэлэхгүй байж болно.
+    Судалгааг 3,014 насанд хүрэгчийн түүвэрт үндэслэжээ.
+    Доор Pew-ийн өгөгдлөөр тооцсон бутстрэп түүврийн 1,000 хувийн тархалтыг харуулав.
     [@data:pewdiagnosis:2013]
-    Using the distribution of 1,000 bootstrapped proportions, approximate a 92% confidence interval for the true proportion of US adults who live with one or more chronic conditions and interpret it.
+    Бутстрэпээр тооцсон 1,000 хувийн тархалтыг ашиглан нэг буюу хэд хэдэн архаг өвчтэй АНУ-ын насанд хүрэгчдийн жинхэнэ хувийн 92%-ийн итгэлцлийн интервалыг ойролцоогоор олж, тайлбарла.
 
     ```{r}
     #| fig-asp: 0.4
@@ -61,13 +61,13 @@
 
 \clearpage
 
-3.  **Social media users and news, bootstrapping.** A poll conducted in 2022 found that 50% of U.S. adults get news from social media sometimes or often.
-    However, the value was based on a sample, so it may not be a perfect estimate for the population parameter of interest on its own.
-    The study was based on a sample of 12,147 adults.
-    Below is a distribution of 1,000 bootstrapped sample proportions from the Pew dataset.
+3.  **Нийгмийн сүлжээний хэрэглэгчид ба мэдээ, бутстрэп.** 2022 оны санал асуулгаар АНУ-ын насанд хүрэгчдийн 50% нь нийгмийн сүлжээнээс заримдаа эсвэл байнга мэдээ авдгийг тогтоожээ.
+    Энэ утгыг түүврээс тооцсон тул дангаараа сонирхож буй эх олонлогийн параметрийг яг таг үнэлэхгүй байж болно.
+    Судалгааг 12,147 насанд хүрэгчийн түүвэрт үндэслэжээ.
+    Доор Pew-ийн өгөгдлөөр тооцсон бутстрэп түүврийн 1,000 хувийн тархалтыг харуулав.
     [@data:socialmedianews:2022]
-    Using the distribution of 1,000 bootstrapped proportions, approximate a 98% confidence interval for the true proportion of US adult social media users (in 2022) who get at least some of their news from Twitter.
-    Interpret the interval in the context of the problem.
+    Бутстрэпээр тооцсон 1,000 хувийн тархалтыг ашиглан 2022 онд мэдээнийхээ дор хаяж заримыг Twitter-ээс авдаг АНУ-ын насанд хүрсэн нийгмийн сүлжээ хэрэглэгчдийн жинхэнэ хувийн 98%-ийн итгэлцлийн интервалыг ойролцоогоор ол.
+    Интервалыг бодлогын нөхцөлд тайлбарла.
 
     ```{r}
     #| fig-asp: 0.5
@@ -89,9 +89,9 @@
 
 \vfill
 
-4.  **Bootstrap distributions of** $\hat{p}$**, I.** Each of the following four distributions was created using a different dataset.
-    Each dataset was based on $n=23$ observations.
-    The original datasets had the following proportions of successes: $$\hat{p} = 0.13 \ \ \hat{p} = 0.22 \ \ \hat{p} = 0.30 \ \ \hat{p} = 0.43.$$ Match each histogram with the original data proportion of success.
+4.  **Бутстрэп тархалт,** $\hat{p}$**, I.** Дараах дөрвөн тархалтыг тус бүр өөр өгөгдлийн багцаас гаргажээ.
+    Өгөгдлийн багц бүр $n=23$ ажиглалтаас бүрдэнэ.
+    Анхны өгөгдлийн багцуудад амжилтын хувь дараах байдалтай байв: $$\hat{p} = 0.13 \ \ \hat{p} = 0.22 \ \ \hat{p} = 0.30 \ \ \hat{p} = 0.43.$$ Гистограмм бүрийг анхны өгөгдлийн харгалзах амжилтын хувьтай хослуул.
 
     ```{r}
     #| fig-asp: 0.8
@@ -154,8 +154,8 @@
 
 \clearpage
 
-5.  **Bootstrap distributions of** $\hat{p}$**, II.** Each of the following four distributions was created using a different dataset.
-    Each dataset was based on $n=23$ observations.
+5.  **Бутстрэп тархалт,** $\hat{p}$**, II.** Дараах дөрвөн тархалтыг тус бүр өөр өгөгдлийн багцаас гаргажээ.
+    Өгөгдлийн багц бүр $n=23$ ажиглалтаас бүрдэнэ.
 
     ```{r}
     #| fig-asp: 0.3
@@ -219,10 +219,10 @@
       plot_annotation(tag_levels = "A")
     ```
 
-    Consider each of the following values for the true popluation $p$ (proportion of success).
-    Datasets A, B, C, D were bootstrapped 1000 times, with bootstrap proportions as given in the histograms provided.
-    For each parameter value, list the datasets which could plausibly have come from that population.
-    (Hint: there may be more than one dataset for each parameter value.)
+    Эх олонлогийн жинхэнэ $p$ (амжилтын хувь) дараах утга тус бүрийг авч үз.
+    A, B, C, D өгөгдлийн багц бүрд 1,000 удаа бутстрэп хийсэн бөгөөд бутстрэп хувийн тархалтыг өгсөн гистограммуудад харуулав.
+    Параметрийн утга бүрд тухайн эх олонлогоос гарсан байж болох өгөгдлийн багцуудыг жагсаа.
+    (Санамж: Параметрийн нэг утгад хэд хэдэн өгөгдлийн багц харгалзаж болно.)
 
     a.  $p = 0.05$
 
@@ -236,9 +236,9 @@
 
 \vfill
 
-6.  **Bootstrap distributions of** $\hat{p}$**, III.** Each of the following four distributions was created using a different dataset.
-    Each dataset had the same proportion of successes $(\hat{p} = 0.4)$ but a different sample size.
-    The four datasets were given by $n = 10, 100, 500$, and $1000$.
+6.  **Бутстрэп тархалт,** $\hat{p}$**, III.** Дараах дөрвөн тархалтыг тус бүр өөр өгөгдлийн багцаас гаргажээ.
+    Өгөгдлийн багц бүрийн амжилтын хувь ижил $(\hat{p} = 0.4)$ боловч түүврийн хэмжээ нь өөр.
+    Дөрвөн өгөгдлийн багцын түүврийн хэмжээ $n = 10, 100, 500$ болон $1000$ байв.
 
     ```{r}
     #| fig-asp: 0.3
@@ -302,10 +302,10 @@
       plot_annotation(tag_levels = "A")
     ```
 
-    Consider each of the following values for the true popluation $p$ (proportion of success).
-    Datasets A, B, C, D were bootstrapped 1000 times, with bootstrap proportions as given in the histograms provided.
-    For each parameter value, list the datasets which could plausibly have come from that population.
-    (Hint: there may be more than one dataset for each parameter value.)
+    Эх олонлогийн жинхэнэ $p$ (амжилтын хувь) дараах утга тус бүрийг авч үз.
+    A, B, C, D өгөгдлийн багц бүрд 1,000 удаа бутстрэп хийсэн бөгөөд бутстрэп хувийн тархалтыг өгсөн гистограммуудад харуулав.
+    Параметрийн утга бүрд тухайн эх олонлогоос гарсан байж болох өгөгдлийн багцуудыг жагсаа.
+    (Санамж: Параметрийн нэг утгад хэд хэдэн өгөгдлийн багц харгалзаж болно.)
 
     a.  $p = 0.05$
 
@@ -321,33 +321,33 @@
 
 \clearpage
 
-7.  **Cyberbullying rates.** Teens were surveyed about cyberbullying, and 54% to 64% reported experiencing cyberbullying (95% confidence interval).
-    Answer the following questions based on this interval.
+7.  **Цахим дээрэлхэлтийн тархалт.** Өсвөр насныхнаас цахим дээрэлхэлтийн талаар асуухад тэдний 54–64% нь цахим дээрэлхэлтэд өртөж байсан гэж мэдээлжээ (95%-ийн итгэлцлийн интервал).
+    Энэ интервалд тулгуурлан дараах асуултуудад хариул.
     [@pewcyberbully2018]
 
-    a.  A newspaper claims that a majority of teens have experienced cyberbullying.
-        Is this claim supported by the confidence interval?
-        Explain your reasoning.
+    a.  Нэг сонинд өсвөр насныхны олонх нь цахим дээрэлхэлтэд өртөж байсан гэжээ.
+        Итгэлцлийн интервал энэ мэдэгдлийг дэмжиж байна уу?
+        Хариултаа тайлбарла.
 
-    b.  A researcher conjectured that 70% of teens have experienced cyberbullying.
-        Is this claim supported by the confidence interval?
-        Explain your reasoning.
+    b.  Нэг судлаач өсвөр насныхны 70% нь цахим дээрэлхэлтэд өртөж байсан гэж таамаглажээ.
+        Итгэлцлийн интервал энэ таамгийг дэмжиж байна уу?
+        Хариултаа тайлбарла.
 
-    c.  Without actually calculating the interval, determine if the claim of the researcher from part (b) would be supported based on a 90% confidence interval?
+    c.  90%-ийн итгэлцлийн интервалыг тооцолгүйгээр (b) хэсгийн судлаачийн таамгийг тэр интервал дэмжих эсэхийг тодорхойл.
 
 \vspace{10mm}
 
-8.  **Waiting at an ER.** A 95% confidence interval for the mean waiting time at an emergency room (ER) of (128 minutes, 147 minutes).
-    Answer the following questions based on this interval.
+8.  **Яаралтай тусламжийн тасагт хүлээх нь.** Яаралтай тусламжийн тасгийн хүлээлгийн дундаж хугацааны 95%-ийн итгэлцлийн интервал (128 минут, 147 минут) байна.
+    Энэ интервалд тулгуурлан дараах асуултуудад хариул.
 
-    a.  A local newspaper claims that the average waiting time at this ER exceeds 3 hours.
-        Is this claim supported by the confidence interval?
-        Explain your reasoning.
+    a.  Орон нутгийн нэг сонинд энэ тасгийн хүлээлгийн дундаж хугацаа 3 цагаас илүү гэжээ.
+        Итгэлцлийн интервал энэ мэдэгдлийг дэмжиж байна уу?
+        Хариултаа тайлбарла.
 
-    b.  The Dean of Medicine at this hospital claims the average wait time is 2.2 hours.
-        Is this claim supported by the confidence interval?
-        Explain your reasoning.
+    b.  Энэ эмнэлгийн анагаах ухааны декан хүлээлгийн дундаж хугацаа 2.2 цаг гэж мэдэгджээ.
+        Итгэлцлийн интервал энэ мэдэгдлийг дэмжиж байна уу?
+        Хариултаа тайлбарла.
 
-    c.  Without actually calculating the interval, determine if the claim of the Dean from part (b) would be supported based on a 99% confidence interval?
+    c.  99%-ийн итгэлцлийн интервалыг тооцолгүйгээр (b) хэсгийн деканы мэдэгдлийг тэр интервал дэмжих эсэхийг тодорхойл.
 
-[^_12-ex-foundations-bootstrapping-1]: There are many choices for implementing a random selection of YouTube videos, but it isn't clear how "random" they are.
+[^_12-ex-foundations-bootstrapping-1]: YouTube-ийн бичлэгийг санамсаргүй сонгох олон арга байдаг ч тэдгээр нь хэр «санамсаргүй» болох нь тодорхойгүй.

@@ -1,5 +1,5 @@
-1.  **Visualizing residuals.** The scatterplots shown below each have a superimposed regression line.
-    If we were to construct a residual plot (residuals versus $x$) for each, describe in words what those plots would look like.
+1.  **Үлдэгдлийг дүрслэх.** Доорх цэгэн график бүр дээр регрессийн шулуун давхар зуржээ.
+    График бүрд үлдэгдлийн график (үлдэгдлийг $x$-тэй харьцуулсан) байгуулбал ямар харагдахыг үгээр тайлбарла.
 
     ```{r}
     #| fig-asp: 0.25
@@ -25,9 +25,9 @@
 
 \vfill
 
-2.  **Trends in residuals.** Shown below are two plots of residuals remaining after fitting a linear model to two different sets of data.
-    For each plot, describe important features and determine if a linear model would be appropriate for these data.
-    Explain your reasoning.
+2.  **Үлдэгдлийн хандлага.** Хоёр өөр өгөгдлийн багцад шугаман загвар тохируулсны дараа гарсан үлдэгдлийн хоёр графикийг доор үзүүлжээ.
+    График бүрийн чухал шинжийг дүрсэлж, өгөгдөлд шугаман загвар тохирох эсэхийг тодорхойл.
+    Хариултаа тайлбарла.
 
     ```{r}
     #| fig-asp: 0.25
@@ -56,7 +56,7 @@
 
 \vfill
 
-3.  **Identify relationships, I.** For each of the six plots, identify the strength of the relationship (e.g., weak, moderate, or strong) in the data and whether fitting a linear model would be reasonable.
+3.  **Хамаарлыг тодорхойлох, I.** Зургаан график бүрд өгөгдлийн хамаарал хэр хүчтэйг (жишээлбэл, сул, дунд зэрэг, хүчтэй) тодорхойлж, шугаман загвар тохируулах нь үндэслэлтэй эсэхийг бич.
 
     ```{r}
     #| out-width: 100%
@@ -108,7 +108,7 @@
 
 \vfill
 
-4.  **Identify relationships, II.** For each of the six plots, identify the strength of the relationship (e.g., weak, moderate, or strong) in the data and whether fitting a linear model would be reasonable.
+4.  **Хамаарлыг тодорхойлох, II.** Зургаан график бүрд өгөгдлийн хамаарал хэр хүчтэйг (жишээлбэл, сул, дунд зэрэг, хүчтэй) тодорхойлж, шугаман загвар тохируулах нь үндэслэлтэй эсэхийг бич.
 
     ```{r}
     #| out-width: 100%
@@ -146,7 +146,7 @@
 
 \clearpage
 
-5.  **Midterms and final.** The two scatterplots below show the relationship between the overall course average and two midterm exams (Exam 1 and Exam 2) recorded for 233 students during several years for a statistics course at a university.[^_07-ex-model-slr-1]
+5.  **Явцын шалгалт ба хичээлийн эцсийн дүн.** Доорх хоёр цэгэн графикт их сургуулийн статистикийн хичээлийг хэдэн жилийн турш үзсэн 233 оюутны хичээлийн нийт дүнг явцын хоёр шалгалтын (Шалгалт 1 ба Шалгалт 2) оноотой тус тус харьцуулжээ.[^_07-ex-model-slr-1]
 
     ```{r}
     #| fig-asp: 0.4
@@ -161,18 +161,18 @@
     p_1 + p_2
     ```
 
-    a.  Based on these graphs, which of the two exams has the strongest correlation with the course grade?
-        Explain.
+    a.  Эдгээр графикаас үзвэл хоёр шалгалтын аль нь хичээлийн дүнтэй илүү хүчтэй корреляцтай вэ?
+        Хариултаа тайлбарла.
 
-    b.  Can you think of a reason why the correlation between the exam you chose in part (a) and the course grade is higher?
+    b.  (a) хэсэгт сонгосон шалгалт хичээлийн дүнтэй яагаад илүү өндөр корреляцтай байж болох вэ?
 
 \vfill
 
-6.  **Meat consumption and life expectancy.** In data collected for @You:2022, total meat intake is associated with life expectancy (at birth) in 175 countries.
-    Meat intake is measured in kg per capita per year (averaged over 2011 to 2013).
-    Additionally, the authors collected data on carbohydrate crops (e.g., cereals, root, sugar, etc.) in kg per capita per year (averaged over 2011 and 2013).
-    The scatterplot on the left shows the life expectancy at birth plotted against the per capita meat consumption.
-    The scatterplot on the right shows the amount of carbohydrate consumption plotted against the per capita meat consumption.
+6.  **Махны хэрэглээ ба дундаж наслалт.** @You:2022 судалгаанд зориулж цуглуулсан 175 улсын өгөгдөлд махны нийт хэрэглээ нь төрөх үеийн дундаж наслалттай хамааралтай байна.
+    Махны хэрэглээг нэг хүнд жилд ногдох килограммаар хэмжсэн (2011–2013 оны дундаж).
+    Судлаачид мөн нүүрс ус агуулсан таримлын (үр тариа, үндэс үртэн, чихрийн ургамал гэх мэт) хэрэглээний өгөгдлийг нэг хүнд жилд ногдох килограммаар цуглуулжээ (2011–2013 оны дундаж).
+    Зүүн талын цэгэн графикт төрөх үеийн дундаж наслалтыг нэг хүнд ногдох махны хэрэглээтэй харьцуулжээ.
+    Баруун талын цэгэн графикт нүүрс усны хэрэглээг нэг хүнд ногдох махны хэрэглээтэй харьцуулжээ.
 
     ```{r}
     #| fig-asp: 0.4
@@ -191,21 +191,21 @@
     p_life + p_carbs
     ```
 
-    a.  Describe the relationship between meat consumption and life expectancy.
+    a.  Махны хэрэглээ ба дундаж наслалтын хамаарлыг дүрсэл.
 
-    b.  Describe the relationship between meat consumption and carbohydrate consumption.
+    b.  Махны хэрэглээ ба нүүрс усны хэрэглээний хамаарлыг дүрсэл.
 
-    c.  Which plot shows a stronger correlation?
-        Explain your reasoning.
+    c.  Аль график илүү хүчтэй корреляц харуулж байна вэ?
+        Хариултаа тайлбарла.
 
-    d.  Data on consumption were originally collected in kilograms.
-        How would the plots above and the correlation values change if the consumption variables were converted to pounds?
+    d.  Хэрэглээний өгөгдлийг анх килограммаар хэмжсэн.
+        Хэрэглээний хувьсагчдыг фунтэд шилжүүлбэл дээрх графикууд болон корреляцын утгууд хэрхэн өөрчлөгдөх вэ?
 
 \vfill
 
 \clearpage
 
-7.  **Match the correlation, I.** Match each correlation to the corresponding scatterplot.[^_07-ex-model-slr-2]
+7.  **Корреляцыг харгалзуулах, I.** Корреляц бүрийг харгалзах цэгэн графиктай нь хослуул.[^_07-ex-model-slr-2]
 
     ```{r}
     #| out-width: 100%
@@ -234,7 +234,7 @@
 
 \vfill
 
-8.  **Match the correlation, II.** Match each correlation to the corresponding scatterplot.[^_07-ex-model-slr-3]
+8.  **Корреляцыг харгалзуулах, II.** Корреляц бүрийг харгалзах цэгэн графиктай нь хослуул.[^_07-ex-model-slr-3]
 
     ```{r}
     #| out-width: 100%
@@ -263,8 +263,8 @@
 
 \vfill
 
-9.  **Body measurements, correlation.** Researchers studying anthropometry collected body and skeletal diameter measurements, as well as age, weight, height and sex for 507 physically active individuals.
-    The scatterplot below shows the relationship between height and shoulder girth (circumference of shoulders measured over deltoid muscles), both measured in centimeters.[^_07-ex-model-slr-4]
+9.  **Биеийн хэмжээс, корреляц.** Хүний биеийн хэмжээс судалдаг судлаачид хөдөлгөөний идэвхтэй 507 хүний биеийн ба ясны хөндлөн хэмжээс, нас, жин, өндөр, хүйсийг бүртгэжээ.
+    Доорх цэгэн графикт өндөр ба мөрний тойргийн (мөрний дельта булчингийн дээгүүр хэмжсэн тойрог) хамаарлыг харуулав. Хоёуланг нь сантиметрээр хэмжсэн.[^_07-ex-model-slr-4]
     [@Heinz:2003]
 
     ```{r}
@@ -274,22 +274,22 @@
       labs(x = "Shoulder girth (cm)", y = "Height (cm)")
     ```
 
-    a.  Describe the relationship between shoulder girth and height.
+    a.  Мөрний тойрог ба өндрийн хамаарлыг дүрсэл.
 
-    b.  How would the relationship change if shoulder girth was measured in inches while the units of height remained in centimeters?
+    b.  Өндрийг сантиметрээр хэвээр хэмжиж, мөрний тойргийг инчээр хэмжвэл хамаарал хэрхэн өөрчлөгдөх вэ?
 
 \vfill
 
 \clearpage
 
-10. **Compare correlations.** Eduardo and Rosie are both collecting data on number of rainy days in a year and the total rainfall for the year.
-    Eduardo records rainfall in inches and Rosie in centimeters.
-    How will their correlation coefficients compare?
+10. **Корреляцыг харьцуулах.** Эдуардо, Рози хоёр жилийн бороотой өдрийн тоо болон жилийн нийт хур тунадасны хэмжээг бүртгэж байна.
+    Эдуардо хур тунадасыг инчээр, Рози сантиметрээр бүртгэдэг.
+    Тэдний корреляцын коэффициентүүдийг харьцуул.
 
 \vfill
 
-11. **The Coast Starlight, correlation.** The Coast Starlight Amtrak train runs from Seattle to Los Angeles.
-    The scatterplot below displays the distance between each stop (in miles) and the amount of time it takes to travel from one stop to another (in minutes).[^_07-ex-model-slr-5]
+11. **Coast Starlight галт тэрэг, корреляц.** Amtrak-ийн Coast Starlight галт тэрэг Сиэтлээс Лос-Анжелес хүртэл явдаг.
+    Доорх цэгэн графикт буудлаас дараагийн буудал хүртэлх зай (милээр) болон туулах хугацааг (минутаар) харуулав.[^_07-ex-model-slr-5]
 
     ```{r}
     #| fig-asp: 0.4
@@ -298,19 +298,19 @@
       labs(x = "Distance (miles)", y = "Travel Time (minutes)")
     ```
 
-    a.  Describe the relationship between distance and travel time.
+    a.  Зай ба аяллын хугацааны хамаарлыг дүрсэл.
 
-    b.  How would the relationship change if travel time was instead measured in hours, and distance was instead measured in kilometers?
+    b.  Аяллын хугацааг цагаар, зайг километрээр хэмжвэл хамаарал хэрхэн өөрчлөгдөх вэ?
 
-    c.  Correlation between travel time (in miles) and distance (in minutes) is $r = 0.636$.
-        What is the correlation between travel time (in kilometers) and distance (in hours)?
+    c.  Аяллын хугацаа (минутаар) ба зайны (милээр) корреляц $r = 0.636$ байна.
+        Аяллын хугацаа (цагаар) ба зайны (километрээр) корреляц хэд вэ?
 
 \vfill
 
-12. **Crawling babies, correlation.** A study conducted at the University of Denver investigated whether babies take longer to learn to crawl in cold months, when they are often bundled in clothes that restrict their movement, than in warmer months.
-    Infants born during the study year were split into twelve groups, one for each birth month.
-    We consider the average crawling age of babies in each group against the average temperature when the babies are six months old (that's when babies often begin trying to crawl).
-    Temperature is measured in degrees Fahrenheit (F) and age is measured in weeks.[^_07-ex-model-slr-6]
+12. **Хүүхдийн мөлхөж эхлэх нас, корреляц.** Денверийн их сургуулийн судалгаагаар хүүхдүүд хөдөлгөөн хязгаарлах зузаан хувцас өмсдөг хүйтэн саруудад дулаан саруудаас удаан хугацаанд мөлхөж сурдаг эсэхийг судалжээ.
+    Судалгааны жилд төрсөн хүүхдүүдийг төрсөн сараар нь 12 бүлэгт хуваажээ.
+    Бүлэг бүрийн хүүхэд мөлхөж эхэлсэн дундаж насыг тэдний зургаан сартай үеийн дундаж температуртай харьцуулна. Хүүхэд энэ насандаа ихэвчлэн мөлхөх гэж оролдож эхэлдэг.
+    Температурыг Фаренгейтийн градусаар (F), насыг долоо хоногоор хэмжсэн.[^_07-ex-model-slr-6]
     [@Benson:1993]
 
     ```{r}
@@ -320,63 +320,63 @@
       labs(x = "Temperature (F)", y = "Average crawling age (weeks)")
     ```
 
-    a.  Describe the relationship between temperature and crawling age.
+    a.  Температур ба мөлхөж эхлэх насны хамаарлыг дүрсэл.
 
-    b.  How would the relationship change if temperature was measured in degrees Celsius (C) and age was measured in months?
+    b.  Температурыг Цельсийн градусаар (C), насыг сараар хэмжвэл хамаарал хэрхэн өөрчлөгдөх вэ?
 
-    c.  The correlation between temperature in F and age in weeks was $r=-0.70$.
-        If we converted the temperature to C and age to months, what would the correlation be?
+    c.  Фаренгейтээр хэмжсэн температур ба долоо хоногоор хэмжсэн насны корреляц $r=-0.70$ байв.
+        Температурыг Цельс рүү, насыг сар руу шилжүүлбэл корреляц хэд болох вэ?
 
 \vfill
 
 \clearpage
 
-13. **Meat and carbohydrate consumption.** What would be the correlation between the per capita meat consumption and per capita carbohydrate consumption if, for each country, people always consumed
+13. **Мах ба нүүрс усны хэрэглээ.** Улс бүрд хүмүүс жил тутам дараах байдлаар хэрэглэдэг бол нэг хүнд ногдох махны хэрэглээ ба нүүрс усны хэрэглээний корреляц хэд байх вэ?
 
-    1.  3 kg more of meat than of carbohydrates each year?
+    1.  Нүүрс уснаас 3 кг-аар илүү мах хэрэглэдэг.
 
-    2.  2 kg less of meat than of carbohydrates each year?
+    2.  Нүүрс уснаас 2 кг-аар бага мах хэрэглэдэг.
 
-    3.  half as much meat as carbohydrates each year?
-
-\vfill
-
-14. **Graduate degrees and salaries.** What would be the correlation between the annual salaries of people with and without a graduate degree at a company if, for a certain type of position, someone with a graduate degree always made
-
-    a.  \$5,000 more than those without a graduate degree?
-
-    b.  25% more than those without a graduate degree?
-
-    c.  15% less than those without a graduate degree?
+    3.  Нүүрс усны хэрэглээний хагастай тэнцэх хэмжээний мах хэрэглэдэг.
 
 \vfill
 
-15. **Units of regression.** Consider a regression predicting the number of calories (cal) from width (cm) for a sample of square shaped chocolate brownies.
-    What are the units of the correlation coefficient, the intercept, and the slope?
+14. **Ахисан түвшний зэрэг ба цалин.** Нэг компанийн тодорхой албан тушаалд ажилладаг ахисан түвшний зэрэгтэй хүн зэрэггүй хүнээс үргэлж дараах хэмжээгээр ялгаатай цалин авдаг бол хоёр бүлгийн жилийн цалингийн корреляц хэд байх вэ?
+
+    a.  \$5,000-аар илүү.
+
+    b.  25%-иар илүү.
+
+    c.  15%-иар бага.
 
 \vfill
 
-16. **Which is higher?** Determine if (I) or (II) is higher or if they are equal: "*For a regression line, the uncertainty associated with the slope estimate,* $b_1$*, is higher when (I) there is a lot of scatter around the regression line or (II) there is very little scatter around the regression line.*" Explain your reasoning.
+15. **Регрессийн хэмжих нэгж.** Дөрвөлжин шоколадан браунигийн түүврийн өргөнөөр (см) илчлэгийг (кал) таамаглах регрессийг авч үзье.
+    Корреляцын коэффициент, огтлолцол болон налалтыг ямар нэгжээр хэмжих вэ?
 
 \vfill
 
-17. **Over-under, I.** Suppose we fit a regression line to predict the shelf life of an apple based on its weight.
-    For a particular apple, we predict the shelf life to be 4.6 days.
-    The apple's residual is -0.6 days.
-    Did we over or under estimate the shelf-life of the apple?
-    Explain your reasoning.
+16. **Аль нь их вэ?** (I), (II) хоёрын аль нь их, эсвэл тэнцүү эсэхийг тодорхойл. *Регрессийн шулууны налалтын үнэлгээний* $b_1$ *тодорхойгүй байдал (I) цэгүүд шулууны эргэн тойронд их тархсан үед, эсвэл (II) цэгүүд шулууны эргэн тойронд бага тархсан үед аль нь их байх вэ?* Хариултаа тайлбарла.
 
 \vfill
 
-18. **Over-under, II.** Suppose we fit a regression line to predict the number of incidents of skin cancer per 1,000 people from the number of sunny days in a year.
-    For a particular year, we predict the incidence of skin cancer to be 1.5 per 1,000 people, and the residual for this year is 0.5.
-    Did we over or under estimate the incidence of skin cancer?
-    Explain your reasoning.
+17. **Хэтрүүлсэн ба дутуу үнэлгээ, I.** Алимны жингээр хадгалах хугацааг нь таамаглах регрессийн шулуун тохируулжээ гэж бодъё.
+    Нэг алимны хадгалах хугацааг 4.6 хоног гэж таамаглав.
+    Уг алимны үлдэгдэл -0.6 хоног.
+    Бид алимны хадгалах хугацааг хэтрүүлсэн үү, дутуу үнэлсэн үү?
+    Хариултаа тайлбарла.
 
 \vfill
 
-19. **Starbucks, calories, and protein.** The scatterplot below shows the relationship between the number of calories and amount of protein (in grams) Starbucks food menu items contain.
-    Since Starbucks only lists the number of calories on the display items, we might be interested in predicting the amount of protein a menu item has based on its calorie content.[^_07-ex-model-slr-7]
+18. **Хэтрүүлсэн ба дутуу үнэлгээ, II.** Жилийн нартай өдрийн тоогоор 1,000 хүнд ногдох арьсны хорт хавдрын тохиолдлын тоог таамаглах регрессийн шулуун тохируулжээ гэж бодъё.
+    Нэг жилд 1,000 хүнд 1.5 тохиолдол ногдоно гэж таамагласан бөгөөд тухайн жилийн үлдэгдэл 0.5 байв.
+    Арьсны хорт хавдрын тохиолдлыг хэтрүүлсэн үү, дутуу үнэлсэн үү?
+    Хариултаа тайлбарла.
+
+\vfill
+
+19. **Starbucks, илчлэг ба уураг.** Доорх цэгэн график Starbucks-ийн цэс дэх хоолны илчлэг ба уургийн хэмжээний (граммаар) хамаарлыг харуулна.
+    Starbucks лангуун дээр тавьсан бүтээгдэхүүний зөвхөн илчлэгийг бичдэг тул илчлэгээр нь уургийн хэмжээг таамаглахыг хүсэж болно.[^_07-ex-model-slr-7]
 
     ```{r}
     #| fig-asp: 0.4
@@ -402,18 +402,18 @@
     p_1 + p_2
     ```
 
-    a.  Describe the relationship between number of calories and amount of protein (in grams) that Starbucks food menu items contain.
+    a.  Starbucks-ийн цэс дэх хоолны илчлэг ба уургийн хэмжээний (граммаар) хамаарлыг дүрсэл.
 
-    b.  In this scenario, what are the predictor and outcome variables?
+    b.  Энэ нөхцөлд таамаглагч болон хариу хувьсагч нь юу вэ?
 
-    c.  Why might we want to fit a regression line to these data?
+    c.  Эдгээр өгөгдөлд регрессийн шулуун яагаад тохируулж болох вэ?
 
-    d.  What does the residuals vs. predicted plot tell us about the variability in prediction errors based on this model for items with lower vs. higher predicted protein?
+    d.  Үлдэгдлийг таамагласан утгатай харьцуулсан графикаас уургийн таамагласан хэмжээ бага болон их бүтээгдэхүүний таамаглалын алдааны хувьсамтгай чанарын талаар юу мэдэж болох вэ?
 
 \clearpage
 
-20. **Starbucks, calories, and carbs.** The scatterplot below shows the relationship between the number of calories and amount of carbohydrates (in grams) Starbucks food menu items contain.
-    Since Starbucks only lists the number of calories on the display items, we might be interested in predicting the amount of carbs a menu item has based on its calorie content.[^_07-ex-model-slr-8]
+20. **Starbucks, илчлэг ба нүүрс ус.** Доорх цэгэн график Starbucks-ийн цэс дэх хоолны илчлэг ба нүүрс усны хэмжээний (граммаар) хамаарлыг харуулна.
+    Starbucks лангуун дээр тавьсан бүтээгдэхүүний зөвхөн илчлэгийг бичдэг тул илчлэгээр нь нүүрс усны хэмжээг таамаглахыг хүсэж болно.[^_07-ex-model-slr-8]
 
     ```{r}
     #| fig-asp: 0.4
@@ -439,21 +439,21 @@
     p_1 + p_2
     ```
 
-    a.  Describe the relationship between number of calories and amount of carbohydrates (in grams) that Starbucks food menu items contain.
+    a.  Starbucks-ийн цэс дэх хоолны илчлэг ба нүүрс усны хэмжээний (граммаар) хамаарлыг дүрсэл.
 
-    b.  In this scenario, what are the predictor and outcome variables?
+    b.  Энэ нөхцөлд таамаглагч болон хариу хувьсагч нь юу вэ?
 
-    c.  Why might we want to fit a regression line to these data?
+    c.  Эдгээр өгөгдөлд регрессийн шулуун яагаад тохируулж болох вэ?
 
-    d.  What does the residuals vs. predicted plot tell us about the variability in prediction errors based on this model for items with lower vs. higher predicted carbs?
+    d.  Үлдэгдлийг таамагласан утгатай харьцуулсан графикаас нүүрс усны таамагласан хэмжээ бага болон их бүтээгдэхүүний таамаглалын алдааны хувьсамтгай чанарын талаар юу мэдэж болох вэ?
 
 \vfill
 
-21. **The Coast Starlight, regression.** The Coast Starlight Amtrak train runs from Seattle to Los Angeles.
-    The scatterplot below displays the distance between each stop (in miles) and the amount of time it takes to travel from one stop to another (in minutes).
-    The mean travel time from one stop to the next on the Coast Starlight is 129 mins, with a standard deviation of 113 minutes.
-    The mean distance traveled from one stop to the next is 108 miles with a standard deviation of 99 miles.
-    The correlation between travel time and distance is 0.636.[^_07-ex-model-slr-9]
+21. **Coast Starlight галт тэрэг, регресс.** Amtrak-ийн Coast Starlight галт тэрэг Сиэтлээс Лос-Анжелес хүртэл явдаг.
+    Доорх цэгэн графикт буудлаас дараагийн буудал хүртэлх зай (милээр) болон туулах хугацааг (минутаар) харуулав.
+    Coast Starlight галт тэрэг нэг буудлаас дараагийн буудал хүртэл дунджаар 129 минут явдаг бөгөөд стандарт хазайлт нь 113 минут.
+    Нэг буудлаас дараагийн буудал хүртэлх дундаж зай 108 миль, стандарт хазайлт 99 миль.
+    Аяллын хугацаа ба зайны корреляц 0.636 байна.[^_07-ex-model-slr-9]
 
     ```{r}
     #| fig-asp: 0.35
@@ -462,28 +462,28 @@
       labs(x = "Distance (miles)", y = "Travel Time (minutes)")
     ```
 
-    a.  Write the equation of the regression line for predicting travel time.
+    a.  Аяллын хугацааг таамаглах регрессийн шулууны тэгшитгэлийг бич.
 
-    b.  Interpret the slope and the intercept in this context.
+    b.  Энэ нөхцөлд налалт ба огтлолцлыг тайлбарла.
 
-    c.  Calculate $R^2$ of the regression line for predicting travel time from distance traveled for the Coast Starlight, and interpret $R^2$ in the context of the application.
+    c.  Coast Starlight галт тэрэгний явсан зайгаар аяллын хугацааг таамаглах регрессийн шулууны $R^2$-ыг тооцож, $R^2$-ыг тухайн нөхцөлд тайлбарла.
 
-    d.  The distance between Santa Barbara and Los Angeles is 103 miles.
-        Use the model to estimate the time it takes for the Starlight to travel between these two cities.
+    d.  Санта-Барбара, Лос-Анжелесийн хоорондох зай 103 миль.
+        Загварыг ашиглан Coast Starlight галт тэрэг энэ хоёр хотын хооронд хэдий хугацаанд явахыг үнэл.
 
-    e.  It takes the Coast Starlight about 168 mins to travel from Santa Barbara to Los Angeles.
-        Calculate the residual and explain the meaning of this residual value.
+    e.  Coast Starlight галт тэрэг Санта-Барбарагаас Лос-Анжелес хүртэл ойролцоогоор 168 минут явдаг.
+        Үлдэгдлийг тооцож, утгыг нь тайлбарла.
 
-    f.  Suppose Amtrak is considering adding a stop to the Coast Starlight 500 miles away from Los Angeles.
-        Would it be appropriate to use this linear model to predict the travel time from Los Angeles to this point?
+    f.  Amtrak компани Coast Starlight чиглэлд Лос-Анжелесээс 500 милийн зайтай буудал нэмэхээр судалж байна гэж бодъё.
+        Лос-Анжелесээс тэр буудал хүртэлх аяллын хугацааг таамаглахад энэ шугаман загвар тохирох уу?
 
 \clearpage
 
-22. **Body measurements, regression.** Researchers studying anthropometry collected body and skeletal diameter measurements, as well as age, weight, height and sex for 507 physically active individuals.
-    The scatterplot below shows the relationship between height and shoulder girth (circumference of shoulders measured over deltoid muscles), both measured in centimeters.
-    The mean shoulder girth is 107.20 cm with a standard deviation of 10.37 cm.
-    The mean height is 171.14 cm with a standard deviation of 9.41 cm.
-    The correlation between height and shoulder girth is 0.67.[^_07-ex-model-slr-10]
+22. **Биеийн хэмжээс, регресс.** Хүний биеийн хэмжээс судалдаг судлаачид хөдөлгөөний идэвхтэй 507 хүний биеийн ба ясны хөндлөн хэмжээс, нас, жин, өндөр, хүйсийг бүртгэжээ.
+    Доорх цэгэн графикт өндөр ба мөрний тойргийн (мөрний дельта булчингийн дээгүүр хэмжсэн тойрог) хамаарлыг харуулав. Хоёуланг нь сантиметрээр хэмжсэн.
+    Мөрний тойргийн дундаж 107.20 см, стандарт хазайлт 10.37 см.
+    Өндрийн дундаж 171.14 см, стандарт хазайлт 9.41 см.
+    Өндөр ба мөрний тойргийн корреляц 0.67 байна.[^_07-ex-model-slr-10]
     [@Heinz:2003]
 
     ```{r}
@@ -493,25 +493,25 @@
       labs(x = "Shoulder girth (cm)", y = "Height (cm)")
     ```
 
-    a.  Write the equation of the regression line for predicting height.
+    a.  Өндрийг таамаглах регрессийн шулууны тэгшитгэлийг бич.
 
-    b.  Interpret the slope and the intercept in this context.
+    b.  Энэ нөхцөлд налалт ба огтлолцлыг тайлбарла.
 
-    c.  Calculate $R^2$ of the regression line for predicting height from shoulder girth, and interpret it in the context of the application.
+    c.  Мөрний тойргоор өндрийг таамаглах регрессийн шулууны $R^2$-ыг тооцож, тухайн нөхцөлд тайлбарла.
 
-    d.  A randomly selected student from your class has a shoulder girth of 100 cm.
-        Predict the height of this student using the model.
+    d.  Танай ангиас санамсаргүй сонгосон нэг сурагчийн мөрний тойрог 100 см.
+        Загвар ашиглан уг сурагчийн өндрийг таамагла.
 
-    e.  The student from part (d) is 160 cm tall.
-        Calculate the residual, and explain what this residual means.
+    e.  (d) хэсэгт дурдсан сурагч 160 см өндөртэй.
+        Үлдэгдлийг тооцож, утгыг нь тайлбарла.
 
-    f.  A one year old has a shoulder girth of 56 cm.
-        Would it be appropriate to use this linear model to predict the height of this child?
+    f.  Нэг настай хүүхдийн мөрний тойрог 56 см.
+        Энэ хүүхдийн өндрийг таамаглахад уг шугаман загвар тохирох уу?
 
 \vfill
 
-23. **Poverty and unemployment.** The following scatterplot shows the relationship between percent of population below the poverty level (`poverty`) from unemployment rate among those ages 20-64 (`unemployment_rate`) in counties in the US, as provided by data from the 2019 American Community Survey.
-    The regression output for the model for predicting `poverty` from `unemployment_rate` is also provided.[^_07-ex-model-slr-11]
+23. **Ядуурал ба ажилгүйдэл.** Доорх цэгэн график АНУ-ын тойрог бүрийн ядуурлын шугамаас доогуур амьдардаг хүн амын хувь (`poverty`) ба 20–64 насныхны ажилгүйдлийн түвшин (`unemployment_rate`) хоорондын хамаарлыг харуулна. Өгөгдлийг 2019 оны Америкийн олон нийтийн судалгаанаас авсан.
+    `poverty`-г `unemployment_rate`-аар таамаглах регрессийн загварын үр дүнг мөн үзүүлэв.[^_07-ex-model-slr-11]
     
     ```{r}
     m <- lm(poverty ~ unemployment_rate, data = county_2019)
@@ -529,16 +529,16 @@
 
     :::: {layout="[-0.05, 0.45, 0.5]"}
     :::{#questions}
-    a.  Write out the linear model.
+    a.  Шугаман загварын тэгшитгэлийг бич.
 
-    b.  Interpret the intercept.
+    b.  Огтлолцлыг тайлбарла.
 
-    c.  Interpret the slope.
+    c.  Налалтыг тайлбарла.
 
-    d.  The $R^2$ of this model is `r m_rsq`%.\
-        Interpret this value.
+    d.  Энэ загварын $R^2$ нь `r m_rsq`%.\
+        Энэ утгыг тайлбарла.
 
-    e.  Calculate the correlation coefficient.
+    e.  Корреляцын коэффициентийг тооц.
     :::
     :::{#plot}
     ```{r}
@@ -561,8 +561,8 @@
 
 \clearpage
 
-24. **Cat weights.** The following regression output is for predicting the heart weight (`Hwt`, in g) of cats from their body weight (`Bwt`, in kg).
-    The coefficients are estimated using a dataset of 144 domestic cats.[^_07-ex-model-slr-12]
+24. **Муурын жин.** Доорх регрессийн үр дүнгээр муурын зүрхний жинг (`Hwt`, граммаар) биеийн жингээр (`Bwt`, килограммаар) таамаглана.
+    Коэффициентүүдийг 144 гэрийн муурын өгөгдлөөр үнэлжээ.[^_07-ex-model-slr-12]
 
     ```{r}
     m <- lm(Hwt ~ Bwt, data = cats)
@@ -580,16 +580,16 @@
 
     :::: {layout="[-0.05, 0.45, 0.5]"}
     :::{#questions}
-    a.  Write out the linear model.
+    a.  Шугаман загварын тэгшитгэлийг бич.
 
-    b.  Interpret the intercept.
+    b.  Огтлолцлыг тайлбарла.
 
-    c.  Interpret the slope.
+    c.  Налалтыг тайлбарла.
 
-    d.  The $R^2$ of this model is `r format(round(glance(m)$r.squared, 2)*100, nsmall = 0)`%.\
-        Interpret $R^2$.
+    d.  Энэ загварын $R^2$ нь `r format(round(glance(m)$r.squared, 2)*100, nsmall = 0)`%.\
+        $R^2$-ыг тайлбарла.
 
-    e.  Calculate the correlation coefficient.
+    e.  Корреляцын коэффициентийг тооц.
     :::
     :::{#plot}
     ```{r}
@@ -606,8 +606,8 @@
     :::
     ::::
 
-25. **Outliers, I.** Identify the outliers in the scatterplots shown below, and determine what type of outliers they are.
-    Explain your reasoning.
+25. **Алслагдсан утгууд, I.** Доорх цэгэн графикуудын алслагдсан утгуудыг олж, тус бүрийн төрлийг тодорхойл.
+    Хариултаа тайлбарла.
 
     ```{r}
     #| fig-asp: 0.2
@@ -643,8 +643,8 @@
     p_1 + p_2 + p_3
     ```
 
-26. **Outliers, II.** Identify the outliers in the scatterplots shown below and determine what type of outliers they are.
-    Explain your reasoning.
+26. **Алслагдсан утгууд, II.** Доорх цэгэн графикуудын алслагдсан утгуудыг олж, тус бүрийн төрлийг тодорхойл.
+    Хариултаа тайлбарла.
 
     ```{r}
     #| fig-asp: 0.2
@@ -680,16 +680,16 @@
     p_1 + p_2 + p_3
     ```
 
-27. **Urban homeowners, outliers.** The scatterplot below shows the percent of families who own their home vs. the percent of the population living in urban areas.
-    There are 52 observations, each corresponding to a state in the US.
-    Puerto Rico and District of Columbia are also included.[^_07-ex-model-slr-13]
+27. **Хотын хүн ам ба сууц өмчлөл, алслагдсан утгууд.** Доорх цэгэн графикт сууцаа өмчилдөг өрхийн хувийг хот суурин газарт амьдардаг хүн амын хувьтай харьцуулжээ.
+    Нийт 52 ажиглалт байгаа бөгөөд АНУ-ын муж бүрийг хамруулсан.
+    Пуэрто Рико болон Колумбийн тойргийг мөн оруулсан.[^_07-ex-model-slr-13]
 
     :::: {layout="[-0.05, 0.45, -0.02, 0.47]"}
     :::{#questions}
-    a.  Describe the relationship between the percent of families who own their home and the percent of the population living in urban areas.
+    a.  Сууцаа өмчилдөг өрхийн хувь ба хот суурин газарт амьдардаг хүн амын хувийн хамаарлыг дүрсэл.
 
-    b.  The outlier at the bottom right corner is District of Columbia, where 100% of the population is considered urban.
-        What type of an outlier is this observation?
+    b.  Баруун доод булан дахь алслагдсан утга нь хүн амын 100%-ийг хот суурин газарт амьдардаг гэж үздэг Колумбийн тойрог юм.
+        Энэ ажиглалт ямар төрлийн алслагдсан утга вэ?
     :::
     :::{#plot}
     ```{r}
@@ -710,11 +710,11 @@
 
 \clearpage
 
-28. **Crawling babies, outliers.** A study conducted at the University of Denver investigated whether babies take longer to learn to crawl in cold months, when they are often bundled in clothes that restrict their movement, than in warmer months.
-    The plot below shows the relationship between average crawling age of babies born in each month and the average temperature in the month when the babies are six months old.
-    The plot reveals a potential outlying month when the average temperature is about 53F and average crawling age is about 28.5 weeks.
-    Does this point have high leverage?
-    Is it an influential point?[^_07-ex-model-slr-14]
+28. **Хүүхдийн мөлхөж эхлэх нас, алслагдсан утгууд.** Денверийн их сургуулийн судалгаагаар хүүхдүүд хөдөлгөөн хязгаарлах зузаан хувцас өмсдөг хүйтэн саруудад дулаан саруудаас удаан хугацаанд мөлхөж сурдаг эсэхийг судалжээ.
+    Доорх график сар бүрд төрсөн хүүхдүүд мөлхөж эхэлсэн дундаж нас болон тэдний зургаан сартай үеийн сарын дундаж температурын хамаарлыг харуулна.
+    Дундаж температур ойролцоогоор 53°F, мөлхөж эхэлсэн дундаж нас ойролцоогоор 28.5 долоо хоногтой нэг сар алслагдсан утга байж болохоор харагдаж байна.
+    Энэ цэгийн хөшүүрэг өндөр үү?
+    Энэ нь нөлөө ихтэй цэг мөн үү?[^_07-ex-model-slr-14]
     [@Benson:1993]
 
     ```{r}
@@ -726,17 +726,17 @@
 
 \vfill
 
-29. **True / False.** Determine if the following statements are true or false.
-    If false, explain why.
+29. **Үнэн / худал.** Дараах өгүүлбэрүүд үнэн эсвэл худал эсэхийг тодорхойл.
+    Худал бол яагаад гэдгийг тайлбарла.
 
-    a.  A correlation coefficient of -0.90 indicates a stronger linear relationship than a correlation of 0.5.
+    a.  -0.90 гэсэн корреляцын коэффициент нь 0.5 корреляцаас илүү хүчтэй шугаман хамаарлыг илэрхийлнэ.
 
-    b.  Correlation is a measure of the association between any two variables.
+    b.  Корреляц нь дурын хоёр хувьсагчийн хоорондын хамаарлыг хэмжинэ.
 
 \vfill
 
-30. **Cherry trees.** The scatterplots below show the relationship between height, diameter, and volume of timber in 31 felled black cherry trees.
-    The diameter of the tree is measured 4.5 feet above the ground.[^_07-ex-model-slr-15]
+30. **Интоорын мод.** Доорх цэгэн графикуудад тайрсан 31 хар интоорын модны өндөр, голч ба модлогийн эзлэхүүний хамаарлыг үзүүлжээ.
+    Модны голчийг газрын гадаргаас 4.5 футын өндөрт хэмжсэн.[^_07-ex-model-slr-15]
 
     ```{r}
     #| out-width: 100%
@@ -752,19 +752,19 @@
     p1 + p2
     ```
 
-    a.  Describe the relationship between volume and height of these trees.
+    a.  Эдгээр модны эзлэхүүн ба өндрийн хамаарлыг дүрсэл.
 
-    b.  Describe the relationship between volume and diameter of these trees.
+    b.  Эдгээр модны эзлэхүүн ба голчийн хамаарлыг дүрсэл.
 
-    c.  Suppose you have height and diameter measurements for another black cherry tree.
-        Which of these variables would be preferable to use to predict the volume of timber in this tree using a simple linear regression model?
-        Explain your reasoning.
+    c.  Өөр нэг хар интоорын модны өндөр болон голчийг хэмжжээ гэж бодъё.
+        Энгийн шугаман регрессийн загвараар модлогийн эзлэхүүнийг таамаглахад эдгээр хувьсагчийн алийг ашиглах нь дээр вэ?
+        Хариултаа тайлбарла.
 
 \vfill
 
 \clearpage
 
-31. **Match the correlation, III.** Match each correlation to the corresponding scatterplot.[^_07-ex-model-slr-16]
+31. **Корреляцыг харгалзуулах, III.** Корреляц бүрийг харгалзах цэгэн графиктай нь хослуул.[^_07-ex-model-slr-16]
 
     ```{r}
     #| out-width: 100%
@@ -808,8 +808,8 @@
 
 \vfill
 
-32. **Helmets and lunches.** The scatterplot shows the relationship between socioeconomic status measured as the percentage of children in a neighborhood receiving reduced-fee lunches at school (`lunch`) and the percentage of bike riders in the neighborhood wearing helmets (`helmet`).
-    The average percentage of children receiving reduced-fee lunches is `r mean(helmet$lunch)`% with a standard deviation of `r sd(helmet$lunch)`% and the average percentage of bike riders wearing helmets is `r mean(helmet$helmet)`% with a standard deviation of `r sd(helmet$helmet)`%.
+32. **Дуулга ба сургуулийн өдрийн хоол.** Цэгэн графикт нийгэм, эдийн засгийн байдлыг илэрхийлэх сургуулийн хөнгөлөлттэй өдрийн хоол авдаг хүүхдийн хувь (`lunch`) ба унадаг дугуй унахдаа дуулга өмсдөг хүмүүсийн хувь (`helmet`) хоорондын хамаарлыг хороолол тус бүрээр харуулав.
+    Сургуулийн хөнгөлөлттэй өдрийн хоол авдаг хүүхдийн дундаж хувь `r mean(helmet$lunch)`%, стандарт хазайлт `r sd(helmet$lunch)`%. Дуулга өмсдөг дугуйчдын дундаж хувь `r mean(helmet$helmet)`%, стандарт хазайлт `r sd(helmet$helmet)`%.
 
     ```{r}
     #| fig-asp: 0.5
@@ -826,45 +826,45 @@
       )
     ```
 
-    a.  If the $R^2$ for the least-squares regression line for these data is `r helmet_rsq`%, what is the correlation between `lunch` and `helmet`?
+    a.  Эдгээр өгөгдлийн хамгийн бага квадратын регрессийн шулууны $R^2$ нь `r helmet_rsq`% бол `lunch` ба `helmet`-ийн корреляц хэд вэ?
 
-    b.  Calculate the slope and intercept for the least-squares regression line for these data.
+    b.  Эдгээр өгөгдлийн хамгийн бага квадратын регрессийн шулууны налалт ба огтлолцлыг тооц.
 
-    c.  Interpret the intercept of the least-squares regression line in the context of the application.
+    c.  Хамгийн бага квадратын регрессийн шулууны огтлолцлыг тухайн нөхцөлд тайлбарла.
 
-    d.  Interpret the slope of the least-squares regression line in the context of the application.
+    d.  Хамгийн бага квадратын регрессийн шулууны налалтыг тухайн нөхцөлд тайлбарла.
 
-    e.  What would the value of the residual be for a neighborhood where 40% of the children receive reduced-fee lunches and 40% of the bike riders wear helmets?
-        Interpret the meaning of this residual in the context of the application.
+    e.  Хүүхдийн 40% нь хөнгөлөлттэй өдрийн хоол авдаг, дугуйчдын 40% нь дуулга өмсдөг хорооллын үлдэгдэл хэд вэ?
+        Үлдэгдлийн утгыг тухайн нөхцөлд тайлбарла.
 
-[^_07-ex-model-slr-1]: The [`exam_grades`](http://openintrostat.github.io/openintro/reference/exam_grades.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-1]: Энэ дасгалд ашигласан [`exam_grades`](http://openintrostat.github.io/openintro/reference/exam_grades.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-2]: The [`corr_match`](http://openintrostat.github.io/openintro/reference/corr_match.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-2]: Энэ дасгалд ашигласан [`corr_match`](http://openintrostat.github.io/openintro/reference/corr_match.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-3]: The [`corr_match`](http://openintrostat.github.io/openintro/reference/corr_match.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-3]: Энэ дасгалд ашигласан [`corr_match`](http://openintrostat.github.io/openintro/reference/corr_match.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-4]: The [`bdims`](http://openintrostat.github.io/openintro/reference/bdims.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-4]: Энэ дасгалд ашигласан [`bdims`](http://openintrostat.github.io/openintro/reference/bdims.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-5]: The [`coast_starlight`](http://openintrostat.github.io/openintro/reference/coast_starlight.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-5]: Энэ дасгалд ашигласан [`coast_starlight`](http://openintrostat.github.io/openintro/reference/coast_starlight.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-6]: The [`babies_crawl`](http://openintrostat.github.io/openintro/reference/babies_crawl.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-6]: Энэ дасгалд ашигласан [`babies_crawl`](http://openintrostat.github.io/openintro/reference/babies_crawl.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-7]: The [`starbucks`](http://openintrostat.github.io/openintro/reference/starbucks.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-7]: Энэ дасгалд ашигласан [`starbucks`](http://openintrostat.github.io/openintro/reference/starbucks.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-8]: The [`starbucks`](http://openintrostat.github.io/openintro/reference/starbucks.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-8]: Энэ дасгалд ашигласан [`starbucks`](http://openintrostat.github.io/openintro/reference/starbucks.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-9]: The [`coast_starlight`](http://openintrostat.github.io/openintro/reference/coast_starlight.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-9]: Энэ дасгалд ашигласан [`coast_starlight`](http://openintrostat.github.io/openintro/reference/coast_starlight.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-10]: The [`bdims`](http://openintrostat.github.io/openintro/reference/bdims.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-10]: Энэ дасгалд ашигласан [`bdims`](http://openintrostat.github.io/openintro/reference/bdims.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-11]: The [`county_2019`](http://openintrostat.github.io/usdata/reference/%20county_2019.html) data used in this exercise can be found in the [**usdata**](http://openintrostat.github.io/usdata) R package.
+[^_07-ex-model-slr-11]: Энэ дасгалд ашигласан [`county_2019`](http://openintrostat.github.io/usdata/reference/%20county_2019.html) өгөгдөл [**usdata**](http://openintrostat.github.io/usdata) R багцад бий.
 
-[^_07-ex-model-slr-12]: The [`cats`](https://cran.r-project.org/web/packages/MASS/MASS.pdf) data used in this exercise can be found in the [**MASS**](https://cran.r-project.org/web/packages/MASS/index.html) R package.
+[^_07-ex-model-slr-12]: Энэ дасгалд ашигласан [`cats`](https://cran.r-project.org/web/packages/MASS/MASS.pdf) өгөгдөл [**MASS**](https://cran.r-project.org/web/packages/MASS/index.html) R багцад бий.
 
-[^_07-ex-model-slr-13]: The [`urban_owner`](http://openintrostat.github.io/openintro/reference/urban_owner.html) data used in this exercise can be found in the [**usdata**](http://openintrostat.github.io/usdata) R package.
+[^_07-ex-model-slr-13]: Энэ дасгалд ашигласан [`urban_owner`](http://openintrostat.github.io/openintro/reference/urban_owner.html) өгөгдөл [**usdata**](http://openintrostat.github.io/usdata) R багцад бий.
 
-[^_07-ex-model-slr-14]: The [`babies_crawl`](http://openintrostat.github.io/openintro/reference/babies_crawl.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-14]: Энэ дасгалд ашигласан [`babies_crawl`](http://openintrostat.github.io/openintro/reference/babies_crawl.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_07-ex-model-slr-15]: The [`trees`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/trees.html) data used in this exercise can be found in the [**datasets**](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/00Index.html) R package.
+[^_07-ex-model-slr-15]: Энэ дасгалд ашигласан [`trees`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/trees.html) өгөгдөл [**datasets**](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/00Index.html) R багцад бий.
 
-[^_07-ex-model-slr-16]: The [`corr_match`](http://openintrostat.github.io/openintro/reference/corr_match.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_07-ex-model-slr-16]: Энэ дасгалд ашигласан [`corr_match`](http://openintrostat.github.io/openintro/reference/corr_match.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
