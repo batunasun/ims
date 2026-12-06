@@ -1,4 +1,4 @@
-# Logistic regression {#sec-model-logistic}
+# Логистик регресс {#sec-model-logistic}
 
 ```{r}
 #| include: false
@@ -8,12 +8,12 @@ source("_common.R")
 \vspace{-10mm}
 
 ::: {.chapterintro data-latex=""}
-In this chapter we introduce **logistic regression**\index{logistic regression} as a tool for building models when there is a categorical response variable with two levels, e.g., yes and no.
-Logistic regression is a type of **generalized linear model (GLM)**\index{generalized linear model} for response variables where regular multiple regression does not work very well.
-GLMs can be thought of as a two-stage modeling approach.
-We first model the response variable using a probability distribution, such as the binomial or Poisson distribution.
-Second, we model the parameter of the distribution using a collection of predictors and a special form of multiple regression.
-Ultimately, the application of a GLM will feel very similar to multiple regression, even if some of the details are different.
+Энэ бүлэгт тийм, үгүй гэх мэт хоёр түвшинтэй ангиллын хариу хувьсагчийг загварчлах **логистик регрессийг**\index{logistic regression} танилцуулна.
+Логистик регресс нь ердийн олон хүчин зүйлийн регресс төдийлөн тохирдоггүй хариу хувьсагчид зориулсан **ерөнхийлсөн шугаман загварын (GLM)**\index{generalized linear model} нэг төрөл юм.
+Ерөнхийлсөн шугаман загварыг хоёр үе шаттай арга гэж ойлгож болно.
+Эхлээд хариу хувьсагчийг биномиал эсвэл Пуассоны тархалт зэрэг магадлалын тархалтаар загварчилна.
+Дараа нь таамаглагчдын багц болон олон хүчин зүйлийн регрессийн тусгай хэлбэрээр уг тархалтын параметрийг загварчилна.
+Зарим нарийн зүйл өөр боловч ерөнхийлсөн шугаман загварыг хэрэглэх нь олон хүчин зүйлийн регресстэй тун төстэй санагдана.
 :::
 
 ```{r}
@@ -23,25 +23,25 @@ terms_chp_09 <- c("logistic regression", "generalized linear model")
 
 \vspace{-8mm}
 
-## Discrimination in hiring
+## Ажилд авах үеийн ялгаварлан гадуурхалт
 
-We will consider experiment data from a study that sought to understand the effect of race and sex on job application callback rates [@bertrand2003].
-To evaluate which factors were important, job postings were identified in Boston and Chicago for the study, and researchers created many fake resumes to send off to these jobs to see which would elicit a callback.[^09-model-logistic-1]
-The researchers enumerated important characteristics, such as years of experience and education details, and they used these characteristics to randomly generate fake resumes.
-Finally, they randomly assigned a name to each resume, where the name would imply the applicant's sex and race.
+Арьс өнгө болон хүйс ажилд орох хүсэлтэд ажил олгогч эргэн холбогдох хувьд хэрхэн нөлөөлдгийг судалсан туршилтын өгөгдлийг авч үзнэ [@bertrand2003].
+Ямар хүчин зүйл чухал болохыг үнэлэхийн тулд судлаачид Бостон, Чикагогийн ажлын зарыг сонгон авч, аль хүсэлтэд эргэн холбогдохыг мэдэхээр олон зохиомол намтар илгээжээ.[^09-model-logistic-1]
+Судлаачид ажлын туршлагын жил, боловсролын мэдээлэл зэрэг чухал шинжийг жагсааж, эдгээрийг ашиглан зохиомол намтруудыг санамсаргүй байдлаар бүрдүүлжээ.
+Эцэст нь хүсэлт гаргагчийн хүйс, арьс өнгийг таамаглахад хүргэх нэрийг намтар бүрд санамсаргүй оноожээ.
 
-[^09-model-logistic-1]: We did omit discussion of some structure in the data for the analysis presented: the experiment design included blocking, where typically four resumes were sent to each job: one for each inferred race/sex combination (as inferred based on the first name).
-    We did not worry about the blocking aspect, since accounting for the blocking would *reduce* the standard error without notably changing the point estimates for the `race` and `sex` variables versus the analysis performed in the section.
-    That is, the most interesting conclusions in the study are unaffected even when completing a more sophisticated analysis.
+[^09-model-logistic-1]: Энд тайлбарласан шинжилгээнд өгөгдлийн бүтцийн зарим талыг авч үзээгүй. Туршилтыг блоклож, ажлын зар бүрд ихэвчлэн дөрвөн намтар, нэрээр нь таамагласан арьс өнгө, хүйсийн хослол бүрд нэгийг илгээжээ.
+    Блокийг харгалзвал стандарт алдаа *багасах* боловч `race` болон `sex` хувьсагчийн цэгэн үнэлгээ энэ хэсгийн шинжилгээнийхээс мэдэгдэхүйц өөрчлөгдөхгүй тул блокийг тусгаагүй.
+    Өөрөөр хэлбэл, илүү нарийн шинжилгээ хийсэн ч судалгааны хамгийн сонирхолтой дүгнэлтүүд хэвээр байна.
 
 ::: {.data data-latex=""}
-The [`resume`](http://openintrostat.github.io/openintro/reference/resume.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`resume`](http://openintrostat.github.io/openintro/reference/resume.html) өгөгдөл R-ийн [**openintro**](http://openintrostat.github.io/openintro) багцад бий.
 :::
 
-The first names that were used and randomly assigned in the experiment were selected so that they would predominantly be recognized as belonging to Black or White individuals; other races were not considered in the study.
-While no name would definitively be inferred as pertaining to a Black individual or to a White individual, the researchers conducted a survey to check for racial association of the names; names that did not pass the survey check were excluded from usage in the experiment.
-You can find the full set of names that did pass the survey test and were ultimately used in the study in @tbl-resume-names.
-For example, Lakisha was a name that their survey indicated would be interpreted as a Black woman, while Greg was a name that would generally be interpreted to be associated with a White male.
+Туршилтад санамсаргүй оноосон нэрсийг ихэнх хүн хар эсвэл цагаан арьст хүний нэр гэж хүлээн авахаар сонгожээ. Бусад арьс өнгийг судалгаанд авч үзээгүй.
+Нэрээр нь хүнийг хар эсвэл цагаан арьст гэж баттай мэдэх боломжгүй тул судлаачид нэрсийг хүмүүст ямар арьс өнгөтэй холбон ойлгож байгааг санал асуулгаар шалгажээ. Шалгалтад тэнцээгүй нэрсийг туршилтад ашиглаагүй.
+Санал асуулгын шалгалтад тэнцэж, судалгаанд ашигласан нэрсийн бүрэн жагсаалтыг @tbl-resume-names хүснэгтээс үзнэ үү.
+Жишээлбэл, санал асуулгаар Lakisha-г хар арьст эмэгтэйн нэр, Greg-ийг цагаан арьст эрэгтэйн нэр гэж ойлгох хандлагатай байжээ.
 
 \clearpage
 
@@ -133,9 +133,9 @@ resume <- resume |>
   )
 ```
 
-The response variable of interest is whether there was a callback from the employer for the applicant, and there were 8 attributes that were randomly assigned that we'll consider, with special interest in the race and sex variables.
-Race and sex are protected classes in the United States, meaning they are not legally permitted factors for hiring or employment decisions.
-The full set of attributes considered is provided in @tbl-resume-variables.
+Судалж буй хариу хувьсагч нь ажил олгогч тухайн хүсэлт гаргагчтай эргэн холбогдсон эсэх юм. Бид санамсаргүй оноосон найман шинжээс арьс өнгө, хүйсийг онцлон авч үзнэ.
+АНУ-д арьс өнгө, хүйс нь хуулиар хамгаалагдсан шинж бөгөөд ажилд авах, хөдөлмөр эрхлэлтийн шийдвэрийг эдгээрт үндэслэхийг хуулиар хориглодог.
+Авч үзсэн бүх шинжийг @tbl-resume-variables хүснэгтэд жагсаав.
 
 ```{r}
 #| label: tbl-resume-variables
@@ -168,24 +168,24 @@ resume_variables |>
   column_spec(2, width = "30em")
 ```
 
-All of the attributes listed on each resume were randomly assigned, which means that no attributes that might be favorable or detrimental to employment would favor one demographic over another on these resumes.
-Importantly, due to the experimental nature of the study, we can infer causation between these variables and the callback rate, if substantial differences are found.
-Our analysis will allow us to compare the practical importance of each of the variables relative to each other.
+Намтар бүрийн шинжийг санамсаргүй оноосон тул ажилд ороход давуу эсвэл сул тал болох шинж аль нэг хүн ам зүйн бүлэгт илүү төвлөрөхөөргүй байв.
+Энэ нь туршилт учраас мэдэгдэхүйц ялгаа илэрвэл эдгээр хувьсагч болон эргэн холбогдох хувийн хооронд шалтгаант холбоо байна гэж дүгнэж болно.
+Шинжилгээгээр хувьсагч бүрийн практик ач холбогдлыг бусадтай нь харьцуулна.
 
 \clearpage
 
-## Modelling the probability of an event {#sec-modelingTheProbabilityOfAnEvent}
+## Үйл явдлын магадлалыг загварчлах нь {#sec-modelingTheProbabilityOfAnEvent}
 
-Logistic regression is a generalized linear model where the outcome is a two-level categorical variable.
-The outcome, $Y_i$, takes the value 1 (in our application, the outcome represents a callback for the resume) with probability $p_i$ and the value 0 with probability $1 - p_i$.
-Because each observation has a slightly different context, e.g., different education level or a different number of years of experience, the probability $p_i$ will differ for each observation.
-Ultimately, it is the **probability**\index{probability of an event} of the outcome taking the value 1 (i.e., being a "success") that we model in relation to the predictor variables: we will examine which resume characteristics correspond to higher or lower callback rates.
+Логистик регресс нь үр дүн нь хоёр түвшинтэй ангиллын хувьсагч байдаг ерөнхийлсөн шугаман загвар юм.
+Үр дүн $Y_i$ нь $p_i$ магадлалаар 1 (энэ хэрэглээнд ажил олгогч эргэн холбогдсон), $1 - p_i$ магадлалаар 0 утга авна.
+Ажиглалт бүрийн нөхцөл, тухайлбал боловсролын түвшин, ажлын туршлагын жил ялгаатай учраас $p_i$ магадлал ажиглалт бүрд өөр байна.
+Үр дүн 1 утга авах (өөрөөр хэлбэл, "амжилт" гарах) **магадлалыг**\index{probability of an event} таамаглагч хувьсагчтай холбон загварчилна. Намтрын ямар шинж эргэн холбогдох хувь өндөр эсвэл бага байхад харгалзахыг судална.
 
 ::: {.important data-latex=""}
-**Notation for a logistic regression model.**
+**Логистик регрессийн загварын тэмдэглэгээ.**
 
-The outcome variable for a GLM is denoted by $Y_i$, where the index $i$ is used to represent observation $i$.
-In the resume application, $Y_i$ will be used to represent whether resume $i$ received a callback ($Y_i=1$) or not ($Y_i=0$).
+Ерөнхийлсөн шугаман загварын үр дүнгийн хувьсагчийг $Y_i$ гэж тэмдэглэнэ. Энд $i$ индекс нь $i$ дугаар ажиглалтыг заана.
+Намтрын жишээнд $Y_i$ нь $i$ дугаар намтарт ажил олгогч эргэн холбогдсон ($Y_i=1$) эсвэл холбогдоогүй ($Y_i=0$) болохыг илэрхийлнэ.
 :::
 
 ```{r}
@@ -193,28 +193,28 @@ In the resume application, $Y_i$ will be used to represent whether resume $i$ re
 terms_chp_09 <- c(terms_chp_09, "probability of an event")
 ```
 
-The predictor variables are represented as follows: $x_{1,i}$ is the value of variable 1 for observation $i$, $x_{2,i}$ is the value of variable 2 for observation $i$, and so on.
+Таамаглагч хувьсагчдыг дараах байдлаар тэмдэглэнэ. $x_{1,i}$ нь $i$ дугаар ажиглалтын 1-р хувьсагчийн утга, $x_{2,i}$ нь $i$ дугаар ажиглалтын 2-р хувьсагчийн утга гэх мэт.
 
 $$
 transformation(p_i) = \beta_0 + \beta_1 x_{1,i} + \beta_2 x_{2,i} + \cdots + \beta_k x_{k,i}
 $$
 
-We want to choose a **transformation**\index{transformation} in the equation that makes practical and mathematical sense.
-For example, we want a transformation that makes the range of possibilities on the left hand side of the equation equal to the range of possibilities for the right hand side; if there was no transformation in the equation, the left hand side could only take values between 0 and 1, but the right hand side could take values well outside of the range from 0 to 1.
+Тэгшитгэлд практик болон математикийн хувьд утга учиртай **хувиргалт**\index{transformation} сонгоно.
+Жишээлбэл, тэгшитгэлийн зүүн, баруун талын боломжит утгын муж ижил байхыг хүснэ. Хувиргалтгүй бол зүүн тал 0-ээс 1-ийн хооронд л утга авах боловч баруун талын утга энэ мужаас хол давж болно.
 
 ```{r}
 #| include: false
 terms_chp_09 <- c(terms_chp_09, "transformation")
 ```
 
-A common transformation for $p_i$ is the **logit transformation**\index{logit transformation}, which may be written as
+$p_i$-ийн түгээмэл хувиргалт нь **логит хувиргалт**\index{logit transformation} бөгөөд дараах байдлаар бичнэ.
 
 $$
 logit(p_i) = \log_{e}\left( \frac{p_i}{1-p_i} \right)
 $$
 
-The **logit transformation**\index{logit transformation} is shown in @fig-logit-transformation.
-Below, we rewrite the equation relating $Y_i$ to its predictors using the logit transformation of $p_i$:
+@fig-logit-transformation зурагт **логит хувиргалтыг**\index{logit transformation} харуулав.
+$Y_i$-г таамаглагчтай нь холбосон тэгшитгэлийг $p_i$-ийн логит хувиргалтыг ашиглан доор дахин бичив.
 
 ```{r}
 #| include: false
@@ -301,11 +301,11 @@ ggplot(logit_df_line, aes(x = lp, y = p)) +
   )
 ```
 
-In our resume example, there are 8 predictor variables, so $k = 8$.
-While the precise choice of a logit function isn't intuitive, it is based on theory that underpins generalized linear models, which is beyond the scope of this book.
-Fortunately, once we fit a model using software, it will start to feel like we are back in the multiple regression context, even if the interpretation of the coefficients is more complex.
+Намтрын жишээнд найман таамаглагч хувьсагч байгаа тул $k = 8$ байна.
+Яагаад заавал логит функцийг сонгодог нь шууд ойлгогдохгүй байж болно. Үүнийг ерөнхийлсөн шугаман загварын онолоор үндэслэдэг бөгөөд тэр онол энэ номын хамрах хүрээнээс гадуур.
+Программаар загвар тохируулсны дараа коэффициентийг тайлбарлах нь илүү төвөгтэй байсан ч олон хүчин зүйлийн регресстэй төстэй санагдана.
 
-To convert from values on the logistic regression scale to the probability scale, we need to back transform and then solve for $p_i$:
+Логистик регрессийн масштабаас магадлалын масштабад шилжихдээ урвуу хувиргалт хийж, $p_i$-г олно.
 
 $$
 \begin{aligned}
@@ -319,34 +319,34 @@ p_i &= \frac{e^{\beta_0 + \beta_1 x_{1,i}  + \cdots + \beta_k x_{k,i}}}{1 + e^{\
 \end{aligned}
 $$
 
-As with most applied data problems, we substitute in the point estimates (the observed $b_i$) to calculate relevant probabilities.
+Өгөгдөлтэй ажиллах ихэнх бодлогын адил сонирхож буй магадлалыг тооцохдоо цэгэн үнэлгээг (ажиглагдсан $b_i$) орлуулна.
 
 ::: {.workedexample data-latex=""}
-We start by fitting a model with a single predictor: `honors`.
-This variable indicates whether the applicant had any type of honors listed on their resume, such as employee of the month.
-A logistic regression model was fit using statistical software and the following model was found:
+`honors` гэсэн ганц таамаглагчтай загвар тохируулахаас эхэлье.
+Энэ хувьсагч нь хүсэлт гаргагч намтартаа сарын шилдэг ажилтан гэх мэт ямар нэг шагнал, өргөмжлөл дурдсан эсэхийг илтгэнэ.
+Статистикийн программаар логистик регрессийн загвар тохируулж дараах загварыг гаргав.
 
 $$\log_e \left( \frac{\widehat{p}_i}{1-\widehat{p}_i} \right) = -2.4998 + 0.8668 \times {\texttt{honors}}$$
 
-a.  If a resume is randomly selected from the study and it does not have any honors listed, what is the probability it resulted in a callback?
+a.  Судалгаанаас санамсаргүй сонгосон намтарт ямар нэг шагнал, өргөмжлөл дурдаагүй бол ажил олгогч эргэн холбогдсон байх магадлал хэд вэ?
 
-b.  What would the probability be if the resume did list some honors?
+b.  Намтарт шагнал, өргөмжлөл дурдсан бол магадлал хэд байх вэ?
 
 ------------------------------------------------------------------------
 
-a.  If a randomly chosen resume from those sent out is considered, and it does not list honors, then `honors` takes the value of 0 and the right side of the model equation equals -2.4998. Solving for $p_i$: $\frac{e^{-2.4998}}{1 + e^{-2.4998}} = 0.076$. Just as we labeled a fitted value of $y_i$ with a "hat" in single-variable and multiple regression, we do the same for this probability: $\hat{p}_i = 0.076{}$.
+a.  Илгээсэн намтруудаас санамсаргүй сонгосон намтарт шагнал, өргөмжлөл байхгүй бол `honors` 0 утга авч, загварын тэгшитгэлийн баруун тал -2.4998 болно. $p_i$-г олъё: $\frac{e^{-2.4998}}{1 + e^{-2.4998}} = 0.076$. Нэг болон олон таамаглагчтай регресст $y_i$-ийн тохируулсан утгыг "малгай"-тай тэмдэглэсэнтэй адил энэ магадлалыг ч тэгж тэмдэглэнэ: $\hat{p}_i = 0.076{}$.
 
-b.  If the resume had listed some honors, then the right side of the model equation is $-2.4998 + 0.8668 \times 1 = -1.6330$, which corresponds to a probability $\hat{p}_i = 0.163$. Notice that we could examine -2.4998 and -1.6330 in @fig-logit-transformation to estimate the probability before formally calculating the value.
+b.  Намтарт шагнал, өргөмжлөл дурдсан бол загварын тэгшитгэлийн баруун тал $-2.4998 + 0.8668 \times 1 = -1.6330$, харгалзах магадлал $\hat{p}_i = 0.163$ байна. Магадлалыг яг тооцохоосоо өмнө @fig-logit-transformation зураг дээр -2.4998, -1.6330 утгыг харж баримжаалж болохыг анзаараарай.
 :::
 
-While knowing whether a resume listed honors provides some signal when predicting whether the employer would call, we would like to account for many different variables at once to understand how each of the different resume characteristics affected the chance of a callback.
+Намтарт шагнал, өргөмжлөл дурдсан эсэх нь ажил олгогч эргэн холбогдохыг таамаглахад тодорхой мэдээлэл өгнө. Гэхдээ намтрын шинж бүр эргэн холбогдох магадлалд хэрхэн нөлөөлснийг ойлгохын тулд хэд хэдэн хувьсагчийг зэрэг харгалзахыг хүсэж байна.
 
 \clearpage
 
-## Logistic model with many variables
+## Олон хувьсагчтай логистик загвар
 
-We used statistical software to fit the logistic regression model with all 8 predictors described in @tbl-resume-variables.
-Like multiple regression, the result may be presented in a summary table, which is shown in @tbl-resume-full-fit.
+@tbl-resume-variables хүснэгтэд тайлбарласан найман таамаглагчийг бүгдийг нь ашиглан статистикийн программаар логистик регрессийн загвар тохируулав.
+Олон хүчин зүйлийн регрессийн адил үр дүнг @tbl-resume-full-fit хүснэгтэд нэгтгэн харуулжээ.
 
 ```{r}
 #| label: tbl-resume-full-fit
@@ -385,16 +385,16 @@ resume_full_fit |>
   column_spec(2:5, width = "5em")
 ```
 
-Just like multiple regression, we could trim some variables from the model.
-Here we'll use a statistic called **Akaike information criterion (AIC)**\index{AIC}\index{Akaike information criterion}, which is analogous to how we used adjusted $R^2$ in multiple regression.
-AIC is a popular model selection method used in many disciplines, and is praised for its emphasis on model uncertainty and parsimony.
-AIC selects a "best" model by ranking models from best to worst according to their AIC values.
-In the calculation of a model's AIC, a penalty is given for including additional variables.
-The penalty for added model complexity attempts to strike a balance between underfitting (too few variables in the model) and overfitting (too many variables in the model).
-When using AIC for model selection, models with a lower AIC value are considered to be "better." Remember that when using adjusted $R^2$ we select models with higher values instead.
-It is important to note that AIC provides information about the quality of a model relative to other models, but does not provide information about the overall quality of a model.
+Олон хүчин зүйлийн регрессийн адил загвараас зарим хувьсагчийг хасаж болно.
+Энд олон хүчин зүйлийн регресст хэрэглэсэн засварласан $R^2$-тай төстэй үүрэгтэй **Акайкэгийн мэдээллийн шалгуур (AIC)**\index{AIC}\index{Akaike information criterion} хэмээх статистик хэмжигдэхүүнийг хэрэглэнэ.
+AIC нь олон салбарт түгээмэл хэрэглэгддэг загвар сонгох арга бөгөөд загварын тодорхой бус байдал, цөөн хувьсагчтай байх давуу талыг харгалздгаараа үнэлэгддэг.
+AIC загваруудыг AIC-ийн утгаар нь сайнаас муу руу эрэмбэлж, "хамгийн сайн" загварыг сонгоно.
+Загварын AIC-ийг тооцохдоо хувьсагч нэмж оруулахад торгууль ногдуулна.
+Загварын төвөгшил нэмэгдэхэд ногдуулах торгууль нь дутуу тохируулга (хэт цөөн хувьсагч) болон хэт тохируулга (хэт олон хувьсагч) хооронд тэнцвэр олохыг зорьдог.
+AIC-аар сонгоход бага утгатай загварыг "илүү сайн" гэж үзнэ. Засварласан $R^2$ хэрэглэвэл өндөр утгатай загварыг сонгодгийг санаарай.
+AIC нь загвар бусад загвартай харьцуулахад хэр сайн болохыг илэрхийлдэг. Тухайн загвар дангаараа хэр сайн болохыг энэ хэмжигдэхүүнээр тогтоохгүй.
 
-@tbl-resume-full-fit-aic provides the AIC and the number of observations used to fit the model.  We also know from @tbl-resume-full-fit that eight variables (with nine coefficients, including the intercept) were fit.
+@tbl-resume-full-fit-aic хүснэгтэд AIC болон загвар тохируулахад ашигласан ажиглалтын тоог өгсөн. @tbl-resume-full-fit хүснэгтээс найман хувьсагч (огтлолцлыг оруулбал есөн коэффициент) ашиглан загвар тохируулсныг мэдэж болно.
 
 ```{r}
 #| label: tbl-resume-full-fit-aic
@@ -433,7 +433,7 @@ resume_full_fit |>
   column_spec(1:2, width = "10em", monospace = TRUE)
 ```
 
-We will look for models with a lower AIC using a backward elimination strategy.  @tbl-resume-fit-aic provides the AIC values for the model with variables as given in @tbl-resume-fit.  Notice that the same number of observations are used, but one fewer variable (`college_degree` is dropped from the model).
+AIC багатай загварыг хойш чиглэсэн хасалтын аргаар хайна. @tbl-resume-fit-aic хүснэгтэд @tbl-resume-fit хүснэгтэд жагсаасан хувьсагчтай загварын AIC утгыг өгсөн. Ажиглалтын тоо ижил боловч нэг хувьсагчаар цөөн байгааг анзаараарай (`college_degree`-ийг загвараас хассан).
 
 ```{r}
 #| label: tbl-resume-fit-aic
@@ -471,7 +471,7 @@ resume_fit |>
   column_spec(1:2, width = "10em", monospace = TRUE)
 ```
 
-After using the AIC criteria, the variable `college_degree` is eliminated (the AIC value without `college_degree` is smaller than the AIC value on the full model), giving the model summarized in @tbl-resume-fit with fewer variables, which is what we'll rely on for the remainder of the section.
+AIC шалгуурыг хэрэглэсний дараа `college_degree` хувьсагчийг хасна (`college_degree`-гүй загварын AIC нь бүрэн загварынхаас бага). Үлдсэн хэсэгт @tbl-resume-fit хүснэгтэд хураангуйлсан, цөөн хувьсагчтай загварыг хэрэглэнэ.
 
 ```{r}
 #| include: false
@@ -516,26 +516,26 @@ resume_fit |>
 ```
 
 ::: {.workedexample data-latex=""}
-The `race` variable had taken only two levels: `Black` and `White`.
-Based on the model results, what does the coefficient of the `race` variable say about callback decisions?
+`race` хувьсагч зөвхөн `Black` болон `White` гэсэн хоёр түвшинтэй.
+Загварын үр дүнд үндэслэвэл `race` хувьсагчийн коэффициент эргэн холбогдох шийдвэрийн талаар юу хэлж байна вэ?
 
 ------------------------------------------------------------------------
 
-The coefficient shown corresponds to the level of `White`, and it is positive.
-The positive coefficient reflects a positive gain in callback rate for resumes where the candidate's first name implied they were White.
-The model results suggest that prospective employers favor resumes where the first name is typically interpreted to be White.
+Үзүүлсэн коэффициент `White` түвшинд харгалзах бөгөөд эерэг байна.
+Эерэг коэффициент нь нэрээр нь цагаан арьст гэж таамагласан хүний намтарт ажил олгогч эргэн холбогдох хувь өндөр байсныг илэрхийлнэ.
+Загварын үр дүнгээс үзвэл ажил олгогчид цагаан арьст хүнийх гэж түгээмэл ойлгодог нэртэй хүмүүсийн намтарт давуу тал олгож байжээ.
 :::
 
-The coefficient of $\texttt{race}_{\texttt{White}}$ in the full model in @tbl-resume-full-fit, is nearly identical to the model shown in @tbl-resume-fit.
-The predictors in the experiment were thoughtfully laid out so that the coefficient estimates would typically not be much influenced by which other predictors were in the model, which aligned with the motivation of the study to tease out which effects were important to getting a callback.
-In most observational data, it's common for point estimates to change a little, and sometimes a lot, depending on which other variables are included in the model.
+@tbl-resume-full-fit хүснэгтийн бүрэн загвар дахь $\texttt{race}_{\texttt{White}}$ коэффициент @tbl-resume-fit хүснэгтэд үзүүлсэн загварынхтай бараг ижил байна.
+Ажил олгогч эргэн холбогдоход ямар шинж чухал болохыг ялгаж тогтоох зорилгоор туршилтын таамаглагчдыг нягт төлөвлөжээ. Ингэснээр загварт өөр ямар таамаглагч орсноос коэффициентийн үнэлгээ ихээхэн хамаарахгүй байв.
+Ихэнх ажиглалтын өгөгдөлд загварт өөр ямар хувьсагч нэмснээс шалтгаалан цэгэн үнэлгээ бага зэрэг, заримдаа их хэмжээгээр өөрчлөгддөг.
 
 ::: {.workedexample data-latex=""}
-Use the model summarized in @tbl-resume-fit to estimate the probability of receiving a callback for a job in Chicago where the candidate lists 14 years experience, no honors, no military experience, includes an email address, and has a first name that implies they are a White male.
+@tbl-resume-fit хүснэгтэд хураангуйлсан загвараар Чикагогийн ажилд өргөдөл гаргасан, 14 жилийн туршлагатай, шагнал, өргөмжлөлгүй, цэргийн туршлагагүй, цахим шуудангийн хаягаа бичсэн, нэрээр нь цагаан арьст эрэгтэй гэж таамаглах хүний хувьд ажил олгогч эргэн холбогдох магадлалыг үнэл.
 
 ------------------------------------------------------------------------
 
-We can start by writing out the equation using the coefficients from the model:
+Эхлээд загварын коэффициентүүдийг ашиглан тэгшитгэл бичье.
 
 $$
 \begin{aligned}
@@ -545,7 +545,7 @@ log_e \left(\frac{\widehat{p}}{1 - \widehat{p}}\right) = -2.7162 &- 0.4364 \time
 \end{aligned}
 $$
 
-Now we can add in the corresponding values of each variable for the individual of interest:
+Одоо тухайн хүний хувьсагч бүрийн харгалзах утгыг орлуулна.
 
 $$
 \begin{aligned}
@@ -555,87 +555,87 @@ log_e \left(\frac{\widehat{p}}{1 - \widehat{p}}\right) = - 2.7162 &- 0.4364 \tim
 \end{aligned}
 $$
 
-We can now back-solve for $\widehat{p}$: the chance such an individual will receive a callback is about $\frac{e^{-2.3955}}{1 + e^{-2.3955}} = 0.0835.$
+Одоо тэгшитгэлээс $\widehat{p}$-г олж болно. Ийм хүнтэй ажил олгогч эргэн холбогдох магадлал ойролцоогоор $\frac{e^{-2.3955}}{1 + e^{-2.3955}} = 0.0835.$
 :::
 
 \clearpage
 
 ::: {.workedexample data-latex=""}
-Compute the probability of a callback for an individual with a name commonly inferred to be from a Black male but who otherwise has the same characteristics as the one described in the previous example.
+Өмнөх жишээн дэх хүнтэй бусад бүх шинжээр ижил боловч хар арьст эрэгтэй хүнийх гэж түгээмэл ойлгодог нэртэй хүнтэй ажил олгогч эргэн холбогдох магадлалыг тооц.
 
 ------------------------------------------------------------------------
 
-We can complete the same steps for an individual with the same characteristics who is Black, where the only difference in the calculation is that the indicator variable $\texttt{race}_{\texttt{White}}$ will take a value of 0.
-Doing so yields a probability of 0.0553.
-Let's compare the results with those of the previous example.
+Нэрээр нь хар арьст гэж таамагласан хүний хувьд ижил алхмаар тооцно. Ганц ялгаа нь $\texttt{race}_{\texttt{White}}$ индикатор хувьсагч 0 утга авна.
+Ингэхэд 0.0553 магадлал гарна.
+Үр дүнг өмнөх жишээнийхтэй харьцуулъя.
 
-In practical terms, an individual perceived as White based on their first name would need to apply to $\frac{1}{0.0835} \approx 12$ jobs on average to receive a callback, while an individual perceived as Black based on their first name would need to apply to $\frac{1}{0.0553} \approx 18$ jobs on average to receive a callback.
-That is, applicants who are perceived as Black need to apply to 50% more employers to receive a callback than someone who is perceived as White based on their first name for jobs like those in the study.
+Практикт нэрээр нь цагаан арьст гэж таамагласан хүн ажил олгогчоос хариу авахын тулд дунджаар $\frac{1}{0.0835} \approx 12$ ажлын байранд хүсэлт гаргах хэрэгтэй. Нэрээр нь хар арьст гэж таамагласан хүний хувьд энэ тоо дунджаар $\frac{1}{0.0553} \approx 18$ байна.
+Өөрөөр хэлбэл, судалгаанд хамрагдсан ажлын байртай төстэй ажилд хүсэлт гаргахад нэрээр нь хар арьст гэж таамагласан хүн нэрээр нь цагаан арьст гэж таамагласан хүнээс 50% илүү олон ажил олгогчид хүсэлт илгээж байж хариу авна.
 :::
 
-What we have quantified in the current section is alarming and disturbing.
-However, one aspect that makes the racism so difficult to address is that the experiment, as well-designed as it is, cannot send us much signal about which employers are discriminating.
-It is only possible to say that discrimination is happening, even if we cannot say which particular callbacks --- or non-callbacks --- represent discrimination.
-Finding strong evidence of racism for individual cases is a persistent challenge in enforcing anti-discrimination laws.
+Энэ хэсэгт хэмжсэн ялгаа сэтгэл түгшээм байна.
+Арьс өнгөөр ялгаварлах явдалтай тэмцэхэд тулгардаг нэг бэрхшээл нь туршилтыг сайн төлөвлөсөн ч яг аль ажил олгогч ялгаварлаж байгааг тогтоох мэдээлэл бага байдаг явдал юм.
+Ялгаварлан гадуурхалт гарч байгааг хэлж болох ч эргэн холбогдсон эсвэл холбогдоогүй яг аль тохиолдолд ялгаварласан болохыг тогтоох боломжгүй.
+Тус тусын тохиолдолд арьс өнгөөр ялгаварласныг баттай нотлох нь ялгаварлан гадуурхалтын эсрэг хуулийг хэрэгжүүлэхэд тулгардаг байнгын бэрхшээл юм.
 
-## Groups of different sizes
+## Өөр өөр хэмжээтэй бүлгүүд
 
-Any form of discrimination is concerning, which is why we decided it was so important to discuss the topic using data.
-The resume study also only examined discrimination in a single aspect: whether a prospective employer would call a candidate who submitted their resume.
-There was a 50% higher barrier for resumes simply when the candidate had a first name that was perceived to be of a Black individual.
-It's unlikely that discrimination would stop there.
+Ялгаварлан гадуурхалтын аливаа хэлбэр санаа зовоодог тул энэ сэдвийг өгөгдөлд тулгуурлан авч үзэх нь чухал гэж үзсэн.
+Намтрын судалгаа ялгаварлан гадуурхалтын зөвхөн нэг талыг буюу намтраа илгээсэн хүсэлт гаргагчтай ажил олгогч эргэн холбогдсон эсэхийг авч үзсэн.
+Зөвхөн нэрээр нь хар арьст гэж таамагласан хүний намтарт тулгарсан саад 50%-аар өндөр байжээ.
+Ялгаварлан гадуурхалт зөвхөн үүгээр зогсох магадлал бага.
 
 ::: {.workedexample data-latex=""}
-Let's consider a sex-imbalanced company that consists of 20% women and 80% men, and we'll suppose that the company is very large, consisting of perhaps 20,000 employees.
-(A more deliberate example would include more inclusive gender identities.) Suppose when someone goes up for promotion at the company, 5 of their colleagues are randomly chosen to provide feedback on their work.
+Ажилтнуудын 20% нь эмэгтэй, 80% нь эрэгтэй хүйсийн харьцаа тэнцвэргүй нэг компанийг авч үзье. Тус компани 20,000 орчим ажилтантай том байгууллага гэж бодъё.
+(Илүү өргөн хүрээтэй жишээнд хүйсийн олон янз байдлыг харгалзах байсан.) Тус компанид ажилтныг дэвшүүлэхээр хэлэлцэхэд ажлынх нь талаар санал өгөх таван хамтрагчийг санамсаргүй сонгодог гэж төсөөлье.
 
-Now let's imagine that 10% of the people in the company are prejudiced against the other sex.
-That is, 10% of men are prejudiced against women, and similarly, 10% of women are prejudiced against men. Who is discriminated against more at the company, men or women?
+Компанийн хүмүүсийн 10% нь өөр хүйсийн хүний талаар өрөөсгөл хандлагатай гэж бодъё.
+Өөрөөр хэлбэл, эрэгтэйчүүдийн 10% нь эмэгтэйчүүдийн талаар, эмэгтэйчүүдийн 10% нь эрэгтэйчүүдийн талаар өрөөсгөл хандлагатай. Компанид эрэгтэйчүүд, эмэгтэйчүүдийн аль нь илүү ялгаварлан гадуурхагдах вэ?
 
 ------------------------------------------------------------------------
 
-Let's suppose we took 100 men who have gone up for promotion in the past few years.
-For these men, $5 \times 100 = 500$ random colleagues will be tapped for their feedback, of which about 20% will be women (100 women).
-Of these 100 women, 10 are expected to be biased against the man they are reviewing.
-Then, of the 500 colleagues reviewing them, men will experience discrimination by about 2% of their colleagues when they go up for promotion.
+Сүүлийн хэдэн жилд албан тушаал дэвшүүлэхээр авч хэлэлцсэн 100 эрэгтэйг сонголоо гэж бодъё.
+Тэдний талаар санал авахаар $5 \times 100 = 500$ хамтрагчийг санамсаргүй сонгоно. Тэдний ойролцоогоор 20% нь эмэгтэй (100 эмэгтэй) байна.
+Эдгээр 100 эмэгтэйн арав нь үнэлж буй эрэгтэй ажилтандаа өрөөсгөл хандана гэж үзэж болно.
+Иймээс албан тушаал дэвшихээр үнэлүүлж буй эрэгтэй ажилтнуудыг үнэлэх 500 хамтрагчийн ойролцоогоор 2% нь тэднийг ялгаварлана.
 
-Let's do a similar calculation for 100 women who have gone up for promotion in the last few years.
-They will also have 500 random colleagues providing feedback, of which about 400 (80%) will be men.
-Of these 400 men, about 40 (10%) hold a bias against women.
-Of the 500 colleagues providing feedback on the promotion packet for these women, 8% of the colleagues hold a bias against the women.
+Сүүлийн хэдэн жилд албан тушаал дэвшүүлэхээр авч хэлэлцсэн 100 эмэгтэйн хувьд ижил тооцоо хийе.
+Тэдний талаар мөн санамсаргүй сонгосон 500 хамтрагч санал өгөх бөгөөд ойролцоогоор 400 нь (80%) эрэгтэй байна.
+Эдгээр 400 эрэгтэйн 40 орчим нь (10%) эмэгтэйчүүдийн талаар өрөөсгөл хандлагатай.
+Иймээс албан тушаал дэвшихээр үнэлүүлж буй эдгээр эмэгтэйн талаар санал өгөх 500 хамтрагчийн 8% нь тэдэнд өрөөсгөл хандана.
 :::
 
 \clearpage
 
-The example highlights something profound: even in a hypothetical setting where each demographic has the same degree of prejudice against the other demographic, the smaller group experiences the negative effects more frequently.
-Additionally, if we would complete a handful of examples like the one above with different numbers, we would learn that the greater the imbalance in the population groups, the more the smaller group is disproportionately impacted.[^09-model-logistic-2]
+Энэ жишээ нэг чухал зүйлийг харуулж байна. Бүлэг бүр нөгөө бүлэгтээ ижил хэмжээгээр өрөөсгөл ханддаг гэж таамагласан нөхцөлд ч цөөн хүнтэй бүлэг сөрөг нөлөөнд илүү олон өртдөг.
+Дээрхтэй адил хэдэн жишээг өөр тоогоор бодвол бүлгүүдийн хэмжээний зөрүү ихсэх тусам цөөн хүнтэй бүлэгт ногдох сөрөг нөлөө харьцангуй ихэсдэгийг харж болно.[^09-model-logistic-2]
 
-[^09-model-logistic-2]: If a proportion $p$ of a company are women and the rest of the company consists of men, then under the hypothetical situation the ratio of rates of discrimination against women versus men would be given by $(1 - p) / p,$ a ratio that is always greater than 1 when $p < 0.5$.
+[^09-model-logistic-2]: Компанийн ажилтнуудын $p$ хувь нь эмэгтэй, бусад нь эрэгтэй бол энэ таамагласан нөхцөлд эмэгтэй, эрэгтэй хүмүүсийг ялгаварлах хувийн харьцаа $(1 - p) / p,$ байна. $p < 0.5$ үед энэ харьцаа үргэлж 1-ээс их.
 
-Of course, there are other considerable real-world omissions from the hypothetical example.
-For example, studies have found instances where people from an oppressed group also discriminate against others within their own oppressed group.
-As another example, there are also instances where a majority group can be oppressed, with apartheid in South Africa being one such historic example.
-Ultimately, discrimination is complex, and there are many factors at play beyond the mathematics property we observed in the previous example.
+Энэ таамагласан жишээнд бодит амьдралын өөр олон чухал нөхцөлийг тусгаагүй.
+Жишээлбэл, дарамт шахалтад өртдөг бүлгийн хүмүүс өөрийн бүлгийн бусад хүнийг ялгаварлах тохиолдол байдгийг судалгаагаар тогтоосон.
+Олонх болсон бүлэг ч дарамт шахалтад өртөж болно. Үүний түүхэн нэг жишээ нь Өмнөд Африкийн апартеид юм.
+Ялгаварлан гадуурхалт бол нарийн төвөгтэй асуудал бөгөөд өмнөх жишээнд ажигласан математик шинжээс гадна олон хүчин зүйл нөлөөлдөг.
 
-We close the chapter on the serious topic of discrimination, and we hope it inspires you to think about the power of reasoning with data.
-Whether it is with a formal statistical model or by using critical thinking skills to structure a problem, we hope the ideas you have learned will help you do more and do better in life.
+Бүлгийг ялгаварлан гадуурхалтын ноцтой сэдвээр өндөрлөж байна. Энэ нь өгөгдөлд тулгуурлан эргэцүүлэхийн ач холбогдлыг бодоход түлхэц өгнө гэж найдаж байна.
+Албан ёсны статистик загвар ашиглах эсвэл асуудлыг шүүмжлэлтэй сэтгэж зөв томьёолох аль ч үед сурсан санаанууд тань амьдралд илүү үр дүнтэй ажиллахад тусална гэж найдаж байна.
 
 \vfill
 
-## Chapter review {#sec-chp9-review}
+## Бүлгийн тойм {#sec-chp9-review}
 
-### Summary
+### Хураангуй
 
-Logistic and linear regression models have many similarities.
-The strongest of which is the linear combination of the explanatory variables which is used to form predictions related to the response variable.
-However, with logistic regression, the response variable is binary and therefore a prediction is given on the probability of a successful event.
-Logistic model fit and variable selection can be carried out in similar ways as multiple linear regression.
+Логистик болон шугаман регрессийн загварууд олон ижил талтай.
+Гол ижил тал нь хариу хувьсагчтай холбоотой таамаг гаргахдаа тайлбарлагч хувьсагчдын шугаман хослолыг хэрэглэдэг явдал юм.
+Логистик регрессийн хариу хувьсагч хоёр утгатай тул таамаг нь амжилт гэж тодорхойлсон үйл явдал тохиох магадлалаар илэрхийлэгдэнэ.
+Логистик загвар тохируулах болон хувьсагч сонгохдоо олон таамаглагчтай шугаман регресстэй төстэй арга хэрэглэж болно.
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-09.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-09 хүснэгтэд жагсаав.
+Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна.
+Нэр томьёог **тод үсгээр** бичсэн тул олоход хялбар.
 
 ```{r}
 #| label: tbl-terms-chp-09
@@ -648,9 +648,9 @@ make_terms_table(terms_chp_09)
 
 \clearpage
 
-## Exercises {#sec-chp09-exercises}
+## Дасгал {#sec-chp09-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-09].
+Сондгой дугаартай дасгалын хариуг [Appendix -@sec-exercise-solutions-09]-өөс үзнэ үү.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_09-ex-model-logistic.qmd >}}

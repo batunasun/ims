@@ -1,4 +1,4 @@
-# Authors {.unnumbered .unlisted}
+# Зохиогчид {.unnumbered .unlisted}
 
 \vspace{-5mm}
 
@@ -9,16 +9,16 @@
 ::: {.content-visible when-format="pdf"}
 [Mine Çetinkaya-Rundel](http://mine-cr.com/)\
 :::
-Duke University, Posit, PBC.\
+Дьюкийн их сургууль, Posit, PBC.\
 [mine\@openintro.org](mailto:mine@openintro.org){.email}
 :::
 
-Mine Çetinkaya-Rundel is Professor of the Practice at the Department of Statistical Science at Duke University and Developer Educator at Posit.
-Mine's work focuses on innovation in statistics and data science pedagogy, with an emphasis on computing, reproducible research, student-centered learning, and open-source education as well as pedagogical approaches for enhancing retention of women and under-represented minorities in STEM.
-Mine works on integrating computation into the undergraduate statistics curriculum, using reproducible research methodologies and analysis of real and complex datasets.
-She also organizes [ASA DataFest](https://ww2.amstat.org/education/datafest/), an annual two-day competition in which teams of undergraduate students work to reveal insights into a rich and complex dataset.
-Mine has been working on the [OpenIntro](https://www.openintro.org/) project since its founding and as part of this project she co-authored four open-source introductory statistics textbooks (including this one!).
-She is also the creator and maintainer of [datasciencebox.org](https://datasciencebox.org/) and she teaches the popular Statistics with R MOOC on Coursera.
+Mine Çetinkaya-Rundel нь Дьюкийн их сургуулийн Статистикийн шинжлэх ухааны тэнхимд практик сургалтын профессороор, Posit компанид програм хөгжүүлэгчдэд зориулсан сургалтын мэргэжилтнээр ажилладаг.
+Mine статистик болон өгөгдлийн шинжлэх ухааны заах арга зүйг шинэчлэхэд анхаардаг. Тэрээр тооцоолол, үр дүнг нь давтан гаргах боломжтой судалгаа, суралцагч төвтэй сургалт, нээлттэй эхэд тулгуурласан боловсрол болон STEM салбарт эмэгтэйчүүд, төлөөлөл багатай цөөнхийн суралцагчдыг үргэлжлүүлэн суралцахад дэмжих заах арга барилыг онцолдог.
+Тэрээр үр дүнг нь давтан гаргах боломжтой судалгааны арга зүй болон бодит, нийлмэл өгөгдлийн багцын шинжилгээг ашиглан тооцооллыг бакалаврын түвшний статистикийн сургалтын хөтөлбөрт тусгахаар ажилладаг.
+Мөн тэрээр жил бүр хоёр өдөр үргэлжилдэг [ASA DataFest](https://ww2.amstat.org/education/datafest/) тэмцээнийг зохион байгуулдаг бөгөөд бакалаврын оюутнууд багаараа мэдээлэл ихтэй, нийлмэл өгөгдлийн багцыг шинжилж, сонирхолтой зүй тогтлыг илрүүлэхээр ажилладаг.
+Mine [OpenIntro](https://www.openintro.org/) төсөлд анх байгуулагдсан цагаас нь ажиллаж байгаа бөгөөд төслийн хүрээнд статистикийн удиртгалын нээлттэй эхтэй дөрвөн сурах бичгийг хамтран зохиосон (энэ ном ч тэдгээрийн нэг!).
+Тэрээр [datasciencebox.org](https://datasciencebox.org/) сайтыг бүтээж, хөтлөн явуулдаг бөгөөд Coursera платформ дээр «R ашиглан статистик судлах нь» нэртэй олон нийтэд нээлттэй, түгээмэл цахим хичээл заадаг.
 \newline
 
 <br>
@@ -30,13 +30,13 @@ She is also the creator and maintainer of [datasciencebox.org](https://datascien
 ::: {.content-visible when-format="pdf"}
 [Johanna Hardin](https://research.pomona.edu/johardin/)\
 :::
-Pomona College\
+Помона коллеж\
 [jo.hardin\@pomona.edu](mailto:jo.hardin@pomona.edu){.email}
 :::
 
-Jo Hardin is Professor of Mathematics and Statistics at Pomona College.
-She collaborates with molecular biologists to create novel statistical methods for analyzing high throughput data.
-She has also worked extensively in statistics and data science education, facilitating modern curricula for higher education instructors.
-She was a co-author on the [2014 ASA Curriculum Guidelines for Undergraduate Programs in Statistical Science](https://www.amstat.org/asa/education/Curriculum-Guidelines-for-Undergraduate-Programs-in-Statistical-Science.aspx), and she writes on the blog [teachdatascience.com](https://teachdatascience.com/).
-The best part of her job is collaborating with undergraduate students.
-In her spare time, she loves running, hiking, and jigsaw puzzles.
+Jo Hardin нь Помона коллежийн математик, статистикийн профессор юм.
+Тэрээр молекулын биологичидтой хамтран өндөр хүчин чадлын технологиор цуглуулсан өгөгдлийг шинжлэх статистикийн шинэ аргууд боловсруулдаг.
+Мөн тэрээр статистик болон өгөгдлийн шинжлэх ухааны боловсролын чиглэлээр өргөн хүрээнд ажиллаж, дээд боловсролын багш нарт орчин үеийн сургалтын хөтөлбөр хэрэгжүүлэхэд дэмжлэг үзүүлдэг.
+Тэрээр [Статистикийн шинжлэх ухааны бакалаврын сургалтын хөтөлбөрт зориулсан Америкийн статистикийн нийгэмлэгийн 2014 оны удирдамж](https://www.amstat.org/asa/education/Curriculum-Guidelines-for-Undergraduate-Programs-in-Statistical-Science.aspx)-ийг хамтран зохиосон бөгөөд [teachdatascience.com](https://teachdatascience.com/) блогт бичдэг.
+Ажлынх нь хамгийн дуртай хэсэг бол бакалаврын оюутнуудтай хамтран ажиллах юм.
+Тэрээр чөлөөт цагаараа гүйх, явган аялал хийх, эвлүүлдэг зураг эвлүүлэх дуртай.

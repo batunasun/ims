@@ -1,4 +1,4 @@
-# Hello data {#sec-data-hello}
+# Өгөгдөлтэй танилцах нь {#sec-data-hello}
 
 ```{r}
 #| include: false
@@ -7,10 +7,10 @@ source("_common.R")
 ```
 
 ::: {.chapterintro data-latex=""}
-Scientists seek to answer questions using rigorous methods and careful observations.
-These observations -- collected from the likes of field notes, surveys, and experiments -- form the backbone of a statistical investigation and are called **data**.
-Statistics is the study of how best to collect, analyze, and draw conclusions from data.
-In this first chapter, we focus on both the properties of data and on the collection of data.
+Эрдэмтэд нарийн чанд арга, нягт ажиглалт ашиглан асуултад хариулахыг зорьдог.
+Хээрийн тэмдэглэл, санал асуулга, туршилт зэргээс цуглуулсан эдгээр ажиглалт нь статистик судалгааны үндэс болдог бөгөөд тэдгээрийг **өгөгдөл** гэнэ.
+Статистик нь өгөгдлийг хэрхэн оновчтой цуглуулж, шинжилж, түүнээс дүгнэлт хийхийг судалдаг.
+Энэ эхний бүлэгт өгөгдлийн шинж чанар болон өгөгдөл цуглуулах аргыг авч үзнэ.
 :::
 
 ```{r}
@@ -18,35 +18,35 @@ In this first chapter, we focus on both the properties of data and on the collec
 terms_chp_1 <- c("data")
 ```
 
-## Case study: Using stents to prevent strokes {#sec-case-study-stents-strokes}
+## Тохиолдлын судалгаа: Цус харвалтаас сэргийлэхэд стент ашиглах нь {#sec-case-study-stents-strokes}
 
-In this section we introduce a classic challenge in statistics: evaluating the efficacy of a medical treatment.
-Terms in this section, and indeed much of this chapter, will all be revisited later in the text.
-The plan for now is simply to get a sense of the role statistics can play in practice.
+Энэ хэсэгт статистикийн түгээмэл асуудал болох эмчилгээний үр нөлөөг үнэлэх тухай танилцуулна.
+Энэ хэсгийн нэр томьёо болон бүлгийн агуулгын ихэнхийг номын дараагийн хэсгүүдэд дахин авч үзнэ.
+Одоогоор статистик практикт ямар үүрэг гүйцэтгэдгийг ерөнхийд нь ойлгохыг зорино.
 
-An experiment is designed to study the effectiveness of stents in treating patients at risk of stroke [@chimowitz2011stenting].
-Stents are small mesh tubes that are placed inside narrow or weak arteries to assist in patient recovery after cardiac events and reduce the risk of an additional heart attack or death.
+Цус харвах эрсдэлтэй өвчтөнүүдийг эмчлэхэд стент хэр үр нөлөөтэйг судлах туршилт төлөвлөжээ [@chimowitz2011stenting].
+Стент гэдэг нь зүрхний эмгэгийн дараа өвчтөн эдгэрэхэд дэмжлэг үзүүлэх, дахин зүрхний шигдээс болох эсвэл нас барах эрсдэлийг бууруулах зорилгоор нарийссан эсвэл суларсан артерийн судсанд байрлуулдаг жижиг торон гуурс юм.
 
-Many doctors have hoped that there would be similar benefits for patients at risk of stroke.
-We start by writing the principal question the researchers hope to answer:
+Цус харвах эрсдэлтэй өвчтөнүүдэд ч ижил үр өгөөжтэй байх болов уу гэж олон эмч найдаж байв.
+Судлаачдын хариулахыг зорьсон үндсэн асуултаас эхэлье.
 
-> Does the use of stents reduce the risk of stroke?
+> Стент хэрэглэх нь цус харвах эрсдэлийг бууруулдаг уу?
 
-The researchers who asked this question conducted an experiment with 451 at-risk patients.
-Each volunteer patient was randomly assigned to one of two groups:
+Судлаачид энэ асуултад хариулахын тулд эрсдэлтэй 451 өвчтөнийг хамруулан туршилт хийжээ.
+Сайн дураар оролцсон өвчтөн бүрийг дараах хоёр бүлгийн аль нэгэнд санамсаргүйгээр хуваарилжээ.
 
--   **Treatment group**. Patients in the treatment group received a stent and medical management. The medical management included medications, management of risk factors, and help in lifestyle modification.
--   **Control group**. Patients in the control group received the same medical management as the treatment group, but they did not receive stents.
+-   **Эмчилгээний бүлэг**. Энэ бүлгийн өвчтөнүүдэд стент тавьж, эмнэлзүйн эмчилгээ хийсэн. Үүнд эм уулгах, эрсдэлт хүчин зүйлсийг хянах, амьдралын хэв маягаа өөрчлөхөд дэмжлэг үзүүлэх зэрэг багтсан.
+-   **Хяналтын бүлэг**. Энэ бүлгийн өвчтөнүүд эмчилгээний бүлэгтэй ижил эмнэлзүйн эмчилгээ хийлгэсэн боловч стент тавиулаагүй.
 
-Researchers randomly assigned 224 patients to the treatment group and 227 to the control group.
-In this study, the control group provides a reference point against which we can measure the medical impact of stents in the treatment group.
+Судлаачид 224 өвчтөнийг эмчилгээний бүлэгт, 227 өвчтөнийг хяналтын бүлэгт санамсаргүйгээр хуваарилжээ.
+Хяналтын бүлэг нь эмчилгээний бүлэгт стент ямар нөлөө үзүүлснийг үнэлэхэд харьцуулах суурь болж өгнө.
 
-Researchers studied the effect of stents at two time points: 30 days after enrollment and 365 days after enrollment.
-The results of 5 patients are summarized in @tbl-stentStudyResultsDF.
-Patient outcomes are recorded as `stroke` or `no event`, representing whether the patient had a stroke during that time period.
+Судлаачид туршилтад хамруулснаас хойш 30 болон 365 хоногт стентийн нөлөөг судалжээ.
+Таван өвчтөний үр дүнг @tbl-stentStudyResultsDF хүснэгтэд хураангуйлжээ.
+Тухайн хугацаанд өвчтөн цус харвасан эсэхийг `stroke` эсвэл `no event` гэж тэмдэглэсэн.
 
 ::: {.data data-latex=""}
-The [`stent30`](http://openintrostat.github.io/openintro/reference/stent30.html) data and [`stent365`](http://openintrostat.github.io/openintro/reference/stent365.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+R-ийн [**openintro**](http://openintrostat.github.io/openintro) багцад [`stent30`](http://openintrostat.github.io/openintro/reference/stent30.html) болон [`stent365`](http://openintrostat.github.io/openintro/reference/stent365.html) өгөгдөл бий.
 :::
 
 ```{r}
@@ -78,12 +78,12 @@ stent |>
   column_spec(1:4, width = "8em")
 ```
 
-It would be difficult to answer a question on the impact of stents on the occurrence of strokes for **all** study patients using these *individual* observations.
-This question is better addressed by performing a statistical data analysis of *all* observations.
-@tbl-stentStudyResultsDFsummary summarizes the raw data in a more helpful way.
-In this table, we can quickly see what happened over the entire study.
-For instance, to identify the number of patients in the treatment group who had a stroke within 30 days after the treatment, we look in the leftmost column (30 days), at the intersection of treatment and stroke: 33.
-To identify the number of control patients who did not have a stroke after 365 days after receiving treatment, we look at the rightmost column (365 days), at the intersection of control and no event: 199.
+Судалгаанд хамрагдсан **бүх** өвчтөний цус харвалтад стент хэрхэн нөлөөлснийг эдгээр *тус тусын* ажиглалтаар тогтооход хэцүү.
+Энэ асуултад хариулахын тулд *бүх* ажиглалтад статистик шинжилгээ хийх нь илүү тохиромжтой.
+@tbl-stentStudyResultsDFsummary хүснэгтэд анхдагч өгөгдлийг ашиглахад дөхөм байдлаар хураангуйлжээ.
+Энэ хүснэгтээс судалгаа бүхэлдээ хэрхэн өрнөснийг хурдан харж болно.
+Жишээлбэл, эмчилгээ хийлгэснээс хойш 30 хоногийн дотор цус харвасан эмчилгээний бүлгийн өвчтөний тоог олохдоо хамгийн зүүн талын баганаас (30 хоног) эмчилгээ болон цус харвалтын огтлолцлыг харна. Тэнд 33 гэж байна.
+Хяналтын бүлэгт эмчилгээ хийлгэснээс хойш 365 хоногийн дотор цус харваагүй өвчтөний тоог олохдоо хамгийн баруун талын баганаас (365 хоног) хяналт болон үйл явдал гараагүй гэсэн ангиллын огтлолцлыг харна. Тэнд 199 гэж байна.
 
 ```{r}
 #| label: tbl-stentStudyResultsDFsummary
@@ -117,65 +117,65 @@ stent |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-Of the 224 patients in the treatment group, 45 had a stroke by the end of the first year.
-Using these two numbers, compute the proportion of patients in the treatment group who had a stroke by the end of their first year.
-(Note: answers to all Guided Practice exercises are provided in footnotes!)[^01-data-hello-1]
+Эмчилгээний бүлгийн 224 өвчтөний 45 нь эхний жил дуусахад цус харвасан байв.
+Энэ хоёр тоог ашиглан эмчилгээний бүлэгт эхний жилдээ цус харвасан өвчтөнүүдийн эзлэх хувийг тооц.
+(Санамж: Чиглүүлэгтэй дасгал бүрийн хариуг зүүлт тайлбарт өгсөн!)[^01-data-hello-1]
 :::
 
-[^01-data-hello-1]: The proportion of the 224 patients who had a stroke within 365 days: $45/224 = 0.20.$
+[^01-data-hello-1]: 365 хоногийн дотор цус харвасан өвчтөнүүдийн 224 өвчтөнд эзлэх хувь нь $45/224 = 0.20.$
 
-We can compute summary statistics from the table to give us a better idea of how the impact of the stent treatment differed between the two groups.
-A **summary statistic** is a single number summarizing data from a sample.\index{summary statistic}
-For instance, the primary results of the study after 1 year could be described by two summary statistics: the proportion of people who had a stroke in the treatment and control groups.
+Стентээр эмчлэхэд хоёр бүлэгт ямар ялгаатай нөлөө гарсныг ойлгохын тулд хүснэгтээс хураангуй статистик хэмжигдэхүүнүүдийг тооцож болно.
+**Хураангуй статистик хэмжигдэхүүн** гэдэг нь түүврийн өгөгдлийг хураангуйлсан нэг тоо юм.\index{summary statistic}
+Жишээлбэл, нэг жилийн дараах судалгааны үндсэн үр дүнг эмчилгээний болон хяналтын бүлэг тус бүрд цус харвасан хүний эзлэх хувь гэсэн хоёр хураангуй статистик хэмжигдэхүүнээр илэрхийлж болно.
 
 ```{r}
 #| include: false
 terms_chp_1 <- c(terms_chp_1, "summary statistic")
 ```
 
--   Proportion who had a stroke in the treatment (stent) group: $45/224 = 0.20 = 20\%.$
--   Proportion who had a stroke in the control group: $28/227 = 0.12 = 12\%.$
+-   Эмчилгээний (стент тавьсан) бүлэгт цус харвасан өвчтөний эзлэх хувь: $45/224 = 0.20 = 20\%.$
+-   Хяналтын бүлэгт цус харвасан өвчтөний эзлэх хувь: $28/227 = 0.12 = 12\%.$
 
-These two summary statistics are useful in looking for differences in the groups, and we are in for a surprise: an additional 8% of patients in the treatment group had a stroke!
-This is important for two reasons.
-First, it is contrary to what doctors expected, which was that stents would *reduce* the rate of strokes.
-Second, it leads to a statistical question: do the data show a "real" difference between the groups?
+Энэ хоёр хураангуй статистик хэмжигдэхүүн бүлгүүдийн ялгааг харахад тустай. Эмчилгээний бүлэгт цус харвасан өвчтөний эзлэх хувь 8 нэгж хувиар өндөр гарсан нь санаанд оромгүй үр дүн байв!
+Энэ нь хоёр шалтгаанаар чухал.
+Нэгдүгээрт, стент цус харвалтын давтамжийг *бууруулна* гэсэн эмч нарын хүлээлтээс зөржээ.
+Хоёрдугаарт, өгөгдөл хоёр бүлгийн хооронд "бодит" ялгаа байгааг харуулж байна уу гэсэн статистикийн асуулт гарч ирнэ.
 
 \clearpage
 
-This second question is subtle.
-Suppose you flip a coin 100 times.
-While the chance a coin lands heads in any given coin flip is 50%, we probably won't observe exactly 50 heads.
-This type of variation is part of almost any type of data generating process.
-It is possible that the 8% difference in the stent study is due to this natural variation.
-However, the larger the difference we observe (for a particular sample size), the less believable it is that the difference is due to chance.
-So, what we are really asking is the following: if in fact stents have no effect, how likely is it that we observe such a large difference?
+Хоёр дахь асуултад хариулахад нарийн учир бий.
+Зоосыг 100 удаа шидлээ гэж бодъё.
+Шидэлт бүрд сүлдээрээ буух магадлал 50% боловч яг 50 удаа сүлдээрээ буух нь ховор.
+Ийм хэлбэлзэл өгөгдөл үүсэх бараг бүх үйл явцад тохиолддог.
+Стентийн судалгаанд гарсан 8 нэгж хувийн ялгаа ийм зүй ёсны хэлбэлзлээс үүдсэн байж болно.
+Гэхдээ тухайн түүврийн хэмжээний хувьд ажиглагдсан ялгаа ихсэх тусам энэ нь санамсаргүй тохиолдлоос үүдсэн байх магадлал багасна.
+Тэгэхээр бид стент үнэхээр ямар ч нөлөөгүй бол ийм их ялгаа ажиглагдах магадлал хэр вэ гэж асууж байна.
 
-While we do not yet have statistical tools to fully address this question on our own, we can comprehend the conclusions of the published analysis: there was compelling evidence of harm by stents in this study of stroke patients.
+Энэ асуултад өөрсдөө бүрэн хариулах статистикийн хэрэгслийг хараахан үзээгүй ч хэвлэгдсэн шинжилгээний дүгнэлтийг ойлгож болно. Цус харвалтын эрсдэлтэй өвчтөнүүдийн энэ судалгаанд стент хортой нөлөө үзүүлснийг баттай нотлох баримт гарчээ.
 
-**Be careful:** Do not generalize the results of this study to all patients and all stents.
-This study looked at patients with very specific characteristics who volunteered to be a part of this study and who may not be representative of all stroke patients.
-In addition, there are many types of stents, and this study only considered the self-expanding Wingspan stent (Boston Scientific).
-However, this study does leave us with an important lesson: we should keep our eyes open for surprises.
+**Анхаар:** Энэ судалгааны үр дүнг бүх өвчтөн, бүх төрлийн стентэд ерөнхийлж болохгүй.
+Судалгаанд тодорхой шинж чанартай, сайн дураараа оролцсон өвчтөнүүд хамрагдсан тул тэд цус харвалттай бүх өвчтөнийг төлөөлөхгүй байж болно.
+Түүнчлэн олон төрлийн стент байдаг бөгөөд энэ судалгаанд зөвхөн өөрөө тэлдэг Wingspan (Boston Scientific) стентийг авч үзсэн.
+Энэ судалгаанаас авах чухал сургамж бол санаанд оромгүй үр дүн гарч болохыг үргэлж санах явдал юм.
 
-## Data basics {#sec-data-basics}
+## Өгөгдлийн үндэс {#sec-data-basics}
 
-Effective presentation and description of data is a first step in most analyses.
-This section introduces one structure for organizing data as well as some terminology that will be used throughout this book.
+Өгөгдлийг ойлгомжтой танилцуулж, тайлбарлах нь ихэнх шинжилгээний эхний алхам юм.
+Энэ хэсэгт өгөгдөл зохион байгуулах нэг бүтэц болон номын туршид хэрэглэх зарим нэр томьёог танилцуулна.
 
-### Observations, variables, and data matrices
+### Ажиглалт, хувьсагч, өгөгдлийн матриц
 
-@tbl-loan50-df displays six rows of a dataset for 50 randomly sampled loans offered through Lending Club, which is a peer-to-peer lending company.
-This dataset will be referred to as `loan50`.
+@tbl-loan50-df хүснэгтэд хүмүүс хоорондын зээл зуучилдаг Lending Club компанийн олгосон зээлүүдээс санамсаргүй түүвэрлэсэн 50 зээлийн өгөгдлийн багцын зургаан мөрийг харуулав.
+Энэ өгөгдлийн багцыг `loan50` гэж нэрлэнэ.
 
 ::: {.data data-latex=""}
-The [`loan50`](http://openintrostat.github.io/openintro/reference/loans_full_schema.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`loan50`](http://openintrostat.github.io/openintro/reference/loans_full_schema.html) өгөгдөл R-ийн [**openintro**](http://openintrostat.github.io/openintro) багцад бий.
 :::
 
-Each row in the table represents a single loan.
-The formal name for a row is a \index{case}**case** or \index{observation}**observation** or \index{unit of observation}**unit of observation**.
-The columns represent characteristics of each loan, where each column is referred to as a \index{variable}**variable**.
-For example, the first row represents a loan of \$22,000 with an interest rate of 10.90%, where the borrower is based in New Jersey (NJ) and has an income of \$59,000.
+Хүснэгтийн мөр бүр нэг зээлийг төлөөлнө.
+Мөр бүрийг албан ёсоор \index{case}**тохиолдол**, \index{observation}**ажиглалт** эсвэл \index{unit of observation}**ажиглалтын нэгж** гэж нэрлэнэ.
+Багана бүр зээлийн нэг шинж чанарыг илэрхийлэх бөгөөд түүнийг \index{variable}**хувьсагч** гэнэ.
+Жишээлбэл, эхний мөрд Нью-Жерси (NJ) мужид амьдардаг, \$59,000 орлоготой зээлдэгчийн 10.90%-ийн хүүтэй \$22,000-ын зээлийг харуулжээ.
 
 ```{r}
 #| include: false
@@ -189,16 +189,16 @@ terms_chp_1 <- c(
 ```
 
 ::: {.guidedpractice data-latex=""}
-What is the grade of the first loan in @tbl-loan50-df?
-And what is the home ownership status of the borrower for that first loan?
-Reminder: for these Guided Practice questions, you can check your answer in the footnote.[^01-data-hello-2]
+@tbl-loan50-df хүснэгт дэх эхний зээл ямар зэрэглэлтэй вэ?
+Тэр зээлийг авсан хүн орон сууцаа өмчилдөг үү, түрээсэлдэг үү?
+Санамж: Чиглүүлэгтэй дасгалын эдгээр асуултын хариуг зүүлт тайлбараас шалгаж болно.[^01-data-hello-2]
 :::
 
-[^01-data-hello-2]: The loan's grade is B, and the borrower rents their residence.
+[^01-data-hello-2]: Зээлийн зэрэглэл B бөгөөд зээлдэгч сууцаа түрээсэлдэг.
 
-In practice, it is especially important to ask clarifying questions to ensure important aspects of the data are understood.
-For instance, it is always important to be sure we know what each variable means and its units of measurement.
-Descriptions of the variables in the `loan50` dataset are given in @tbl-loan-50-variables.
+Практикт өгөгдлийн чухал талыг зөв ойлгосноо бататгахын тулд тодруулах асуулт тавих нь онцгой чухал.
+Жишээлбэл, хувьсагч бүрийн утга болон хэмжих нэгжийг мэдэж байгаа эсэхээ үргэлж нягтална.
+`loan50` өгөгдлийн багцын хувьсагчдын тайлбарыг @tbl-loan-50-variables хүснэгтэд өгсөн.
 
 ```{r}
 #| label: tbl-loan50-df
@@ -257,38 +257,38 @@ loan50_var_def |>
   column_spec(2, width = "30em")
 ```
 
-The data in @tbl-loan50-df represent a \index{data frame}**data frame**, which is a convenient and common way to organize data, especially if collecting data in a spreadsheet.
-A data frame where each row is a unique case (observational unit), each column is a variable, and each cell is a single value is commonly referred to as \index{tidy data}**tidy data** [@wickham2014].
+@tbl-loan50-df хүснэгтийн өгөгдөл нь \index{data frame}**өгөгдлийн хүрээ** хэлбэртэй. Энэ нь өгөгдлийг зохион байгуулах, ялангуяа цахим хүснэгтэд цуглуулахад тохиромжтой, түгээмэл арга юм.
+Мөр бүр тусдаа тохиолдол (ажиглалтын нэгж), багана бүр нэг хувьсагч, нүд бүр нэг утгыг илэрхийлдэг өгөгдлийн хүрээг \index{tidy data}**цэгцтэй өгөгдөл** гэж нэрлэдэг [@wickham2014].
 
 ```{r}
 #| include: false
 terms_chp_1 <- c(terms_chp_1, "data frame", "tidy data")
 ```
 
-When recording data, use a tidy data frame unless you have a very good reason to use a different structure.
-This structure allows new cases to be added as rows or new variables as new columns and facilitates visualization, summarization, and other statistical analyses.
+Өөр бүтэц сонгох үндэслэлтэй шалтгаан байхгүй бол өгөгдлийг цэгцтэй өгөгдлийн хүрээнд бүртгээрэй.
+Энэ бүтцэд шинэ тохиолдлыг мөрөөр, шинэ хувьсагчийг баганаар нэмж болох бөгөөд дүрслэх, хураангуйлах болон бусад статистик шинжилгээ хийхэд дөхөм.
 
 ::: {.guidedpractice data-latex=""}
-The grades for assignments, quizzes, and exams in a course are often recorded in a gradebook that takes the form of a data frame.
-How might you organize a course's grade data using a data frame?
-Describe the observational units and variables.[^01-data-hello-3]
+Хичээлийн даалгавар, богино шалгалт, шалгалтын дүнг ихэвчлэн өгөгдлийн хүрээ хэлбэртэй дүнгийн бүртгэлд тэмдэглэдэг.
+Хичээлийн дүнгийн өгөгдлийг өгөгдлийн хүрээ ашиглан хэрхэн зохион байгуулж болох вэ?
+Ажиглалтын нэгж болон хувьсагчдыг тайлбарла.[^01-data-hello-3]
 :::
 
-[^01-data-hello-3]: There are multiple strategies that can be followed.
-    One common strategy is to have each student represented by a row, and then add a column for each assignment, quiz, or exam.
-    Under this setup, it is easy to review a single line to understand the grade history of a student.
-    There should also be columns to include student information, such as one column to list student names.
+[^01-data-hello-3]: Хэд хэдэн арга хэрэглэж болно.
+    Түгээмэл нэг арга нь оюутан бүрийг нэг мөрөөр төлөөлүүлж, даалгавар, богино шалгалт, шалгалт бүрд нэг багана нэмэх явдал юм.
+    Ийм зохион байгуулалттай бол нэг мөрөөс тухайн оюутны авсан бүх дүнг хялбархан харж болно.
+    Оюутны мэдээлэлд зориулсан баганууд ч хэрэгтэй. Жишээлбэл, нэг баганад оюутнуудын нэрийг жагсааж болно.
 
 ::: {.guidedpractice data-latex=""}
-We consider data for 3,142 counties in the United States, which includes the name of each county, the state where it resides, its population in 2017, the population change from 2010 to 2017, poverty rate, and nine additional characteristics.
-How might these data be organized in a data frame?[^01-data-hello-4]
+АНУ-ын 3,142 тойргийн өгөгдлийг авч үзье. Үүнд тойрог бүрийн нэр, харьяалах муж, 2017 оны хүн ам, 2010–2017 оны хүн амын өөрчлөлт, ядуурлын түвшин болон өөр есөн шинж чанар багтжээ.
+Эдгээр өгөгдлийг өгөгдлийн хүрээнд хэрхэн зохион байгуулж болох вэ?[^01-data-hello-4]
 :::
 
-[^01-data-hello-4]: Each county may be viewed as a case, and there are eleven pieces of information recorded for each case.
-    A table with 3,142 rows and 14 columns could hold these data, where each row represents a county and each column represents a particular piece of information.
+[^01-data-hello-4]: Тойрог бүрийг нэг тохиолдол гэж үзэж болох бөгөөд тохиолдол бүрд арван нэгэн мэдээлэл бүртгэсэн.
+    Эдгээр өгөгдлийг 3,142 мөр, 14 баганатай хүснэгтэд байрлуулж болно. Мөр бүр нэг тойргийг, багана бүр нэг мэдээллийг илэрхийлнэ.
 
-The data described in the Guided Practice above represents the `county` dataset, which is shown as a data frame in @tbl-county-df.
-The variables as well as the variables in the dataset that did not fit in @tbl-county-df are described in @tbl-county-variables.
+Дээрх Чиглүүлэгтэй дасгалд тайлбарласан өгөгдөл нь `county` багц бөгөөд үүнийг @tbl-county-df хүснэгтэд өгөгдлийн хүрээ хэлбэрээр харуулжээ.
+Эдгээр хувьсагч болон @tbl-county-df хүснэгтэд багтаагүй бусад хувьсагчийг @tbl-county-variables хүснэгтэд тайлбарласан.
 
 ```{r}
 #| label: tbl-county-df
@@ -346,45 +346,45 @@ county_var_def |>
 ```
 
 ::: {.data data-latex=""}
-The [`county`](http://openintrostat.github.io/usdata/reference/county.html) data can be found in the [**usdata**](http://openintrostat.github.io/usdata) R package.
+[`county`](http://openintrostat.github.io/usdata/reference/county.html) өгөгдөл R-ийн [**usdata**](http://openintrostat.github.io/usdata) багцад бий.
 :::
 
-### Types of variables {#sec-variable-types}
+### Хувьсагчийн төрлүүд {#sec-variable-types}
 
-Examine the `unemployment_rate`, `pop2017`, `state`, and `median_edu` variables in the `county` dataset.
-Each of these variables is inherently different from the other three, yet some share certain characteristics.
+`county` багцын `unemployment_rate`, `pop2017`, `state`, `median_edu` хувьсагчдыг авч үзье.
+Эдгээр хувьсагч тус бүр бусдаасаа ялгаатай боловч зарим нь нийтлэг шинжтэй.
 
-First consider `unemployment_rate`, which is said to be a \index{variable!numerical}**numerical** variable since it can take a wide range of numerical values, and it is sensible to add, subtract, or take averages with those values.
-On the other hand, we would not classify a variable reporting telephone area codes as numerical since the average, sum, and difference of area codes does not have any clear meaning.
-Instead, we would consider area codes as a categorical variable.
+Эхлээд `unemployment_rate` хувьсагчийг авч үзье. Өргөн хүрээний тоон утга авч болох бөгөөд утгуудыг нэмэх, хасах, дундажлах нь утга учиртай тул үүнийг \index{variable!numerical}**тоон** хувьсагч гэнэ.
+Харин утасны бүсийн кодыг илэрхийлсэн хувьсагчийн утгыг дундажлах, нэмэх, хасах нь тодорхой утгагүй тул үүнийг тоон хувьсагчид оруулахгүй.
+Утасны бүсийн кодыг ангиллын хувьсагч гэж үзнэ.
 
 ```{r}
 #| include: false
 terms_chp_1 <- c(terms_chp_1, "numerical")
 ```
 
-The `pop2017` variable is also numerical, although it seems to be a little different than `unemployment_rate`.
-This variable of the population count can only take whole non-negative numbers (0, 1, 2, ...).
-For this reason, the population variable is said to be **discrete**\index{variable!discrete} since it can only take numerical values with jumps.
-On the other hand, the unemployment rate variable is said to be **continuous**\index{variable!continuous}.
+`pop2017` мөн тоон хувьсагч боловч `unemployment_rate` хувьсагчаас бага зэрэг ялгаатай.
+Хүн амын тоог илэрхийлдэг энэ хувьсагч зөвхөн сөрөг бус бүхэл тоон утга (0, 1, 2, ...) авна.
+Хүн амын энэ хувьсагч зөвхөн тасалдсан тоон утгуудыг авдаг тул **дискрет**\index{variable!discrete} хувьсагч гэнэ.
+Харин ажилгүйдлийн түвшний хувьсагчийг **тасралтгүй**\index{variable!continuous} хувьсагч гэнэ.
 
 ```{r}
 #| include: false
 terms_chp_1 <- c(terms_chp_1, "discrete", "continuous")
 ```
 
-The variable `state` can take up to 51 values after accounting for Washington, DC: Alabama, Alaska, ..., and Wyoming.
-Because the responses themselves are categories, `state` is called a **categorical**\index{variable!categorical} variable, and the possible values (states) are called the variable's **levels**\index{variable!levels} (e.g., District of Columbia, Alabama, Alaska, etc.) .
+`state` хувьсагч Вашингтон, Колумбийн тойргийг оруулаад Алабама, Аляска, ..., Вайоминг зэрэг 51 хүртэлх утга авч болно.
+Утгууд нь өөрсдөө ангилал учраас `state`-ийг **ангиллын**\index{variable!categorical} хувьсагч гэнэ. Боломжит утгуудыг (мужуудыг) хувьсагчийн **түвшин**\index{variable!levels} гэнэ (жишээлбэл, Колумбийн тойрог, Алабама, Аляска гэх мэт).
 
 ```{r}
 #| include: false
 terms_chp_1 <- c(terms_chp_1, "categorical", "level")
 ```
 
-Finally, consider the `median_edu` variable, which describes the median education level of county residents and takes values `below_hs`, `hs_diploma`, `some_college`, or `bachelors` in each county.
-This variable seems to be a hybrid: it is a categorical variable, but the levels have a natural ordering.
-A variable with these properties is called an **ordinal**\index{variable!ordinal} variable, while a regular categorical variable without this type of special ordering is called a **nominal**\index{variable!nominal} variable.
-To simplify analyses, any categorical variable in this book will be treated as a nominal (unordered) categorical variable (see @fig-variables).
+Эцэст нь тойргийн оршин суугчдын боловсролын медиан түвшнийг илэрхийлдэг `median_edu` хувьсагчийг авч үзье. Энэ нь тойрог бүрд `below_hs`, `hs_diploma`, `some_college` эсвэл `bachelors` утга авна.
+Энэ хувьсагч хосолмол шинжтэй. Ангиллын хувьсагч боловч түвшнүүд нь зүй ёсны дараалалтай.
+Ийм шинжтэй хувьсагчийг **эрэмбэтэй**\index{variable!ordinal} хувьсагч гэнэ. Ийм дараалалгүй ангиллын хувьсагчийг **нэрлэсэн**\index{variable!nominal} хувьсагч гэнэ.
+Шинжилгээг хялбарчлахын тулд энэ номд ангиллын аливаа хувьсагчийг нэрлэсэн (эрэмбэгүй) ангиллын хувьсагч гэж үзнэ (@fig-variables зургийг үзнэ үү).
 
 ```{r}
 #| include: false
@@ -432,51 +432,51 @@ par(par_og) # restore original par
 ```
 
 ::: {.workedexample data-latex=""}
-Data were collected about students in a statistics course.
-Three variables were recorded for each student: number of siblings, student height, and whether the student had previously taken a statistics course.
-Classify each of the variables as continuous numerical, discrete numerical, or categorical.
+Статистикийн хичээлд суралцаж буй оюутнуудын тухай өгөгдөл цуглуулжээ.
+Оюутан бүрд ах, эгч, дүүгийн тоо, биеийн өндөр, өмнө нь статистикийн хичээл үзсэн эсэх гэсэн гурван хувьсагчийг бүртгэв.
+Хувьсагч бүрийг тасралтгүй тоон, дискрет тоон эсвэл ангиллын хувьсагчийн аль нь болохыг тогтоо.
 
 ------------------------------------------------------------------------
 
-The number of siblings and student height represent numerical variables.
-Because the number of siblings is a count, it is discrete.
-Height varies continuously, so it is a continuous numerical variable.
-The last variable classifies students into two categories -- those who have and those who have not taken a statistics course -- which makes this variable categorical.
+Ах, эгч, дүүгийн тоо болон биеийн өндөр нь тоон хувьсагч юм.
+Ах, эгч, дүүгийн тоог тоолж гаргадаг тул дискрет хувьсагч юм.
+Биеийн өндөр тасралтгүй өөрчлөгдөх тул тасралтгүй тоон хувьсагч юм.
+Сүүлийн хувьсагч нь оюутнуудыг статистикийн хичээл үзсэн, үзээгүй гэсэн хоёр ангилалд хуваадаг тул ангиллын хувьсагч юм.
 :::
 
 ::: {.guidedpractice data-latex=""}
-An experiment is evaluating the effectiveness of a new drug in treating migraines.
-A `group` variable is used to indicate the experiment group for each patient: treatment or control.
-The `num_migraines` variable represents the number of migraines the patient experienced during a 3-month period.
-Classify each variable as either numerical or categorical?[^01-data-hello-5]
+Мигрень эмчлэх шинэ эмийн үр нөлөөг туршилтаар үнэлж байна.
+Өвчтөн бүр эмчилгээний эсвэл хяналтын бүлгийн алинд хамаарахыг `group` хувьсагчаар тэмдэглэнэ.
+`num_migraines` хувьсагч нь гурван сарын хугацаанд өвчтөн хэдэн удаа мигреньд өртсөнийг илэрхийлнэ.
+Хувьсагч бүр тоон эсвэл ангиллын аль нь вэ?[^01-data-hello-5]
 :::
 
-[^01-data-hello-5]: The `group` variable can take just one of two group names, making it categorical.
-    The `num_migraines` variable describes a count of the number of migraines, which is an outcome where basic arithmetic is sensible, which means this is a numerical outcome; more specifically, since it represents a count, `num_migraines` is a discrete numerical variable.
+[^01-data-hello-5]: `group` хувьсагч хоёр бүлгийн нэрийн зөвхөн нэгийг авах тул ангиллын хувьсагч юм.
+    `num_migraines` хувьсагч мигрень тохиолдсон удааг илэрхийлнэ. Энэ тоонд арифметикийн үндсэн үйлдэл хийх нь утга учиртай тул тоон хувьсагч юм. Тодруулбал, тоолж гаргасан утга учраас `num_migraines` нь дискрет тоон хувьсагч юм.
 
-### Relationships between variables {#sec-variable-relations}
+### Хувьсагчдын хоорондын хамаарал {#sec-variable-relations}
 
-Many analyses are motivated by a researcher looking for a relationship between two or more variables.
-A social scientist may like to answer some of the following questions:
+Олон шинжилгээ хоёр буюу түүнээс олон хувьсагчийн хооронд хамаарал байгаа эсэхийг судлахаас эхэлдэг.
+Нийгмийн шинжлэх ухааны судлаач дараах асуултуудад хариулахыг зорьж болно.
 
-> Does a higher-than-average increase in county population tend to correspond to counties with higher or lower median household incomes?
+> Хүн ам нь дунджаас илүү өссөн тойргуудын өрхийн медиан орлого өндөр байх хандлагатай юу, эсвэл бага байх хандлагатай юу?
 
-> If homeownership in one county is lower than the national average, will the percent of housing units that are in multi-unit structures in that county tend to be above or below the national average?
+> Тойргийн орон сууц өмчлөлийн түвшин улсын дунджаас доогуур бол олон айлын барилгад байрлах сууцны эзлэх хувь улсын дунджаас дээгүүр байх хандлагатай юу, эсвэл доогуур байх хандлагатай юу?
 
-> How much can the median education level explain the median household income for counties in the US?
+> АНУ-ын тойргуудын боловсролын медиан түвшнээр өрхийн медиан орлогыг хэр зэрэг тайлбарлаж болох вэ?
 
-To answer these questions, data must be collected, such as the `county` dataset shown in @tbl-county-df.
-Examining \index{summary statistic}**summary statistics** can provide numerical insights about the specifics of each of these questions.
-Alternatively, graphs can be used to visually explore the data, potentially providing more insight than a summary statistic.
+Эдгээр асуултад хариулахын тулд @tbl-county-df хүснэгтэд харуулсан `county` багцтай адил өгөгдөл цуглуулах шаардлагатай.
+\index{summary statistic}**Хураангуй статистик хэмжигдэхүүнүүдийг** авч үзсэнээр эдгээр асуулт бүрийн талаар тоон мэдээлэл олж авч болно.
+Мөн өгөгдлийг графикаар шинжлэн судалж болох бөгөөд энэ нь хураангуй статистик хэмжигдэхүүнээс илүү мэдээлэл өгөх боломжтой.
 
 \clearpage
 
 \index{scatterplot}**Scatterplots** are one type of graph used to study the relationship between two numerical variables.
-@fig-county-multi-unit-homeownership displays the relationship between the variables `homeownership` and `multi_unit`, which is the percent of housing units that are in multi-unit structures (e.g., apartments, condos).
-Each point on the plot represents a single county.
-For instance, the highlighted dot corresponds to County 413 in the `county` dataset: Chattahoochee County, Georgia, which has 39.4% of housing units that are in multi-unit structures and a homeownership rate of 31.3%.
-The scatterplot suggests a relationship between the two variables: counties with a higher rate of housing units that are in multi-unit structures tend to have lower homeownership rates.
-We might brainstorm as to why this relationship exists and investigate each idea to determine which are the most reasonable explanations.
+@fig-county-multi-unit-homeownership зурагт `homeownership` болон `multi_unit` хувьсагчдын хамаарлыг харуулжээ. Сүүлийнх нь олон айлын барилгад (жишээлбэл, түрээсийн болон өмчлөлийн орон сууцны барилга) байрлах сууцны эзлэх хувь юм.
+График дээрх цэг бүр нэг тойргийг төлөөлнө.
+Жишээлбэл, тодруулсан цэг нь `county` багцын 413 дахь тойрог буюу Жоржиа мужийн Чаттахучи тойргийг төлөөлнө. Тус тойрогт олон айлын барилгад байрлах сууцны эзлэх хувь 39.4%, орон сууц өмчлөлийн түвшин 31.3% байна.
+Цэгэн график хоёр хувьсагчийн хооронд хамаарал байгааг илтгэнэ. Олон айлын барилгад байрлах сууцны эзлэх хувь өндөртэй тойргуудад орон сууц өмчлөлийн түвшин бага байх хандлагатай байна.
+Энэ хамаарлын боломжит шалтгаануудыг бодож олоод, аль нь хамгийн үндэслэлтэй тайлбар болохыг тогтоохын тулд тус бүрийг судалж болно.
 
 ```{r}
 #| label: fig-county-multi-unit-homeownership
@@ -537,8 +537,8 @@ ggplot(county, aes(x = multi_unit, y = homeownership)) +
   scale_y_continuous(labels = percent_format(scale = 1))
 ```
 
-The multi-unit and homeownership rates are said to be associated because the plot shows a discernible pattern.
-When two variables show some connection with one another, they are called **associated**\index{association} variables.
+График дээр ялган танихуйц зүй тогтол харагдаж байгаа тул олон айлын барилгад байрлах сууцны эзлэх хувь болон орон сууц өмчлөлийн түвшнийг хамааралтай гэж үзнэ.
+Хоёр хувьсагчийн хооронд холбоо ажиглагдвал тэдгээрийг **хамааралтай**\index{association} хувьсагч гэнэ.
 
 ```{r}
 #| include: false
@@ -546,22 +546,22 @@ terms_chp_1 <- c(terms_chp_1, "associated")
 ```
 
 ::: {.guidedpractice data-latex=""}
-Examine the variables in the `loan50` dataset, which are described in @tbl-loan-50-variables.
-Create two questions about possible relationships between variables in `loan50` that are of interest to you.[^01-data-hello-6]
+`loan50` багцын хувьсагчдыг @tbl-loan-50-variables хүснэгтээс үзээрэй.
+`loan50` багцын хувьсагчдын хооронд байж болох, таны сонирхлыг татсан хамаарлын талаар хоёр асуулт зохио.[^01-data-hello-6]
 :::
 
-[^01-data-hello-6]: Two example questions: (1) What is the relationship between loan amount and total income?
-    (2) If someone's income is above the average, will their interest rate tend to be above or below the average?
+[^01-data-hello-6]: Хоёр жишээ асуулт: (1) Зээлийн хэмжээ болон нийт орлогын хооронд ямар хамаарал байна вэ?
+    (2) Хүний орлого дунджаас дээгүүр бол зээлийн хүү нь дунджаас дээгүүр байх хандлагатай юу, эсвэл доогуур байх хандлагатай юу?
 
 ::: {.workedexample data-latex=""}
-This example examines the relationship between the percent change in population from 2010 to 2017 and median household income for counties, which is visualized as a scatterplot in @fig-county-pop-change-med-hh-income.
-Are these variables associated?
+Энэ жишээнд тойргуудын 2010–2017 оны хүн амын өөрчлөлтийн хувь болон өрхийн медиан орлогын хоорондын хамаарлыг судална. Үүнийг @fig-county-pop-change-med-hh-income зурагт цэгэн графикаар дүрсэлжээ.
+Эдгээр хувьсагч хамааралтай юу?
 
 ------------------------------------------------------------------------
 
-The larger the median household income for a county, the higher the population growth observed for the county.
-While it isn't true that every county with a higher median household income has a higher population growth, the trend in the plot is evident.
-Since there is some relationship between the variables, they are associated.
+Тойргийн өрхийн медиан орлого өндөр байх тусам ажиглагдсан хүн амын өсөлт өндөр байна.
+Өрхийн медиан орлого өндөр тойрог бүрд хүн амын өсөлт өндөр байх албагүй ч графикт ерөнхий хандлага тод харагдаж байна.
+Хувьсагчдын хооронд тодорхой холбоо байгаа тул тэдгээр нь хамааралтай.
 :::
 
 ```{r}
@@ -623,16 +623,16 @@ ggplot(county, aes(x = median_hh_income, y = pop_change)) +
   scale_y_continuous(labels = percent_format(scale = 1), limits = c(-40, 40))
 ```
 
-Because there is a downward trend in @fig-county-multi-unit-homeownership -- counties with more housing units that are in multi-unit structures are associated with lower homeownership -- these variables are said to be **negatively associated**\index{association}.
-A **positive association**\index{association} is shown in the relationship between the `median_hh_income` and `pop_change` variables in @fig-county-pop-change-med-hh-income, where counties with higher median household income tend to have higher rates of population growth.
+@fig-county-multi-unit-homeownership зурагт буурах хандлага харагдана. Олон айлын барилгад байрлах сууцны эзлэх хувь өндөртэй тойргуудад орон сууц өмчлөлийн түвшин бага байдаг тул эдгээр хувьсагчийг **сөрөг хамааралтай**\index{association} гэнэ.
+`median_hh_income` болон `pop_change` хувьсагчдын **эерэг хамаарлыг**\index{association} @fig-county-pop-change-med-hh-income зурагт харуулжээ. Өрхийн медиан орлого өндөр тойргуудад хүн амын өсөлтийн хувь өндөр байх хандлагатай байна.
 
 ```{r}
 #| include: false
 terms_chp_1 <- c(terms_chp_1, "positive association", "negative association")
 ```
 
-If two variables are not associated, then they are said to be **independent**\index{independence}\index{independent}.
-That is, two variables are independent if there is no evident relationship between the two.
+Хоёр хувьсагч хамааралгүй бол тэдгээрийг **үл хамаарах**\index{independence}\index{independent} хувьсагч гэнэ.
+Өөрөөр хэлбэл, хоёр хувьсагчийн хооронд тодорхой хамаарал ажиглагдахгүй бол тэдгээрийг үл хамаарна гэж үзнэ.
 
 ```{r}
 #| include: false
@@ -640,24 +640,24 @@ terms_chp_1 <- c(terms_chp_1, "independent")
 ```
 
 ::: {.important data-latex=""}
-**Associated or independent, not both.**
+**Хувьсагчид хамааралтай эсвэл үл хамаарах хоёрын аль нэг нь байна.**
 
-A pair of variables are either related in some way (associated) or not (independent).
-No pair of variables is both associated and independent.
+Хос хувьсагч ямар нэг байдлаар холбоотой бол хамааралтай, холбоогүй бол үл хамаарна.
+Нэг хос хувьсагч хамааралтай, үл хамаарах хоёрын аль аль нь зэрэг байх боломжгүй.
 :::
 
-### Explanatory and response variables
+### Тайлбарлагч ба хариу хувьсагч
 
-When we ask questions about the relationship between two variables, we sometimes also want to determine if the change in one variable causes a change in the other.
-Consider the following rephrasing of an earlier question about the `county` dataset:
+Хоёр хувьсагчийн хоорондын хамаарлыг судлахдаа нэг хувьсагчийн өөрчлөлт нөгөөгийнхөө өөрчлөлтийг үүсгэдэг эсэхийг заримдаа тогтоохыг хүсдэг.
+`county` өгөгдлийн багцын талаар өмнө тавьсан асуултыг дараах байдлаар өөрчлөн асууя.
 
-> If there is an increase in the median household income in a county, does this drive an increase in its population?
+> Тойргийн өрхийн медиан орлого өсөх нь хүн амын өсөлтөд хүргэдэг үү?
 
-In this question, we are asking whether one variable affects another.
-If this is our underlying belief, then *median household income* is the **explanatory variable**\index{explanatory variable}\index{variable!explanatory}, and the *population change* is the **response variable**\index{response variable}\index{variable!response} in the hypothesized relationship.[^01-data-hello-7]
+Энэ асуултаар нэг хувьсагч нөгөөд нөлөөлдөг эсэхийг асууж байна.
+Хэрэв ийм нөлөө бий гэж таамаглавал тухайн хамааралд *өрхийн медиан орлого* нь **тайлбарлагч хувьсагч**\index{explanatory variable}\index{variable!explanatory}, *хүн амын өөрчлөлт* нь **хариу хувьсагч**\index{response variable}\index{variable!response} болно.[^01-data-hello-7]
 
-[^01-data-hello-7]: In some disciplines, it's customary to refer to the explanatory variable as the **independent variable**\index{variable!independent}\index{independent variable} and the response variable as the **dependent variable**\index{variable!dependent}\index{dependent variable}.
-    However, this becomes confusing since a *pair* of variables might be independent or dependent, so we avoid this language.
+[^01-data-hello-7]: Зарим салбарт тайлбарлагч хувьсагчийг **үл хамаарах хувьсагч**\index{variable!independent}\index{independent variable}, хариу хувьсагчийг **хамаарах хувьсагч**\index{variable!dependent}\index{dependent variable} гэж нэрлэдэг.
+    Гэхдээ *хос* хувьсагч өөр хоорондоо хамааралтай эсвэл үл хамаарах байж болдог тул эдгээр нэр томьёо төөрөгдөл үүсгэж болно. Иймээс бид тэдгээрийг энэ утгаар хэрэглэхгүй.
 
 ```{r}
 #| include: false
@@ -670,41 +670,41 @@ terms_chp_1 <- c(
 ```
 
 ::: {.important data-latex=""}
-**Explanatory and response variables.**
+**Тайлбарлагч ба хариу хувьсагч.**
 
-When we suspect one variable might causally affect another, we label the first variable the explanatory variable and the second the response variable.
-We also use the terms **explanatory** and **response** to describe variables where the **response** might be predicted using the **explanatory** even if there is no causal relationship.
+Нэг хувьсагч нөгөөдөө шалтгаант нөлөө үзүүлж магадгүй гэж үзвэл эхнийхийг тайлбарлагч, хоёр дахь хувьсагчийг хариу хувьсагч гэнэ.
+Шалтгаант хамаарал байхгүй байсан ч **хариу** хувьсагчийг **тайлбарлагч** хувьсагчаар таамаглах боломжтой үед бид **тайлбарлагч**, **хариу** гэсэн нэр томьёог хэрэглэдэг.
 
-<center>explanatory variable $\rightarrow$ *might affect* $\rightarrow$ response variable</center>
+<center>тайлбарлагч хувьсагч $\rightarrow$ *нөлөөлж болзошгүй* $\rightarrow$ хариу хувьсагч</center>
 
-<br> For many pairs of variables, there is no hypothesized relationship, and these labels would not be applied to either variable in such cases.
+<br> Олон хос хувьсагчийн хооронд хамаарал бий гэсэн таамаглал байдаггүй тул ийм тохиолдолд аль алинд нь эдгээр нэрийг хэрэглэхгүй.
 :::
 
-Bear in mind that the act of labeling the variables in this way does nothing to guarantee that a causal relationship exists.
-A formal evaluation to check whether one variable causes a change in another requires an experiment.
+Хувьсагчдыг ингэж нэрлэсэн төдийд шалтгаант хамаарал байгаа нь батлагдахгүйг санаарай.
+Нэг хувьсагч нөгөөгийнхөө өөрчлөлтийг үүсгэдэг эсэхийг албан ёсоор үнэлэхэд туршилт шаардлагатай.
 
-### Observational studies and experiments
+### Ажиглалтын судалгаа ба туршилт
 
-There are two primary types of data collection: experiments and observational studies.
+Өгөгдөл цуглуулах үндсэн хоёр хэлбэр нь туршилт болон ажиглалтын судалгаа юм.
 
-When researchers want to evaluate the effect of particular traits, treatments, or conditions, they conduct an **experiment**\index{experiment}\index{study!experiment}.
-For instance, we may suspect drinking a high-calorie energy drink will improve performance in a race.
-To check if there really is a causal relationship between the explanatory variable (whether the runner drank an energy drink or not) and the response variable (the race time), researchers identify a sample of individuals and split them into groups.
-The individuals in each group are *assigned* a treatment.
-When individuals are randomly assigned to a group, the experiment is called a **randomized experiment**\index{study!randomized experiment}\index{randomized experiment}.
-Random assignment organizes the participants in a study into groups that are roughly equal on all aspects, thus allowing us to control for any confounding variables that might affect the outcome (e.g., fitness level, racing experience, etc.). (See @sec-principles-experimental-design for more information on confounding variables.)
-For example, each runner in the experiment could be randomly assigned, perhaps by flipping a coin, into one of two groups: the first group receives a **placebo**\index{placebo} (fake treatment, in this case a no-calorie drink) and the second group receives the high-calorie energy drink.
-See the case study in @sec-case-study-stents-strokes for another example of an experiment, though that study did not employ a placebo.
+Судлаачид тодорхой шинж, эмчилгээ, нөхцөлийн нөлөөг үнэлэхийг хүсвэл **туршилт**\index{experiment}\index{study!experiment} явуулдаг.
+Жишээлбэл, илчлэг ихтэй эрч хүчний ундаа уух нь уралдааны амжилтыг сайжруулна гэж таамаглаж болно.
+Тайлбарлагч хувьсагч (тамирчин эрч хүчний ундаа уусан эсэх) болон хариу хувьсагч (уралдаанд зарцуулсан хугацаа) хооронд үнэхээр шалтгаант хамаарал байгаа эсэхийг шалгахын тулд судлаачид хүмүүсээс түүвэр авч, бүлгүүдэд хуваана.
+Бүлэг бүрийн оролцогчдод хэрэглэх арга хэмжээг *оноож* өгнө.
+Оролцогчдыг бүлгүүдэд санамсаргүйгээр хуваарилбал **санамсаргүй хуваарилалттай туршилт**\index{study!randomized experiment}\index{randomized experiment} гэнэ.
+Санамсаргүй хуваарилалтаар оролцогчдыг бүх талаараа ойролцоо бүлгүүдэд хуваана. Ингэснээр үр дүнд нөлөөлж болох хутгалдуулагч хувьсагчдыг (жишээлбэл, биеийн бэлтгэл, уралдааны туршлага гэх мэт) хянах боломжтой. (Хутгалдуулагч хувьсагчийн талаар @sec-principles-experimental-design хэсгээс дэлгэрүүлэн үзнэ үү.)
+Жишээлбэл, тамирчин бүрийг зоос шидэх зэргээр хоёр бүлгийн аль нэгэнд санамсаргүйгээр хуваарилж болно. Нэгдүгээр бүлэгт **плацебо**\index{placebo} (жинхэнэ арга хэмжээг дуурайлгасан боловч үйлчлэлгүй зүйл, энэ тохиолдолд илчлэггүй ундаа), хоёрдугаар бүлэгт илчлэг ихтэй эрч хүчний ундаа өгнө.
+Туршилтын өөр нэг жишээг @sec-case-study-stents-strokes хэсгийн тохиолдлын судалгаанаас үзнэ үү. Тус судалгаанд плацебо хэрэглээгүй.
 
 ```{r}
 #| include: false
 terms_chp_1 <- c(terms_chp_1, "experiment", "randomized experiment", "placebo")
 ```
 
-Researchers perform an **observational study**\index{study!observational}\index{observational study} when they collect data in a way that does not directly interfere with how the data arise.
-For instance, researchers may collect information via surveys, review medical or company records, or follow a **cohort**\index{cohort}\index{study!cohort} of many similar individuals to form hypotheses about why certain diseases might develop.
-In each of these situations, researchers merely observe the data that arise.
-In general, observational studies can provide evidence of a naturally occurring association between variables, but they cannot by themselves show a causal connection as they do not offer a mechanism for controlling for confounding variables. (See @sec-principles-experimental-design for more information on confounding variables.)
+Судлаачид өгөгдөл хэрхэн үүсэхэд шууд оролцолгүйгээр өгөгдөл цуглуулахыг **ажиглалтын судалгаа**\index{study!observational}\index{observational study} гэнэ.
+Жишээлбэл, зарим өвчин яагаад үүсдэг тухай таамаглал дэвшүүлэхийн тулд судлаачид санал асуулгаар мэдээлэл цуглуулах, эмнэлгийн эсвэл компанийн бүртгэлийг нягтлах, эсвэл төстэй шинжтэй олон хүний **когортыг**\index{cohort}\index{study!cohort} хугацааны турш ажиглаж болно.
+Эдгээр тохиолдол бүрд судлаачид бий болсон өгөгдлийг зөвхөн ажиглана.
+Ерөнхийдөө ажиглалтын судалгаа нь хувьсагчдын хооронд зүй ёсоор үүссэн хамаарлыг нотлох баримт өгч болно. Хутгалдуулагч хувьсагчдыг хянах механизмгүй тул дангаараа шалтгаант холбоог харуулж чадахгүй. (Хутгалдуулагч хувьсагчийн талаар @sec-principles-experimental-design хэсгээс дэлгэрүүлэн үзнэ үү.)
 
 ```{r}
 #| include: false
@@ -712,30 +712,30 @@ terms_chp_1 <- c(terms_chp_1, "observational study", "cohort")
 ```
 
 ::: {.important data-latex=""}
-**Association** $\neq$ **Causation.**
+**Хамаарал** $\neq$ **Шалтгаант холбоо.**
 
-In general, association does not imply causation.
-An advantage of a randomized experiment is that it is easier to establish causal relationships with such a study.
-The main reason for this is that observational studies do not control for confounding variables, and hence establishing causal relationships with observational studies requires advanced statistical methods (that are beyond the scope of this book).
-We revisit ideas of confounding when we discuss experiments in @sec-principles-experimental-design.
+Ерөнхийдөө хамаарал ажиглагдсанаар шалтгаант холбоо тогтоогдохгүй.
+Санамсаргүй хуваарилалттай туршилтын нэг давуу тал нь ийм судалгаагаар шалтгаант холбоо тогтооход илүү хялбар байдаг.
+Гол шалтгаан нь ажиглалтын судалгаанд хутгалдуулагч хувьсагчдыг хянадаггүй явдал юм. Иймээс ажиглалтын судалгаагаар шалтгаант холбоо тогтооход статистикийн ахисан түвшний аргууд шаардлагатай (эдгээр нь энэ номын хамрах хүрээнээс гадуур).
+@sec-principles-experimental-design хэсэгт туршилтыг авч үзэхдээ хутгалдалтын тухай дахин ярилцана.
 :::
 
 \vspace{10mm}
 
-## Chapter review {#sec-chp1-review}
+## Бүлгийн тойм {#sec-chp1-review}
 
-### Summary
+### Хураангуй
 
-This chapter introduced you to the world of data.
-Data can be organized in many ways but tidy data, where each row represents an observation and each column represents a variable, lends itself most easily to statistical analysis.
-Many of the ideas from this chapter will be revisited as we move on to doing end-to-end data analyses.
-In the next chapter you're going to learn about how we can design studies to collect the data we need to make conclusions with the desired scope of inference.
+Энэ бүлэгт өгөгдөлтэй танилцлаа.
+Өгөгдлийг олон янзаар зохион байгуулж болно. Мөр бүр нь нэг ажиглалт, багана бүр нь нэг хувьсагчийг илэрхийлэх цэгцтэй өгөгдөл статистик шинжилгээ хийхэд хамгийн дөхөм.
+Өгөгдлийн шинжилгээг эхнээс нь дуустал хийж сурах явцдаа энэ бүлгийн олон санааг эргэн авч үзнэ.
+Дараагийн бүлэгт зорьсон хүрээндээ дүгнэлт хийхэд шаардлагатай өгөгдлийг цуглуулахын тулд судалгааг хэрхэн төлөвлөхийг үзнэ.
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-1.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-1 хүснэгтэд жагсаав.
+Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна.
+Нэр томьёог **тод үсгээр** бичсэн тул олоход хялбар.
 
 ```{r}
 #| label: tbl-terms-chp-1
@@ -746,9 +746,9 @@ make_terms_table(terms_chp_1)
 
 \clearpage
 
-## Exercises {#sec-chp1-exercises}
+## Дасгал {#sec-chp1-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-01].
+Сондгой дугаартай дасгалын хариуг [Appendix -@sec-exercise-solutions-01]-аас үзнэ үү.
 
 ::: {.exercises data-latex=""}
 

@@ -1,4 +1,4 @@
-# Exploring numerical data {#sec-explore-numerical}
+# Тоон өгөгдлийг шинжлэн судлах нь {#sec-explore-numerical}
 
 ```{r}
 #| include: false
@@ -6,30 +6,30 @@ source("_common.R")
 ```
 
 ::: {.chapterintro data-latex=""}
-This chapter focuses on exploring **numerical** data using summary statistics and visualizations.
-The summaries and graphs presented in this chapter are created using statistical software; however, since this might be your first exposure to the concepts, we take our time in this chapter to detail how to create them.
-Mastery of the content presented in this chapter will be crucial for understanding the methods and techniques introduced in the rest of the book.
+Энэ бүлэгт хураангуй статистик хэмжигдэхүүн, дүрслэл ашиглан **тоон** өгөгдлийг шинжлэн судална.
+Хураангуй хэмжигдэхүүн, графикийг статистикийн программ ашиглан гаргасан. Та эдгээр ойлголттой анх удаа танилцаж байж болох тул хэрхэн гаргахыг дэлгэрэнгүй тайлбарлана.
+Энэ бүлгийн агуулгыг эзэмших нь номын дараагийн бүлгүүдэд танилцуулах арга, техникийг ойлгоход чухал.
 :::
 
-Consider the `loan_amount` variable from the `loan50` dataset, which represents the loan size for each of 50 loans in the dataset.
+`loan50` багцын 50 зээл тус бүрийн хэмжээг илэрхийлдэг `loan_amount` хувьсагчийг авч үзье.
 
-This variable is numerical since we can sensibly discuss the numerical difference of the size of two loans.
-On the other hand, area codes and zip codes are not numerical, but rather they are categorical variables.
+Хоёр зээлийн хэмжээний тоон ялгааг авч үзэх нь утга учиртай тул энэ нь тоон хувьсагч юм.
+Харин утасны бүсийн код, шуудангийн код нь ангиллын хувьсагчид юм.
 
-Throughout this chapter, we will apply numerical methods using the `loan50` and `county` datasets, which were introduced in @sec-data-basics.
-If you'd like to review the variables from either dataset, see Tables @tbl-loan-50-variables and @tbl-county-variables.
+Энэ бүлгийн турш @sec-data-basics хэсэгт танилцуулсан `loan50`, `county` өгөгдлийн багцад тоон аргуудыг хэрэглэнэ.
+Тухайн багцын хувьсагчдыг эргэн харах бол @tbl-loan-50-variables болон @tbl-county-variables хүснэгтийг үзнэ үү.
 
 ::: {.data data-latex=""}
-The [`county`](http://openintrostat.github.io/usdata/reference/county.html) data can be found in the [**usdata**](http://openintrostat.github.io/usdata) R package and the [`loan50`](http://openintrostat.github.io/openintro/reference/loan50.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`county`](http://openintrostat.github.io/usdata/reference/county.html) өгөгдөл R-ийн [**usdata**](http://openintrostat.github.io/usdata) багцад, [`loan50`](http://openintrostat.github.io/openintro/reference/loan50.html) өгөгдөл R-ийн [**openintro**](http://openintrostat.github.io/openintro) багцад бий.
 :::
 
-## Scatterplots for paired data {#sec-scatterplots}
+## Хос өгөгдлийн цэгэн график {#sec-scatterplots}
 
-A **scatterplot**\index{plot!scatterplot}\index{scatterplot} provides a case-by-case view of data for two numerical variables.
-In @fig-county-multi-unit-homeownership, a scatterplot was used to examine the homeownership rate against the percentage of housing units that are in multi-unit structures (e.g., apartments) in the `county` dataset.
-Another scatterplot is shown in @fig-loan50-amount-income, comparing the total income of a borrower `total_income` and the amount they borrowed `loan_amount` for the `loan50` dataset.
-In any scatterplot, each point represents a single case.
-Since there are `r nrow(loan50)` cases in `loan50`, there are `r nrow(loan50)` points in @fig-loan50-amount-income.
+**Цэгэн график**\index{plot!scatterplot}\index{scatterplot} нь хоёр тоон хувьсагчийн өгөгдлийг тохиолдол бүрээр харуулна.
+@fig-county-multi-unit-homeownership зурагт `county` багцын сууц өмчлөлийн түвшин болон олон айлын барилгад (жишээлбэл, орон сууцны барилга) байрлах сууцны эзлэх хувийн хамаарлыг цэгэн графикаар судалсан.
+@fig-loan50-amount-income зурагт `loan50` өгөгдлийн багц дахь зээлдэгчийн нийт орлого `total_income` болон авсан зээлийн хэмжээ `loan_amount` хоёрыг харьцуулсан өөр нэг цэгэн график байна.
+Цэгэн графикийн цэг бүр нэг тохиолдлыг төлөөлнө.
+`loan50` багцад `r nrow(loan50)` тохиолдол байгаа тул @fig-loan50-amount-income зурагт `r nrow(loan50)` цэг байна.
 
 ```{r}
 #| include: false
@@ -52,7 +52,7 @@ ggplot(loan50, aes(x = total_income, y = loan_amount)) +
   scale_y_continuous(labels = dollar_format(scale = 0.001, suffix = "K"))
 ```
 
-Looking at @fig-loan50-amount-income, we see that there are many borrowers with income below \$100,000 on the left side of the graph, while there are a handful of borrowers with income above \$250,000.
+@fig-loan50-amount-income зургийн зүүн талд \$100,000-аас бага орлоготой олон зээлдэгч, харин \$250,000-аас дээш орлоготой цөөн зээлдэгч байгааг харж болно.
 
 ```{r}
 #| label: fig-median-hh-income-poverty
@@ -82,13 +82,13 @@ ggplot(county, aes(x = poverty / 100, y = median_hh_income)) +
 \vspace{-5mm}
 
 ::: {.workedexample data-latex=""}
-@fig-median-hh-income-poverty shows a plot of median household income against the poverty rate for `r nrow(county)` counties in the US.
-What can be said about the relationship between these variables?
+@fig-median-hh-income-poverty зурагт АНУ-ын `r nrow(county)` тойргийн өрхийн медиан орлого болон ядуурлын түвшнийг дүрсэлжээ.
+Эдгээр хувьсагчийн хамаарлын талаар юу хэлж болох вэ?
 
 ------------------------------------------------------------------------
 
-The relationship is evidently **nonlinear**\index{nonlinear}, as highlighted by the dashed line.
-This is different from previous scatterplots we have seen, which indicate very little, if any, curvature in the trend.
+Тасархай шугамаар тодруулснаар хамаарал нь **шугаман бус**\index{nonlinear} байна.
+Өмнө үзсэн цэгэн графикт хандлага бараг муруйгаагүй нь үүнээс ялгаатай.
 :::
 
 ```{r}
@@ -99,28 +99,28 @@ terms_chp_05 <- c(terms_chp_05, "nonlinear")
 \vspace{-5mm}
 
 ::: {.guidedpractice data-latex=""}
-What do scatterplots reveal about the data, and how are they useful?[^05-explore-numerical-1]
+Цэгэн график өгөгдлийн талаар юу харуулдаг, ямар ач тустай вэ?[^05-explore-numerical-1]
 :::
 
-[^05-explore-numerical-1]: Answers may vary.
-    Scatterplots are helpful in quickly spotting associations relating variables, whether those associations come in the form of simple trends or whether those relationships are more complex.
+[^05-explore-numerical-1]: Хариулт янз бүр байж болно.
+    Цэгэн график нь хувьсагчдын энгийн хандлага болон илүү нарийн хамаарлыг хурдан олж харахад тустай.
 
 \vspace{-5mm}
 
 ::: {.guidedpractice data-latex=""}
-Describe two variables that would have a horseshoe-shaped association in a scatterplot $(\cap$ or $\frown).$[^05-explore-numerical-2]
+Цэгэн графикт тах хэлбэрийн хамааралтай байх хоёр хувьсагчийг тайлбарла $(\cap$ эсвэл $\frown).$[^05-explore-numerical-2]
 :::
 
-[^05-explore-numerical-2]: Consider the case where your vertical axis represents something "good" and your horizontal axis represents something that is only good in moderation.
-    Health and water consumption fit this description: we require some water to survive, but consume too much and it becomes toxic and can kill a person.
+[^05-explore-numerical-2]: Босоо тэнхлэг "сайн" зүйлийг, хэвтээ тэнхлэг зөвхөн зохистой хэмжээндээ сайн байдаг зүйлийг төлөөлнө гэж бодъё.
+    Эрүүл мэнд ба усны хэрэглээ үүнд тохирно. Амьдрахын тулд тодорхой хэмжээний ус хэрэгтэй ч хэт их ус уувал хордож, амь насанд аюултай.
 
 \clearpage
 
-## Dot plots and the mean {#sec-dotplots}
+## Цэгийн диаграм ба дундаж {#sec-dotplots}
 
-Sometimes we are interested in the distribution of a single variable.
-In these cases, a dot plot provides the most basic of displays.
-A **dot plot**\index{plot!dot}\index{dot plot} is a one-variable scatterplot; an example using the interest rate of `r nrow(loan50)` loans is shown in @fig-loan-int-rate-dotplot.
+Заримдаа ганц хувьсагчийн тархалтыг сонирхдог.
+Ийм тохиолдолд цэгийн диаграм нь хамгийн энгийн дүрслэл юм.
+**Цэгийн диаграм**\index{plot!dot}\index{dot plot} гэдэг нь нэг хувьсагчийн цэгэн график юм. `r nrow(loan50)` зээлийн хүүг ашигласан жишээг @fig-loan-int-rate-dotplot зурагт үзүүлэв.
 
 ```{r}
 #| include: false
@@ -163,21 +163,21 @@ ggplot(loan50, aes(x = interest_rate)) +
   )
 ```
 
-The **mean**\index{mean}, often called the **average**\index{average} is a common way to measure the center of a **distribution**\index{distribution} of data.
-To compute the mean interest rate, we add up all the interest rates and divide by the number of observations.
+Өгөгдлийн **тархалтын**\index{distribution} төвийг хэмжих түгээмэл арга нь **арифметик дундаж**\index{mean} буюу **дундаж**\index{average} юм.
+Зээлийн дундаж хүүг олохын тулд бүх хүүг нэмж, ажиглалтын тоонд хуваана.
 
 ```{r}
 #| include: false
 terms_chp_05 <- c(terms_chp_05, "mean", "average", "distribution")
 ```
 
-The sample mean is often labeled $\bar{x}.$ The letter $x$ is being used as a generic placeholder for the variable of interest and the bar over the $x$ communicates we are looking at the average interest rate, which for these 50 loans is `r round(loan50_interest_rate_mean, 2)`%.
-It's useful to think of the mean as the balancing point of the distribution, and it's shown as a triangle in @fig-loan-int-rate-dotplot.
+Түүврийн дунджийг ихэвчлэн $\bar{x}.$ гэж тэмдэглэнэ. $x$ үсэг судалж буй хувьсагчийг ерөнхийд нь тэмдэглэж байгаа бөгөөд $x$-ийн дээрх зураас дундаж хүүг авч үзэж байгааг илэрхийлнэ. Эдгээр 50 зээлийн дундаж хүү `r round(loan50_interest_rate_mean, 2)`% байна.
+Дунджийг тархалтын тэнцвэрийн цэг гэж төсөөлөхөд тустай. Үүнийг @fig-loan-int-rate-dotplot зурагт гурвалжнаар тэмдэглэжээ.
 
 ::: {.important data-latex=""}
-**Mean.**
+**Дундаж.**
 
-The sample mean can be calculated as the sum of the observed values divided by the number of observations:
+Ажиглагдсан утгуудын нийлбэрийг ажиглалтын тоонд хувааж түүврийн дунджийг тооцно.
 
 \vspace{-5mm}
 
@@ -187,51 +187,51 @@ $$ \bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n} $$
 \vspace{-5mm}
 
 ::: {.guidedpractice data-latex=""}
-Examine the equation for the mean.
-What does $x_1$ correspond to?
-And $x_2$?
-Can you infer a general meaning to what $x_i$ might represent?[^05-explore-numerical-3]
+Дундаж олох томьёог ажигла.
+$x_1$ юуг илэрхийлж байна вэ?
+$x_2$ юуг илэрхийлэх вэ?
+$x_i$ ерөнхийдөө юуг төлөөлөхийг тайлбарлаж чадах уу?[^05-explore-numerical-3]
 :::
 
-[^05-explore-numerical-3]: $x_1$ corresponds to the interest rate for the first loan in the sample, $x_2$ to the second loan's interest rate, and $x_i$ corresponds to the interest rate for the $i^{th}$ loan in the dataset.
-    For example, if $i = 4,$ then we are examining $x_4,$ which refers to the fourth observation in the dataset.
+[^05-explore-numerical-3]: $x_1$ нь түүврийн эхний зээлийн хүүг, $x_2$ нь хоёр дахь зээлийн хүүг, $x_i$ нь өгөгдлийн багц дахь $i^{th}$ зээлийн хүүг илэрхийлнэ.
+    Жишээлбэл, $i = 4,$ бол $x_4,$ буюу багцын дөрөв дэх ажиглалтыг авч үзнэ.
 
 \vspace{-5mm}
 
 ::: {.guidedpractice data-latex=""}
-What was $n$ in this sample of loans?[^05-explore-numerical-4]
+Энэ зээлийн түүвэрт $n$ хэд байсан бэ?[^05-explore-numerical-4]
 :::
 
-[^05-explore-numerical-4]: The sample size was $n = 50.$
+[^05-explore-numerical-4]: Түүврийн хэмжээ $n = 50.$
 
-The `loan50` dataset represents a sample from a larger population of loans made through Lending Club.
-We could compute a mean for the entire population in the same way as the sample mean.
-However, the population mean has a special label: $\mu.$ The symbol $\mu$ is the Greek letter *mu* and represents the average of all observations in the population.
-Sometimes a subscript, such as $_x,$ is used to represent which variable the population mean refers to, e.g., $\mu_x.$ Oftentimes it is too expensive to measure the population mean precisely, so we often estimate $\mu$ using the sample mean, $\bar{x}.$
+`loan50` өгөгдлийн багц нь Lending Club-ээр дамжуулан олгосон зээлийн илүү том эх олонлогоос авсан түүвэр юм.
+Эх олонлогийн дунджийг түүврийн дундажтай ижил аргаар тооцож болно.
+Эх олонлогийн дундаж тусгай тэмдэглэгээтэй: $\mu.$ Тэмдэг $\mu$ нь грек цагаан толгойн *мю* үсэг бөгөөд эх олонлогийн бүх ажиглалтын дунджийг илэрхийлнэ.
+Заримдаа $_x,$ гэх мэт доод индекс нь эх олонлогийн дундаж аль хувьсагчийнх болохыг заана. Жишээ нь $\mu_x.$ Эх олонлогийн дунджийг нарийн хэмжихэд ихэвчлэн хэт их зардал гарах тул $\mu$-г түүврийн дундаж $\bar{x}.$-аар үнэлдэг.
 
 \clearpage
 
 ::: {.content-visible when-format="html"}
 ::: {.pronunciation data-latex=""}
-The Greek letter $\mu$ is pronounced *mu*, listen to the pronunciation [here](https://youtu.be/PStgY5AcEIw?t=47).
+Грек үсэг $\mu$-г *мю* гэж дуудна. Дуудлагыг [эндээс](https://youtu.be/PStgY5AcEIw?t=47) сонсоорой.
 :::
 :::
 
 ::: {.content-visible when-format="pdf"}
 ::: {.pronunciation data-latex=""}
-The Greek letter $\mu$ is pronounced *mu*.
+Грек үсэг $\mu$-г *мю* гэж дуудна.
 :::
 :::
 
 ::: {.workedexample data-latex=""}
-Although we do not have an ability to *calculate* the average interest rate across all loans in the populations, we can *estimate* the population value using the sample data.
-Based on the sample of 50 loans, what would be a reasonable estimate of $\mu_x,$ the mean interest rate for all loans in the full dataset?
+Эх олонлогийн бүх зээлийн дундаж хүүг *тооцох* боломжгүй ч түүврийн өгөгдлөөр уг утгыг *үнэлж* болно.
+50 зээлийн түүвэрт үндэслэвэл бүх зээлийн дундаж хүү $\mu_x,$-ийн үндэслэлтэй үнэлгээ хэд байх вэ?
 
 ------------------------------------------------------------------------
 
-The sample mean, `r round(loan50_interest_rate_mean, 2)`, provides a rough estimate of $\mu_x.$ While it is not perfect, this is our single best guess **point estimate**\index{point estimate} of the average interest rate of all the loans in the population under study.
-In @sec-foundations-randomization and beyond, we will develop tools to characterize the accuracy of point estimates, like the sample mean.
-As you might have guessed, point estimates based on larger samples tend to be more accurate than those based on smaller samples.
+Түүврийн дундаж `r round(loan50_interest_rate_mean, 2)` нь $\mu_x.$-ийн ойролцоо үнэлгээ юм. Энэ утга нь судалж буй эх олонлогийн бүх зээлийн дундаж хүүг нэг тоогоор илэрхийлсэн бидний хамгийн сайн **цэгэн үнэлгээ**\index{point estimate} болно.
+@sec-foundations-randomization хэсгээс эхлэн түүврийн дундаж зэрэг цэгэн үнэлгээний нарийвчлалыг тодорхойлох аргыг үзнэ.
+Том түүвэрт үндэслэсэн цэгэн үнэлгээ жижиг түүврийнхээс илүү нарийвчлалтай байх хандлагатай.
 :::
 
 ```{r}
@@ -239,10 +239,10 @@ As you might have guessed, point estimates based on larger samples tend to be mo
 terms_chp_05 <- c(terms_chp_05, "point estimate")
 ```
 
-The mean is useful because it allows us to rescale or standardize a metric into something more easily interpretable and comparable.
-Suppose we would like to understand if a new drug is more effective at treating asthma attacks than the standard drug.
-A trial of 1,500 adults is set up, where 500 receive the new drug, and 1000 receive a standard drug in the control group.
-Results of this trial are summarized in @tbl-drug-asthma-results.
+Дундаж нь хэмжигдэхүүнийг тайлбарлах, харьцуулахад хялбар нэгжид шилжүүлэх боломж олгодог.
+Багтрааны сэдрэлийг эмчлэхэд шинэ эм стандарт эмээс илүү үр нөлөөтэй эсэхийг мэдэхийг хүсэж байна гэж бодъё.
+Насанд хүрсэн 1,500 хүнийг туршилтад хамруулж, 500 хүнд шинэ эм, хяналтын бүлгийн 1000 хүнд стандарт эм өгчээ.
+Туршилтын үр дүнг @tbl-drug-asthma-results хүснэгтэд хураангуйлжээ.
 
 ```{r}
 #| label: tbl-drug-asthma-results
@@ -270,46 +270,46 @@ drug_asthma |>
   column_spec(2:3, width = "8em")
 ```
 
-Comparing the raw counts of 200 to 300 asthma attacks would make it appear that the new drug is better, but this is an artifact of the imbalanced group sizes.
+Багтраа сэдэрсэн 200 болон 300 тохиолдлыг шууд харьцуулбал шинэ эм илүү сайн мэт харагдана. Энэ ялгаа бүлгүүдийн хэмжээ тэнцвэргүйгээс үүдэлтэй.
 
-Instead, we should look at the average number of asthma attacks per patient in each group:
+Бүлэг бүрд нэг өвчтөнд ногдох багтрааны сэдрэлийн дундаж тоог харъя.
 
--   New drug: $200 / 500 = 0.4$ asthma attacks per patient
--   Standard drug: $300 / 1000 = 0.3$ asthma attacks per patient
+-   Шинэ эм: нэг өвчтөнд $200 / 500 = 0.4$ сэдрэл
+-   Стандарт эм: нэг өвчтөнд $300 / 1000 = 0.3$ сэдрэл
 
-The standard drug has a lower average number of asthma attacks per patient than the average in the treatment group.
+Стандарт эмийн бүлэгт нэг өвчтөнд ногдох багтрааны сэдрэлийн дундаж тоо эмчилгээний бүлгийнхээс бага байна.
 
 ::: {.workedexample data-latex=""}
-Come up with another example where the mean is useful for making comparisons.
+Дундаж ашиглан харьцуулах нь тустай өөр нэг жишээ бодож ол.
 
 ------------------------------------------------------------------------
 
-Emilio opened a food truck last year where he sells burritos, and his business has stabilized over the last 3 months.
-Over that 3-month period, he has made \$11,000 while working 625 hours.
-Emilio's average hourly earnings provides a useful statistic for evaluating whether his venture is, at least from a financial perspective, worth it:
+Эмилио өнгөрсөн жил буррито зардаг явуулын хоолны цэг нээжээ. Сүүлийн гурван сард түүний бизнес тогтворжсон.
+Гурван сарын хугацаанд тэр 625 цаг ажиллаж, \$11,000 олжээ.
+Цагийн дундаж орлого нь энэ ажлыг хийх нь санхүүгийн хувьд ашигтай эсэхийг үнэлэхэд тустай статистик хэмжигдэхүүн юм.
 
 $$ \frac{\$11000}{625\text{ hours}} = \$17.60\text{ per hour} $$
 
-By knowing his average hourly wage, Emilio now has put his earnings into a standard unit that is easier to compare with many other jobs that he might consider.
+Эмилио орлогоо цагийн дундаж хөлсөөр илэрхийлснээр өөрийн сонирхож болох бусад олон ажилтай хялбархан харьцуулна.
 :::
 
 \clearpage
 
 ::: {.workedexample data-latex=""}
-Suppose we want to compute the average income per person in the US.
-To do so, we might first think to take the mean of the per capita incomes across the 3,142 counties in the `county` dataset.
-What would be a better approach?
+АНУ-ын нэг хүнд ногдох дундаж орлогыг тооцохыг хүсэж байна гэж бодъё.
+Эхлээд `county` багцын 3,142 тойрог тус бүрийн нэг хүнд ногдох орлогын дунджийг авъя гэж бодож болох юм.
+Үүнээс илүү тохиромжтой арга юу вэ?
 
 ------------------------------------------------------------------------
 
-The `county` dataset is special in that each county actually represents many individual people.
-If we were to simply average across the `income` variable, we would be treating counties with 5,000 and 5,000,000 residents equally in the calculations.
-Instead, we should compute the total income for each county, add up all the counties' totals, and then divide by the number of people in all the counties.
-If we completed these steps with the `county` data, we would find that the per capita income for the US is \$30,861.
-Had we computed the *simple* mean of per capita income across counties, the result would have been just \$26,093!
+`county` өгөгдлийн багцын тойрог бүр олон хүнийг төлөөлдөг онцлогтой.
+`income` хувьсагчийн утгуудыг шууд дундажлавал 5,000 болон 5,000,000 оршин суугчтай тойргийг тооцоонд ижил жинтэй авч үзнэ.
+Тойрог бүрийн нийт орлогыг тооцож, тэдгээрийг нэмээд, бүх тойргийн хүн амын тоонд хуваах хэрэгтэй.
+`county` өгөгдөлд эдгээр алхмыг хийвэл АНУ-ын нэг хүнд ногдох орлого \$30,861 гарна.
+Тойрог тус бүрийн нэг хүнд ногдох орлогын *энгийн* дунджийг тооцсон бол ердөө \$26,093 гарах байлаа!
 
-This example used what is called a **weighted mean**\index{weighted mean}.
-For more information on this topic, check out the following online supplement regarding [weighted means](https://www.openintro.org/go/?id=stat_extra_weighted_mean).
+Энэ жишээнд **жигнэсэн дундаж**\index{weighted mean} ашигласан.
+Энэ сэдвийг дэлгэрүүлэн судлахыг хүсвэл [жигнэсэн дундаж](https://www.openintro.org/go/?id=stat_extra_weighted_mean)-ийн тухай цахим нэмэлт материалыг үзээрэй.
 :::
 
 ```{r}
@@ -317,15 +317,15 @@ For more information on this topic, check out the following online supplement re
 terms_chp_05 <- c(terms_chp_05, "weighted mean")
 ```
 
-## Histograms and shape {#sec-histograms}
+## Гистограмм ба тархалтын хэлбэр {#sec-histograms}
 
-Dot plots show the exact value for each observation.
-They are useful for small datasets but can become hard to read with larger samples.
-Rather than showing the value of each observation, we prefer to think of the value as belonging to a *bin*.
-For example, in the `loan50` dataset, we created a table of counts for the number of loans with interest rates between 5.0% and 7.5%, then the number of loans with rates between 7.5% and 10.0%, and so on.
-Observations that fall on the boundary of a bin (e.g., 10.00%) are allocated to the lower bin.
-The tabulation is shown in @tbl-binnedIntRateAmountTable, and the binned counts are plotted as bars in @fig-loan50IntRateHist into what is called a **histogram**\index{plot!histogram}\index{histogram}.
-Note that the histogram resembles a more heavily binned version of the stacked dot plot shown in @fig-loan-int-rate-dotplot.
+Цэгийн диаграм ажиглалт бүрийн яг утгыг харуулдаг.
+Жижиг өгөгдлийн багцад тустай ч том түүвэрт уншихад бэрх болж болно.
+Ажиглалт бүрийн утгыг тусад нь харуулахын оронд түүнийг тодорхой *интервалд* хамааруулна.
+Жишээлбэл, `loan50` багцад 5.0%–7.5% хүүтэй зээлийн тоо, дараа нь 7.5%–10.0% хүүтэй зээлийн тоо гэх мэтээр тоолж хүснэгт гаргасан.
+Интервалын зааг дээрх утгыг (жишээлбэл, 10.00%) доод интервалд оруулна.
+Тоог @tbl-binnedIntRateAmountTable хүснэгтэд харуулсан. Интервал бүрийн тоог @fig-loan50IntRateHist зурагт баганаар дүрсэлснийг **гистограмм**\index{plot!histogram}\index{histogram} гэнэ.
+Гистограмм нь @fig-loan-int-rate-dotplot зураг дахь давхарласан цэгийн диаграмыг илүү өргөн интервалаар бүлэглэсэнтэй төстэй.
 
 ```{r}
 #| include: false
@@ -376,21 +376,21 @@ ggplot(loan50, aes(x = interest_rate)) +
   )
 ```
 
-Histograms provide a view of the **data density**\index{data density}.
-Higher bars represent where the data are relatively more common.
-For instance, there are many more loans with rates between 5% and 10% than loans with rates between 20% and 25% in the dataset.
-The bars make it easy to see how the density of the data changes relative to the interest rate.
+Гистограмм нь **өгөгдлийн нягтыг**\index{data density} харуулна.
+Өндөр багана нь өгөгдөл харьцангуй олон тохиолдож буй интервалыг тэмдэглэнэ.
+Жишээлбэл, багцад 5%–10% хүүтэй зээл 20%–25% хүүтэй зээлээс хавьгүй олон байна.
+Багануудын өндрөөс өгөгдлийн нягт зээлийн хүүний дагуу хэрхэн өөрчлөгдөж байгааг хялбархан харж болно.
 
 ```{r}
 #| include: false
 terms_chp_05 <- c(terms_chp_05, "data density")
 ```
 
-Histograms are especially convenient for understanding the shape of the data distribution.
-@fig-loan50IntRateHist suggests that most loans have rates under 15%, while only a handful of loans have rates above 20%.
-When the distribution of a variable trails off to the right in this way and has a longer right **tail**\index{tail}, the shape is said to be **right skewed**\index{right skewed}.[^05-explore-numerical-5]
+Гистограмм нь өгөгдлийн тархалтын хэлбэрийг ойлгоход онцгой тохиромжтой.
+@fig-loan50IntRateHist зургаас ихэнх зээл 15%-иас доош хүүтэй, цөөн хэд нь 20%-иас дээш хүүтэй харагдаж байна.
+Хувьсагчийн тархалт баруун тийш ингэж сийрэгжин, баруун талдаа урт **сүүлтэй**\index{tail} бол **баруун тийш хазайлттай**\index{right skewed} гэнэ.[^05-explore-numerical-5]
 
-[^05-explore-numerical-5]: Other ways to describe data that are right skewed: skewed to the right, skewed to the high end, or skewed to the positive end.
+[^05-explore-numerical-5]: Баруун тийш хазайсан өгөгдлийг өндөр утгын зүг эсвэл эерэг чиглэлд хазайсан гэж бас тайлбарладаг.
 
 ```{r}
 #| label: fig-loan50IntRateDensity
@@ -410,17 +410,17 @@ ggplot(loan50, aes(x = interest_rate)) +
   )
 ```
 
-@fig-loan50IntRateDensity shows a **density plot**\index{plot!density}\index{density plot} which is a smoothed out histogram.
-The technical details for how to draw density plots (precisely how to smooth out the histogram) are beyond the scope of this text, but you will note that the shape, scale, and spread of the observations are displayed similarly in a histogram as in a density plot.
+@fig-loan50IntRateDensity зурагт гистограммыг жигдэлсэн хэлбэр болох **нягтын график**\index{plot!density}\index{density plot}-ийг харуулжээ.
+Нягтын график зурах техникийн дэлгэрэнгүй (гистограммыг яг хэрхэн жигдлэх) нь энэ номын хамрах хүрээнээс гадуур. Ажиглалтын хэлбэр, масштаб, сарнилтыг гистограмм болон нягтын графикт төстэй дүрсэлснийг ажиглаарай.
 
 ```{r}
 #| include: false
 terms_chp_05 <- c(terms_chp_05, "density plot")
 ```
 
-Variables with the reverse characteristic -- a long, thinner tail to the left -- are said to be **left skewed**\index{left skewed}.
-We also say that such a distribution has a long left tail.
-Variables that show roughly equal trailing off in both directions are called **symmetric**\index{symmetric}.
+Эсрэг шинжтэй, зүүн тийш урт нарийн сүүлтэй хувьсагчийг **зүүн тийш хазайлттай**\index{left skewed} гэнэ.
+Ийм тархалт зүүн талдаа урт сүүлтэй гэж бас хэлнэ.
+Хоёр чиглэлд ойролцоогоор адил хэмжээгээр сийрэгжих тархалттай хувьсагчийг **тэгш хэмтэй**\index{symmetric} гэнэ.
 
 ```{r}
 #| include: false
@@ -434,30 +434,30 @@ terms_chp_05 <- c(
 ```
 
 ::: {.important data-latex=""}
-When data trail off in one direction, the distribution has a **long tail**\index{tail}.
-If a distribution has a long left tail, it is left skewed.
-If a distribution has a long right tail, it is right skewed.
+Өгөгдөл нэг тийш сийрэгжихэд тархалт **урт сүүлтэй**\index{tail} байна.
+Тархалт зүүн талдаа урт сүүлтэй бол зүүн тийш хазайлттай.
+Тархалт баруун талдаа урт сүүлтэй бол баруун тийш хазайлттай.
 :::
 
 ::: {.guidedpractice data-latex=""}
-Besides the mean (since it was labeled), what can you see in the dot plot in @fig-loan-int-rate-dotplot that you cannot see in the histogram in @fig-loan50IntRateHist?[^05-explore-numerical-6]
+Тэмдэглэсэн дундаж утгаас гадна @fig-loan-int-rate-dotplot зураг дахь цэгийн диаграмаас @fig-loan50IntRateHist гистограммд харагдахгүй ямар мэдээллийг харж болох вэ?[^05-explore-numerical-6]
 :::
 
-[^05-explore-numerical-6]: The interest rates for individual loans.
+[^05-explore-numerical-6]: Зээл тус бүрийн хүүг харж болно.
 
-In addition to looking at whether a distribution is skewed or symmetric, histograms can be used to identify modes.
-A **mode** is represented by a prominent peak in the distribution.
-There is only one prominent peak in the histogram of `interest_rate`.
+Гистограммаар тархалт хазайлттай эсвэл тэгш хэмтэй эсэхийг харахын зэрэгцээ моодыг тодорхойлж болно.
+Тархалтын тод оргилыг **моод** гэнэ.
+`interest_rate` хувьсагчийн гистограммд ганц тод оргил байна.
 
-A definition of *mode* sometimes taught in math classes is the value with the most occurrences in the dataset.
-However, for many real-world datasets, it is common to have *no* observations with the same value in a dataset, making this definition impractical in data analysis.
+Математикийн хичээлд *моодыг* заримдаа өгөгдлийн багцад хамгийн олон давтагдсан утга гэж тодорхойлдог.
+Гэвч бодит өгөгдлийн олон багцад ижил утгатай ажиглалт *огт* байдаггүй тул ийм тодорхойлолтыг шинжилгээнд хэрэглэхэд тохиромжгүй.
 
 \clearpage
 
-@fig-singleBiMultiModalPlots shows histograms that have one, two, or three prominent peaks.
-Such distributions are called **unimodal**\index{unimodal}, **bimodal**\index{bimodal}, and **multimodal**\index{multimodal}, respectively.
-Any distribution with more than two prominent peaks is called multimodal.
-Notice that there was one prominent peak in the unimodal distribution with a second less prominent peak that was not counted since it only differs from its neighboring bins by a few observations.
+@fig-singleBiMultiModalPlots зурагт нэг, хоёр, гурван тод оргилтой гистограммуудыг харуулав.
+Ийм тархалтыг харгалзан **нэг моодтой**\index{unimodal}, **хоёр моодтой**\index{bimodal}, **олон моодтой**\index{multimodal} гэнэ.
+Хоёроос олон тод оргилтой аливаа тархалтыг олон моодтой гэнэ.
+Нэг моодтой тархалтад нэг тод оргилын зэрэгцээ арай намхан хоёр дахь оргил байгааг анзаараарай. Хөрш интервалуудтайгаа хэдхэн ажиглалтаар ялгаатай тул түүнийг моодод тооцоогүй.
 
 ```{r}
 #| include: false
@@ -502,39 +502,39 @@ p_uni + p_bi + p_multi
 ```
 
 ::: {.workedexample data-latex=""}
-@fig-loan50IntRateHist reveals only one prominent mode in the interest rate.
-Is the distribution unimodal, bimodal, or multimodal?
+@fig-loan50IntRateHist зургаас зээлийн хүүний тархалтад ганц тод моод харагдана.
+Энэ тархалт нэг, хоёр эсвэл олон моодтой юу?
 
 ------------------------------------------------------------------------
 
-Remember that *uni* stands for 1 (think *uni*cycles), and *bi* stands for 2 (think *bi*cycles).
+Англиар *uni* нь 1 гэсэн утгатай (*uni*cycle буюу нэг дугуйт), *bi* нь 2 гэсэн утгатай (*bi*cycle буюу хоёр дугуйт) гэдгийг санаарай.
 :::
 
 ::: {.guidedpractice data-latex=""}
-Height measurements of young students and adult teachers at an elementary school were taken.
-How many modes would you expect in this height dataset?[^05-explore-numerical-8]
+Бага сургуулийн сурагчид болон насанд хүрсэн багш нарын өндрийг хэмжжээ.
+Энэ өндрийн өгөгдлийн багцад хэдэн моод байна гэж таамаглах вэ?[^05-explore-numerical-8]
 :::
 
-[^05-explore-numerical-8]: There might be two height groups visible in the dataset: the children (students) and the adults (teachers).
-    That is, the data are probably bimodal.
+[^05-explore-numerical-8]: Өгөгдлөөс хүүхэд (сурагчид), насанд хүрэгчид (багш нар) гэсэн өндрийн хоёр бүлэг ялгарч магадгүй.
+    Өөрөөр хэлбэл, өгөгдөл хоёр моодтой байх магадлалтай.
 
-Looking for modes isn't about finding a clear and correct answer about the number of modes in a distribution, which is why *prominent*\index{prominent} is not rigorously defined in this book.
-The most important part of this examination is to better understand your data.
+Моодыг ажиглах зорилго нь тархалтад яг хэдэн моод байгааг эргэлзээгүй тогтоох явдал биш. Иймээс энэ номд *тод*\index{prominent} гэдгийг нарийн тодорхойлоогүй.
+Энэ ажиглалтын гол зорилго нь өгөгдлөө илүү сайн ойлгох юм.
 
-## Variance and standard deviation {#sec-variance-sd}
+## Дисперс ба стандарт хазайлт {#sec-variance-sd}
 
-The mean was introduced as a method to describe the center of a variable, and **variability**\index{variability} in the data is also important.
-Here, we introduce two measures of variability: the variance and the standard deviation.
-Both of these are very useful in data analysis, even though their formulas are a bit tedious to calculate by hand.
-The standard deviation is the easier of the two to comprehend, as it roughly describes how far away the typical observation is from the mean.
+Дунджийг хувьсагчийн төвийг тайлбарлах арга болгон танилцуулсан. Өгөгдлийн **хэлбэлзэл**\index{variability} мөн чухал.
+Энд хэлбэлзлийг хэмжих дисперс, стандарт хазайлт гэсэн хоёр хэмжүүрийг танилцуулна.
+Гараар тооцоход томьёо нь бага зэрэг ажиллагаатай ч хоёулаа өгөгдлийн шинжилгээнд тустай.
+Стандарт хазайлт нь ердийн ажиглалт дунджаас ойролцоогоор хэр хол байгааг илэрхийлдэг тул ойлгоход арай хялбар.
 
 ```{r}
 #| include: false
 terms_chp_05 <- c(terms_chp_05, "variability")
 ```
 
-We call the distance of an observation from its mean its **deviation**\index{deviation}.
-Below are the deviations for the $1^{st},$ $2^{nd},$ $3^{rd},$ and $50^{th}$ observations in the `interest_rate` variable:
+Ажиглалт дунджаасаа хэр зөрж байгааг түүний **хазайлт**\index{deviation} гэнэ.
+Доор `interest_rate` хувьсагчийн $1^{st},$ $2^{nd},$ $3^{rd},$ болон $50^{th}$ ажиглалтын хазайлтыг үзүүлэв.
 
 ```{r}
 #| include: false
@@ -567,7 +567,7 @@ $$
 
 \clearpage
 
-If we square these deviations and then take an average, the result is equal to the sample **variance**\index{variance}, denoted by $s^2$:
+Эдгээр хазайлтыг квадрат зэрэгт дэвшүүлж дундажласнаар $s^2$ гэж тэмдэглэх түүврийн **дисперс**\index{variance} гарна.
 
 ```{r}
 #| include: false
@@ -578,28 +578,28 @@ $$
 s^2 = \frac{(`r loan50_interest_rate_deviation[1]`)^2 + (`r loan50_interest_rate_deviation[2]`)^2 + (`r loan50_interest_rate_deviation[3]`)^2 + \cdots + (`r loan50_interest_rate_deviation[50]`)^2}{50 - 1} = \frac{`r loan50_interest_rate_deviation_squared[1]` + `r loan50_interest_rate_deviation_squared[2]` + \cdots + `r loan50_interest_rate_deviation_squared[50]`}{49} = `r round(loan50_interest_rate_var, 2)`
 $$
 
-We divide by $n - 1,$ rather than dividing by $n,$ when computing a sample's variance.
-There's some mathematical nuance here, but the end result is that doing this makes this statistic slightly more reliable and useful.
+Түүврийн дисперсийг тооцохдоо $n - 1,$-д хуваана. Энд $n,$-д хуваахгүй.
+Үүний цаана математикийн нарийн учир бий. Ингэснээр статистик хэмжигдэхүүн арай найдвартай, хэрэглэхэд илүү тохиромжтой болдог.
 
-Notice that squaring the deviations does two things.
-First, it makes large values relatively much larger.
-Second, it gets rid of any negative signs.
+Хазайлтыг квадрат зэрэгт дэвшүүлэхэд хоёр зүйл өөрчлөгдөнө.
+Нэгдүгээрт, их утгууд харьцангуй улам томорно.
+Хоёрдугаарт, сөрөг тэмдэг арилна.
 
 ::: {.important data-latex=""}
-**Standard deviation.**
+**Стандарт хазайлт.**
 
-The sample standard deviation can be calculated as the square root of the sum of the squared distance of each value from the mean divided by the number of observations minus one:
+Утга бүрийн дунджаас зөрөх зөрүүг квадрат зэрэгт дэвшүүлэн нэмж, ажиглалтын тооноос нэгийг хассан тоонд хуваагаад квадрат язгуур авахад түүврийн стандарт хазайлт гарна.
 
 \vspace{-5mm}
 
 $$s = \sqrt{\frac{\sum_{i=1}^n (x_i - \bar{x})^2}{n-1}}$$
 :::
 
-The **standard deviation**\index{standard deviation} is defined as the square root of the variance:
+Дисперсийн квадрат язгуурыг **стандарт хазайлт**\index{standard deviation} гэж тодорхойлно.
 
 $$s = \sqrt{`r round(loan50_interest_rate_var, 2)`} = `r round(loan50_interest_rate_sd, 2)`$$
 
-While often omitted, a subscript of $_x$ may be added to the variance and standard deviation, i.e., $s_x^2$ and $s_x^{},$ if it is useful as a reminder that these are the variance and standard deviation of the observations represented by $x_1,$ $x_2,$ ..., $x_n.$
+Ихэвчлэн орхидог ч шаардлагатай үед дисперс, стандарт хазайлтад $_x$ доод индекс нэмж, $s_x^2$ болон $s_x^{},$ гэж тэмдэглэж болно. Энэ нь тэдгээрийг $x_1,$ $x_2,$ ..., $x_n.$ ажиглалтаас тооцсоныг сануулна.
 
 ```{r}
 #| include: false
@@ -607,40 +607,40 @@ terms_chp_05 <- c(terms_chp_05, "standard deviation")
 ```
 
 ::: {.important data-latex=""}
-**Variance and standard deviation.**
+**Дисперс ба стандарт хазайлт.**
 
-The variance is the average squared distance from the mean.
-The standard deviation is the square root of the variance.
-The standard deviation is useful when considering how far the data are distributed from the mean.
+Дисперс нь дунджаас зөрөх зөрүүний квадратуудын дундаж юм.
+Стандарт хазайлт нь дисперсийн квадрат язгуур юм.
+Стандарт хазайлт өгөгдөл дунджаасаа хэр хол тархсаныг тодорхойлоход тустай.
 
-The standard deviation represents the typical deviation of observations from the mean.
-Often about 68% of the data will be within one standard deviation of the mean and about 95% will be within two standard deviations.
-However, these percentages are not strict rules.
+Стандарт хазайлт нь ажиглалтууд дунджаас ихэвчлэн хэр зөрдгийг илэрхийлнэ.
+Өгөгдлийн ойролцоогоор 68% нь дунджаас нэг стандарт хазайлтын дотор, ойролцоогоор 95% нь хоёр стандарт хазайлтын дотор байх нь элбэг.
+Гэхдээ эдгээр хувь нь хатуу дүрэм биш.
 :::
 
-Like the mean, the population values for variance and standard deviation have special symbols: $\sigma^2$ for the variance and $\sigma$ for the standard deviation.
+Дундажтай адил эх олонлогийн дисперс, стандарт хазайлт тусгай тэмдэглэгээтэй. Дисперсийг $\sigma^2$-аар, стандарт хазайлтыг $\sigma$-аар тэмдэглэнэ.
 
 ::: {.content-visible when-format="html"}
 ::: {.pronunciation data-latex=""}
-The Greek letter $\sigma$ is pronounced *sigma*, listen to the pronunciation [here](https://youtu.be/PStgY5AcEIw?t=72).
+Грек үсэг $\sigma$-г *сигма* гэж дуудна. Дуудлагыг [эндээс](https://youtu.be/PStgY5AcEIw?t=72) сонсоорой.
 :::
 :::
 
 ::: {.content-visible when-format="pdf"}
 ::: {.pronunciation data-latex=""}
-The Greek letter $\sigma$ is pronounced *sigma*.
+Грек үсэг $\sigma$-г *сигма* гэж дуудна.
 :::
 :::
 
 ::: {.guidedpractice data-latex=""}
-A good description of the shape of a distribution should include modality and whether the distribution is symmetric or skewed to one side.
-Using @fig-severalDiffDistWithSdOf1 as an example, explain why such a description is important.[^05-explore-numerical-9]
+Тархалтын хэлбэрийг сайн тайлбарлахдаа моодын тоо болон тархалт тэгш хэмтэй эсвэл нэг тийш хазайсан эсэхийг дурдана.
+@fig-severalDiffDistWithSdOf1 зургийг жишээ болгон ашиглаж, ийм тайлбар яагаад чухал болохыг хэл.[^05-explore-numerical-9]
 :::
 
-[^05-explore-numerical-9]: @fig-severalDiffDistWithSdOf1 shows three distributions that look quite different, but all have the same mean, variance, and standard deviation.
-    Using modality, we can distinguish between the first plot (bimodal) and the last two (unimodal).
-    Using skewness, we can distinguish between the last plot (right skewed) and the first two.
-    While a picture, like a histogram, tells a more complete story, we can use modality and shape (symmetry/skew) to characterize basic information about a distribution.
+[^05-explore-numerical-9]: @fig-severalDiffDistWithSdOf1 зурагт харагдах байдлаараа нэлээд ялгаатай боловч дундаж, дисперс, стандарт хазайлт нь ижил гурван тархалт байна.
+    Моодын тоогоор эхний графикийг (хоёр моодтой) сүүлийн хоёроос (нэг моодтой) ялгаж болно.
+    Хазайлтын чиглэлээр сүүлийн графикийг (баруун тийш хазайлттай) эхний хоёроос ялгаж болно.
+    Гистограмм зэрэг дүрслэл тархалтыг илүү бүрэн харуулдаг. Моодын тоо, хэлбэрээр (тэгш хэм эсвэл хазайлт) тархалтын үндсэн шинжийг тодорхойлж болно.
 
 \clearpage
 
@@ -784,26 +784,26 @@ ggplot(dists_mean0_sd1, aes(x = x)) +
 ```
 
 ::: {.workedexample data-latex=""}
-Describe the distribution of the `interest_rate` variable using the histogram in @fig-loan50IntRateHist.
-The description should incorporate the center, variability, and shape of the distribution, and it should also be placed in context.
-Also note any especially unusual cases.
+@fig-loan50IntRateHist гистограммыг ашиглан `interest_rate` хувьсагчийн тархалтыг тайлбарла.
+Тайлбартаа тархалтын төв, хэлбэлзэл, хэлбэрийг багтааж, судалж буй нөхцөлтэй нь холбоорой.
+Мөн онцгой содон тохиолдол байвал тэмдэглэ.
 
 ------------------------------------------------------------------------
 
-The distribution of interest rates is unimodal and skewed to the high end.
-Many of the rates fall near the mean at 11.57%, and most fall within one standard deviation (5.05%) of the mean.
-There are a few exceptionally large interest rates in the sample that are above 20%.
+Зээлийн хүүний тархалт нэг моодтой бөгөөд өндөр утгуудын зүг хазайжээ.
+Олон зээлийн хүү 11.57%-ийн дундажтай ойролцоо, ихэнх нь дунджаас нэг стандарт хазайлтын (5.05%) дотор байна.
+Түүвэрт 20%-иас давсан, онцгой өндөр хүүтэй цөөн зээл бий.
 :::
 
-In practice, the variance and standard deviation are sometimes used as a means to an end, where the "end" is being able to accurately estimate the uncertainty associated with a sample statistic.
-For example, in @sec-foundations-mathematical the standard deviation is used in calculations that help us understand how much a sample mean varies from one sample to the next.
+Практикт дисперс, стандарт хазайлтыг түүврийн статистик хэмжигдэхүүнтэй холбоотой тодорхой бус байдлыг нарийвчлалтай үнэлэхэд ашигладаг.
+Жишээлбэл, @sec-foundations-mathematical хэсэгт түүврийн дундаж түүврээс түүвэрт хэр их хэлбэлздэгийг ойлгоход стандарт хазайлтыг тооцоонд ашиглана.
 
 \clearpage
 
-## Box plots, quartiles, and the median {#sec-boxplots}
+## Хайрцган график, квартил ба медиан {#sec-boxplots}
 
-A **box plot**\index{plot!box}\index{box plot} summarizes a dataset using five statistics while also identifying unusual observations.
-@fig-loan-int-rate-boxplot-dotplot provides a dot plot and a box plot of the `interest_rate` variable from the `loan50` dataset.^[Box plots were introducted by Mary Eleanor Spear who considered them to be a particular type of bar plot, see page 166 of @Spear1952. Mistakenly, box plots are often attributed to John Tukey who was the first person to call them "box-and-whisker plots."]
+**Хайрцган график**\index{plot!box}\index{box plot} нь өгөгдлийн багцыг таван статистик хэмжигдэхүүнээр хураангуйлж, ер бусын ажиглалтыг ялган харуулдаг.
+@fig-loan-int-rate-boxplot-dotplot зурагт `loan50` өгөгдлийн багцын `interest_rate` хувьсагчийн цэгийн диаграм болон хайрцган графикийг харуулжээ.^[Хайрцган графикийг Мэри Элеонор Спир танилцуулж, баганан графикийн нэг төрөл гэж үзжээ. @Spear1952 бүтээлийн 166-р хуудсыг үзнэ үү. Хайрцган графикийг Жон Тьюки зохиосон гэж түгээмэл андуурдаг. Тэр анх "хайрцаг ба сахлын график" гэж нэрлэсэн юм.]
 
 ```{r}
 #| include: false
@@ -848,11 +848,11 @@ ggplot(loan50, aes(x = interest_rate)) +
   )
 ```
 
-The dark line inside the box represents the **median**\index{median}, which splits the data in half.
-50% of the data fall below this value and 50% fall above it.
-Since in the `loan50` dataset there are `r nrow(loan50)` observations (an even number), the median is defined as the average of the two observations closest to the $50^{th}$ percentile.
-@tbl-loan50-int-rate-sorted shows all interest rates, arranged in ascending order.
-We can see that the $25^{th}$ and the $26^{th}$ values are both `r sort(loan50$interest_rate)[25]`, which corresponds to the thick line in  @fig-loan-int-rate-boxplot-dotplot-2.
+Хайрцаг доторх бараан шугам нь өгөгдлийг хоёр тэнцүү хэсэгт хуваадаг **медианыг**\index{median} төлөөлнө.
+Өгөгдлийн 50% нь энэ утгаас доош, 50% нь дээш байрлана.
+`loan50` өгөгдлийн багц `r nrow(loan50)` ажиглалттай (тэгш тоо) тул медианыг $50^{th}$ процентилийн ойролцоо орших хоёр ажиглалтын дунджаар тодорхойлно.
+@tbl-loan50-int-rate-sorted хүснэгтэд бүх зээлийн хүүг өсөх дарааллаар харуулав.
+$25^{th}$ болон $26^{th}$ утга хоёулаа `r sort(loan50$interest_rate)[25]` байгааг харж болно. Энэ нь @fig-loan-int-rate-boxplot-dotplot-2 зураг дахь бүдүүн шугамтай тохирно.
 
 ```{r}
 #| label: tbl-loan50-int-rate-sorted
@@ -883,7 +883,7 @@ matrix(
   )
 ```
 
-When there are an odd number of observations, there will be exactly one observation that splits the data into two halves, and in such a case that observation is the median (no average needed).
+Ажиглалтын тоо сондгой бол өгөгдлийг хоёр тэнцүү хэсэгт хуваах яг нэг ажиглалт байна. Энэ тохиолдолд уг ажиглалт нь медиан болно (дундажлах шаардлагагүй).
 
 ```{r}
 #| include: false
@@ -891,19 +891,19 @@ terms_chp_05 <- c(terms_chp_05, "median")
 ```
 
 ::: {.important data-latex=""}
-**Median: the number in the middle.**
+**Медиан: голд байрлах тоо.**
 
-If the data are ordered from smallest to largest, the **median** is the observation right in the middle.
-If there are an even number of observations, there will be two values in the middle, and the median is taken as their average.
+Өгөгдлийг багаас их рүү эрэмбэлбэл яг голын ажиглалт нь **медиан** болно.
+Ажиглалтын тоо тэгш бол голд хоёр утга байх бөгөөд тэдгээрийн дунджийг медиан гэнэ.
 :::
 
 \clearpage
 
-The second step in building a box plot is drawing a rectangle to represent the middle 50% of the data.
-The length of the box is called the **interquartile range**\index{interquartile range}, or **IQR**\index{IQR} for short.
-It, like the standard deviation, is a measure of \index{variability}variability in data.
-The more variable the data, the larger the standard deviation and IQR tend to be.
-The two boundaries of the box are called the **first quartile**\index{first quartile} (the $25^{th}$ percentile, i.e., 25% of the data fall below this value) and the **third quartile**\index{third quartile} (the $75^{th}$ percentile, i.e., 75% of the data fall below this value), and these are often labeled $Q_1$ and $Q_3,$ respectively.
+Хайрцган график байгуулах хоёр дахь алхам бол өгөгдлийн голын 50%-ийг төлөөлөх тэгш өнцөгт зурах юм.
+Хайрцгийн уртыг **квартил хоорондын далайц**\index{interquartile range}, товчоор **IQR**\index{IQR} гэнэ.
+Энэ нь стандарт хазайлтын адил өгөгдлийн \index{variability}хэлбэлзлийг хэмждэг.
+Өгөгдөл их хэлбэлзэх тусам стандарт хазайлт болон IQR ихсэх хандлагатай.
+Хайрцгийн хоёр хилийг **нэгдүгээр квартил**\index{first quartile} ($25^{th}$ процентиль буюу өгөгдлийн 25% нь доор нь байрлах утга), **гуравдугаар квартил**\index{third quartile} ($75^{th}$ процентиль буюу өгөгдлийн 75% нь доор нь байрлах утга) гэнэ. Тэдгээрийг харгалзан $Q_1$ болон $Q_3,$ гэж тэмдэглэдэг.
 
 ```{r}
 #| include: false
@@ -918,29 +918,29 @@ terms_chp_05 <- c(
 ```
 
 ::: {.important data-latex=""}
-**Interquartile range (IQR).**
+**Квартил хоорондын далайц (IQR).**
 
-The IQR interquartile range is the length of the box in a box plot.
-It is computed as $IQR = Q_3 - Q_1,$ where $Q_1$ and $Q_3$ are the $25^{th}$ and $75^{th}$ percentiles, respectively.
+Квартил хоорондын далайц буюу IQR нь хайрцган график дахь хайрцгийн урт юм.
+Үүнийг $IQR = Q_3 - Q_1,$ гэж тооцно. Энд $Q_1$, $Q_3$ нь харгалзан $25^{th}$ болон $75^{th}$ процентиль юм.
 
-A $\alpha$ **percentile**\index{percentile} is a number with $\alpha$% of the observations below and $100-\alpha$% of the observations above.
-For example, the $90^{th}$ percentile of SAT scores is the value of the SAT score with 90% of students below that value and 10% of students above that value.
+$\alpha$ **процентиль**\index{percentile} гэдэг нь ажиглалтын $\alpha$% нь доор, $100-\alpha$% нь дээр байрлах тоо юм.
+Жишээлбэл, SAT шалгалтын онооны $90^{th}$ процентиль гэдэг нь сурагчдын 90% нь түүнээс доогуур, 10% нь дээгүүр оноо авсан босго юм.
 :::
 
 ::: {.guidedpractice data-latex=""}
-What percent of the data fall between $Q_1$ and the median?
-What percent is between the median and $Q_3$?[^05-explore-numerical-10]
+Өгөгдлийн хэдэн хувь нь $Q_1$ болон медианы хооронд байна вэ?
+Медиан болон $Q_3$-ын хооронд хэдэн хувь байна вэ?[^05-explore-numerical-10]
 :::
 
-[^05-explore-numerical-10]: Since $Q_1$ and $Q_3$ capture the middle 50% of the data and the median splits the data in the middle, 25% of the data fall between $Q_1$ and the median, and another 25% falls between the median and $Q_3.$
+[^05-explore-numerical-10]: $Q_1$ болон $Q_3$ нь өгөгдлийн голын 50%-ийг хамрах бөгөөд медиан түүнийг дундуур нь хуваана. Иймээс өгөгдлийн 25% нь $Q_1$ болон медианы хооронд, өөр 25% нь медиан болон $Q_3.$-ын хооронд орно.
 
-Extending out from the box, the **whiskers**\index{whisker} attempt to capture the data outside of the box.
-The whiskers of a box plot reach to the minimum and the maximum values in the data, unless there are points that are considered unusually high or unusually low, which are identified as potential **outliers**\index{outlier} by the box plot.
-These are labeled with a dot on the box plot.
-The purpose of labeling the outlying points -- instead of extending the whiskers to the minimum and maximum observed values -- is to help identify any observations that appear to be unusually distant from the rest of the data.
-There are a variety of formulas for determining whether a particular data point is considered an outlier, and different statistical software use different formulas.
-A commonly used formula is that any observation beyond $1.5\times IQR$ away from the first or the third quartile is considered an outlier.
-In a sense, the box is like the body of the box plot and the whiskers are like its arms trying to reach the rest of the data, up to the outliers.
+Хайрцгаас гадагш сунгасан **сахал**\index{whisker} нь хайрцгийн гаднах өгөгдлийг хамрах зориулалттай.
+Ер бусын өндөр эсвэл нам цэг байхгүй бол хайрцган графикийн сахал өгөгдлийн хамгийн бага, хамгийн их утгад хүрнэ. Ийм цэг байвал тэдгээрийг боломжит **онцгой утга**\index{outlier} гэж ялгана.
+Тэдгээрийг хайрцган графикт цэгээр тэмдэглэнэ.
+Сахлыг ажиглагдсан хамгийн бага, хамгийн их утга хүртэл сунгалгүй, онцгой утгуудыг тусад нь тэмдэглэснээр өгөгдлийн бусад хэсгээс ер бусын хол ажиглалтыг илрүүлэхэд хялбар болно.
+Тухайн цэгийг онцгой утга гэж үзэх эсэхийг тогтоох олон томьёо байдаг бөгөөд статистикийн программууд өөр өөр томьёо хэрэглэдэг.
+Түгээмэл хэрэглэдэг нэг дүрмээр нэгдүгээр эсвэл гуравдугаар квартилаас $1.5\times IQR$-аас илүү хол ажиглалтыг онцгой утга гэж үздэг.
+Хайрцгийг графикийн их бие, сахлыг онцгой утгад хүрэхээс өмнө бусад өгөгдлийг хамрахаар сунгасан гар гэж төсөөлж болно.
 
 ```{r}
 #| include: false
@@ -948,32 +948,32 @@ terms_chp_05 <- c(terms_chp_05, "outlier", "whiskers")
 ```
 
 ::: {.important data-latex=""}
-**Outliers are extreme.**
+**Онцгой утга нь туйлын утга юм.**
 
-An **outlier** is an observation that appears extreme relative to the rest of the data.
-Examining data for outliers serves many useful purposes, including
+**Онцгой утга** гэдэг нь бусад өгөгдөлтэй харьцуулахад ер бусын их эсвэл бага ажиглалт юм.
+Өгөгдөлд онцгой утга байгаа эсэхийг шалгах нь дараах ач тустай.
 
--   identifying strong skew \index{strong skew} in the distribution,
--   identifying possible data collection or data entry errors, and
--   providing insight into interesting properties of the data.
+-   тархалт хүчтэй хазайсан эсэхийг\index{strong skew} илрүүлэх,
+-   өгөгдөл цуглуулах, оруулах үед гарсан байж болох алдааг олж тогтоох,
+-   өгөгдлийн сонирхолтой шинжүүдийг ойлгох.
 
-Keep in mind, however, that some datasets have a naturally long skew and outlying points do **not** represent any sort of problem in the dataset.
+Зарим өгөгдлийн багц зүй ёсоор урт сүүлтэй байдаг тул онцгой утга нь өгөгдлийн багцад асуудал байгааг **заавал** илэрхийлэхгүй.
 :::
 
 ::: {.guidedpractice data-latex=""}
-Using the box plot in @fig-loan-int-rate-boxplot-dotplot-2, estimate the values of the $Q_1,$ $Q_3,$ and IQR for `interest_rate` in the `loan50` dataset.[^05-explore-numerical-11]
+@fig-loan-int-rate-boxplot-dotplot-2 зураг дахь хайрцган графикаар `loan50` багцын `interest_rate` хувьсагчийн $Q_1,$ $Q_3,$ болон IQR-ийн утгыг ойролцоогоор үнэл.[^05-explore-numerical-11]
 :::
 
-[^05-explore-numerical-11]: These visual estimates will vary a little from one person to the next: $Q_1 \approx$ 8%, $Q_3 \approx$ 14%, IQR $\approx$ 14 - 8 = 6%.
+[^05-explore-numerical-11]: Графикаас баримжаалсан үнэлгээ хүн бүрд бага зэрэг ялгаатай гарна. $Q_1 \approx$ 8%, $Q_3 \approx$ 14%, IQR $\approx$ 14 - 8 = 6%.
 
 \clearpage
 
-## Robust statistics
+## Тэсвэртэй статистик хэмжигдэхүүн
 
-How are the **sample statistics** \index{sample statistic} of the `interest_rate` dataset affected by the observation value of 26.3%?
-What would have happened if this loan had instead been only 15%?
-What would happen to these summary statistics \index{summary statistic} if the observation at 26.3% had been even larger, say 35%?
-The three conjectured scenarios are plotted alongside the original data in @fig-loan-int-rate-robust-ex, and sample statistics are computed under each scenario in @tbl-robustOrNotTable.
+26.3%-ийн ажиглалт `interest_rate` өгөгдлийн **түүврийн статистик хэмжигдэхүүнүүдэд** \index{sample statistic} хэрхэн нөлөөлж байна вэ?
+Тухайн зээлийн хүү 15% байсан бол юу болох байсан бэ?
+26.3%-ийн ажиглалт бүр өндөр, жишээлбэл 35% байсан бол эдгээр хураангуй статистик хэмжигдэхүүн \index{summary statistic} хэрхэн өөрчлөгдөх вэ?
+Гурван боломжит хувилбарыг анхны өгөгдлийн хамт @fig-loan-int-rate-robust-ex зурагт дүрсэлж, хувилбар бүрийн түүврийн статистик хэмжигдэхүүнийг @tbl-robustOrNotTable хүснэгтэд тооцжээ.
 
 ```{r}
 #| label: tbl-robustOrNotTable
@@ -1096,15 +1096,15 @@ ggplot(loan50_35, aes(x = interest_rate)) +
 \clearpage
 
 ::: {.guidedpractice data-latex=""}
-Which is more affected by extreme observations, the mean or median?
-Is the standard deviation or IQR more affected by extreme observations?[^05-explore-numerical-12]
+Туйлын утга бүхий ажиглалт дундаж, медианы алинд нь илүү нөлөөлдөг вэ?
+Ийм ажиглалт стандарт хазайлт, IQR-ийн алинд нь илүү нөлөөлөх вэ?[^05-explore-numerical-12]
 :::
 
-[^05-explore-numerical-12]: Mean is affected more than the median.
-    Standard deviation is affected more than the IQR.
+[^05-explore-numerical-12]: Дундаж нь медианаас илүү өөрчлөгдөнө.
+    Стандарт хазайлт нь IQR-ээс илүү өөрчлөгдөнө.
 
-The median and IQR are called **robust statistics**\index{robust statistic} because extreme observations have little effect on their values: moving the most extreme value generally has little influence on these statistics.
-On the other hand, the mean and standard deviation are more heavily influenced by changes in extreme observations, which can be important in some situations.
+Туйлын утгатай ажиглалт медиан болон IQR-д бага нөлөөтэй тул тэдгээрийг **тэсвэртэй статистик хэмжигдэхүүн**\index{robust statistic} гэнэ. Хамгийн захын утгыг өөрчлөхөд эдгээр хэмжигдэхүүн ихэвчлэн төдийлөн өөрчлөгддөггүй.
+Харин туйлын утга өөрчлөгдөхөд дундаж, стандарт хазайлт илүү мэдрэмтгий байдаг нь зарим нөхцөлд чухал.
 
 ```{r}
 #| include: false
@@ -1112,50 +1112,50 @@ terms_chp_05 <- c(terms_chp_05, "robust statistics")
 ```
 
 ::: {.workedexample data-latex=""}
-The median and IQR did not change under the three scenarios in @tbl-robustOrNotTable.
-Why might this be the case?
+@tbl-robustOrNotTable хүснэгтийн гурван хувилбарт медиан болон IQR өөрчлөгдөөгүй.
+Яагаад ийм байж болох вэ?
 
 ------------------------------------------------------------------------
 
-The median and IQR are only sensitive to numbers near $Q_1,$ the median, and $Q_3.$ Since values in these regions are stable in the three datasets, the median and IQR estimates are also stable.
+Медиан болон IQR нь $Q_1,$ медиан, $Q_3.$-ын ойролцоох утгуудад л мэдрэмтгий. Эдгээр орчмын утгууд гурван өгөгдлийн багцад тогтвортой байгаа тул медиан болон IQR-ийн үнэлгээ ч тогтвортой байна.
 :::
 
-You might not be surprised that the answer to the question "which is better, the mean or the median?" is: *it depends*. The two statistics measure different things, and so their use is dependent on the context in the analysis. Consider the following scenarios:
+"Дундаж, медианы аль нь дээр вэ?" гэсэн асуултын хариулт *нөхцөлөөс шалтгаална* гэдэг нь гайхмаар санагдахгүй байж болох юм. Хоёр хэмжигдэхүүн өөр өөр зүйлийг хэмждэг тул алийг нь хэрэглэх нь шинжилгээний нөхцөлөөс хамаарна. Дараах жишээг авч үзье.
 
-* Is it better to measure the average profit per customer or the median profit per customer?
-  - If concern is about the overall profit margin of the company, the mean is a better measure to assess what is happening across the company. The company could have a positive median profit per customer and still be unprofitable.
-  - If concern is around understanding the profit per typical customer, possibly to understand the growth headroom for the company's profit, the median profit per customer would tell you more about individual customer profits.
+* Нэг хэрэглэгчид ногдох дундаж ашиг, медиан ашгийн алийг нь хэмжих нь дээр вэ?
+  - Компанийн нийт ашгийн түвшнийг сонирхож байвал дундаж нь компанийн хэмжээнд юу болж байгааг үнэлэхэд илүү тохиромжтой. Нэг хэрэглэгчид ногдох медиан ашиг эерэг байсан ч компани бүхэлдээ алдагдалтай ажиллаж болно.
+  - Ердийн нэг хэрэглэгчээс олох ашиг, тухайлбал компанийн ашиг цааш хэр өсөх боломжтойг сонирхож байвал нэг хэрэглэгчид ногдох медиан ашиг илүү их мэдээлэл өгнө.
   
-* If you operate an app and want to know how long it takes for the app to open on your customers' phones, do you want the mean amount of time or the median amount of time?
-  - The mean leads to an understanding of the overall amount of time being wasted in opening the app.
-  - The median tells you about the typical user experience.
-  - However, if the app takes less than 5 milliseconds to launch for 50% of the users but more than 10 seconds to launch for 10% of the users, the median doesn't give the information you need. In that scenario, you might want an upper percentile, like the 95th percentile.
+* Та апп ажиллуулдаг бөгөөд хэрэглэгчийн утсан дээр нээгдэхэд хэр хугацаа зарцуулдгийг мэдэхийг хүсвэл дундаж, медиан хугацааны алийг сонирхох вэ?
+  - Дундаж нь апп нээгдэхийг хүлээхэд нийт хэр их хугацаа алдаж байгааг ойлгоход тустай.
+  - Медиан нь ердийн хэрэглэгчийн туршлагыг илэрхийлнэ.
+  - Харин хэрэглэгчдийн 50%-д апп 5 миллисекундээс бага хугацаанд, 10%-д 10 секундээс удаан хугацаанд нээгддэг бол медиан хэрэгтэй мэдээллийг өгөхгүй. Ийм нөхцөлд 95-р процентиль зэрэг дээд процентилийг авч үзэж болно.
 
 ::: {.guidedpractice data-latex=""}
-The distribution of loan amounts in the `loan50` dataset is right skewed, with a few large loans lingering out into the right tail.
-If you were wanting to understand the typical loan size, should you be more interested in the mean or median?[^05-explore-numerical-13]
+`loan50` өгөгдлийн багц дахь зээлийн хэмжээний тархалт баруун тийш хазайлттай бөгөөд баруун сүүлд цөөн хэдэн их хэмжээний зээл байна.
+Ердийн зээлийн хэмжээг ойлгохыг хүсвэл дундаж, медианы алийг илүү сонирхох вэ?[^05-explore-numerical-13]
 :::
 
-[^05-explore-numerical-13]: If we are looking to simply understand what a typical individual loan looks like, the median is probably more useful.
-    However, if the goal is to understand something that scales well, such as the total amount of money we might need to have on hand if we were to offer 1,000 loans, then the mean would be more useful.
+[^05-explore-numerical-13]: Ердийн нэг зээл ямар хэмжээтэй байдгийг ойлгох бол медиан илүү хэрэгтэй байх.
+    Харин 1,000 зээл олгоход нийт хэчнээн мөнгө бэлэн байлгах хэрэгтэй гэх мэт хэмжээг өсгөн тооцох зорилготой бол дундаж илүү хэрэгтэй.
 
-Regardless of the choice of centrality statistic (either mean or median), for most analyses, it is important to consider more than just the centrality. Other statistics like upper and lower percentiles, IQR, or standard deviation provide information about the variability of the observations. And visualizing the data through a graphical representation will typically provide a wealth of information necessary for understanding the full data picture associated with the research question.
+Төвийн хэмжигдэхүүнээр дундаж, медианы алийг нь сонгосноос үл хамааран ихэнх шинжилгээнд төвөөс гаднах шинжийг ч авч үзэх нь чухал. Дээд, доод процентиль, IQR, стандарт хазайлт зэрэг хэмжигдэхүүн ажиглалтын хэлбэлзлийг илэрхийлнэ. График дүрслэл нь судалгааны асуултад хамаарах өгөгдлийг бүхэлд нь ойлгоход хэрэгтэй олон мэдээллийг өгдөг.
 
 \clearpage
 
-## Transforming data {#sec-transforming-data}
+## Өгөгдөл хувиргах нь {#sec-transforming-data}
 
-When data are very strongly skewed, we sometimes transform them, so they are easier to model.
-@fig-county-unemployed-pop-transform-1 and @fig-county-unemployed-pop-transform-2 show right-skewed distributions: distribution of the percentage of unemployed people and the distribution of the population in all counties in the United States.
-The distribution of population is more strongly skewed than the distribution of percentage unemployed, hence the log transformation results in a much bigger change in the shape of the distribution.
+Өгөгдөл аль нэг тийш хүчтэй хазайсан үед загварчлахад хялбар болгохын тулд заримдаа хувиргадаг.
+@fig-county-unemployed-pop-transform-1 болон @fig-county-unemployed-pop-transform-2 зурагт АНУ-ын бүх тойргийн ажилгүй иргэдийн эзлэх хувь, хүн амын тоо гэсэн баруун тийш хазайлттай хоёр тархалтыг харуулжээ.
+Хүн амын тархалт ажилгүйдлийн хувийн тархалтаас хүчтэй хазайсан тул логарифмын хувиргалт тархалтын хэлбэрийг хавьгүй их өөрчилнө.
 
 ::: {.workedexample data-latex=""}
-Consider the histogram of county populations shown in  @fig-county-unemployed-pop-transform-3, which shows extreme skew.
-What characteristics of the plot keep it from being useful?
+Хүчтэй хазайлттай тойргийн хүн амын гистограммыг @fig-county-unemployed-pop-transform-3 зургаас ажигла.
+Графикийн ямар шинжүүд түүнийг ашиглахад хүндрэлтэй болгож байна вэ?
 
 ------------------------------------------------------------------------
 
-Nearly all of the data fall into the left-most bin, and the extreme skew obscures many of the potentially interesting details at the low values.
+Бараг бүх өгөгдөл хамгийн зүүн захын интервалд багтсан бөгөөд хүчтэй хазайлт нь бага утгын орчим дахь сонирхолтой байж болох олон нарийн шинжийг далдалжээ.
 :::
 
 ```{r}
@@ -1217,22 +1217,22 @@ ggplot(county_complete, aes(x = log(pop_2019, base = 10))) +
   )
 ```
 
-There are some standard transformations that may be useful for strongly right skewed data where much of the data is positive but clustered near zero.
-A **transformation**\index{transformation} is a rescaling of the data using a function.
-For instance, a plot of the logarithm (base 10) of unemployment rates and county populations results in the new histograms in @fig-county-unemployed-pop-transform-2.
-The transformed data are symmetric, and any potential outliers appear much less extreme than in the original dataset.
-By reigning in the outliers and extreme skew, transformations often make it easier to build statistical models for the data.
+Өгөгдлийн ихэнх нь эерэг боловч тэгийн орчим бөөгнөрсөн, баруун тийш хүчтэй хазайлттай үед зарим түгээмэл хувиргалт тустай.
+**Хувиргалт**\index{transformation} гэдэг нь функц ашиглан өгөгдлийн масштабыг өөрчлөхийг хэлнэ.
+Жишээлбэл, ажилгүйдлийн түвшин болон тойргийн хүн амыг 10 суурьтай логарифмаар хувиргаж дүрслэхэд @fig-county-unemployed-pop-transform-2 зураг дахь шинэ гистограммууд гарна.
+Хувиргасан өгөгдөл тэгш хэмтэй бөгөөд боломжит онцгой утгууд анхны багц дахь шиг туйлын харагдахгүй байна.
+Хувиргалт нь онцгой утга, хүчтэй хазайлтын нөлөөг багасган статистик загвар байгуулахад дөхөм болгодог.
 
 ```{r}
 #| include: false
 terms_chp_05 <- c(terms_chp_05, "transformation")
 ```
 
-Transformations can also be applied to one or both variables in a scatterplot.
-A scatterplot of the population change from 2010 to 2017 against the population in 2010 is shown in @fig-county-pop-change-transform-1.
-It's difficult to decipher any interesting patterns because the population variable is so strongly skewed.
-However, if we apply a log$_{10}$ transformation to the population variable, as shown in @fig-county-pop-change-transform-2, a positive association between the variables is revealed.
-In fact, we may be interested in fitting a trend line to the data when we explore methods around fitting regression lines in @sec-model-slr.
+Цэгэн графикийн нэг эсвэл хоёр хувьсагчид хувиргалт хэрэглэж болно.
+@fig-county-pop-change-transform-1 зурагт 2010–2017 оны хүн амын өөрчлөлтийг 2010 оны хүн амтай харьцуулсан цэгэн график байна.
+Хүн амын хувьсагч хүчтэй хазайсан тул сонирхолтой зүй тогтлыг ялгаж харахад хэцүү.
+@fig-county-pop-change-transform-2 зурагт үзүүлсэнчлэн хүн амын хувьсагчид log$_{10}$ хувиргалт хийхэд хувьсагчдын хооронд эерэг хамаарал илэрнэ.
+@sec-model-slr хэсэгт регрессийн шулуун тохируулах аргыг үзэхдээ энэ өгөгдөлд хандлагын шулуун тохируулж болно.
 
 \clearpage
 
@@ -1273,17 +1273,17 @@ ggplot(county, aes(y = pop_change, x = log(pop2010, base = 10))) +
   )
 ```
 
-Transformations other than the logarithm can be useful, too.
-For instance, the square root $(\sqrt{\text{original observation}})$ and inverse $\bigg ( \frac{1}{\text{original observation}} \bigg )$ are commonly used by data scientists.
-Common goals in transforming data are to see the data structure differently, reduce skew, assist in modeling, or straighten a nonlinear relationship in a scatterplot.
+Логарифмаас өөр хувиргалтууд ч тустай байж болно.
+Жишээлбэл, өгөгдлийн шинжлэх ухаанд квадрат язгуур $(\sqrt{\text{original observation}})$ болон урвуу утга $\bigg ( \frac{1}{\text{original observation}} \bigg )$ түгээмэл хэрэглэдэг.
+Өгөгдлийн бүтцийг өөр өнцгөөс харах, хазайлтыг багасгах, загварчлалыг хялбарчлах, эсвэл цэгэн графикийн шугаман бус хамаарлыг шулуунд ойртуулах зорилгоор өгөгдлийг түгээмэл хувиргадаг.
 
-## Mapping data
+## Өгөгдлийг газрын зурагт дүрслэх нь
 
-The `county` dataset offers many numerical variables that we could plot using dot plots, scatterplots, or box plots, but they can miss the true nature of the data as geographic.
-When we encounter geographic data, we should create an **intensity map**\index{plot!intensity map}\index{intensity map}, where colors are used to show higher and lower values of a variable.
-@fig-county-intensity-maps shows intensity maps for poverty rate in percent (`poverty`), unemployment rate in percent (`unemployment_rate`), homeownership rate in percent (`homeownership`), and median household income in \$1000s (`median_hh_income`).
-The color key indicates which colors correspond to which values.
-The intensity maps are not generally very helpful for getting precise values in any given county, but they are very helpful for seeing geographic trends and generating interesting research questions or hypotheses.
+`county` өгөгдлийн багцын олон тоон хувьсагчийг цэгийн диаграм, цэгэн график, хайрцган графикаар дүрсэлж болно. Гэхдээ ийм дүрслэл өгөгдлийн газар зүйн шинжийг орхигдуулж болзошгүй.
+Газар зүйн өгөгдлийн хувьсагчийн бага, их утгыг өнгөөр ялгасан **эрчмийн газрын зураг**\index{plot!intensity map}\index{intensity map} хийж болно.
+@fig-county-intensity-maps зурагт ядуурлын түвшнийг хувиар (`poverty`), ажилгүйдлийн түвшнийг хувиар (`unemployment_rate`), сууц өмчлөлийн түвшнийг хувиар (`homeownership`), өрхийн медиан орлогыг мянган доллараар (`median_hh_income`) харуулсан эрчмийн газрын зургууд байна.
+Өнгөний тайлбар нь өнгө бүр ямар утгад харгалзахыг заана.
+Эрчмийн газрын зургаас тухайн тойргийн яг утгыг олоход ихэвчлэн төвөгтэй ч газар зүйн хандлагыг ажиглах, сонирхолтой судалгааны асуулт эсвэл таамаглал дэвшүүлэхэд их тустай.
 
 ```{r}
 #| include: false
@@ -1291,26 +1291,26 @@ terms_chp_05 <- c(terms_chp_05, "intensity map")
 ```
 
 ::: {.workedexample data-latex=""}
-What interesting features are evident in the poverty and unemployment rate intensity maps in @fig-county-intensity-maps-1 and @fig-county-intensity-maps-2?
+@fig-county-intensity-maps-1 болон @fig-county-intensity-maps-2 зураг дахь ядуурал, ажилгүйдлийн эрчмийн газрын зургаас ямар сонирхолтой шинжүүд харагдаж байна вэ?
 
 ------------------------------------------------------------------------
 
-Poverty rates are evidently higher in a few locations.
-Notably, the deep south shows higher poverty rates, as does much of Arizona and New Mexico.
-High poverty rates are evident in the Mississippi flood plains a little north of New Orleans and in a large section of Kentucky.
+Зарим газарт ядуурлын түвшин илт өндөр байна.
+Ялангуяа АНУ-ын өмнөд гүн бүс нутаг, мөн Аризона, Нью-Мексико мужийн ихэнх хэсэгт ядуурлын түвшин өндөр байна.
+Нью-Орлеансаас хойш орших Миссисипи мөрний үерийн татам болон Кентакки мужийн томоохон хэсэгт ядуурлын түвшин өндөр байгаа нь харагдана.
 
-The unemployment rate follows similar trends, and we can see correspondence between the two variables.
-In fact, it makes sense for higher rates of unemployment to be closely related to poverty rates.
-One observation that stands out when comparing the two maps: the poverty rate is much higher than the unemployment rate, meaning while many people may be working, they are not making enough to break out of poverty.
+Ажилгүйдлийн түвшин төстэй хандлагатай бөгөөд хоёр хувьсагчийн нийцлийг харж болно.
+Ажилгүйдэл өндөр байх нь ядуурлын түвшинтэй нягт холбоотой байх нь зүй ёсны хэрэг.
+Хоёр газрын зургийг харьцуулахад ядуурлын түвшин ажилгүйдлийн түвшнээс хавьгүй өндөр байгаа нь анхаарал татна. Олон хүн ажилтай байж болох ч орлого нь ядуурлаас гарахад хүрэлцдэггүй гэсэн үг.
 :::
 
 ::: {.guidedpractice data-latex=""}
-What interesting features are evident in the median household income intensity map in @fig-county-intensity-maps-4?[^05-explore-numerical-14]
+@fig-county-intensity-maps-4 зураг дахь өрхийн медиан орлогын эрчмийн газрын зургаас ямар сонирхолтой шинжүүд харагдаж байна вэ?[^05-explore-numerical-14]
 :::
 
-[^05-explore-numerical-14]: Answers will vary.
-    There is some correspondence between high earning and metropolitan areas, where we can see darker spots (higher median household income), though there are several exceptions.
-    You might look for large cities you are familiar with and try to spot them on the map as dark spots.
+[^05-explore-numerical-14]: Хариулт янз бүр байж болно.
+    Томоохон хотын бүсэд бараан толбо (өрхийн медиан орлого өндөр) ажиглагдаж, өндөр орлого болон томоохон хотын бүс хоорондоо тодорхой хэмжээнд давхцаж байна. Үүнд хэд хэдэн үл хамаарах тохиолдол бий.
+    Өөрийн мэддэг том хотуудыг газрын зураг дээрх бараан толбуудаас хайж үзээрэй.
 
 \clearpage
 
@@ -1445,21 +1445,21 @@ ggplot(map_county, aes(x = long, y = lat, group = group)) +
 
 \clearpage
 
-## Chapter review {#sec-chp5-review}
+## Бүлгийн тойм {#sec-chp5-review}
 
-### Summary
+### Хураангуй
 
-Fluently working with numerical variables is an important skill for data analysts.
-In this chapter we have introduced different visualizations and numerical summaries applied to numeric variables.
-The graphical visualizations are even more descriptive when two variables are presented simultaneously.
-We presented scatterplots, dot plots, histograms, and box plots.
-Numerical variables can be summarized using the mean, median, quartiles, standard deviation, and variance.
+Тоон хувьсагчтай чадамгай ажиллах нь өгөгдлийн шинжээчийн чухал ур чадвар юм.
+Энэ бүлэгт тоон хувьсагчид хэрэглэдэг төрөл бүрийн дүрслэл, тоон хураангуйг танилцууллаа.
+Хоёр хувьсагчийг зэрэг харуулахад график илүү их мэдээлэл өгдөг.
+Цэгэн график, цэгийн диаграм, гистограмм, хайрцган графикийг авч үзлээ.
+Тоон хувьсагчийг дундаж, медиан, квартил, стандарт хазайлт, дисперсээр хураангуйлж болно.
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-05.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-05 хүснэгтэд жагсаав.
+Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна.
+Нэр томьёог **тод үсгээр** бичсэн тул олоход хялбар.
 
 ```{r}
 #| label: tbl-terms-chp-05
@@ -1470,9 +1470,9 @@ make_terms_table(terms_chp_05)
 
 \clearpage
 
-## Exercises {#sec-chp5-exercises}
+## Дасгал {#sec-chp5-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-05].
+Сондгой дугаартай дасгалын хариуг [Appendix -@sec-exercise-solutions-05]-аас үзнэ үү.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_05-ex-explore-numerical.qmd >}}

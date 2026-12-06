@@ -1,4 +1,4 @@
-# Linear regression with a single predictor {#sec-model-slr}
+# Нэг таамаглагчтай шугаман регресс {#sec-model-slr}
 
 ```{r}
 #| include: false
@@ -9,22 +9,22 @@ source("_common.R")
 \vspace{-5mm}
 
 ::: {.chapterintro data-latex=""}
-Linear regression is a very powerful statistical technique.
-Many people have some familiarity with regression models just from reading the news, where straight lines are overlaid on scatterplots.
-Linear models can be used for prediction or to describe the relationship between two numerical variables, assuming there is a linear relationship between them.
+Шугаман регресс бол статистикийн өргөн боломжтой арга юм.
+Мэдээний цэгэн график дээр давхар зурсан шулууныг харснаар олон хүн регрессийн загвартай тодорхой хэмжээнд танилцсан байдаг.
+Хоёр тоон хувьсагч шугаман хамааралтай гэж үзвэл шугаман загвараар утгыг таамаглах эсвэл хамаарлыг нь тайлбарлаж болно.
 :::
 
-## Fitting a line, residuals, and correlation {#sec-fit-line-res-cor}
+## Шулуун тохируулах, үлдэгдэл ба корреляци {#sec-fit-line-res-cor}
 
-When considering linear regression, it's helpful to think deeply about the line fitting process.
-In this section, we define the form of a linear model, explore criteria for what makes a good fit, and introduce a new statistic called *correlation*.
+Шугаман регрессийг ойлгохын тулд өгөгдөлд шулуун хэрхэн тохируулдгийг нягталж үзэх нь тустай.
+Энэ хэсэгт шугаман загварын хэлбэр, сайн тохирлыг тодорхойлох шалгуурыг авч үзэж, *корреляци* хэмээх шинэ статистик хэмжигдэхүүнийг танилцуулна.
 
-### Fitting a line to data
+### Өгөгдөлд шулуун тохируулах нь
 
-@fig-perfLinearModel shows two variables whose relationship can be modeled perfectly with a straight line.
-The equation for the line is $y = 5 + 64.96 x.$ Consider what a perfect linear relationship means: we know the exact value of $y$ just by knowing the value of $x.$ A perfect linear relationship is unrealistic in almost any natural process.
-For example, if we took family income $(x),$ this value would provide some useful information about how much financial support a college may offer a prospective student $(y.)$
-However, the prediction would be far from perfect, since other factors play a role in financial support beyond a family's finances.
+@fig-perfLinearModel зурагт хамаарлыг нь шулуунаар яг таг загварчилж болох хоёр хувьсагчийг харуулжээ.
+Шулууны тэгшитгэл $y = 5 + 64.96 x.$ Төгс шугаман хамааралтай бол $y$-ийн утгыг зөвхөн $x.$-ийн утгыг мэдсэнээр яг олно. Бодит үйл явцад ийм төгс хамаарал бараг тохиолддоггүй.
+Жишээлбэл, өрхийн орлого $(x),$ нь коллежид элсэхээр төлөвлөж буй оюутанд олгох санхүүгийн тусламжийн хэмжээг $(y.)$ баримжаалахад тустай.
+Гэхдээ санхүүгийн тусламжид өрхийн орлогоос гадна бусад хүчин зүйл нөлөөлөх тул таамаг яг таарахгүй.
 
 \vspace{-5mm}
 
@@ -58,44 +58,44 @@ ggplot(target, aes(x = x, y = y)) +
 
 \clearpage
 
-Linear regression is the statistical method for fitting a line to data where the relationship between two variables, $x$ and $y,$ can be modeled by a straight line with some error:
+Шугаман регресс гэдэг нь $x$ болон $y,$ гэсэн хоёр хувьсагчийн хамаарлыг тодорхой алдаатайгаар шулуунаар загварчилж болох үед өгөгдөлд шулуун тохируулах статистикийн арга юм.
 
 $$
 y = b_0 + b_1 \ x + e
 $$
 
-The values $b_0$ and $b_1$ represent the model's intercept and slope, respectively, and the error is represented by $e.$
-These values are calculated based on the data, i.e., they are sample statistics.
-If the observed data is a random sample from a target population that we are interested in making inferences about, these values are considered to be point estimates for the population parameters $\beta_0$ and $\beta_1.$
-We will discuss how to make inferences about parameters of a linear model based on sample statistics in @sec-inf-model-slr.
+$b_0$ болон $b_1$ нь загварын огтлолцол болон налалтыг тус тус илэрхийлнэ. Алдааг $e.$ гэж тэмдэглэнэ.
+Эдгээр утгыг өгөгдлөөс тооцдог тул түүврийн статистик хэмжигдэхүүн юм.
+Ажиглагдсан өгөгдөл нь дүгнэлт хийхээр зорьж буй эх олонлогоос авсан санамсаргүй түүвэр бол эдгээр утга нь эх олонлогийн $\beta_0$ болон $\beta_1.$ параметрийн цэгэн үнэлгээ болно.
+Түүврийн статистик хэмжигдэхүүнд үндэслэн шугаман загварын параметрийн талаар хэрхэн дүгнэхийг @sec-inf-model-slr хэсэгт авч үзнэ.
 
 ::: {.content-visible when-format="html"}
 ::: {.pronunciation data-latex=""}
-The Greek letter $\beta$ is pronounced *beta*, listen to the pronunciation [here](https://youtu.be/PStgY5AcEIw?t=7).
+Грек үсэг $\beta$-г *бета* гэж дуудна. Дуудлагыг [эндээс](https://youtu.be/PStgY5AcEIw?t=7) сонсоорой.
 :::
 :::
 
 ::: {.content-visible when-format="pdf"}
 ::: {.pronunciation data-latex=""}
-The Greek letter $\beta$ is pronounced *beta*.
+Грек үсэг $\beta$-г *бета* гэж дуудна.
 :::
 :::
 
-When we use $x$ to predict $y,$ we usually call $x$ the **predictor**\index{variable!predictor}\index{predictor variable} variable and we call $y$ the **outcome**\index{variable!outcome}\index{outcome variable}.
-We also often drop the $e$ term when writing down the model since our main focus is often on the prediction of the average outcome.
+$x$-ээр $y,$-г таамаглахдаа $x$-ийг **таамаглагч хувьсагч**\index{variable!predictor}\index{predictor variable}, $y$-г **үр дүнгийн хувьсагч**\index{variable!outcome}\index{outcome variable} гэж нэрлэдэг.
+Дундаж үр дүнг таамаглахыг голлон сонирхдог тул загварыг бичихдээ $e$ гишүүнийг ихэвчлэн орхидог.
 
 ```{r}
 #| include: false
 terms_chp_07 <- c("predictor", "outcome")
 ```
 
-It is rare for all of the data to fall perfectly on a straight line.
-Instead, it's more common for data to appear as a *cloud of points*, such as those examples shown in @fig-imperfLinearModel.
-In each case, the data fall around a straight line, even if none of the observations fall exactly on the line.
-The first plot shows a relatively strong downward linear trend, where the remaining variability in the data around the line is minor relative to the strength of the relationship between $x$ and $y.$ The second plot shows an upward trend that, while evident, is not as strong as the first.
-The last plot shows a very weak downward trend in the data, so slight we can hardly notice it.
-In each of these examples, we will have some uncertainty regarding our estimates of the model parameters, $\beta_0$ and $\beta_1.$ For instance, we might wonder, should we move the line up or down a little, or should we tilt it more or less?
-As we move forward in this chapter, we will learn about criteria for line-fitting, and we will also learn about the uncertainty associated with estimates of model parameters.
+Бүх өгөгдөл яг нэг шулуун дээр байрлах нь ховор.
+Өгөгдөл @fig-imperfLinearModel зурагт үзүүлсэн шиг *цэгүүдийн бөөгнөрөл* үүсгэх нь түгээмэл.
+Жишээ бүрд нэг ч ажиглалт шулуун дээр яг таарахгүй байсан ч өгөгдөл шулууны орчимд тархсан байна.
+Эхний графикт харьцангуй хүчтэй буурах шугаман хандлага байна. Шулууны орчимд үлдсэн хэлбэлзэл $x$ болон $y.$-ийн хамаарлын хүчтэй харьцуулахад бага. Хоёр дахь графикийн өсөх хандлага тод боловч эхнийх шиг хүчтэй биш.
+Сүүлийн графикт арай ядан анзаарагдах сул буурах хандлага байна.
+Аль ч жишээнд загварын $\beta_0$ болон $\beta_1.$ параметрийн үнэлгээнд тодорхой бус байдал бий. Тухайлбал, шулууныг дээш эсвэл доош бага зэрэг шилжүүлэх үү, налалтыг ихэсгэх үү, багасгах уу гэсэн асуулт гарна.
+Энэ бүлгийн цаашдын хэсгүүдэд шулуун тохируулах шалгуур болон загварын параметрийн үнэлгээний тодорхой бус байдлыг авч үзнэ.
 
 ```{r}
 #| label: fig-imperfLinearModel
@@ -133,9 +133,9 @@ p_neg + p_pos + p_ran
 
 \vspace{-5mm}
 
-There are also cases where fitting a straight line to the data, even if there is a clear relationship between the variables, is not helpful.
-One such case is shown in @fig-notGoodAtAllForALinearModel where there is a very clear relationship between the variables even though the trend is not linear.
-We discuss nonlinear trends in this chapter and the next, but details of fitting nonlinear models are saved for a later course.
+Хувьсагчдын хооронд тод хамаарал байлаа ч өгөгдөлд шулуун тохируулах нь заримдаа тохиромжгүй.
+@fig-notGoodAtAllForALinearModel зурагт хувьсагчдын хооронд тод боловч шугаман бус хамаарал байгааг харуулжээ.
+Энэ болон дараагийн бүлэгт шугаман бус хандлагыг авч үзнэ. Шугаман бус загвар тохируулах дэлгэрэнгүй аргыг дараагийн шатны хичээлд үзнэ.
 
 ```{r}
 #| label: fig-notGoodAtAllForALinearModel
@@ -163,11 +163,11 @@ ggplot(bad, aes(x = x, y = y)) +
 
 \clearpage
 
-### Using linear regression to predict possum head lengths
+### Поссумын толгойн уртыг шугаман регрессээр таамаглах нь
 
-Brushtail possums are marsupials that live in Australia, and a photo of one is shown in @fig-brushtail-possum.
-Researchers captured 104 of these animals and took body measurements before releasing the animals back into the wild.
-We consider two of these measurements: the total length of each possum, from head to tail, and the length of each possum's head.
+Сойзон сүүлт поссум нь Австралид амьдардаг уутат амьтан юм. Нэг поссумыг @fig-brushtail-possum зурагт харуулжээ.
+Судлаачид эдгээр амьтнаас 104-ийг барьж, биеийн хэмжилт хийгээд байгальд нь буцаан тавьжээ.
+Хэмжилтээс поссум бүрийн толгойноос сүүл хүртэлх нийт урт болон толгойн уртыг авч үзье.
 
 ```{r}
 #| label: fig-brushtail-possum
@@ -181,13 +181,13 @@ knitr::include_graphics("images/brushtail-possum/brushtail-possum.jpg")
 ```
 
 ::: {.data data-latex=""}
-The [`possum`](http://openintrostat.github.io/openintro/reference/possum.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`possum`](http://openintrostat.github.io/openintro/reference/possum.html) өгөгдөл R-ийн [**openintro**](http://openintrostat.github.io/openintro) багцад бий.
 :::
 
-@fig-scattHeadLTotalL shows a scatterplot for the head length (mm) and total length (cm) of the possums.
-Each point represents a single possum from the data.
-The head and total length variables are associated: possums with an above average total length also tend to have above average head lengths.
-While the relationship is not perfectly linear, it could be helpful to partially explain the connection between these variables with a straight line.
+@fig-scattHeadLTotalL зурагт поссумын толгойн урт (мм) болон нийт уртыг (см) цэгэн графикаар үзүүлэв.
+Цэг бүр өгөгдөл дэх нэг поссумыг төлөөлнө.
+Толгойн урт, нийт урт хоёр хамааралтай. Нийт урт нь дунджаас их поссумын толгойн урт ч дунджаас их байх хандлагатай.
+Хамаарал төгс шугаман биш ч хоёр хувьсагчийн холбоог шулуунаар хэсэгчлэн тайлбарлаж болно.
 
 ```{r}
 #| label: fig-scattHeadLTotalL
@@ -217,8 +217,8 @@ ggplot(possum, aes(x = total_l, y = head_l)) +
   )
 ```
 
-We want to describe the relationship between head and total length of possums with a line.
-In this example, we will use the total length as the predictor variable, $x,$ to predict a possum's head length, $y.$ We could fit the linear relationship by eye, as in @fig-scattHeadLTotalLLine.
+Поссумын толгойн урт, нийт уртын хамаарлыг шулуунаар тайлбарлахыг зорьж байна.
+Энэ жишээнд нийт уртыг таамаглагч хувьсагч $x,$ болгон толгойн урт $y.$-г таамаглана. @fig-scattHeadLTotalLLine зурагт үзүүлсэн шиг шулууныг нүдэн баримжаагаар тохируулж болно.
 
 \clearpage
 
@@ -241,7 +241,7 @@ ggplot(possum, aes(x = total_l, y = head_l)) +
   geom_smooth(method = "lm", se = FALSE)
 ```
 
-The equation for this line is
+Энэ шулууны тэгшитгэл нь дараах хэлбэртэй.
 
 \vspace{-5mm}
 
@@ -249,9 +249,9 @@ $$
 \hat{y} = 41 + 0.59x
 $$
 
-A "hat" on $y$ is used to signify that this is an estimate.
-We can use this line to discuss properties of possums.
-For instance, the equation predicts a possum with a total length of 80 cm will have a head length of
+$y$ дээрх "малгай" нь тухайн утга үнэлгээ болохыг илэрхийлнэ.
+Энэ шулуунаар поссумын шинжийг тайлбарлаж болно.
+Жишээлбэл, 80 см нийт урттай поссумын толгойн уртыг тэгшитгэлээр дараах байдлаар таамаглана.
 
 \vspace{-5mm}
 
@@ -259,15 +259,15 @@ $$
 \hat{y} = 41 + 0.59 \times 80 = 88.2
 $$
 
-The estimate may be viewed as an average: the equation predicts that possums with a total length of 80 cm will have an average head length of 88.2 mm.
-Absent further information about an 80 cm possum, the prediction for head length that uses the average is a reasonable estimate.
+Үнэлгээг дундаж гэж ойлгож болно. Тэгшитгэлээр нийт урт нь 80 см поссумуудын толгойн дундаж урт 88.2 мм байна гэж таамаглана.
+80 см урттай тухайн поссумын тухай өөр мэдээлэлгүй бол энэ дундаж нь толгойн уртын үндэслэлтэй үнэлгээ юм.
 
-There may be other variables that could help us predict the head length of a possum besides its length.
-Perhaps the relationship would be a little different for male possums than female possums, or perhaps it would differ for possums from one region of Australia versus another region.
-@fig-scattHeadLTotalL-sex-age-1 shows the relationship between total length and head length of brushtail possums, taking into consideration their sex.
-Male possums (represented by blue triangles) seem to be larger in terms of total length and head length than female possums (represented by red circles).
-@fig-scattHeadLTotalL-sex-age-2 shows the same relationship, taking into consideration their age.
-It's harder to tell if age changes the relationship between total length and head length for these possums.
+Поссумын толгойн уртыг таамаглахад нийт уртаас гадна бусад хувьсагч тустай байж болно.
+Хамаарал нь эр, эм поссумд эсвэл Австралийн өөр өөр бүсийн поссумд бага зэрэг ялгаатай байж магадгүй.
+@fig-scattHeadLTotalL-sex-age-1 зурагт сойзон сүүлт поссумын нийт урт, толгойн уртын хамаарлыг хүйсээр нь ялгаж харуулжээ.
+Эр поссум (хөх гурвалжин) нийт урт болон толгойн уртаараа эм поссумаас (улаан дугуй) том бололтой.
+@fig-scattHeadLTotalL-sex-age-2 зурагт ижил хамаарлыг насаар нь ялгаж харуулжээ.
+Эдгээр поссумын нийт урт, толгойн уртын хамаарал наснаас шалтгаалан өөрчлөгдөж байгаа эсэхийг тогтооход арай хэцүү.
 
 ```{r}
 #| label: fig-scattHeadLTotalL-sex-age
@@ -316,33 +316,33 @@ p_sex
 p_age
 ```
 
-In @sec-model-mlr, we'll learn about how we can include more than one predictor in our model.
-Before we get there, we first need to better understand how to best build a linear model with one predictor.
+@sec-model-mlr хэсэгт загварт нэгээс олон таамаглагчийг хэрхэн оруулахыг сурна.
+Түүнээс өмнө нэг таамаглагчтай шугаман загварыг хэрхэн оновчтой байгуулахыг сайн ойлгох хэрэгтэй.
 
 \clearpage
 
-### Residuals {#sec-resids}
+### Үлдэгдэл {#sec-resids}
 
-**Residuals**\index{residuals} are the leftover variation in the data after accounting for the model fit:
+**Үлдэгдэл**\index{residuals} гэдэг нь загвараар тайлбарласны дараа өгөгдөлд үлдэх зөрүү юм.
 
 $$
 \text{Data} = \text{Fit} + \text{Residual}
 $$
 
-Each observation will have a residual, and three of the residuals for the linear model we fit for the possum data are shown in @fig-scattHeadLTotalLLine-highlighted.
-If an observation is above the regression line, then its residual, the vertical distance from the observation to the line, is positive.
-Observations below the line have negative residuals.
-One goal in picking the right linear model is for residuals to be as small as possible.
+Ажиглалт бүр үлдэгдэлтэй. Поссумын өгөгдөлд тохируулсан шугаман загварын гурван үлдэгдлийг @fig-scattHeadLTotalLLine-highlighted зурагт харуулжээ.
+Ажиглалт регрессийн шулууны дээр байвал ажиглалтаас шулуун хүртэлх босоо зай буюу үлдэгдэл эерэг байна.
+Шулууны доорх ажиглалтын үлдэгдэл сөрөг байна.
+Шугаман загвар сонгох нэг зорилго нь үлдэгдлийг аль болох бага байлгах явдал юм.
 
 ```{r}
 #| include: false
 terms_chp_07 <- c(terms_chp_07, "residuals")
 ```
 
-@fig-scattHeadLTotalLLine-highlighted is almost a replica of @fig-scattHeadLTotalLLine, with three points from the data highlighted.
-The observation marked by a red circle has a small, negative residual of about -1; the observation marked by a gray diamond has a large positive residual of about +7; and the observation marked by a pink triangle has a moderate negative residual of about -4.
-The size of a residual is usually discussed in terms of its absolute value.
-For example, the residual for the observation marked by a pink triangle is larger than that of the observation marked by a red circle because $|-4|$ is larger than $|-1|.$
+@fig-scattHeadLTotalLLine-highlighted зураг нь @fig-scattHeadLTotalLLine зурагтай бараг ижил бөгөөд өгөгдлийн гурван цэгийг тодруулсан.
+Улаан дугуйгаар тэмдэглэсэн ажиглалтын үлдэгдэл ойролцоогоор -1 буюу бага сөрөг, саарал ромбын үлдэгдэл ойролцоогоор +7 буюу их эерэг, ягаан гурвалжных ойролцоогоор -4 буюу дунд зэргийн сөрөг байна.
+Үлдэгдлийн хэмжээг ихэвчлэн абсолют утгаар нь авч үздэг.
+Жишээлбэл, $|-4|$ нь $|-1|.$-ээс их тул ягаан гурвалжнаар тэмдэглэсэн ажиглалтын үлдэгдэл улаан дугуйныхаас их байна.
 
 ```{r}
 #| label: fig-scattHeadLTotalLLine-highlighted
@@ -403,49 +403,49 @@ ggplot(possum, aes(x = total_l, y = head_l)) +
 ```
 
 ::: {.important data-latex=""}
-**Residual: Difference between observed and expected.**
+**Үлдэгдэл: Ажиглагдсан болон таамагласан утгын зөрүү.**
 
-The residual of the $i^{th}$ observation $(x_i, y_i)$ is the difference of the observed outcome $(y_i)$ and the outcome we would predict based on the model fit $(\hat{y}_i):$
+$i^{th}$ ажиглалт $(x_i, y_i)$-ын үлдэгдэл нь ажиглагдсан үр дүн $(y_i)$ болон загвараар таамагласан үр дүн $(\hat{y}_i):$-ийн зөрүү юм.
 
 $$
 e_i = y_i - \hat{y}_i
 $$
 
-We typically identify $\hat{y}_i$ by plugging $x_i$ into the model.
+Загварт $x_i$-г орлуулж $\hat{y}_i$-г олдог.
 :::
 
 ::: {.workedexample data-latex=""}
-The linear fit shown in @fig-scattHeadLTotalLLine-highlighted is given as $\hat{y} = 41 + 0.59x.$ Based on this line, compute the residual of the observation $(76.0, 85.1).$ This observation is marked by a red circle in @fig-scattHeadLTotalLLine-highlighted.
-Check it against the earlier visual estimate, -1.
+@fig-scattHeadLTotalLLine-highlighted зурагт тохируулсан шулуун нь $\hat{y} = 41 + 0.59x.$ Энэ шулуунаар $(76.0, 85.1).$ ажиглалтын үлдэгдлийг тооц. @fig-scattHeadLTotalLLine-highlighted зурагт уг ажиглалтыг улаан дугуйгаар тэмдэглэжээ.
+Өмнө нүдэн баримжаагаар үнэлсэн -1-тэй харьцуулж шалга.
 
 ------------------------------------------------------------------------
 
-We first compute the predicted value of the observation marked by a red circle based on the model: $\hat{y} = 41+0.59x = 41+0.59\times 76.0 = 85.84$.
-Next we compute the difference of the actual head length and the predicted head length: $e = y - \hat{y} = 85.1 -  85.84 = -0.74$.
-The model's error is $e = -0.74$ mm, which is very close to the visual estimate of -1 mm.
-The negative residual indicates that the linear model overpredicted head length for this possum.
+Эхлээд улаан дугуйгаар тэмдэглэсэн ажиглалтын таамагласан утгыг загвараар тооцно: $\hat{y} = 41+0.59x = 41+0.59\times 76.0 = 85.84$.
+Дараа нь толгойн бодит болон таамагласан уртын зөрүүг тооцно: $e = y - \hat{y} = 85.1 -  85.84 = -0.74$.
+Загварын алдаа $e = -0.74$ мм бөгөөд нүдэн баримжаагаар үнэлсэн -1 мм-тэй тун ойр.
+Сөрөг үлдэгдэл нь шугаман загвар энэ поссумын толгойн уртыг бодитоос ихээр таамагласныг илтгэнэ.
 :::
 
 ::: {.guidedpractice data-latex=""}
-If a model underestimates an observation, will the residual be positive or negative?
-What about if it overestimates the observation?[^07-model-slr-1]
+Загвар ажиглалтын утгыг бодитоос багаар үнэлбэл үлдэгдэл эерэг үү, сөрөг үү?
+Бодитоос ихээр үнэлбэл яах вэ?[^07-model-slr-1]
 :::
 
-[^07-model-slr-1]: If a model underestimates an observation, then the model estimate is below the actual.
-    The residual, which is the actual observation value minus the model estimate, must then be positive.
-    The opposite is true when the model overestimates the observation: the residual is negative.
+[^07-model-slr-1]: Загварын үнэлгээ бодит ажиглалтаас бага байна.
+    Бодит утгаас загварын үнэлгээг хасаж үлдэгдлийг олдог тул үлдэгдэл эерэг байна.
+    Загвар ажиглалтыг бодитоос ихээр үнэлсэн тохиолдолд үлдэгдэл сөрөг байна.
 
 ::: {.guidedpractice data-latex=""}
-Compute the residuals for the observation marked by a blue diamond, $(85.0, 98.6),$ and the observation marked by a pink triangle, $(95.5, 94.0),$ in the figure using the linear relationship $\hat{y} = 41 + 0.59x.$[^07-model-slr-2]
+Зурагт хөх ромбоор тэмдэглэсэн $(85.0, 98.6),$ болон ягаан гурвалжнаар тэмдэглэсэн $(95.5, 94.0),$ ажиглалтын үлдэгдлийг $\hat{y} = 41 + 0.59x.$ шугаман хамаарлаар тооц.[^07-model-slr-2]
 :::
 
-[^07-model-slr-2]: Gray diamond: $\hat{y} = 41+0.59x = 41+0.59\times 85.0 = 91.15 \rightarrow e = y - \hat{y} = 98.6-91.15=7.45.$ This is close to the earlier estimate of 7.
-    pink triangle: $\hat{y} = 41+0.59x = 97.3 \rightarrow e = -3.3.$ This is also close to the estimate of -4.
+[^07-model-slr-2]: Саарал ромб: $\hat{y} = 41+0.59x = 41+0.59\times 85.0 = 91.15 \rightarrow e = y - \hat{y} = 98.6-91.15=7.45.$ Энэ нь өмнөх 7 гэсэн үнэлгээтэй ойролцоо.
+    Ягаан гурвалжин: $\hat{y} = 41+0.59x = 97.3 \rightarrow e = -3.3.$ Энэ нь мөн -4 гэсэн үнэлгээтэй ойролцоо.
 
-Residuals are helpful in evaluating how well a linear model fits a dataset.
-We often display them in a scatterplot such as the one shown in @fig-scattHeadLTotalLResidualPlot for the regression line in @fig-scattHeadLTotalLLine-highlighted.
-The residuals are plotted with their predicted outcome variable value as the horizontal coordinate, and the vertical coordinate as the residual.
-For instance, the point $(85.0, 98.6)$ (marked by the blue diamond) had a predicted value of 91.4 mm and had a residual of 7.45 mm, so in the residual plot it is placed at $(91.4, 7.45).$ Creating a residual plot is sort of like tipping the scatterplot over so the regression line is horizontal, as indicated by the dashed line.
+Үлдэгдэл нь шугаман загвар өгөгдөлд хэр сайн тохирсныг үнэлэхэд тустай.
+@fig-scattHeadLTotalLLine-highlighted зураг дахь регрессийн шулууны үлдэгдлийг @fig-scattHeadLTotalLResidualPlot зурагт үзүүлсэн шиг цэгэн графикаар дүрсэлдэг.
+Үлдэгдлийн графикт хэвтээ координат нь үр дүнгийн хувьсагчийн таамагласан утга, босоо координат нь үлдэгдэл байна.
+Жишээлбэл, хөх ромбоор тэмдэглэсэн $(85.0, 98.6)$ цэгийн таамагласан утга 91.4 мм, үлдэгдэл 7.45 мм тул үлдэгдлийн графикт $(91.4, 7.45).$ цэг дээр байрлана. Үлдэгдлийн график байгуулах нь тасархай зураасаар тэмдэглэсэн регрессийн шулууныг хэвтээ болтол цэгэн графикийг эргүүлэхтэй төстэй.
 
 ```{r}
 #| label: fig-scattHeadLTotalLResidualPlot
@@ -527,9 +527,9 @@ ggplot(m_head_total_aug, aes(x = .fitted, y = .resid)) +
 \clearpage
 
 ::: {.workedexample data-latex=""}
-One purpose of residual plots is to identify characteristics or patterns still apparent in the data after fitting a model.
-The figure below shows three scatterplots with linear models in the first row and residual plots in the second row.
-Can you identify any patterns in the residuals?
+Үлдэгдлийн графикийн нэг зорилго нь загвар тохируулсны дараа ч өгөгдөлд ажиглагдах шинж, зүй тогтлыг илрүүлэх юм.
+Доорх зургийн эхний мөрд шугаман загвартай гурван цэгэн график, хоёр дахь мөрд үлдэгдлийн графикууд байна.
+Үлдэгдэлд ямар нэг зүй тогтол ажиглагдаж байна уу?
 
 ```{r}
 #| label: sampleLinesAndResPlots
@@ -606,33 +606,33 @@ p_neg_lin +
 
 ------------------------------------------------------------------------
 
-Dataset 1: the residuals show no obvious patterns.
-The residuals are scattered randomly around 0, represented by the dashed line.
+Өгөгдлийн багц 1: Үлдэгдэлд тодорхой зүй тогтол алга.
+Тасархай зураасаар тэмдэглэсэн 0-ийн орчимд үлдэгдлүүд санамсаргүй тархжээ.
 
-Dataset 2: The second dataset shows a pattern in the residuals.
-There is some curvature in the scatterplot, which is more obvious in the residual plot.
-We should not use a straight line to model these data.
-Instead, a more advanced technique should be used to model the curved relationship, such as the variable transformations discussed in @sec-transforming-data.
+Өгөгдлийн багц 2: Үлдэгдэлд зүй тогтол ажиглагдана.
+Цэгэн графикийн бага зэрэг муруйлт үлдэгдлийн графикт илүү тод харагдана.
+Энэ өгөгдлийг шулуунаар загварчлах нь тохиромжгүй.
+Муруй хамаарлыг загварчлахын тулд @sec-transforming-data хэсэгт үзсэн хувьсагчийн хувиргалт зэрэг илүү ахисан арга хэрэглэх нь зүйтэй.
 
-Dataset 3: The last plot shows very little upwards trend, and the residuals also show no obvious patterns.
-It is reasonable to try to fit a linear model to the data.
-However, it is unclear whether there is evidence that the slope parameter is different from zero.
-The point estimate of the slope parameter is not zero, but we might wonder if this could just be due to chance.
-We will address this scenario in @sec-inf-model-slr.
+Өгөгдлийн багц 3: Сүүлийн зурагт өсөх хандлага маш сул бөгөөд үлдэгдэлд ч тодорхой зүй тогтол алга.
+Өгөгдөлд шугаман загвар тохируулж үзэх үндэслэлтэй.
+Налалтын параметр тэгээс ялгаатай гэх нотолгоо байгаа эсэх нь тодорхойгүй.
+Налалтын цэгэн үнэлгээ тэг биш боловч энэ ялгаа санамсаргүй тохиолдлоос үүдсэн байж болно.
+Энэ нөхцөлийг @sec-inf-model-slr хэсэгт авч үзнэ.
 :::
 
-### Describing linear relationships with correlation
+### Шугаман хамаарлыг корреляциар тодорхойлох нь
 
-We've seen plots with strong linear relationships and others with very weak linear relationships.
-It would be useful if we could quantify the strength of these linear relationships with a statistic.
+Бид хүчтэй болон тун сул шугаман хамааралтай графикууд үзлээ.
+Эдгээр хамаарлын хүчийг статистик хэмжигдэхүүнээр илэрхийлэх нь тустай.
 
 ::: {.important data-latex=""}
-**Correlation: strength of a linear relationship.**
+**Корреляци: Шугаман хамаарлын хүч.**
 
-**Correlation**\index{correlation} which always takes values between -1 and 1, describes the strength and direction of the linear relationship between two variables.
-We denote the correlation by $r.$
+-1-ээс 1 хүртэл утга авдаг **корреляци**\index{correlation} нь хоёр хувьсагчийн шугаман хамаарлын хүч, чиглэлийг илэрхийлнэ.
+Корреляцийг $r.$ гэж тэмдэглэнэ.
 
-The correlation value has no units and will not be affected by a linear change in the units (e.g., going from inches to centimeters).
+Корреляци хэмжих нэгжгүй бөгөөд хэмжих нэгжийг шугаман аргаар солиход (жишээлбэл, инчийг сантиметрт шилжүүлэхэд) өөрчлөгдөхгүй.
 :::
 
 ```{r}
@@ -640,24 +640,24 @@ The correlation value has no units and will not be affected by a linear change i
 terms_chp_07 <- c(terms_chp_07, "correlation")
 ```
 
-We can compute the correlation using a formula, just as we did with the sample mean and standard deviation.
-The formula for correlation, however, is rather complex[^07-model-slr-3], and like with other statistics, we generally perform the calculations on a computer or calculator.
+Түүврийн дундаж, стандарт хазайлтын адил корреляцийг томьёогоор тооцно.
+Корреляцийн томьёо нэлээд төвөгтэй[^07-model-slr-3] тул бусад статистик хэмжигдэхүүний адил ихэвчлэн компьютер эсвэл тооны машинаар бодно.
 
-[^07-model-slr-3]: Formally, we can compute the correlation for observations $(x_1, y_1),$ $(x_2, y_2),$ ..., $(x_n, y_n)$ using the formula
+[^07-model-slr-3]: $(x_1, y_1),$ $(x_2, y_2),$ ..., $(x_n, y_n)$ ажиглалтын корреляцийг дараах томьёогоор тооцно.
 
 $$
 r = \frac{1}{n-1} \sum_{i=1}^{n} \frac{x_i-\bar{x}}{s_x}\frac{y_i-\bar{y}}{s_y}
 $$
 
-where $\bar{x},$ $\bar{y},$ $s_x,$ and $s_y$ are the sample means and standard deviations for each variable.
+Энд $\bar{x},$ $\bar{y},$ $s_x,$ болон $s_y$ нь хувьсагч тус бүрийн түүврийн дундаж ба стандарт хазайлт юм.
 
 \clearpage
 
-@fig-posNegCorPlots shows eight plots and their corresponding correlations.
-Only when the relationship is perfectly linear is the correlation either -1 or +1.
-If the relationship is strong and positive, the correlation will be near +1.
-If it is strong and negative, it will be near -1.
-If there is no apparent linear relationship between the variables, then the correlation will be near zero.
+@fig-posNegCorPlots зурагт найман график болон тус бүрийн корреляцийг харуулжээ.
+Хамаарал төгс шугаман үед л корреляци -1 эсвэл +1 байна.
+Хамаарал хүчтэй, эерэг бол корреляци +1-тэй ойр байна.
+Хамаарал хүчтэй, сөрөг бол корреляци -1-тэй ойр байна.
+Хувьсагчдын хооронд илэрхий шугаман хамаарал байхгүй бол корреляци тэгтэй ойр байна.
 
 ```{r}
 #| label: fig-posNegCorPlots
@@ -691,8 +691,8 @@ simulated_scatter |>
   )
 ```
 
-The correlation is intended to quantify the strength of a linear trend.
-Nonlinear trends, even when strong, sometimes produce correlations that do not reflect the strength of the relationship; see three such examples in @fig-corForNonLinearPlots.
+Корреляци нь шугаман хандлагын хүчийг хэмжих зориулалттай.
+Шугаман бус хамаарал хүчтэй байсан ч корреляци нь түүний хүчийг заримдаа илэрхийлдэггүй. Ийм гурван жишээг @fig-corForNonLinearPlots зургаас үзнэ үү.
 
 ```{r}
 #| label: fig-corForNonLinearPlots
@@ -727,23 +727,23 @@ simulated_scatter |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-No straight line is a good fit for any of the datasets represented in @fig-corForNonLinearPlots.
-Try drawing nonlinear curves on each plot.
-Once you create a curve for each, describe what is important in your fit.[^07-model-slr-4]
+@fig-corForNonLinearPlots зурагт дүрсэлсэн өгөгдлийн аль ч багцад шулуун сайн тохирохгүй.
+График бүрд шугаман бус муруй зурж үз.
+Муруй бүрийг зурсныхаа дараа тохируулгынхаа чухал шинжийг тайлбарла.[^07-model-slr-4]
 :::
 
-[^07-model-slr-4]: We'll leave it to you to draw the lines.
-    In general, the lines you draw should be close to most points and reflect overall trends in the data.
+[^07-model-slr-4]: Муруйг та өөрөө зурна.
+    Таны зурсан муруй ихэнх цэгт ойр, өгөгдлийн ерөнхий хандлагыг тусгасан байх ёстой.
 
 \clearpage
 
 ::: {.workedexample data-latex=""}
-The plot below displays the relationships between various crop yields in countries.
-In the plots, each point represents a different country.
-The x and y variables represent the proportion of total yield in the last 50 years which is due to that crop type.
-If a country did not produce a particular crop, it has been removed from the plot (so different plots may have different numbers of dots, each corresponding to one country).
+Доорх зурагт улс орнуудын төрөл бүрийн таримлын ургацын хамаарлыг харуулжээ.
+График бүрд цэг болгон өөр улсыг төлөөлнө.
+x, y хувьсагч нь сүүлийн 50 жилийн нийт ургацад тухайн таримлын эзлэх хувийг илэрхийлнэ.
+Тодорхой таримал тариалаагүй улсыг тухайн графикаас хассан (иймээс нэг улсыг төлөөлөх цэгийн тоо график бүрд өөр байж болно).
 
-Order the six scatterplots from strongest negative to strongest positive linear relationship.
+Зургаан цэгэн графикийг хамгийн хүчтэй сөрөг шугаман хамаарлаас хамгийн хүчтэй эерэг хамаарал хүртэл эрэмбэл.
 
 ```{r}
 #| label: crop-yields-af-prep
@@ -871,7 +871,7 @@ peb +
 
 ------------------------------------------------------------------------
 
-The order of most negative correlation to most positive correlation is:
+Хамгийн сөрөг корреляциас хамгийн эерэг хүртэлх дараалал нь дараах байдалтай.
 
 \vspace{-2mm}
 
@@ -879,24 +879,24 @@ $$
 A \rightarrow D \rightarrow B \rightarrow C \rightarrow E \rightarrow F
 $$
 
--   Plot A - bananas vs. potatoes: `r round(cor(crops_country$prop_potatoes, crops_country$prop_bananas, use = "pairwise.complete.obs"), digits = 2)`
--   Plot B - cassava vs. soybeans: `r round(cor(crops_country$prop_soybeans, crops_country$prop_cassava, use = "pairwise.complete.obs"), digits = 2)`
--   Plot C - cassava vs. maize: `r round(cor(crops_country$prop_maize, crops_country$prop_cassava, use = "pairwise.complete.obs"), digits = 2)`
--   Plot D - cocoa vs. bananas: `r round(cor(crops_country$prop_cocoa, crops_country$prop_bananas, use = "pairwise.complete.obs"), digits = 2)`
--   Plot E - peas vs. barley: `r round(cor(crops_country$prop_peas, crops_country$prop_barley, use = "pairwise.complete.obs"), digits = 2)`
--   Plot F - wheat vs. barley: `r round(cor(crops_country$prop_wheat, crops_country$prop_barley, use = "pairwise.complete.obs"), digits = 2)`
+-   График A - гадил ба төмс: `r round(cor(crops_country$prop_potatoes, crops_country$prop_bananas, use = "pairwise.complete.obs"), digits = 2)`
+-   График B - кассава ба шар буурцаг: `r round(cor(crops_country$prop_soybeans, crops_country$prop_cassava, use = "pairwise.complete.obs"), digits = 2)`
+-   График C - кассава ба эрдэнэ шиш: `r round(cor(crops_country$prop_maize, crops_country$prop_cassava, use = "pairwise.complete.obs"), digits = 2)`
+-   График D - какао ба гадил: `r round(cor(crops_country$prop_cocoa, crops_country$prop_bananas, use = "pairwise.complete.obs"), digits = 2)`
+-   График E - вандуй ба арвай: `r round(cor(crops_country$prop_peas, crops_country$prop_barley, use = "pairwise.complete.obs"), digits = 2)`
+-   График F - улаан буудай ба арвай: `r round(cor(crops_country$prop_wheat, crops_country$prop_barley, use = "pairwise.complete.obs"), digits = 2)`
 :::
 
 \vspace{-3mm}
 
-One important aspect of the correlation is that it's *unitless*.
-That is, unlike a measurement of the slope of a line (see the next section) which provides an increase in the y-coordinate for a one unit increase in the x-coordinate (in units of the x and y variable), there are no units associated with the correlation of x and y.
-@fig-bdims-units shows the relationship between weights and heights of 507 physically active individuals.
-In @fig-bdims-units-1, weight is measured in kilograms (kg) and height in centimeters (cm).
-In @fig-bdims-units-2, weight has been converted to pounds (lbs) and height to inches (in).
-The correlation coefficient ($r = 0.72$) is also noted on both plots.
-We can see that the shape of the relationship has not changed, and neither has the correlation coefficient.
-The only visual change to the plot is the axis *labeling* of the points.
+Корреляцийн нэг чухал шинж нь *хэмжих нэгжгүй* байдаг.
+Налалт нь x координат нэг нэгжээр өсөхөд y координат хэр өөрчлөгдөхийг x, y-ийн хэмжих нэгжээр илэрхийлдэг (дараагийн хэсгийг үзнэ үү). x ба y-ийн корреляци хэмжих нэгжгүй.
+@fig-bdims-units зурагт идэвхтэй хөдөлгөөнтэй 507 хүний жин, өндрийн хамаарлыг харуулжээ.
+@fig-bdims-units-1 зурагт жинг килограммаар (кг), өндрийг сантиметрээр (см) хэмжсэн.
+@fig-bdims-units-2 зурагт жинг фунтад (lbs), өндрийг инчид (in) хөрвүүлжээ.
+Корреляцийн коэффициентийг ($r = 0.72$) хоёр графикт хоёуланд нь тэмдэглэсэн.
+Хамаарлын хэлбэр болон корреляцийн коэффициент өөрчлөгдөөгүй байна.
+Зурагт зөвхөн тэнхлэгийн *тэмдэглэгээ* өөрчлөгдсөн.
 
 \clearpage
 
@@ -941,24 +941,24 @@ p_1
 p_2
 ```
 
-## Least squares regression {#sec-least-squares-regression}
+## Хамгийн бага квадратын регресс {#sec-least-squares-regression}
 
-Fitting linear models by eye is open to criticism since it is based on an individual's preference.
-In this section, we use *least squares regression* as a more rigorous approach to fitting a line to a scatterplot.
+Шугаман загварыг нүдэн баримжаагаар тохируулах нь хувь хүний үнэлэмжээс хамаардаг тул шүүмжлэл дагуулж болно.
+Энэ хэсэгт цэгэн графикт шулуун тохируулах илүү нарийн арга болох *хамгийн бага квадратын регрессийг* хэрэглэнэ.
 
-### Gift aid for first-year at Elmhurst College
+### Элмхёрст коллежийн нэгдүгээр дамжааны оюутны буцалтгүй тусламж
 
-This section considers a dataset on family income and gift aid data from a random sample of fifty students in the first-year class of Elmhurst College in Illinois.
-Gift aid is financial aid that does not need to be paid back, as opposed to a loan.
-A scatterplot of these data is shown in @fig-elmhurstScatterWLine along with a linear fit.
-The line follows a negative trend in the data; students who have higher family incomes tended to have lower gift aid from the university.
+Энэ хэсэгт Иллиной мужийн Элмхёрст коллежийн нэгдүгээр дамжааны оюутнуудаас санамсаргүйгээр түүвэрлэсэн тавин оюутны өрхийн орлого, буцалтгүй тусламжийн өгөгдлийг авч үзнэ.
+Буцалтгүй тусламж нь зээлээс ялгаатай нь эргүүлэн төлөх шаардлагагүй санхүүгийн тусламж юм.
+@fig-elmhurstScatterWLine зурагт өгөгдлийн цэгэн графикийг тохируулсан шулууны хамт харуулжээ.
+Шулуун нь өгөгдлийн буурах хандлагыг дагаж байна. Өрхийн орлого өндөр оюутнууд сургуулиас бага буцалтгүй тусламж авах хандлагатай байжээ.
 
 ::: {.guidedpractice data-latex=""}
-Is the correlation positive or negative in @fig-elmhurstScatterWLine?[^07-model-slr-5]
+@fig-elmhurstScatterWLine зураг дахь корреляци эерэг үү, сөрөг үү?[^07-model-slr-5]
 :::
 
-[^07-model-slr-5]: Larger family incomes are associated with lower amounts of aid, so the correlation will be negative.
-    Using a computer, the correlation can be computed: -0.499.
+[^07-model-slr-5]: Өрхийн орлого өндөр байх нь тусламжийн хэмжээ бага байхтай хамааралтай тул корреляци сөрөг байна.
+    Компьютероор тооцоход корреляци -0.499 байна.
 
 ```{r}
 #| label: fig-elmhurstScatterWLine
@@ -986,19 +986,19 @@ ggplot(elmhurst, aes(x = family_income, y = gift_aid)) +
 
 \vspace{-5mm}
 
-### An objective measure for finding the best line
+### Хамгийн сайн тохирох шулууныг олох бодит шалгуур
 
-We begin by thinking about what we mean by the "best" line.
-Mathematically, we want a line that has small residuals.
-But beyond the mathematical reasons, hopefully it also makes sense intuitively that whatever line we fit, the residuals should be small (i.e., the points should be close to the line).
-The first option that may come to mind is to minimize the sum of the residual magnitudes:
+Эхлээд "хамгийн сайн" шулуун гэж юуг хэлэхээ бодъё.
+Математикийн хувьд үлдэгдэл багатай шулуун хэрэгтэй.
+Мөн үлдэгдэл бага буюу цэгүүд шулуунд ойр байх нь нүдэн баримжаагаар ч сайн тохирлыг илтгэнэ.
+Юуны түрүүнд үлдэгдлийн абсолют утгуудын нийлбэрийг хамгийн бага болгох санаа төрж магадгүй.
 
 $$
 |e_1| + |e_2| + \dots + |e_n|
 $$
 
-which we could accomplish with a computer program.
-The resulting dashed line shown in @fig-elmhurstScatterW2Lines demonstrates this fit can be quite reasonable.
+Үүнийг компьютерын программаар бодож болно.
+@fig-elmhurstScatterW2Lines зураг дахь тасархай шулуун энэ арга ч боломжийн тохирол өгдгийг харуулна.
 
 ```{r}
 #| label: fig-elmhurstScatterW2Lines
@@ -1035,7 +1035,7 @@ ggplot(elmhurst, aes(x = family_income, y = gift_aid)) +
   )
 ```
 
-However, a more common practice is to choose the line that minimizes the sum of the squared residuals:
+Илүү түгээмэл арга нь үлдэгдлийн квадратуудын нийлбэрийг хамгийн бага болгох шулууныг сонгох юм.
 
 $$
 e_{1}^2 + e_{2}^2 + \dots + e_{n}^2
@@ -1043,40 +1043,40 @@ $$
 
 \clearpage
 
-The line that minimizes this least squares criterion is represented as the solid line in @fig-elmhurstScatterW2Lines and is commonly called the **least squares line**\index{least squares line}.
-The following are four possible reasons to choose the least squares option instead of trying to minimize the sum of residual magnitudes without any squaring:
+Хамгийн бага квадратын энэ шалгуурыг хангах шулууныг @fig-elmhurstScatterW2Lines зурагт үргэлжилсэн зураасаар тэмдэглэсэн бөгөөд түүнийг **хамгийн бага квадратын шулуун**\index{least squares line} гэнэ.
+Үлдэгдлийн абсолют утгын нийлбэрийг шууд хамгийн бага болгохын оронд хамгийн бага квадратын аргыг сонгох дөрвөн боломжит шалтгаан бий.
 
 ```{r}
 #| include: false
 terms_chp_07 <- c(terms_chp_07, "least squares line")
 ```
 
-1.  It is the most commonly used method.
-2.  Computing the least squares line is widely supported in statistical software.
-3.  In many applications, a residual twice as large as another residual is more than twice as bad. For example, being off by 4 is usually more than twice as bad as being off by 2. Squaring the residuals accounts for this discrepancy.
-4.  The analyses which link the model to inference about a population are most straightforward when the line is fit through least squares.
+1.  Энэ нь хамгийн түгээмэл хэрэглэгддэг арга юм.
+2.  Статистикийн программууд хамгийн бага квадратын шулууныг тооцох өргөн боломжтой.
+3.  Олон хэрэглээнд нэг үлдэгдэл нөгөөгөөсөө хоёр дахин их байвал хор нөлөө нь хоёр дахинаас их байдаг. Жишээлбэл, 4-өөр зөрөх нь 2-оор зөрөхөөс хоёр дахинаас илүү муу байдаг. Үлдэгдлийг квадрат зэрэгт дэвшүүлэхэд энэ ялгааг харгалздаг.
+4.  Хамгийн бага квадратаар шулуун тохируулбал уг загвараар эх олонлогийн талаар дүгнэлт хийх шинжилгээ хамгийн энгийн байдаг.
 
-The first two reasons are largely for tradition and convenience; the third and fourth reasons explain why the least squares criterion is typically most helpful when working with real data.[^07-model-slr-6]
+Эхний хоёр шалтгаан нь гол төлөв тогтсон хэрэглээ, ажлын хялбар байдалтай холбоотой. Гурав, дөрөв дэх нь бодит өгөгдөлтэй ажиллахад хамгийн бага квадратын шалгуур яагаад ихэвчлэн тустайг тайлбарлана.[^07-model-slr-6]
 
-[^07-model-slr-6]: There are applications where the sum of residual magnitudes may be more useful, and there are plenty of other criteria we might consider.
-    However, this book only applies the least squares criterion.
+[^07-model-slr-6]: Зарим тохиолдолд үлдэгдлийн абсолют утгын нийлбэрийг хэрэглэх нь илүү тустай. Өөр олон шалгуур ч бий.
+    Энэ номд зөвхөн хамгийн бага квадратын шалгуурыг хэрэглэнэ.
 
-### Finding and interpreting the least squares line
+### Хамгийн бага квадратын шулууныг олох, тайлбарлах нь
 
-For the Elmhurst data, we could write the equation of the least squares regression line as
+Элмхёрстийн өгөгдөлд хамгийн бага квадратын регрессийн шулууны тэгшитгэлийг дараах байдлаар бичиж болно.
 
 $$
 \widehat{\texttt{aid}} = \beta_0 + \beta_{1}\times \texttt{family\_income}
 $$
 
-Here the equation is set up to predict gift aid based on a student's family income, which would be useful to students considering Elmhurst.
-These two values, $\beta_0$ and $\beta_1,$ are the parameters of the regression line.
+Тэгшитгэл нь оюутны өрхийн орлогод тулгуурлан буцалтгүй тусламжийг таамагладаг тул Элмхёрстэд элсэхээр сонирхож буй оюутнуудад тустай.
+$\beta_0$ болон $\beta_1,$ нь регрессийн шулууны параметрүүд юм.
 
-The parameters are estimated using the observed data.
-In practice, this estimation is done using a computer in the same way that other estimates, like a sample mean, can be estimated using a computer or calculator.
+Параметрүүдийг ажиглагдсан өгөгдлөөр үнэлнэ.
+Практикт түүврийн дундаж зэрэг бусад үнэлгээг компьютер, тооны машинаар тооцдогтой адил эдгээрийг компьютерээр үнэлнэ.
 
-The dataset where these data are stored is called `elmhurst`.
-The first 5 rows of this dataset are given in @tbl-elmhurst-data.
+Өгөгдлийг хадгалсан багцыг `elmhurst` гэж нэрлэдэг.
+Энэ багцын эхний 5 мөрийг @tbl-elmhurst-data хүснэгтэд өгчээ.
 
 ```{r}
 #| label: tbl-elmhurst-data
@@ -1093,13 +1093,13 @@ elmhurst |>
   column_spec(1:3, width = "8em")
 ```
 
-We can see that family income is recorded in a variable called `family_income` and gift aid from university is recorded in a variable called `gift_aid`.
-For now, we won't worry about the `price_paid` variable.
-We should also note that these data are from the 2011-2012 academic year, and all monetary amounts are given in \$1,000s, i.e., the family income of the first student in the data shown in @tbl-elmhurst-data is \$92,920 and they received a gift aid of \$21,700.
-(The data source states that all numbers have been rounded to the nearest whole dollar.)
+Өрхийн орлогыг `family_income`, сургуулиас олгосон буцалтгүй тусламжийг `gift_aid` хувьсагчаар бүртгэсэн байна.
+Одоогоор `price_paid` хувьсагчийг авч үзэхгүй.
+Өгөгдөл 2011–2012 оны хичээлийн жилийнх бөгөөд мөнгөн дүнг \$1,000-ын нэгжээр өгсөн. Тухайлбал, @tbl-elmhurst-data хүснэгтийн эхний оюутны өрхийн орлого \$92,920, авсан буцалтгүй тусламж нь \$21,700 байна.
+(Өгөгдлийн эх сурвалжид бүх тоог хамгийн ойрын бүхэл долларт тоймлосон гэжээ.)
 
-Statistical software is usually used to compute the least squares line and the typical output generated as a result of fitting regression models looks like the one shown in @tbl-rOutputForIncomeAidLSRLine.
-For now we will focus on the first column of the output, which lists ${b}_0$ and ${b}_1.$ In @sec-inf-model-slr we will dive deeper into the remaining columns which give us information on how accurate and precise these values of intercept and slope that are calculated from a sample of 50 students are in estimating the population parameters of intercept and slope for *all* students.
+Хамгийн бага квадратын шулууныг ихэвчлэн статистикийн программаар тооцдог. Регрессийн загвар тохируулахад гардаг түгээмэл үр дүнг @tbl-rOutputForIncomeAidLSRLine хүснэгтэд үзүүлэв.
+Одоогоор ${b}_0$ болон ${b}_1.$ утгыг жагсаасан эхний баганыг авч үзнэ. @sec-inf-model-slr хэсэгт үлдсэн багануудыг дэлгэрүүлж, 50 оюутны түүврээс тооцсон огтлолцол, налалт нь *бүх* оюутны эх олонлогийн харгалзах параметрүүдийг хэр зөв, нарийвчлалтай үнэлж байгааг судална.
 
 ```{r}
 m_ga_fi <- lm(gift_aid ~ family_income, data = elmhurst) |> tidy()
@@ -1131,53 +1131,53 @@ m_ga_fi |>
   column_spec(2:5, width = "5em")
 ```
 
-The model output tells us that the intercept is approximately `r m_ga_fi_int` and the slope on `family_income` is approximately `r m_ga_fi_slope`.
+Загварын үр дүнгээр огтлолцол ойролцоогоор `r m_ga_fi_int`, `family_income` хувьсагчийн налалт ойролцоогоор `r m_ga_fi_slope` байна.
 
-But what do these values mean?
-Interpreting parameters in a regression model is often one of the most important steps in the analysis.
+Эдгээр утга юуг илэрхийлэх вэ?
+Регрессийн загварын параметрийг тайлбарлах нь шинжилгээний хамгийн чухал алхмуудын нэг байдаг.
 
 ::: {.workedexample data-latex=""}
-The intercept and slope estimates for the Elmhurst data are $b_0$ = `r m_ga_fi_int` and $b_1$ = `r m_ga_fi_slope`.
-What do these numbers really mean?
+Элмхёрстийн өгөгдлөөр үнэлсэн огтлолцол $b_0$ = `r m_ga_fi_int`, налалт $b_1$ = `r m_ga_fi_slope` байна.
+Эдгээр тоог хэрхэн ойлгох вэ?
 
 ------------------------------------------------------------------------
 
-Interpreting the slope parameter is helpful in almost any application.
-For each additional \$1,000 of family income, we would expect a student to receive a net difference of 1,000 $\times$ (-0.0431) = -\$43.10 in aid on average, i.e., \$43.10 *less*.
-Note that a higher family income corresponds to less aid because the coefficient of family income is negative in the model.
-We must be cautious in this interpretation: while there is a real association, we cannot interpret a causal connection between the variables because these data are observational.
-That is, increasing a particular student's family income may not cause the student's aid to drop.
-(Although it would be reasonable to contact the college and ask if the relationship is causal, i.e., if Elmhurst College's aid decisions are partially based on students' family income.)
+Налалтын параметрийг тайлбарлах нь бараг бүх хэрэглээнд тустай.
+Өрхийн орлого \$1,000-аар нэмэгдэх тутам оюутны авах тусламж дунджаар 1,000 $\times$ (-0.0431) = -\$43.10-аар өөрчлөгдөх буюу \$43.10-аар *багасна* гэж таамаглана.
+Загварт өрхийн орлогын коэффициент сөрөг тул илүү өндөр орлогод бага тусламж харгалзаж байгааг анзаараарай.
+Хамаарал ажиглагдаж байгаа ч энэ нь ажиглалтын өгөгдөл тул хувьсагчдын хооронд шалтгаант холбоо бий гэж тайлбарлах боломжгүй.
+Өөрөөр хэлбэл, тодорхой нэг оюутны өрхийн орлого өсөх нь тусламж буурах шалтгаан болох албагүй.
+(Хамаарал шалтгаантай эсэхийг тогтоохын тулд Элмхёрст коллежийн тусламж олгох шийдвэрт оюутны өрхийн орлогыг харгалздаг эсэхийг сургуулиас асууж болно.)
 
-The estimated intercept $b_0$ = `r m_ga_fi_int` describes the average aid if a student's family had no income, \$`r format(round(m_ga_fi_int*1000,0), scientific = FALSE, big.mark = ",")`.
-The meaning of the intercept is relevant to this application since the family income for some students at Elmhurst is \$0.
-In other applications, the intercept may have little or no practical value if there are no observations where $x$ is near zero.
+Огтлолцлын үнэлгээ $b_0$ = `r m_ga_fi_int` нь өрхийн орлогогүй оюутны авах дундаж тусламжийг илэрхийлнэ. Энэ нь \$`r format(round(m_ga_fi_int*1000,0), scientific = FALSE, big.mark = ",")` байна.
+Элмхёрстийн зарим оюутны өрхийн орлого \$0 тул огтлолцлын утга энэ жишээнд ач холбогдолтой.
+Өөр хэрэглээнд $x$ тэгтэй ойр ажиглалт байхгүй бол огтлолцол практикт ач холбогдол багатай эсвэл ач холбогдолгүй байж болно.
 :::
 
 ::: {.important data-latex=""}
-**Interpreting parameters estimated by least squares.**
+**Хамгийн бага квадратын аргаар үнэлсэн параметрүүдийг тайлбарлах нь.**
 
-The slope describes the estimated difference in the predicted average outcome of $y$ if the predictor variable $x$ happened to be one unit larger.
-The intercept describes the average outcome of $y$ if $x = 0$ *and* the linear model is valid all the way to $x = 0$ (values of $x = 0$ are not observed or relevant in many applications).
+Налалт нь таамаглагч хувьсагч $x$ нэг нэгжээр их байвал таамагласан дундаж үр дүн $y$ хэдээр ялгаатай байхыг илэрхийлнэ.
+$x = 0$ *бөгөөд* шугаман загвар $x = 0$ хүртэл хүчинтэй бол огтлолцол нь $y$-ийн дундаж үр дүнг илэрхийлнэ (олон хэрэглээнд $x = 0$ утга ажиглагддаггүй, эсвэл ач холбогдолгүй байдаг).
 :::
 
-If you would like to learn more about using R to fit linear models, see @sec-model-tutorials for the interactive R tutorials.
-An alternative way of calculating the values of intercept and slope of a least squares line is manual calculations using formulas.
-While manual calculations are not commonly used by practicing statisticians and data scientists, it is useful to work through the first time you're learning about the least squares line and modeling in general.
-Calculating the values by hand leverages two properties of the least squares line:
+R ашиглан шугаман загвар тохируулах талаар дэлгэрүүлж сурахыг хүсвэл @sec-model-tutorials хэсгийн интерактив R хичээлүүдийг үзээрэй.
+Хамгийн бага квадратын шулууны огтлолцол, налалтыг томьёогоор гараар тооцож бас болно.
+Мэргэжлийн статистикч, өгөгдлийн шинжлэх ухааны мэргэжилтнүүд гараар тооцох нь ховор ч хамгийн бага квадратын шулуун болон загварчлалтай анх танилцахдаа тооцоог өөрөө хийж үзэх нь тустай.
+Гараар тооцоход хамгийн бага квадратын шулууны дараах хоёр шинжийг ашиглана.
 
-1.  The slope of the least squares line can be estimated by
+1.  Хамгийн бага квадратын шулууны налалтыг дараах томьёогоор үнэлнэ.
 
 $$
 b_1 = \frac{s_y}{s_x} r
 $$
 
-where $r$ is the correlation between the two variables, and $s_x$ and $s_y$ are the sample standard deviations of the predictor and outcome, respectively.
+Энд $r$ нь хоёр хувьсагчийн корреляци, $s_x$ болон $s_y$ нь таамаглагч болон үр дүнгийн түүврийн стандарт хазайлт юм.
 
-2.  If $\bar{x}$ is the sample mean of the predictor variable and $\bar{y}$ is the sample mean of the outcome variable, then the point $(\bar{x}, \bar{y})$ falls on the least squares line.
+2.  $\bar{x}$ нь таамаглагч хувьсагчийн, $\bar{y}$ нь үр дүнгийн хувьсагчийн түүврийн дундаж бол $(\bar{x}, \bar{y})$ цэг хамгийн бага квадратын шулуун дээр байрлана.
 
-@tbl-summaryStatsElmhurstRegr shows the sample means for the family income and gift aid as \$101,780 and \$19,940, respectively.
-We could plot the point $(102, 19.9)$ on @fig-elmhurstScatterWLine to verify it falls on the least squares line (the solid line).
+@tbl-summaryStatsElmhurstRegr хүснэгтээс өрхийн орлого, буцалтгүй тусламжийн түүврийн дундаж харгалзан \$101,780, \$19,940 болохыг харж болно.
+$(102, 19.9)$ цэгийг @fig-elmhurstScatterWLine зурагт тэмдэглэж, хамгийн бага квадратын шулуун (үргэлжилсэн зураас) дээр байгаа эсэхийг шалгаж болно.
 
 ```{r}
 #| label: tbl-summaryStatsElmhurstRegr
@@ -1207,42 +1207,42 @@ elmhurst |>
   column_spec(1:5, width = "6em")
 ```
 
-Next, we find the point estimates $b_0$ and $b_1$ of the parameters $\beta_0$ and $\beta_1.$
+Одоо $\beta_0$ болон $\beta_1.$ параметрийн $b_0$, $b_1$ цэгэн үнэлгээг олъё.
 
 ::: {.workedexample data-latex=""}
-Using the summary statistics in @tbl-summaryStatsElmhurstRegr, compute the slope for the regression line of gift aid against family income.
+@tbl-summaryStatsElmhurstRegr хүснэгтийн хураангуй статистик хэмжигдэхүүнийг ашиглан өрхийн орлогоор буцалтгүй тусламжийг таамаглах регрессийн шулууны налалтыг тооц.
 
 ------------------------------------------------------------------------
 
-Compute the slope using the summary statistics from @tbl-summaryStatsElmhurstRegr:
+@tbl-summaryStatsElmhurstRegr хүснэгтийн хураангуй статистик хэмжигдэхүүнээр налалтыг дараах байдлаар тооцно.
 
 $$
 b_1 = \frac{s_y}{s_x} r = \frac{5.46}{63.2}(-0.499) = -0.0431
 $$
 :::
 
-You might recall the form of a line from math class, which we can use to find the model fit, including the estimate of $b_0.$ Given the slope of a line and a point on the line, $(x_0, y_0),$ the equation for the line can be written as
+Математикийн хичээлээс шулууны тэгшитгэлийг санаж байгаа бол загвар, түүний дотор $b_0.$-ийн үнэлгээг олоход ашиглаж болно. Шулууны налалт болон дээр нь орших $(x_0, y_0),$ цэг өгөгдвөл тэгшитгэлийг дараах хэлбэрээр бичнэ.
 
 $$
 y - y_0 = slope\times (x - x_0)
 $$
 
 ::: {.important data-latex=""}
-**Identifying the least squares line from summary statistics.**
+**Хураангуй статистик хэмжигдэхүүнээр хамгийн бага квадратын шулууныг олох нь.**
 
-To identify the least squares line from summary statistics:
+Хамгийн бага квадратын шулууныг хураангуй статистик хэмжигдэхүүнээр олохдоо дараах алхмыг хийнэ.
 
--   Estimate the slope parameter, $b_1 = (s_y / s_x) r.$
--   Note that the point $(\bar{x}, \bar{y})$ is on the least squares line, use $x_0 = \bar{x}$ and $y_0 = \bar{y}$ with the point-slope equation: $y - \bar{y} = b_1 (x - \bar{x}).$
--   Simplify the equation, we get $y = \bar{y} - b_1 \bar{x} + b_1 x,$ which reveals that $b_0 = \bar{y} - b_1 \bar{x}.$
+-   Налалтын параметрийг үнэл: $b_1 = (s_y / s_x) r.$
+-   $(\bar{x}, \bar{y})$ цэг хамгийн бага квадратын шулуун дээр орших тул $x_0 = \bar{x}$ болон $y_0 = \bar{y}$-ийг цэг, налалтын тэгшитгэлд ашиглана: $y - \bar{y} = b_1 (x - \bar{x}).$
+-   Тэгшитгэлийг хялбарчилбал $y = \bar{y} - b_1 \bar{x} + b_1 x,$ гарна. Эндээс $b_0 = \bar{y} - b_1 \bar{x}.$ болохыг харж болно.
 :::
 
 ::: {.workedexample data-latex=""}
-Using the point (102, 19.9) from the sample means and the slope estimate $b_1 = -0.0431,$ find the least-squares line for predicting aid based on family income.
+Түүврийн дунджуудаас гарсан (102, 19.9) цэг болон налалтын үнэлгээ $b_1 = -0.0431,$-ийг ашиглан өрхийн орлогоор тусламжийг таамаглах хамгийн бага квадратын шулууныг ол.
 
 ------------------------------------------------------------------------
 
-Apply the point-slope equation using $(102, 19.9)$ and the slope $b_1 = -0.0431$:
+$(102, 19.9)$ цэг болон $b_1 = -0.0431$ налалтыг цэг, налалтын тэгшитгэлд орлуулна.
 
 \vspace{-5mm}
 
@@ -1253,7 +1253,7 @@ y - 19.9 &= -0.0431 (x - 102)
 \end{aligned}
 $$
 
-Expanding the right side and then adding 19.9 to each side, the equation simplifies:
+Баруун талыг задалж, хоёр талд 19.9-ийг нэмээд тэгшитгэлийг хялбарчилна.
 
 \vspace{-5mm}
 
@@ -1261,39 +1261,39 @@ $$
 \widehat{\texttt{aid}} = 24.3 - 0.0431 \times \texttt{family\_income}
 $$
 
-Here we have replaced $y$ with $\widehat{\texttt{aid}}$ and $x$ with $\texttt{family\_income}$ to put the equation in context.
-The final least squares equation should always include a "hat" on the variable being predicted, whether it is a generic $``y"$ or a named variable like $``aid"$.
+Тэгшитгэлийг өгөгдлийн нөхцөлтэй холбохын тулд $y$-г $\widehat{\texttt{aid}}$-ээр, $x$-ийг $\texttt{family\_income}$-оор сольсон.
+Хамгийн бага квадратын эцсийн тэгшитгэлд таамаглаж буй хувьсагч нь ерөнхий $``y"$ эсвэл $``aid"$ гэх нэртэй байсан ч дээр нь "малгай" тавина.
 :::
 
 \clearpage
 
 ::: {.workedexample data-latex=""}
-Suppose a high school senior is considering Elmhurst College.
-Can they simply use the linear equation that we have estimated to calculate her financial aid from the university?
+Ахлах сургуулийн төгсөх ангийн сурагч Элмхёрст коллежид элсэхээр сонирхож байна гэж бодъё.
+Тэр бидний үнэлсэн шугаман тэгшитгэлээр сургуулиас авах санхүүгийн тусламжаа шууд тооцож болох уу?
 
 ------------------------------------------------------------------------
 
-She may use it as an estimate, though some qualifiers on this approach are important.
-First, all data come from one first-year class, and the way aid is determined by the university may change from year to year.
-Second, the equation will provide an imperfect estimate.
-While the linear equation is good at modeling the trend in the data, no individual student's aid will be perfectly predicted (as can be seen from the individual data points around the line).
+Тэгшитгэлийг ойролцоо үнэлгээнд ашиглаж болно. Гэхдээ хэд хэдэн нөхцөлийг харгалзах хэрэгтэй.
+Нэгдүгээрт, бүх өгөгдөл нэг хичээлийн жилийн нэгдүгээр дамжааных бөгөөд сургуулийн тусламж тогтоох арга жил бүр өөрчлөгдөж болно.
+Хоёрдугаарт, тэгшитгэл нь ойролцоо үнэлгээ өгнө.
+Шугаман тэгшитгэл өгөгдлийн хандлагыг сайн загварчилдаг ч оюутан бүрийн тусламжийг яг таг таамаглахгүй (шулууны орчим дахь цэгүүдээс үүнийг харж болно).
 :::
 
-### Extrapolation is treacherous
+### Экстраполяци хийхэд учрах хүндрэл
 
-Linear models can be used to approximate the relationship between two variables.
-However, like any model, they have real limitations.
-Linear regression is simply a modeling framework.
-The truth is almost always much more complex than a simple line.
-For example, we do not know how the data outside of our limited window will behave.
+Хоёр хувьсагчийн хамаарлыг шугаман загвараар ойролцоолж болно.
+Гэхдээ аливаа загварын адил шугаман загвар хязгаартай.
+Шугаман регресс бол загварчлах нэг арга юм.
+Бодит байдал бараг үргэлж энгийн шулуунаас хавьгүй нарийн байдаг.
+Жишээлбэл, бидний ажигласан хязгаарлагдмал хүрээнээс гадагш өгөгдөл хэрхэн өөрчлөгдөхийг мэдэхгүй.
 
 ::: {.workedexample data-latex=""}
-Use the model $\widehat{\texttt{aid}} = 24.3 - 0.0431 \times \texttt{family\_income}$ to estimate the aid of another first-year student whose family had income of \$1 million.
+Өрхийн орлого нь \$1 сая болох нэгдүгээр дамжааны өөр нэг оюутны тусламжийг $\widehat{\texttt{aid}} = 24.3 - 0.0431 \times \texttt{family\_income}$ загвараар үнэл.
 
 ------------------------------------------------------------------------
 
-We want to calculate the aid for a family with \$1 million income.
-Note that in our model this will be represented as 1,000 since the data are in \$1,000s.
+\$1 саяын өрхийн орлоготой оюутны тусламжийг тооцъё.
+Өгөгдлийг \$1,000-ын нэгжээр илэрхийлсэн тул загварт энэ орлого 1,000 болно.
 
 \vspace{-5mm}
 
@@ -1301,37 +1301,37 @@ $$
 24.3 - 0.0431 \times 1000 = -18.8
 $$
 
-The model predicts this student will have -\$18,800 in aid (!).
-However, Elmhurst College does not offer *negative aid* where they select some students to pay extra on top of tuition to attend.
+Загвар уг оюутны тусламжийг -\$18,800 гэж таамаглаж байна (!).
+Гэвч Элмхёрст коллеж зарим оюутнаар сургалтын төлбөр дээр нь мөнгө нэмж төлүүлдэг *сөрөг тусламж* олгодоггүй.
 :::
 
 \vspace{-5mm}
 
-Applying a model estimate to values outside of the realm of the original data is called **extrapolation**\index{extrapolation}.
-Generally, a linear model is only an approximation of the real relationship between two variables.
-If we extrapolate, we are making an unreliable bet that the approximate linear relationship will be valid in places where it has not been analyzed.
+Загварын үнэлгээг анхны өгөгдлийн хүрээнээс гаднах утгад хэрэглэхийг **экстраполяци**\index{extrapolation} гэнэ.
+Шугаман загвар нь ерөнхийдөө хоёр хувьсагчийн бодит хамаарлыг ойролцоолсон загвар юм.
+Экстраполяци хийхдээ шинжилж үзээгүй мужид ойролцоо шугаман хамаарал хүчинтэй хэвээр гэж найдаж байгаа тул ийм таамаг найдвартай биш.
 
 ```{r}
 #| include: false
 terms_chp_07 <- c(terms_chp_07, "extrapolation")
 ```
 
-### Describing the strength of a fit {#sec-r-squared}
+### Загварын тохирлын хүчийг тайлбарлах нь {#sec-r-squared}
 
-We evaluated the strength of the linear relationship between two variables earlier using the correlation, $r.$ However, it is more common to explain the strength of a linear fit using $R^2,$ called **R-squared**\index{R-squared}.
-If provided with a linear model, we might like to describe how closely the data cluster around the linear fit.
+Өмнө нь хоёр хувьсагчийн шугаман хамаарлын хүчийг $r.$ корреляциар үнэлсэн. Шугаман загварын тохирлын хүчийг илэрхийлэхдээ **R-квадрат**\index{R-squared} хэмээх $R^2,$ хэмжигдэхүүнийг илүү түгээмэл ашигладаг.
+Шугаман загвар өгөгдсөн бол өгөгдөл тохируулсан шулууны орчимд хэр нягт бөөгнөрснийг тайлбарлахыг хүсэж болно.
 
 ```{r}
 #| include: false
 terms_chp_07 <- c(terms_chp_07, "R-squared")
 ```
 
-The $R^2$ of a linear model describes the amount of variation in the outcome variable that is explained by the least squares line.
-For example, consider the Elmhurst data, shown in @fig-elmhurstScatterWLine).
-The variance of the outcome variable, aid received, is about $s_{aid}^2 \approx 29.8$ million (calculated from the data, some of which is shown in @tbl-elmhurst-data).
-However, if we apply our least squares line, then this model reduces our uncertainty in predicting aid using a student's family income.
-The variability in the residuals describes how much variation remains after using the model: $s_{_{RES}}^2 \approx 22.4$ million.
-In short, there was a reduction of
+Шугаман загварын $R^2$ нь үр дүнгийн хувьсагчийн хэлбэлзлийн хэдэн хувийг хамгийн бага квадратын шулуун тайлбарлаж байгааг илэрхийлнэ.
+Жишээлбэл, @fig-elmhurstScatterWLine зурагт харуулсан Элмхёрстийн өгөгдлийг авч үзье.
+Үр дүнгийн хувьсагч болох авсан тусламжийн дисперс ойролцоогоор $s_{aid}^2 \approx 29.8$ сая (заримыг нь @tbl-elmhurst-data хүснэгтэд үзүүлсэн өгөгдлөөс тооцсон) байна.
+Хамгийн бага квадратын шулууныг хэрэглэвэл оюутны өрхийн орлогоор тусламжийг таамаглах тодорхой бус байдал багасна.
+Үлдэгдлийн хэлбэлзэл загварыг хэрэглэсний дараа үлдсэн хэлбэлзлийг харуулна. Энэ нь $s_{_{RES}}^2 \approx 22.4$ сая байна.
+Товчхондоо, хэлбэлзэл дараах хэмжээгээр буурчээ.
 
 $$
 \frac{s_{aid}^2 - s_{_{RES}}^2}{s_{aid}^2}
@@ -1340,8 +1340,8 @@ $$
   \approx 0.25,
 $$
 
-or about 25%, of the outcome variable's variation by using information about family income for predicting aid using a linear model.
-It turns out that $R^2$ corresponds exactly to the squared value of the correlation:
+Өөрөөр хэлбэл, өрхийн орлогын мэдээллээр тусламжийг шугаман загвараар таамаглахад үр дүнгийн хувьсагчийн хэлбэлзэл ойролцоогоор 25%-аар буурсан.
+$R^2$ нь корреляцийн квадраттай яг тэнцдэг.
 
 $$
 r = -0.499 \rightarrow R^2 = 0.25
@@ -1350,12 +1350,12 @@ $$
 \clearpage
 
 ::: {.guidedpractice data-latex=""}
-If a linear model has a very strong negative relationship with a correlation of -0.97, how much of the variation in the outcome is explained by the predictor?[^07-model-slr-8]
+Шугаман загварын корреляци -0.97 буюу маш хүчтэй сөрөг хамааралтай бол үр дүнгийн хэлбэлзлийн хэдэн хувийг таамаглагч тайлбарлах вэ?[^07-model-slr-8]
 :::
 
-[^07-model-slr-8]: About $R^2 = (-0.97)^2 = 0.94$ or 94% of the variation in the outcome variable is explained by the linear model.
+[^07-model-slr-8]: Шугаман загвар үр дүнгийн хувьсагчийн хэлбэлзлийн ойролцоогоор $R^2 = (-0.97)^2 = 0.94$ буюу 94%-ийг тайлбарлана.
 
-$R^2$ is also called the **coefficient of determination**\index{coefficient of determination}.
+$R^2$-ыг **тодорхойлолтын коэффициент**\index{coefficient of determination} гэж бас нэрлэдэг.
 
 ```{r}
 #| include: false
@@ -1363,18 +1363,18 @@ terms_chp_07 <- c(terms_chp_07, "coefficient of determination")
 ```
 
 ::: {.important data-latex=""}
-**Coefficient of determination: proportion of variability in the outcome variable explained by the model.**
+**Тодорхойлолтын коэффициент: Үр дүнгийн хувьсагчийн хэлбэлзлээс загвараар тайлбарласан хувь.**
 
-Since $r$ is always between -1 and 1, $R^2$ will always be between 0 and 1.
-This statistic is called the **coefficient of determination**, and it measures the proportion of variation in the outcome variable, $y,$ that can be explained by the linear model with predictor $x.$
+$r$ нь үргэлж -1-ээс 1-ийн хооронд байдаг тул $R^2$ нь үргэлж 0-ээс 1-ийн хооронд байна.
+**Тодорхойлолтын коэффициент** нь үр дүнгийн хувьсагч $y,$-ийн хэлбэлзлээс $x.$ таамаглагчтай шугаман загвараар тайлбарлаж болох хувийг хэмжинэ.
 :::
 
-More generally, $R^2$ can be calculated as a ratio of a measure of variability around the line divided by a measure of total variability.
+Ерөнхийдөө $R^2$-ыг олоход шулууны орчмын хэлбэлзлийн хэмжүүрийг нийт хэлбэлзлийн хэмжүүрт хуваана.
 
 ::: {.important data-latex=""}
-**Sums of squares to measure variability in** $y.$
+**Квадратын нийлбэрээр хэмжих хэлбэлзэл** $y.$
 
-We can measure the variability in the $y$ values by how far they tend to fall from their mean, $\bar{y}.$ We define this value as the **total sum of squares**\index{total sum of squares}, calculated using the formula below, where $y_i$ represents each $y$ value in the sample, and $\bar{y}$ represents the mean of the $y$ values in the sample.
+$y$ утгууд дунджийнхаа $\bar{y}.$ орчимд хэр хол тархсанаар хэлбэлзлийг хэмжиж болно. Үүнийг **квадратын нийт нийлбэр**\index{total sum of squares} гэж тодорхойлж, доорх томьёогоор тооцно. Энд $y_i$ нь түүврийн $y$ утга бүрийг, $\bar{y}$ нь түүврийн $y$ утгуудын дунджийг илэрхийлнэ.
 
 \vspace{-2mm}
 
@@ -1382,7 +1382,7 @@ $$
 SST = (y_1 - \bar{y})^2 + (y_2 - \bar{y})^2 + \cdots + (y_n - \bar{y})^2.
 $$
 
-Left-over variability in the $y$ values if we know $x$ can be measured by the **sum of squared errors**\index{sum of squared errors}, or sum of squared residuals, calculated using the formula below, where $\hat{y}_i$ represents the predicted value of $y_i$ based on the least squares regression.[^07-model-slr-9],
+$x$-ийг мэдэж байхад $y$ утгуудад үлдэх хэлбэлзлийг **алдааны квадратуудын нийлбэр**\index{sum of squared errors} буюу үлдэгдлийн квадратуудын нийлбэрээр хэмжиж болно. Доорх томьёонд $\hat{y}_i$ нь хамгийн бага квадратын регрессээр таамагласан $y_i$ утга юм.[^07-model-slr-9],
 
 \vspace{-2mm}
 
@@ -1393,14 +1393,14 @@ SSE &= (y_1 - \hat{y}_1)^2 + (y_2 - \hat{y}_2)^2 + \cdots + (y_n - \hat{y}_n)^2\
 \end{aligned}
 $$
 
-The coefficient of determination can then be calculated as
+Тодорхойлолтын коэффициентийг дараах байдлаар тооцно.
 
 $$
 R^2 = \frac{SST - SSE}{SST} = 1 - \frac{SSE}{SST}
 $$
 :::
 
-[^07-model-slr-9]: The difference $SST - SSE$ is called the **regression sum of squares**\index{regression sum of squares}, $SSR,$ and can also be calculated as $SSR = (\hat{y}_1 - \bar{y})^2 + (\hat{y}_2 - \bar{y})^2 + \cdots + (\hat{y}_n - \bar{y})^2.$ $SSR$ represents the variation in $y$ that was accounted for in our model.
+[^07-model-slr-9]: $SST - SSE$ ялгаврыг **регрессийн квадратуудын нийлбэр**\index{regression sum of squares} буюу $SSR,$ гэнэ. Үүнийг $SSR = (\hat{y}_1 - \bar{y})^2 + (\hat{y}_2 - \bar{y})^2 + \cdots + (\hat{y}_n - \bar{y})^2.$ гэж бас тооцож болно. $SSR$ нь $y$-ийн хэлбэлзлээс загвараар тайлбарласан хэмжээг илэрхийлнэ.
 
 ```{r}
 #| include: false
@@ -1413,33 +1413,33 @@ terms_chp_07 <- c(
 ```
 
 ::: {.workedexample data-latex=""}
-Among 50 students in the `elmhurst` dataset, the total variability in gift aid is $SST = 1461$.[^07-model-slr-10]
-The sum of squared residuals is $SSE = 1098.$ Find $R^2.$
+`elmhurst` өгөгдлийн багцын 50 оюутны буцалтгүй тусламжийн нийт хэлбэлзэл $SST = 1461$ байна.[^07-model-slr-10]
+Үлдэгдлийн квадратуудын нийлбэр $SSE = 1098.$ бол $R^2.$-ыг ол.
 
 ------------------------------------------------------------------------
 
-Since we know $SSE$ and $SST,$ we can calculate $R^2$ as
+$SSE$ болон $SST,$ мэдэгдэж байгаа тул $R^2$-ыг дараах байдлаар тооцно.
 
 $$
 R^2 = 1 - \frac{SSE}{SST} = 1 - \frac{1098}{1461} = 0.25,
 $$
 
-the same value we found when we squared the correlation: $R^2 = (-0.499)^2 = 0.25.$
+Энэ нь корреляцийг квадрат зэрэгт дэвшүүлж олсон утгатай адил: $R^2 = (-0.499)^2 = 0.25.$
 :::
 
-[^07-model-slr-10]: $SST$ can be calculated by finding the sample variance of the outcome variable, $s^2$ and multiplying by $n-1.$
+[^07-model-slr-10]: Үр дүнгийн хувьсагчийн түүврийн дисперс $s^2$-ыг олоод $n-1.$-ээр үржүүлж $SST$-ийг тооцно.
 
 \clearpage
 
-### Categorical predictors with two levels {#sec-categorical-predictor-two-levels}
+### Хоёр түвшинтэй ангиллын таамаглагч {#sec-categorical-predictor-two-levels}
 
-Categorical variables are also useful in predicting outcomes.
-Here we consider a categorical predictor with two levels (recall that a *level* is the same as a *category*).
-We'll consider Ebay auctions for a video game, *Mario Kart* for the Nintendo Wii, where both the total price of the auction and the condition of the game were recorded.
-Here we want to predict total price based on game condition, which takes values `used` and `new`.
+Ангиллын хувьсагчийг ч үр дүнг таамаглахад ашиглаж болно.
+Энд хоёр түвшинтэй ангиллын таамаглагчийг авч үзье (*түвшин* гэдэг нь *ангилалтай* ижил утгатайг санаарай).
+Nintendo Wii-ийн *Mario Kart* видео тоглоомын eBay дуудлага худалдааг авч үзье. Өгөгдөлд дуудлага худалдааны нийт үнэ, тоглоомын төлөвийг хоёуланг нь тэмдэглэсэн.
+Нийт үнийг `used` болон `new` утга авдаг тоглоомын төлөвөөр таамаглахыг хүсэж байна.
 
 ::: {.data data-latex=""}
-The [`mariokart`](http://openintrostat.github.io/openintro/reference/mariokart.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`mariokart`](http://openintrostat.github.io/openintro/reference/mariokart.html) өгөгдөл R-ийн [**openintro**](http://openintrostat.github.io/openintro) багцад бий.
 :::
 
 ```{r}
@@ -1448,8 +1448,8 @@ mariokart_lt100 <- mariokart |>
   mutate(cond = fct_relevel(cond, "used", "new"))
 ```
 
-A plot of the auction data is shown in @fig-marioKartNewUsed.
-Note that the original dataset contains some Mario Kart games being sold at prices above \$100 but for this analysis we have limited our focus to the `r nrow(mariokart_lt100)` Mario Kart games that were sold below \$100.
+Дуудлага худалдааны өгөгдлийн графикийг @fig-marioKartNewUsed зурагт харуулжээ.
+Анхны багцад \$100-аас дээш үнээр борлуулсан зарим тоглоом багтдаг ч энэ шинжилгээнд \$100-аас доош үнээр борлуулсан `r nrow(mariokart_lt100)` Mario Kart тоглоомыг авч үзсэн.
 
 ```{r}
 #| label: fig-marioKartNewUsed
@@ -1479,15 +1479,15 @@ mariokart_lt100 |>
   )
 ```
 
-To incorporate the game condition variable into a regression equation, we must convert the categories into a numerical form.
-We will do so using an **indicator variable**\index{variable!indicator}\index{indicator variable} called `condnew`, which takes value 1 when the game is new and 0 when the game is used.
-Using this indicator variable, the linear model may be written as
+Тоглоомын төлөвийг регрессийн тэгшитгэлд оруулахын тулд ангиллуудыг тоон хэлбэрт хөрвүүлнэ.
+Үүний тулд тоглоом шинэ бол 1, хэрэглэсэн бол 0 утга авах `condnew` хэмээх **индикатор хувьсагч**\index{variable!indicator}\index{indicator variable} ашиглана.
+Энэ индикатор хувьсагчийг ашиглан шугаман загварыг дараах байдлаар бичиж болно.
 
 $$
 \widehat{\texttt{price}} = b_0 + b_1 \times \texttt{condnew}
 $$
 
-The parameter estimates are given in @tbl-marioKartNewUsedRegrSummary.
+Параметрийн үнэлгээг @tbl-marioKartNewUsedRegrSummary хүснэгтэд өгсөн.
 
 ```{r}
 #| include: false
@@ -1528,73 +1528,73 @@ m_total_pr_cond_tidy |>
   column_spec(2:5, width = "5em")
 ```
 
-Using values from @tbl-marioKartNewUsedRegrSummary, the model equation can be summarized as
+@tbl-marioKartNewUsedRegrSummary хүснэгтийн утгуудыг ашиглан загварын тэгшитгэлийг дараах байдлаар бичиж болно.
 
 $$
 \widehat{\texttt{price}} = `r m_total_pr_cond_int` + `r m_total_pr_cond_slope` \times \texttt{condnew}
 $$
 
 ::: {.workedexample data-latex=""}
-Interpret the two parameters estimated in the model for the price of Mario Kart in eBay auctions.
+eBay дуудлага худалдааны Mario Kart тоглоомын үнийн загварт үнэлсэн хоёр параметрийг тайлбарла.
 
 ------------------------------------------------------------------------
 
-The intercept is the estimated price when `condnew` has a value 0, i.e., when the game is in used condition.
-That is, the average selling price of a used version of the game is \$42.9.
-The slope indicates that, on average, new games sell for about \$10.9 more than used games.
+Огтлолцол нь `condnew` 0 утгатай буюу тоглоом хэрэглэсэн үед үнэлсэн үнэ юм.
+Өөрөөр хэлбэл, хэрэглэсэн тоглоомын борлуулалтын дундаж үнэ \$42.9 байна.
+Шинэ тоглоом хэрэглэсэн тоглоомоос дунджаар \$10.9 орчмоор илүү үнээр борлогддогийг налалт илэрхийлнэ.
 :::
 
 ::: {.important data-latex=""}
-**Interpreting model estimates for categorical predictors.**
+**Ангиллын таамаглагчтай загварын үнэлгээг тайлбарлах нь.**
 
-The estimated intercept is the value of the outcome variable for the first category (i.e., the category corresponding to an indicator value of 0).
-The estimated slope is the average change in the outcome variable between the two categories.
+Огтлолцлын үнэлгээ нь эхний ангиллын (индикатор нь 0 утгатай ангилал) үр дүнгийн хувьсагчийн утга юм.
+Налалтын үнэлгээ нь хоёр ангиллын үр дүнгийн хувьсагчийн дундаж зөрүү юм.
 :::
 
-Note that, fundamentally, the intercept and slope interpretations do not change when modeling categorical variables with two levels.
-However, when the predictor variable is binary, the coefficient estimates ($b_0$ and $b_1$) are directly interpretable with respect to the dataset at hand.
+Хоёр түвшинтэй ангиллын хувьсагчийг загварчлахад огтлолцол, налалтын үндсэн тайлбар хэвээр байдгийг анзаараарай.
+Таамаглагч хувьсагч хоёр утгатай үед коэффициентийн үнэлгээг ($b_0$ болон $b_1$) тухайн өгөгдлийн багцтай шууд холбон тайлбарлаж болно.
 
-We'll elaborate further on modeling categorical predictors in @sec-model-mlr, where we examine the influence of many predictor variables simultaneously using multiple regression.
+@sec-model-mlr хэсэгт олон хүчин зүйлийн регрессээр хэд хэдэн таамаглагчийн нөлөөг зэрэг судалж, ангиллын таамаглагчийн загварчлалыг дэлгэрүүлнэ.
 
-## Outliers in linear regression {#sec-outliers-in-regression}
+## Шугаман регресс дэх онцгой утга {#sec-outliers-in-regression}
 
-In this section, we discuss when outliers are important and influential.
-Outliers in a regression model with one predictor and one outcome are observations that fall far from the cloud of points.
-These points are especially important because they can have a strong influence on the least squares line.
-Note that there are times when observations are outlying in the $x$ direction, the $y$ direction, or both.
-However, being outlying in a univariate sense (either $x$ or $y$ or both) is not outlying from the bivariate model.
-If the points are in-line with the bivariate model, they will not influence the least squares regression line (even if the observations are outlying in the $x$ or $y$ or both directions!).
+Энэ хэсэгт онцгой утга хэзээ чухал бөгөөд нөлөөтэй болохыг авч үзнэ.
+Нэг таамаглагч, нэг үр дүнтэй регрессийн загварт цэгүүдийн бөөгнөрлөөс хол ажиглалтыг онцгой утга гэнэ.
+Эдгээр цэг хамгийн бага квадратын шулуунд хүчтэй нөлөөлж болох тул онцгой ач холбогдолтой.
+Ажиглалт $x$ чиглэлд, $y$ чиглэлд, эсвэл хоёуланд нь онцгой утгатай байж болно.
+Гэхдээ хувьсагчдыг тусад нь авч үзэхэд ($x$ эсвэл $y$ эсвэл аль аль нь) онцгой утгатай байх нь хоёр хувьсагчийн загварт онцгой утгатай гэсэн үг биш.
+Хоёр хувьсагчийн загварын шулуун дээр байвал ажиглалт $x$ эсвэл $y$ эсвэл хоёулангийнх нь чиглэлд онцгой байсан ч хамгийн бага квадратын регрессийн шулуунд нөлөөлөхгүй!
 
 ::: {.workedexample data-latex=""}
-There are three plots shown in @fig-outlier-plots-1 along with the corresponding least squares line and residual plots.
-For each scatterplot and residual plot pair, identify the outliers and note how they influence the least squares line.
-Recall that an outlier is any point that does not appear to belong with the vast majority of the other points.
+@fig-outlier-plots-1 зурагт гурван графикийг харгалзах хамгийн бага квадратын шулуун болон үлдэгдлийн графикийн хамт үзүүлжээ.
+Цэгэн график, үлдэгдлийн графикийн хос бүрд онцгой утгуудыг тодорхойлж, хамгийн бага квадратын шулуунд хэрхэн нөлөөлж байгааг тэмдэглэ.
+Бусад цэгийн дийлэнхээс эрс ялгарсан аливаа цэгийг онцгой утга гэдгийг санаарай.
 
 ------------------------------------------------------------------------
 
-A: There is one outlier far from the other points (in the $y$ direction and it is an outlier of the bivariate model), though it only appears to slightly influence the line.
+A: Бусад цэгээс хол нэг онцгой утга байна ($y$ чиглэлд болон хоёр хувьсагчийн загварт онцгой). Шулуунд бага зэрэг л нөлөөлсөн бололтой.
 
-B: There is one outlier on the right (in the $x$ and $y$ direction although it is not an outlier of the bivariate model), though it is quite close to the least squares line, which suggests it wasn't very influential.
+B: Баруун талд нэг онцгой утга байна ($x$ болон $y$ чиглэлд онцгой боловч хоёр хувьсагчийн загварт онцгой биш). Хамгийн бага квадратын шулуунд ойр тул нөлөө багатай бололтой.
 
-C: There is one point far away from the cloud (in the $x$ and $y$ direction and an outlier of the bivariate model), and this outlier appears to pull the least squares line up on the right; examine how the line around the primary cloud does not appear to fit very well.
+C: Бөөгнөрлөөс хол нэг цэг байна ($x$, $y$ чиглэлд болон хоёр хувьсагчийн загварт онцгой). Энэ цэг хамгийн бага квадратын шулууны баруун хэсгийг дээш татсан бололтой. Үндсэн бөөгнөрөлд шулуун сайн тохирохгүй байгааг ажиглаарай.
 :::
 
 ::: {.workedexample data-latex=""}
-There are three plots shown in @fig-outlier-plots-2 along with the least squares line and residual plots.
-As you did in previous exercise, for each scatterplot and residual plot pair, identify the outliers and note how they influence the least squares line.
-Recall that an outlier is any point that does not appear to belong with the vast majority of the other points. A point can be outlying in the $x$ direction, in the $y$ direction, or in relation to the bivariate model.
+@fig-outlier-plots-2 зурагт гурван графикийг хамгийн бага квадратын шулуун, үлдэгдлийн графикийн хамт үзүүлжээ.
+Өмнөх дасгалын адил цэгэн график, үлдэгдлийн графикийн хос бүрд онцгой утгыг тодорхойлж, хамгийн бага квадратын шулуунд хэрхэн нөлөөлж байгааг тэмдэглэ.
+Бусад цэгийн дийлэнхээс эрс ялгарах цэгийг онцгой утга гэдгийг санаарай. Цэг нь $x$ чиглэлд, $y$ чиглэлд эсвэл хоёр хувьсагчийн загварт онцгой байж болно.
 
 ------------------------------------------------------------------------
 
-D: There is a primary cloud and then a small secondary cloud of four outliers (with respect to both $x$ and the bivariate model).
-The secondary cloud appears to be influencing the line somewhat strongly, making the least square line fit poorly almost everywhere.
-There might be an interesting explanation for the dual clouds, which is something that could be investigated.
+D: Үндсэн бөөгнөрлөөс гадна дөрвөн онцгой утгатай жижиг бөөгнөрөл байна ($x$ болон хоёр хувьсагчийн загварын хувьд онцгой).
+Хоёр дахь бөөгнөрөл шулуунд нэлээд хүчтэй нөлөөлсөн бололтой. Ингэснээр хамгийн бага квадратын шулуун бараг хаана ч сайн тохирохгүй байна.
+Хоёр бөөгнөрөл үүссэнийг тайлбарлах сонирхолтой шалтгаан байж болох тул цааш судалж болно.
 
-E: There is no obvious trend in the main cloud of points and the outlier on the right (with respect to both $x$ and $y$) appears to largely (and problematically) control the slope of the least squares line.
-The point creates a bivariate model when seemingly there is none. 
+E: Үндсэн бөөгнөрөл тодорхой хандлагагүй. Баруун талын онцгой утга ($x$ болон $y$ чиглэлд) хамгийн бага квадратын шулууны налалтыг бараг дангаараа тодорхойлж байгаа нь асуудалтай.
+Хамаарал байхгүй мэт байхад энэ ганц цэг хоёр хувьсагчийн хамаарал байгаа мэт загвар үүсгэжээ.
 
-F: There is one outlier far from the cloud (with respect to both $x$ and $y$).
-However, it falls quite close to the least squares line and does not appear to be very influential (it is not outlying with respect to the bivariate model).
+F: Бөөгнөрлөөс хол нэг онцгой утга байна ($x$ болон $y$ чиглэлд).
+Гэсэн ч хамгийн бага квадратын шулуунд нэлээд ойр тул хүчтэй нөлөөгүй бололтой (хоёр хувьсагчийн загварт онцгой биш).
 :::
 
 ```{r}
@@ -1861,22 +1861,22 @@ p_4 +
 
 \clearpage
 
-Examine the residual plots in @fig-outlier-plots-1 and @fig-outlier-plots-2.
-In Plots C, D, and E, you will probably find that there are a few observations which are both away from the remaining points along the x-axis and not in the trajectory of the trend in the rest of the data.
-In these cases, the outliers influenced the slope of the least squares lines.
-In Plot E, the bulk of the data show no clear trend, but if we fit a line to these data, we impose a trend where there isn't really one.
+@fig-outlier-plots-1 болон @fig-outlier-plots-2 зураг дахь үлдэгдлийн графикуудыг ажигла.
+C, D, E графикт бусад цэгээс x тэнхлэгийн дагуу хол бөгөөд бусад өгөгдлийн хандлагыг дагахгүй хэдэн ажиглалт харагдана.
+Эдгээр тохиолдолд онцгой утгууд хамгийн бага квадратын шулууны налалтад нөлөөлжээ.
+E графикт өгөгдлийн ихэнх нь тодорхой хандлагагүй. Гэвч шулуун тохируулбал бодитоор байхгүй хандлагыг бий болгоно.
 
-A good practice for dealing with outlying observations is to produce two analyses: one with and one without the outlying observations. Presenting both analyses to a client and discussing the role of the outlying observations should lead you to a more holistic understanding of the appropriate model for the data.
+Онцгой утгатай ажиллах нэг сайн арга нь тэдгээрийг оруулж нэг удаа, хасаж дахин нэг удаа шинжлэх явдал юм. Хоёр шинжилгээг хоёуланг нь захиалагчид танилцуулж, онцгой утгын үүргийг ярилцсанаар өгөгдөлд тохирох загварыг илүү бүрэн ойлгоно.
 
 ::: {.important data-latex=""}
-**Leverage.**
+**Хөшүүрэг.**
 
-Points that fall horizontally away from the center of the cloud tend to pull harder on the line, so we call them points with **high leverage**\index{high leverage} or **leverage points**\index{leverage point}.
+Бөөгнөрлийн төвөөс хэвтээ чиглэлд хол цэгүүд шулууныг илүү хүчтэй татах хандлагатай. Тэдгээрийг **өндөр хөшүүрэгтэй** цэг\index{high leverage} эсвэл **хөшүүргийн цэг**\index{leverage point} гэнэ.
 :::
 
-Points that fall horizontally far from the line are points of high leverage; these points can strongly influence the slope of the least squares line.
-If one of these high leverage points does appear to actually invoke its influence on the slope of the line -- as in Plots C, D, and E of @fig-outlier-plots-1 and @fig-outlier-plots-2 -- then we call it an **influential point**\index{influential point}.
-Usually we can say a point is influential if, had we fitted the line without it, the influential point would have been unusually far from the least squares line.
+Шулуунаас хэвтээ чиглэлд хол байрлах өндөр хөшүүрэгтэй цэгүүд хамгийн бага квадратын шулууны налалтад хүчтэй нөлөөлж болно.
+@fig-outlier-plots-1 болон @fig-outlier-plots-2 зургийн C, D, E графикт үзүүлсэн шиг өндөр хөшүүрэгтэй цэг шулууны налалтад бодитоор нөлөөлбөл түүнийг **нөлөөтэй цэг**\index{influential point} гэнэ.
+Тухайн цэгийг орхиж шулуун тохируулсан бол уг цэг хамгийн бага квадратын шулуунаас ер бусын хол байрлахаар байвал түүнийг нөлөөтэй гэж үзэж болно.
 
 ```{r}
 #| include: false
@@ -1890,35 +1890,35 @@ terms_chp_07 <- c(
 ```
 
 ::: {.important data-latex=""}
-**Types of outliers.**\index{outlier}
+**Онцгой утгын төрлүүд.**\index{outlier}
 
-A point (or a group of points) that stands out from the rest of the data is called an outlier.
-Outliers that fall horizontally away from the center of the cloud of points are called leverage points.
-Outliers that influence on the slope of the line are called influential points.
+Бусад өгөгдлөөс эрс ялгарах цэгийг (эсвэл бүлэг цэгийг) онцгой утга гэнэ.
+Цэгүүдийн бөөгнөрлийн төвөөс хэвтээ чиглэлд хол орших онцгой утгыг хөшүүргийн цэг гэнэ.
+Шулууны налалтад нөлөөлөх онцгой утгыг нөлөөтэй цэг гэнэ.
 :::
 
-It is tempting to remove outliers.
-Don't do this without a very good reason.
-Models that ignore exceptional (and interesting) cases often perform poorly.
-For instance, if a financial firm ignored the largest market swings -- the "outliers" -- they would soon go bankrupt by making poorly thought-out investments.
+Онцгой утгыг хасах сонирхол төрж болно.
+Маш сайн үндэслэлтэй үед л тэдгээрийг хасаарай.
+Онцгой (мөн сонирхолтой) тохиолдлыг үл тоосон загвар ихэвчлэн муу ажилладаг.
+Жишээлбэл, санхүүгийн компани зах зээлийн хамгийн их хэлбэлзлийг буюу "онцгой утгуудыг" үл тоовол үндэслэл муутай хөрөнгө оруулалт хийж, удалгүй дампуурна.
 
 \clearpage
 
-## Chapter review {#sec-chp7-review}
+## Бүлгийн тойм {#sec-chp7-review}
 
-### Summary
+### Хураангуй
 
-Throughout this chapter, the nuances of the linear model have been described.
-You have learned how to create a linear model with explanatory variables that are numerical (e.g., total possum length) and those that are categorical (e.g., whether a video game was new).
-The residuals in a linear model are an important metric used to understand how well a model fits; high leverage points, influential points, and other types of outliers can impact the fit of a model.
-Correlation is a measure of the strength and direction of the linear relationship of two variables, without specifying which variable is the explanatory and which is the outcome.
-Future chapters will focus on generalizing the linear model from the sample of data to claims about the population of interest.
+Энэ бүлэгт шугаман загварын нарийн шинжүүдийг авч үзлээ.
+Тоон (жишээлбэл, поссумын нийт урт) болон ангиллын (жишээлбэл, видео тоглоом шинэ эсэх) тайлбарлагч хувьсагчаар шугаман загвар байгуулахыг сурлаа.
+Шугаман загварын үлдэгдэл нь загвар өгөгдөлд хэр сайн тохирсныг ойлгоход чухал. Өндөр хөшүүрэгтэй, нөлөөтэй цэг болон бусад онцгой утга загварын тохиролд нөлөөлж болно.
+Корреляци нь алийг нь тайлбарлагч, алийг нь үр дүн гэж тогтоолгүйгээр хоёр хувьсагчийн шугаман хамаарлын хүч, чиглэлийг хэмждэг.
+Дараагийн бүлгүүдэд түүврийн өгөгдлөөр байгуулсан шугаман загвараас судалж буй эх олонлогийн талаар хэрхэн ерөнхийлөн дүгнэхийг авч үзнэ.
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-07.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-07 хүснэгтэд жагсаав.
+Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна.
+Нэр томьёог **тод үсгээр** бичсэн тул олоход хялбар.
 
 ```{r}
 #| label: tbl-terms-chp-07
@@ -1929,9 +1929,9 @@ make_terms_table(terms_chp_07)
 
 \clearpage
 
-## Exercises {#sec-chp7-exercises}
+## Дасгал {#sec-chp7-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-07].
+Сондгой дугаартай дасгалын хариуг [Appendix -@sec-exercise-solutions-07]-оос үзнэ үү.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_07-ex-model-slr.qmd >}}

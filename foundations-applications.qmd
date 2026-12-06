@@ -1,17 +1,17 @@
-# Applications: Foundations {#sec-foundations-applications}
+# Хэрэглээ: Дүгнэлтийн үндэс {#sec-foundations-applications}
 
 ```{r}
 #| include: false
 source("_common.R")
 ```
 
-## Recap: Foundations {#sec-foundations-sec-summary}
+## Дүгнэлтийн үндсийг тоймлох нь {#sec-foundations-sec-summary}
 
-In the foundations of inference chapters, we have provided three different methods for statistical inference.
-We will continue to build on all three of the methods throughout the text, and by the end, you should have an understanding of the similarities and differences between them.
-Meanwhile, it is important to note that the methods are designed to mimic variability with data, and we know that variability can come from different sources (e.g., random sampling vs. random allocation, see @fig-randsampValloc).
-In @tbl-foundations-summary, we have summarized some of the ways the inferential procedures feature specific sources of variability.
-We hope that you refer back to the table often as you dive more deeply into inferential ideas in future chapters.
+Дүгнэлтийн үндсийн бүлгүүдэд статистик дүгнэлт хийх гурван өөр аргыг танилцууллаа.
+Номын турш гурван аргыг бүгдийг нь өргөтгөн хэрэглэх тул номын төгсгөлд тэдгээрийн ижил болон ялгаатай талыг ойлгосон байна.
+Эдгээр арга нь өгөгдлийн хэлбэлзлийг дуурайлган загварчлах зорилготой. Хэлбэлзэл санамсаргүй түүвэрлэлт эсвэл санамсаргүй хуваарилалт зэрэг өөр өөр эх үүсвэртэй байж болно (@fig-randsampValloc зургийг үзнэ үү).
+@tbl-foundations-summary хүснэгтэд дүгнэлтийн аргууд хэлбэлзлийн тодорхой эх үүсвэрийг хэрхэн тусгадгийг хураангуйлжээ.
+Дараагийн бүлгүүдэд дүгнэлтийн ойлголтуудыг илүү гүнзгий судлахдаа энэ хүснэгтийг эргэн хараарай.
 
 ```{r}
 #| label: tbl-foundations-summary
@@ -39,57 +39,57 @@ inference_method_summary_table |>
   add_header_above(c("", "Answer" = 3))
 ```
 
-You might have noticed that the word *distribution* is used throughout this part (and will continue to be used in future chapters).
-A distribution always describes variability, but sometimes it is worth reflecting on *what* is varying.
-Typically the distribution either describes how the observations vary or how a statistic varies.
-But even when describing how a statistic varies, there is a further consideration with respect to the study design, e.g., does the statistic vary from random sample to random sample or does it vary from random allocation to random allocation?
-The methods presented in this text (and used in science generally) are typically used interchangeably across ideas of random samples or random allocations of the treatment.
-Often, the two different analysis methods will give equivalent conclusions.
-The most important thing to consider is how to contextualize the conclusion in terms of the problem.
-See @fig-randsampValloc to confirm that your conclusions are appropriate.
+Энэ хэсгийн турш *тархалт* гэсэн үгийг хэрэглэснийг анзаарсан байж магадгүй. Дараагийн бүлгүүдэд ч энэ үг хэрэглэгдэнэ.
+Тархалт үргэлж хэлбэлзлийг дүрсэлдэг ч яг *юу* хэлбэлзэж байгааг эргэцүүлэх нь зүйтэй.
+Ихэвчлэн тархалт нь ажиглалтууд эсвэл статистик хэмжигдэхүүн хэрхэн хэлбэлзэж байгааг дүрсэлнэ.
+Статистик хэмжигдэхүүний хэлбэлзлийг дүрслэхэд ч судалгааны төлөвлөлтийг харгалзах хэрэгтэй. Жишээлбэл, хэмжигдэхүүн санамсаргүй түүвэр хооронд хэлбэлзэж байна уу, эсвэл санамсаргүй хуваарилалт хооронд хэлбэлзэж байна уу?
+Энэ номд танилцуулсан, шинжлэх ухаанд түгээмэл хэрэглэдэг аргуудыг санамсаргүй түүвэр болон арга хэмжээний санамсаргүй хуваарилалтын аль алинд ихэвчлэн хэрэглэдэг.
+Шинжилгээний хоёр өөр арга олон тохиолдолд ижил дүгнэлт өгнө.
+Хамгийн чухал нь дүгнэлтийг бодлогынхоо нөхцөлтэй зөв холбож тайлбарлах явдал юм.
+Дүгнэлт тань тухайн судалгаанд тохирч байгаа эсэхийг @fig-randsampValloc зургаас нягтлаарай.
 
-Below, we synthesize the different types of distributions discussed throughout the text.
-Reading through the different definitions and solidifying your understanding will help as you come across these distributions in future chapters and you can always return back here to refresh your understanding of the differences between the various distributions.
+Номын турш авч үзсэн тархалтын төрлүүдийг доор нэгтгэв.
+Тодорхойлолтуудыг уншиж ойлголтоо бататгах нь дараагийн бүлгүүдэд эдгээр тархалттай таарахад тусална. Тархалтуудын ялгааг сэргээн санахдаа энэ хэсгийг эргэн хараарай.
 
 ::: {.important data-latex=""}
-**Distributions.**
+**Тархалтын төрлүүд.**
 
--   A **data distribution** describes the shape, center, and variability of the **observed data**.
+-   **Өгөгдлийн тархалт** нь **ажиглагдсан өгөгдлийн** хэлбэр, төв, хэлбэлзлийг дүрсэлнэ.
 
-    This can also be referred to as the **sample distribution** but we'll avoid that phrase as it sounds too much like sampling distribution, which is different.
+    Үүнийг **түүврийн тархалт** гэж нэрлэж болно. Гэхдээ өөр утгатай түүвэрлэлтийн тархалттай андуурагдах тул тэр нэрийг хэрэглэхээс зайлсхийнэ.
 
--   A **population distribution** describes the shape, center, and variability of the entire **population of data**.
+-   **Эх олонлогийн тархалт** нь **өгөгдлийн эх олонлогийг** бүхэлд нь хамруулан хэлбэр, төв, хэлбэлзлийг дүрсэлнэ.
 
-    Except in very rare circumstances of very small, very well-defined populations, this is never observed.
+    Маш жижиг, нарийн тодорхойлсон эх олонлогийн нэн ховор тохиолдлоос бусад үед энэ тархалтыг бүхэлд нь ажиглахгүй.
 
--   A **sampling distribution** describes the shape, center, and variability of all possible values of a **sample statistic** from samples of a given sample size from a given population.
+-   **Түүвэрлэлтийн тархалт** нь өгөгдсөн эх олонлогоос тогтсон хэмжээтэй түүвэр авахад **түүврийн статистик хэмжигдэхүүний** авч болох бүх утгын хэлбэр, төв, хэлбэлзлийг дүрсэлнэ.
 
-    Since the population is never observed, it's never possible to observe the true sampling distribution either.
-    However, when certain conditions hold, the Central Limit Theorem tells us what the sampling distribution is.
+    Эх олонлогийг бүхэлд нь ажигладаггүй тул бодит түүвэрлэлтийн тархалтыг ч шууд ажиглах боломжгүй.
+    Гэхдээ тодорхой нөхцөл хангагдвал төвийн хязгаарын теорем түүвэрлэлтийн тархалт ямар байхыг хэлж өгнө.
 
--   A **randomization distribution** describes the shape, center, and variability of all possible values of a **sample statistic** from random allocations of the treatment variable.
+-   **Санамсаргүйжүүлэлтийн тархалт** нь арга хэмжээний хувьсагчийг санамсаргүй хуваарилахад **түүврийн статистик хэмжигдэхүүний** авч болох бүх утгын хэлбэр, төв, хэлбэлзлийг дүрсэлнэ.
 
-    We computationally generate the randomization distribution, though usually, it's not feasible to generate the full distribution of all possible values of the sample statistic, so we instead generate a large number of them.
-    Almost always, by randomly allocating the treatment variable, the randomization distribution describes the null hypothesis, i.e., it is centered at the null hypothesized value of the parameter.
+    Санамсаргүйжүүлэлтийн тархалтыг тооцооллоор үүсгэнэ. Түүврийн статистик хэмжигдэхүүний боломжит бүх утгыг гаргах нь ихэвчлэн боломжгүй тул тэдгээрийн олныг нь тооцно.
+    Арга хэмжээний хувьсагчийг санамсаргүй хуваарилж үүсгэсэн тархалт бараг үргэлж тэг таамаглалыг дүрсэлдэг. Өөрөөр хэлбэл, тэг таамаглалд заасан параметрийн утгын орчимд төвлөрнө.
 
--   A **bootstrap distribution** describes the shape, center, and variability of all possible values of a **sample statistic** from resamples of the observed data.
+-   **Бутстрэп тархалт** нь ажиглагдсан өгөгдлөөс дахин түүвэрлэхэд **түүврийн статистик хэмжигдэхүүний** авч болох бүх утгын хэлбэр, төв, хэлбэлзлийг дүрсэлнэ.
 
-    We computationally generate the bootstrap distribution, though usually, it's not feasible to generate all possible resamples of the observed data, so we instead generate a large number of them.
-    Since bootstrap distributions are generated by randomly resampling from the observed data, they are centered at the sample statistic.
-    Bootstrap distributions are most often used for estimation, i.e., we base confidence intervals off of them.
+    Бутстрэп тархалтыг тооцооллоор үүсгэнэ. Ажиглагдсан өгөгдлөөс авах боломжит бүх түүврийг гаргах боломж ихэвчлэн байдаггүй тул олон тооны дахин түүвэр авна.
+    Бутстрэп тархалтыг ажиглагдсан өгөгдлөөс санамсаргүйгээр дахин түүвэрлэж байгуулдаг тул түүврийн статистик хэмжигдэхүүний орчимд төвлөрнө.
+    Бутстрэп тархалтыг ихэвчлэн үнэлгээнд хэрэглэдэг. Тухайлбал, уг тархалтад тулгуурлан итгэлцүүр интервал байгуулна.
 :::
 
-## Case study: Malaria vaccine {#sec-case-study-malaria-vaccine}
+## Тохиолдлын судалгаа: Хумхаа өвчний вакцин {#sec-case-study-malaria-vaccine}
 
-In this case study, we consider a new malaria vaccine called PfSPZ.
-In the malaria study, volunteer patients were randomized into one of two experiment groups: 14 patients received an experimental vaccine and 6 patients received a placebo vaccine.
-Nineteen weeks later, all 20 patients were exposed to a drug-sensitive strain of the malaria parasite; the motivation of using a drug-sensitive strain here is for ethical considerations, allowing any infections to be treated effectively.
+Энэ тохиолдлын судалгаанд PfSPZ хэмээх хумхаа өвчний шинэ вакциныг авч үзнэ.
+Хумхаа өвчний судалгаанд сайн дураар оролцсон хүмүүсийг туршилтын хоёр бүлгийн аль нэгэнд санамсаргүй хуваарилжээ. 14 оролцогч туршилтын вакцин, зургаан оролцогч плацебо вакцин хийлгэсэн.
+Арван есөн долоо хоногийн дараа бүх 20 оролцогчийг эмэнд мэдрэг хумхаагийн шимэгчийн омогт өртүүлжээ. Халдвар гарвал үр дүнтэй эмчлэх боломжтой байлгахын тулд ёс зүйн үүднээс эмэнд мэдрэг омгийг сонгосон.
 
 ::: {.data data-latex=""}
-The [`malaria`](http://openintrostat.github.io/openintro/reference/malaria.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`malaria`](http://openintrostat.github.io/openintro/reference/malaria.html) өгөгдөл R-ийн [**openintro**](http://openintrostat.github.io/openintro) багцад бий.
 :::
 
-The results are summarized in @tbl-malaria-vaccine-20-ex-summary, where 9 of the 14 treatment patients remained free of signs of infection while all of the 6 patients in the control group showed some baseline signs of infection.
+Үр дүнг @tbl-malaria-vaccine-20-ex-summary хүснэгтэд хураангуйлжээ. Туршилтын бүлгийн 14 оролцогчийн есөд халдварын шинж илрээгүй бол хяналтын бүлгийн зургаан оролцогчид бүгдэд нь халдварын анхан шатны шинж илэрчээ.
 
 ```{r}
 #| label: tbl-malaria-vaccine-20-ex-summary
@@ -113,67 +113,67 @@ malaria |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-Is this an observational study or an experiment?
-What implications does the study type have on what can be inferred from the results?[^15-foundations-applications-1]
+Энэ нь ажиглалтын судалгаа юу, туршилт уу?
+Судалгааны төрөл үр дүнгээс ямар дүгнэлт хийж болохыг хэрхэн тодорхойлох вэ?[^15-foundations-applications-1]
 :::
 
-[^15-foundations-applications-1]: The study is an experiment, as patients were randomly assigned an experiment group.
-    Since this is an experiment, the results can be used to evaluate a causal relationship between the malaria vaccine and whether patients showed signs of an infection.
+[^15-foundations-applications-1]: Оролцогчдыг бүлгүүдэд санамсаргүйгээр хуваарилсан тул энэ судалгаа туршилт юм.
+    Туршилт учраас хумхаагийн вакцин хийлгэсэн эсэх болон оролцогчдод халдварын шинж илэрсэн эсэхийн хооронд шалтгаант холбоо бий юу гэдгийг үр дүнгээр үнэлж болно.
 
-### Variability within data
+### Өгөгдлийн хэлбэлзэл
 
-In this study, a smaller proportion of patients who received the vaccine showed signs of an infection (35.7% versus 100%).
-However, the sample is very small, and it is unclear whether the difference provides *convincing evidence* that the vaccine is effective.
+Энэ судалгаанд вакцин хийлгэсэн оролцогчдод халдварын шинж илэрсэн хувь бага байв (35.7% ба 100%).
+Гэвч түүвэр маш жижиг тул энэ ялгаа вакцин үр нөлөөтэй гэх *үнэмшилтэй нотолгоо* мөн эсэх нь тодорхойгүй.
 
 ::: {.workedexample data-latex=""}
-Statisticians and data scientists are sometimes called upon to evaluate the strength of evidence.
-When looking at the rates of infection for patients in the two groups in this study, what comes to mind as we try to determine whether the data show convincing evidence of a real difference?
+Статистикч, өгөгдлийн шинжлэх ухааны мэргэжилтнүүдээс заримдаа нотолгооны хүчийг үнэлэхийг хүсдэг.
+Хоёр бүлгийн халдварын хувийг хараад өгөгдөл бодит ялгааг үнэмшилтэй нотолж байгаа эсэхийг тогтооход юуг бодолцох вэ?
 
 ------------------------------------------------------------------------
 
-The observed infection rates (35.7% for the treatment group versus 100% for the control group) suggest the vaccine may be effective.
-However, we cannot be sure if the observed difference represents the vaccine's efficacy or if there is no treatment effect and the observed difference is just from random chance.
-Generally there is a little bit of fluctuation in sample data, and we wouldn't expect the sample proportions to be *exactly* equal, even if the truth was that the infection rates were independent of getting the vaccine.
-Additionally, with such small samples, perhaps it's common to observe such large differences when we randomly split a group due to chance alone!
+Ажиглагдсан халдварын хувь (туршилтын бүлэгт 35.7%, хяналтын бүлэгт 100%) нь вакцин үр нөлөөтэй байж болохыг харуулна.
+Гэвч ажиглагдсан ялгаа нь вакцины үр нөлөөг илэрхийлж байна уу, эсвэл нөлөө байхгүй ч санамсаргүй тохиолдлоор гарсан уу гэдгийг баттай хэлж чадахгүй.
+Түүврийн өгөгдөл ерөнхийдөө бага зэрэг хэлбэлздэг. Халдварын хувь вакцин хийлгэсэн эсэхээс үнэхээр үл хамаарсан ч түүврийн хувиуд *яг* тэнцэнэ гэж хүлээхгүй.
+Түүвэр ийм жижиг үед хүмүүсийг санамсаргүй хоёр бүлэгт хуваахад дан ганц тохиолдлоор ийм их ялгаа гарах нь түгээмэл ч байж магадгүй!
 :::
 
-This example is a reminder that the observed outcomes in the data sample may not perfectly reflect the true relationships between variables since there is **random noise**.
-While the observed difference in rates of infection is large, the sample size for the study is small, making it unclear if this observed difference represents efficacy of the vaccine or whether it is simply due to chance.
-We label these two competing claims, $H_0$ and $H_A$:
+Өгөгдөлд **санамсаргүй шуугиан** байдаг тул түүврийн ажиглагдсан үр дүн хувьсагчдын бодит хамаарлыг яг таг тусгахгүй байж болохыг энэ жишээ сануулна.
+Халдварын хувийн ажиглагдсан ялгаа их ч судалгааны түүвэр жижиг тул энэ ялгаа вакцины үр нөлөөнөөс үү, эсвэл санамсаргүй тохиолдлоос уу гэдэг нь тодорхойгүй.
+Өрсөлдөх хоёр өгүүлэмжийг $H_0$ болон $H_A$ гэж тэмдэглэнэ.
 
--   $H_0$: **Independence model.** The variables are independent.
-    They have no relationship, and the observed difference between the proportion of patients who developed an infection in the two groups, 64.3%, was due to chance.
+-   $H_0$: **Үл хамаарах загвар.** Хувьсагчид үл хамаарна.
+    Тэдгээрийн хооронд холбоо байхгүй бөгөөд хоёр бүлэгт халдвар авсан оролцогчдын эзлэх хувийн ажиглагдсан 64.3%-ийн ялгаа санамсаргүй тохиолдлоос үүдсэн.
 
--   $H_A$: **Alternative model.** The variables are *not* independent.
-    The difference in infection rates of 64.3% was not due to chance.
-    Here (because an experiment was done), if the difference in infection rate is not due to chance, it was the vaccine that affected the rate of infection.
+-   $H_A$: **Өрсөлдөгч загвар.** Хувьсагчид үл хамаарах *биш*.
+    Халдварын хувийн 64.3%-ийн ялгаа санамсаргүй тохиолдлоос үүдээгүй.
+    Энэ нь туршилт тул халдварын хувийн ялгаа санамсаргүй тохиолдлоос үүдээгүй бол вакцин халдварын хувьд нөлөөлсөн гэсэн үг.
 
-What would it mean if the independence model, which says the vaccine had no influence on the rate of infection, is true?
-It would mean 11 patients were going to develop an infection *no matter which group they were randomized into*, and 9 patients would not develop an infection *no matter which group they were randomized into*.
-That is, if the vaccine did not affect the rate of infection, the difference in the infection rates was due to chance alone in how the patients were randomized.
+Вакцин халдварын хувьд нөлөөгүй гэсэн үл хамаарах загвар үнэн бол энэ нь ямар утгатай вэ?
+11 оролцогч *аль бүлэгт хуваарилагдсанаас үл хамааран* халдвар авах, есөн оролцогч *аль бүлэгт хуваарилагдсанаас үл хамааран* халдвар авахгүй байх байсан гэсэн үг.
+Өөрөөр хэлбэл, вакцин халдварын хувьд нөлөөгүй бол халдварын хувийн ялгаа оролцогчдыг санамсаргүй хуваарилснаас л үүдсэн.
 
-Now consider the alternative model: infection rates were influenced by whether a patient received the vaccine or not.
-If this was true, and especially if this influence was substantial, we would expect to see some difference in the infection rates of patients in the groups.
+Одоо өрсөлдөгч загварыг авч үзье. Оролцогч вакцин хийлгэсэн эсэх нь халдварын хувьд нөлөөлсөн.
+Хэрэв энэ үнэн, ялангуяа нөлөө нь их бол бүлгүүдийн оролцогчдын халдварын хувьд тодорхой ялгаа гарна гэж хүлээнэ.
 
-We choose between these two competing claims by assessing if the data conflict so much with $H_0$ that the independence model cannot be deemed reasonable.
-If this is the case, and the data support $H_A,$ then we will reject the notion of independence and conclude the vaccine was effective.
+Өгөгдөл $H_0$-той үл хамаарах загварыг үндэслэлтэй гэж үзэх боломжгүй хэмжээнд зөрж байгаа эсэхийг үнэлээд өрсөлдөх хоёр өгүүлэмжийн алийг дэмжихээ шийднэ.
+Хэрэв тийм зөрүү гарч, өгөгдөл $H_A,$-г дэмжвэл үл хамаарах тухай өгүүлэмжийг няцааж, вакцин үр нөлөөтэй гэж дүгнэнэ.
 
-### Simulating the study
+### Судалгааг симуляцлах нь
 
-We're going to implement **simulation** under the setting where we will pretend we know that the malaria vaccine being tested does *not* work.
-Ultimately, we want to understand if the large difference we observed in the data is common in these simulations that represent independence.
-If it is common, then maybe the difference we observed was purely due to chance.
-If it is very uncommon, then the possibility that the vaccine was helpful seems more plausible.
+Шалгаж буй хумхаагийн вакцин нөлөөтэй *биш* гэдгийг мэдэж байгаа мэтээр үзэж, **симуляци** хийнэ.
+Өгөгдөлд ажиглагдсан их ялгаа үл хамаарах нөхцөлийг дүрсэлсэн эдгээр симуляцид түгээмэл эсэхийг мэдэхийг зорьж байна.
+Хэрэв түгээмэл бол ажиглагдсан ялгаа зөвхөн санамсаргүй тохиолдлоос үүдсэн байж болно.
+Харин маш ховор бол вакцин тустай гэсэн тайлбар илүү үндэслэлтэй санагдана.
 
-@tbl-malaria-vaccine-20-ex-summary shows that 11 patients developed infections and 9 did not.
-For our simulation, we will suppose the infections were independent of the vaccine and we were able to *rewind* back to when the researchers randomized the patients in the study.
-If we happened to randomize the patients differently, we may get a different result in this hypothetical world where the vaccine does not influence the infection.
-Let's complete another **randomization** using a simulation.
+@tbl-malaria-vaccine-20-ex-summary хүснэгтээс 11 оролцогч халдвар авсан, есөн оролцогч аваагүйг харж болно.
+Симуляцид халдвар вакцинаас үл хамаарсан гэж үзээд судлаачид оролцогчдыг санамсаргүй хуваарилсан мөч рүү *буцаж очих* боломжтой гэж төсөөлье.
+Вакцин халдварт нөлөөлдөггүй гэсэн энэ төсөөллийн нөхцөлд оролцогчдыг өөрөөр санамсаргүй хуваарилбал өөр үр дүн гарч магадгүй.
+Симуляци ашиглан дахин нэг **санамсаргүйжүүлэлт** хийе.
 
-In this **simulation**, we take 20 notecards to represent the 20 patients, where we write down "infection" on 11 cards and "no infection" on 9 cards.
-In this hypothetical world, we believe each patient that got an infection was going to get it regardless of which group they were in, so let's see what happens if we randomly assign the patients to the treatment and control groups again.
-We thoroughly shuffle the notecards and deal 14 into a pile and 6 into a pile.
-Finally, we tabulate the results, which are shown in @tbl-malaria-vaccine-20-ex-summary-rand-1.
+Энэхүү **симуляцид** 20 оролцогчийг төлөөлөх 20 карт авна. 11 карт дээр "халдвартай", есөн карт дээр "халдваргүй" гэж бичнэ.
+Энэ төсөөллийн нөхцөлд халдвар авсан хүн бүр аль бүлэгт байсан ч халдвар авах байсан гэж үзнэ. Оролцогчдыг туршилтын болон хяналтын бүлэгт санамсаргүйгээр дахин хуваарилахад юу болохыг үзье.
+Картуудыг сайтар хольж, нэг багцад 14, нөгөө багцад зургааг хуваарилна.
+Эцэст нь үр дүнг хүснэгтэлнэ. Үүнийг @tbl-malaria-vaccine-20-ex-summary-rand-1 хүснэгтэд харуулав.
 
 ```{r}
 #| label: tbl-malaria-vaccine-20-ex-summary-rand-1
@@ -208,24 +208,24 @@ malaria_rand |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-How does this compare to the observed 64.3% difference in the actual data?[^15-foundations-applications-2]
+Үүнийг бодит өгөгдөлд ажиглагдсан 64.3%-ийн ялгаатай харьцуулбал ямар байна вэ?[^15-foundations-applications-2]
 :::
 
-[^15-foundations-applications-2]: $4 / 6 - 7 / 14 = 0.167$ or about 16.7% in favor of the vaccine.
-    This difference due to chance is much smaller than the difference observed in the actual groups.
+[^15-foundations-applications-2]: $4 / 6 - 7 / 14 = 0.167$ буюу вакцины талд ойролцоогоор 16.7 нэгж хувийн ялгаа байна.
+Санамсаргүй тохиолдлоор гарсан энэ ялгаа бодит бүлгүүдэд ажиглагдсанаас хавьгүй бага.
 
-### Independence between treatment and outcome
+### Арга хэмжээ ба үр дүнгийн үл хамаарах байдал
 
-We computed one possible difference under the independence model in the previous Guided Practice, which represents one difference due to chance, assuming there is no vaccine effect.
-While in this first simulation, we physically dealt out notecards to represent the patients, it is more efficient to perform the simulation using a computer.
+Өмнөх Чиглүүлэгтэй дасгалд вакцин нөлөөгүй гэж үзэн үл хамаарах загварын үеийн, зөвхөн санамсаргүй тохиолдлоор гарч болох нэг ялгааг тооцсон.
+Эхний симуляцид оролцогчдыг төлөөлөх картуудыг бодитоор хуваарилсан ч симуляцийг компьютерээр хийх нь илүү үр ашигтай.
 
-Repeating the simulation on a computer, we get another difference due to chance: $$ \frac{2}{6{}} - \frac{9}{14} = -0.310 $$
+Симуляцийг компьютерээр давтахад санамсаргүй тохиолдлоор өөр нэг ялгаа гарна: $$ \frac{2}{6{}} - \frac{9}{14} = -0.310 $$
 
-And another: $$ \frac{3}{6{}} - \frac{8}{14} = -0.071$$
+Дараагийн ялгаа: $$ \frac{3}{6{}} - \frac{8}{14} = -0.071$$
 
-And so on until we repeat the simulation enough times to create a *distribution of differences that could have occurred if the null hypothesis was true*.
+Энэ мэтчилэн *тэг таамаглал үнэн бол гарч болох ялгаануудын тархалтыг* байгуулах хүртэл симуляцийг хангалттай олон удаа давтана.
 
-@fig-malaria-rand-dot-plot shows a stacked plot of the differences found from 100 simulations, where each dot represents a simulated difference between the infection rates (control rate minus treatment rate).
+@fig-malaria-rand-dot-plot зурагт 100 симуляциас олсон ялгаануудыг давхарласан цэгийн диаграмаар үзүүлсэн. Цэг бүр халдварын хувийн симуляцлагдсан ялгааг (хяналтын хувиас туршилтын хувийг хассан утгыг) төлөөлнө.
 
 ```{r}
 #| label: fig-malaria-rand-dot-plot
@@ -260,47 +260,47 @@ malaria |>
   gghighlight(stat >= 0.643)
 ```
 
-Note that the distribution of these simulated differences is centered around 0.
-We simulated these differences assuming that the independence model was true, and under this condition, we expect the difference to be near zero with some random fluctuation, where *near* is pretty generous in this case since the sample sizes are so small in this study.
+Симуляцлагдсан ялгаануудын тархалт 0 орчимд төвлөрснийг анзаараарай.
+Үл хамаарах загвар үнэн гэж үзэн ялгаануудыг симуляцалсан тул ялгаа тодорхой санамсаргүй хэлбэлзэлтэйгээр тэгтэй ойр байна гэж хүлээнэ. Энэ судалгаанд түүврийн хэмжээ тун жижиг учраас *ойр* гэдгийг өргөн утгаар ойлгоно.
 
 ::: {.workedexample data-latex=""}
-How often would you observe a difference of at least 64.3% (0.643) according to @fig-malaria-rand-dot-plot?
-Often, sometimes, rarely, or never?
+@fig-malaria-rand-dot-plot зургаас харахад дор хаяж 64.3%-ийн (0.643) ялгаа хэр олон ажиглагдах вэ?
+Олон, хааяа, ховор, эсвэл огт ажиглагдахгүй юу?
 
 ------------------------------------------------------------------------
 
-It appears that a difference of at least 64.3% due to chance alone would only happen about 2% of the time according to @fig-malaria-rand-dot-plot.
-Such a low probability indicates a rare event.
+@fig-malaria-rand-dot-plot зургаас харахад дан ганц санамсаргүй тохиолдлоор дор хаяж 64.3%-ийн ялгаа тохиолдлын ойролцоогоор 2%-д л гарна.
+Ийм бага магадлал нь ховор үйл явдлыг илэрхийлнэ.
 :::
 
-The difference of 64.3% being a rare event suggests two possible interpretations of the results of the study:
+64.3%-ийн ялгаа ховор тохиолдох нь судалгааны үр дүнг хоёр янзаар тайлбарлах боломжтойг харуулна.
 
--   $H_0$: **Independence model.** The vaccine has no effect on infection rate, and we just happened to observe a difference that would only occur on a rare occasion.
+-   $H_0$: **Үл хамаарах загвар.** Вакцин халдварын хувьд нөлөөгүй бөгөөд бид ховор гарах ялгааг санамсаргүй ажигласан.
 
--   $H_A$: **Alternative model.** The vaccine has an effect on infection rate, and the difference we observed was actually due to the vaccine being effective at combating malaria, which explains the large difference of 64.3%.
+-   $H_A$: **Өрсөлдөгч загвар.** Вакцин халдварын хувьд нөлөөтэй. Ажигласан 64.3%-ийн их ялгаа нь вакцин хумхаагийн эсрэг үр нөлөөтэй байснаас гарсан.
 
-Based on the simulations, we have two options.
-(1) We conclude that the study results do not provide strong evidence against the independence model.
-That is, we do not have sufficiently strong evidence to conclude the vaccine had an effect in this clinical setting.
-(2) We conclude the evidence is sufficiently strong to reject $H_0$ and assert that the vaccine was useful.
-When we conduct formal studies, usually we reject the notion that we just happened to observe a rare event.
-So in the vaccine case, we reject the independence model in favor of the alternative.
-That is, we are concluding the data provide strong evidence that the vaccine provides some protection against malaria in this clinical setting.
+Симуляцид үндэслэн хоёр боломжит дүгнэлтээс сонгоно.
+(1) Судалгааны үр дүн үл хамаарах загварын эсрэг хүчтэй нотолгоо өгөөгүй гэж дүгнэнэ.
+Өөрөөр хэлбэл, энэ эмнэлзүйн нөхцөлд вакцин нөлөөтэй гэж дүгнэхэд хангалттай хүчтэй нотолгоо байхгүй.
+(2) $H_0$-г няцааж, вакцин тустай гэж үзэхэд хангалттай хүчтэй нотолгоо байна гэж дүгнэнэ.
+Албан ёсны судалгаанд бид маш ховор үр дүнг санаандгүй ажигласан гэсэн тайлбарыг ихэвчлэн няцаадаг.
+Иймээс энэ вакцины хувьд үл хамаарах загварыг няцааж, өрсөлдөгч загварыг дэмжинэ.
+Өөрөөр хэлбэл, энэ эмнэлзүйн нөхцөлд вакцин хумхаа өвчнөөс тодорхой хэмжээнд хамгаалдаг гэх хүчтэй нотолгоог өгөгдөл өгч байна гэж дүгнэнэ.
 
-One field of statistics, statistical inference, is built on evaluating whether such differences are due to chance.
-In statistical inference, data scientists evaluate which model is most reasonable given the data.
-Errors do occur, just like rare events, and we might choose the wrong model.
-While we do not always choose correctly, statistical inference gives us tools to control and evaluate how often decision errors occur.
+Ийм ялгаа санамсаргүй тохиолдлоос үүдсэн эсэхийг үнэлэх нь статистикийн нэг салбар болох статистик дүгнэлтийн үндэс юм.
+Статистик дүгнэлт хийхдээ өгөгдлийн шинжлэх ухааны мэргэжилтнүүд өгөгдөлд үндэслэн аль загвар хамгийн үндэслэлтэйг үнэлдэг.
+Ховор үйл явдал тохиолддогтой адил алдаа ч гарч, буруу загвар сонгож болно.
+Бид үргэлж зөв сонголт хийдэггүй ч статистик дүгнэлт нь шийдвэрийн алдаа хэр олон гарахыг хянах, үнэлэх арга өгдөг.
 
 \clearpage
 
-## Interactive R tutorials {#sec-foundations-tutorials}
+## Интерактив R хичээлүүд {#sec-foundations-tutorials}
 
-Navigate the concepts you've learned in this part in R using the following self-paced tutorials.
-All you need is your browser to get started!
+Энэ хэсэгт сурсан ойлголтуудаа өөрийн хурдаар үзэх дараах интерактив хичээлүүдээр R дээр бататгаарай.
+Эхлэхэд зөвхөн веб хөтөч хэрэгтэй!
 
 ::: {.alltutorials data-latex=""}
-[Tutorial 4: Foundations of inference](https://openintrostat.github.io/ims-tutorials/04-foundations/)
+[Сургалт 4: Дүгнэлтийн үндэс](https://openintrostat.github.io/ims-tutorials/04-foundations/)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://openintrostat.github.io/ims-tutorials/04-foundations>
@@ -308,7 +308,7 @@ All you need is your browser to get started!
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 4 - Lesson 1: Sampling variability](https://openintro.shinyapps.io/ims-04-foundations-01/)
+[Сургалт 4 - Хичээл 1: Түүвэрлэлтийн хэлбэлзэл](https://openintro.shinyapps.io/ims-04-foundations-01/)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://openintro.shinyapps.io/ims-04-foundations-01>
@@ -316,7 +316,7 @@ All you need is your browser to get started!
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 4 - Lesson 2: Randomization test](https://openintro.shinyapps.io/ims-04-foundations-02/)
+[Сургалт 4 - Хичээл 2: Санамсаргүйжүүлэлтийн шалгалт](https://openintro.shinyapps.io/ims-04-foundations-02/)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://openintro.shinyapps.io/ims-04-foundations-02>
@@ -324,7 +324,7 @@ All you need is your browser to get started!
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 4 - Lesson 3: Errors in hypothesis testing](https://openintro.shinyapps.io/ims-04-foundations-03/)
+[Сургалт 4 - Хичээл 3: Таамаглал шалгалтын алдаа](https://openintro.shinyapps.io/ims-04-foundations-03/)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://openintro.shinyapps.io/ims-04-foundations-03>
@@ -332,7 +332,7 @@ All you need is your browser to get started!
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 4 - Lesson 4: Parameters and confidence intervals](https://openintro.shinyapps.io/ims-04-foundations-04/)
+[Сургалт 4 - Хичээл 4: Параметр ба итгэлцүүр интервал](https://openintro.shinyapps.io/ims-04-foundations-04/)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://openintro.shinyapps.io/ims-04-foundations-04>
@@ -340,19 +340,19 @@ All you need is your browser to get started!
 :::
 
 ::: {.content-hidden unless-format="pdf"}
-You can also access the full list of tutorials supporting this book at <https://openintrostat.github.io/ims-tutorials>.
+Энэ номын дагалдах хичээлүүдийн бүрэн жагсаалтыг <https://openintrostat.github.io/ims-tutorials> хаягаас үзэж болно.
 :::
 
 ::: {.content-visible when-format="html"}
-You can also access the full list of tutorials supporting this book [here](https://openintrostat.github.io/ims-tutorials).
+Энэ номын дагалдах хичээлүүдийн бүрэн жагсаалтыг [эндээс](https://openintrostat.github.io/ims-tutorials) үзэж болно.
 :::
 
-## R labs {#sec-foundations-labs}
+## R лабораторийн ажил {#sec-foundations-labs}
 
-Further apply the concepts you've learned in this part in R with computational labs that walk you through a data analysis case study.
+Өгөгдлийн шинжилгээний тохиолдлын судалгааг алхам алхмаар тайлбарласан тооцооллын лабораторийн ажлаар энэ хэсэгт сурсан ойлголтоо R дээр хэрэглээрэй.
 
 ::: {.singlelab data-latex=""}
-[Sampling distributions - Does science benefit you?](https://www.openintro.org/go?id=ims-r-lab-foundations-1)\
+[Түүвэрлэлтийн тархалт - Шинжлэх ухаан танд тустай юу?](https://www.openintro.org/go?id=ims-r-lab-foundations-1)\
 
 ::: {.content-hidden unless-format="pdf"}
 <https://www.openintro.org/go?id=ims-r-lab-foundations-1>
@@ -360,7 +360,7 @@ Further apply the concepts you've learned in this part in R with computational l
 :::
 
 ::: {.singlelab data-latex=""}
-[Confidence intervals - Climate change](https://www.openintro.org/go?id=ims-r-lab-foundations-2)
+[Итгэлцүүр интервал - Уур амьсгалын өөрчлөлт](https://www.openintro.org/go?id=ims-r-lab-foundations-2)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://www.openintro.org/go?id=ims-r-lab-foundations-2>
@@ -368,9 +368,9 @@ Further apply the concepts you've learned in this part in R with computational l
 :::
 
 ::: {.content-hidden unless-format="pdf"}
-You can also access the full list of labs supporting this book at <https://www.openintro.org/go?id=ims-r-labs>.
+Энэ номын дагалдах лабораторийн ажлын бүрэн жагсаалтыг <https://www.openintro.org/go?id=ims-r-labs> хаягаас үзэж болно.
 :::
 
 ::: {.content-visible when-format="html"}
-You can also access the full list of labs supporting this book [here](https://www.openintro.org/go?id=ims-r-labs).
+Энэ номын дагалдах лабораторийн ажлын бүрэн жагсаалтыг [эндээс](https://www.openintro.org/go?id=ims-r-labs) үзэж болно.
 :::

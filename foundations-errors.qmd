@@ -1,4 +1,4 @@
-# Decision Errors {#sec-foundations-decision-errors}
+# Шийдвэрийн алдаа {#sec-foundations-decision-errors}
 
 ```{r}
 #| include: false
@@ -6,22 +6,22 @@ source("_common.R")
 ```
 
 ::: {.chapterintro data-latex=""}
-Using data to make inferential decisions about larger populations is not a perfect process.
-As seen in [Chapter -@sec-foundations-randomization], a small p-value typically leads the researcher to a decision to reject the null claim or hypothesis.
-Sometimes, however, data can produce a small p-value when the null hypothesis is actually true and the data are just inherently variable.
-Here we describe the errors which can arise in hypothesis testing, how to define and quantify the different errors, and suggestions for mitigating errors if possible.
+Өгөгдлөөр илүү өргөн эх олонлогийн талаар дүгнэн шийдвэр гаргах үйл явц төгс биш.
+[Chapter -@sec-foundations-randomization]-т үзсэнээр бага p-утга гарвал судлаач ихэвчлэн тэг өгүүлэмж буюу таамаглалыг няцаадаг.
+Гэхдээ заримдаа тэг таамаглал үнэн байсан ч өгөгдлийн зүй ёсны хэлбэлзлээс шалтгаалан бага p-утга гарч болно.
+Энд таамаглал шалгах үед гарч болох алдааг тодорхойлж, төрөл бүрийн алдааг хэрхэн хэмжих, боломжтой үед хэрхэн багасгахыг авч үзнэ.
 :::
 
 \index{decision errors}
 
-Hypothesis tests are not flawless.
-Just think of the court system: innocent people are sometimes wrongly convicted and the guilty sometimes walk free.
-Similarly, data can point to the wrong conclusion.
-However, what distinguishes statistical hypothesis tests from a court system is that our framework allows us to quantify and control how often the data lead us to the incorrect conclusion.
+Таамаглал шалгалтад алдаа гарч болно.
+Шүүхийн жишээг бодъё. Заримдаа гэм буруугүй хүн яллуулж, гэм буруутай хүн суллагддаг.
+Үүнтэй адил өгөгдөл буруу дүгнэлтэд хүргэж болно.
+Статистикийн таамаглал шалгалтын давуу тал нь өгөгдөл биднийг хэр олон удаа буруу дүгнэлтэд хүргэхийг хэмжиж, хянах боломжтой байдагт оршино.
 
-In a hypothesis test, there are two competing hypotheses: the null and the alternative.
-We make a statement about which one might be true, but we might choose incorrectly.
-There are four possible scenarios in a hypothesis test, which are summarized in @tbl-fourHTScenarios.
+Таамаглал шалгалтад өрсөлдөх хоёр таамаглал бий. Тэдгээр нь тэг болон өрсөлдөгч таамаглал юм.
+Аль нь үнэн байж болох талаар дүгнэлт хийдэг ч бидний сонголт буруу байж болно.
+Таамаглал шалгалтын дөрвөн боломжит нөхцөлийг @tbl-fourHTScenarios хүснэгтэд хураангуйлжээ.
 
 ```{r}
 #| label: tbl-fourHTScenarios
@@ -45,9 +45,9 @@ ht_scenarios |>
   column_spec(2:3, width = "12em")
 ```
 
-A **Type I error**\index{Type I error} is rejecting the null hypothesis when $H_0$ is actually true.
-Since we rejected the null hypothesis in the sex discrimination and opportunity cost studies, it is possible that we made a Type I error in one or both of those studies.
-A **Type II error**\index{Type II error} is failing to reject the null hypothesis when the alternative is actually true.
+$H_0$ үнэн байхад тэг таамаглалыг няцаахыг **I төрлийн алдаа**\index{Type I error} гэнэ.
+Хүйсээр ялгаварлах болон алдагдсан боломжийн өртгийн судалгаанд тэг таамаглалыг няцаасан тул аль нэгэнд нь эсвэл хоёуланд нь I төрлийн алдаа гаргасан байж болно.
+Өрсөлдөгч таамаглал үнэн байхад тэг таамаглалыг няцааж чадахгүй байхыг **II төрлийн алдаа**\index{Type II error} гэнэ.
 
 ```{r}
 #| include: false
@@ -55,59 +55,59 @@ terms_chp_14 <- c("Type I error", "Type II error")
 ```
 
 ::: {.workedexample data-latex=""}
-In a US court, the defendant is either innocent $(H_0)$ or guilty $(H_A).$ What does a Type I error represent in this context?
-What does a Type II error represent?
-@tbl-fourHTScenarios may be useful.
+АНУ-ын шүүхэд шүүгдэгч гэм буруугүй $(H_0)$ эсвэл гэм буруутай $(H_A).$ Энэ нөхцөлд I төрлийн алдаа юуг илэрхийлэх вэ?
+II төрлийн алдаа юуг илэрхийлэх вэ?
+@tbl-fourHTScenarios хүснэгт тус болж магадгүй.
 
 ------------------------------------------------------------------------
 
-If the court makes a Type I error, this means the defendant is innocent $(H_0$ true) but wrongly convicted.
-A Type II error means the court failed to reject $H_0$ (i.e., failed to convict the person) when they were in fact guilty $(H_A$ true).
+Шүүх I төрлийн алдаа гаргавал шүүгдэгч гэм буруугүй $(H_0$ үнэн) боловч буруугаар яллуулсан гэсэн үг.
+II төрлийн алдаа нь тухайн хүн үнэндээ гэм буруутай $(H_A$ үнэн) байхад шүүх $H_0$-г няцаагаагүй (өөрөөр хэлбэл, тухайн хүнийг яллаагүй) гэсэн үг.
 :::
 
 ::: {.guidedpractice data-latex=""}
-Consider the opportunity cost study where we concluded students were less likely to make a DVD purchase if they were reminded that money not spent now could be spent later.
-What would a Type I error represent in this context?[^14-foundations-errors-1]
+Алдагдсан боломжийн өртгийн судалгаанд одоо зарцуулаагүй мөнгөө дараа хэрэглэж болохыг сануулахад оюутнуудын DVD худалдаж авах магадлал буурсан гэж дүгнэснээ санаарай.
+Энэ нөхцөлд I төрлийн алдаа ямар утгатай вэ?[^14-foundations-errors-1]
 :::
 
-[^14-foundations-errors-1]: Making a Type I error in this context would mean that reminding students that money not spent now can be spent later does not affect their buying habits, despite the strong evidence (the data suggesting otherwise) found in the experiment.
-    Notice that this does *not* necessarily mean something was wrong with the data or that we made a computational mistake.
-    Sometimes data simply point us to the wrong conclusion, which is why scientific studies are often repeated to check initial findings.
+[^14-foundations-errors-1]: Туршилтын өгөгдөл хүчтэй нотолгоо өгсөн ч одоо зарцуулаагүй мөнгөө дараа хэрэглэж болохыг сануулах нь оюутнуудын худалдан авах дадалд үнэндээ нөлөөгүй бол I төрлийн алдаа гаргасан гэсэн үг.
+    Энэ нь өгөгдөлд доголдол байсан эсвэл тооцоонд алдаа гаргасан гэсэн үг *заавал биш*.
+    Заримдаа өгөгдөл өөрөө буруу дүгнэлтэд хүргэдэг учраас анхны үр дүнг шалгахын тулд шинжлэх ухааны судалгааг ихэвчлэн давтдаг.
 
 ::: {.workedexample data-latex=""}
-How could we reduce the Type I error rate in US courts?
-What influence would this have on the Type II error rate?
+АНУ-ын шүүхэд I төрлийн алдаа гарах хувийг хэрхэн бууруулж болох вэ?
+Ингэвэл II төрлийн алдаа гарах хувьд хэрхэн нөлөөлөх вэ?
 
 ------------------------------------------------------------------------
 
-To lower the Type I error rate, we might raise our standard for conviction from "beyond a reasonable doubt" to "beyond a conceivable doubt" so fewer people would be wrongly convicted.
-However, this would also make it more difficult to convict the people who are actually guilty, so we would make more Type II errors.
+I төрлийн алдааг бууруулахын тулд ял оноох шалгуурыг "үндэслэлтэй эргэлзээ үлдэхгүй" гэдгээс "төсөөлж болох ямар ч эргэлзээ үлдэхгүй" болгон чангаруулж болно. Ингэвэл буруугаар яллуулах хүн цөөрнө.
+Гэхдээ ингэхэд үнэхээр гэм буруутай хүнийг яллахад ч хэцүү болж, II төрлийн алдаа олширно.
 :::
 
 ::: {.guidedpractice data-latex=""}
-How could we reduce the Type II error rate in US courts?
-What influence would this have on the Type I error rate?[^14-foundations-errors-2]
+АНУ-ын шүүхэд II төрлийн алдаа гарах хувийг хэрхэн бууруулж болох вэ?
+Ингэвэл I төрлийн алдаа гарах хувьд хэрхэн нөлөөлөх вэ?[^14-foundations-errors-2]
 :::
 
-[^14-foundations-errors-2]: To lower the Type II error rate, we want to convict more guilty people.
-    We could lower the standards for conviction from "beyond a reasonable doubt" to "beyond a little doubt".
-    Lowering the bar for guilt will also result in more wrongful convictions, raising the Type I error rate.
+[^14-foundations-errors-2]: II төрлийн алдааг багасгахын тулд гэм буруутай хүмүүсээс илүү олныг яллах хэрэгтэй.
+    Ял оноох шалгуурыг "үндэслэлтэй эргэлзээ үлдэхгүй" гэдгээс "багахан эргэлзээнээс цаашгүй" болгон сулруулж болно.
+    Гэм буруутайд тооцох босгыг бууруулбал буруугаар яллуулах хүн олширч, I төрлийн алдааны хувь өснө.
 
 \index{decision errors}
 
-The example and guided practice above provide an important lesson: if we reduce how often we make one type of error, we generally make more of the other type.
+Дээрх жишээ, Чиглүүлэгтэй дасгалаас нэг төрлийн алдааг багасгахад нөгөө төрлийн алдаа ихэвчлэн олширдгийг харж болно.
 
-## Discernibility level
+## Ялган таних түвшин
 
-The **discernibility level**\index{discernibility level}\index{significance level} provides the cutoff for the p-value which will lead to a decision of "reject the null hypothesis." Choosing a discernibility level for a test is important in many contexts, and the traditional level is 0.05.
-However, it is sometimes helpful to adjust the discernibility level based on the application.
-We may select a level that is smaller or larger than 0.05 depending on the consequences of any conclusions reached from the test.
+**Ялган таних түвшин**\index{discernibility level}\index{significance level} нь тэг таамаглалыг няцаах шийдвэр гаргах p-утгын босго юм. Шалгалтын ялган таних түвшнийг сонгох нь олон нөхцөлд чухал бөгөөд уламжлалт утга нь 0.05.
+Гэхдээ заримдаа хэрэглээнээс хамааран ялган таних түвшнийг өөрчлөх нь тустай.
+Шалгалтаас гарах дүгнэлтийн үр дагаврыг харгалзан 0.05-аас бага эсвэл их түвшин сонгож болно.
 
-If making a Type I error is dangerous or especially costly, we should choose a small discernibility level (e.g., 0.01 or 0.001).
-If we want to be very cautious about rejecting the null hypothesis, we demand very strong evidence favoring the alternative $H_A$ before we would reject $H_0.$
+I төрлийн алдаа нь аюултай эсвэл онцгой их өртөгтэй бол бага ялган таних түвшин (жишээлбэл, 0.01 эсвэл 0.001) сонгоно.
+Тэг таамаглалыг няцаахдаа маш болгоомжтой хандахыг хүсвэл $H_0.$-г няцаахаас өмнө өрсөлдөгч таамаглал $H_A$-г дэмжих маш хүчтэй нотолгоо шаардана.
 
-If a Type II error is relatively more dangerous or much more costly than a Type I error, then we should choose a higher discernibility level (e.g., 0.10).
-Here we want to be cautious about failing to reject $H_0$ when the null is actually false.
+II төрлийн алдаа I төрлийн алдаанаас илүү аюултай эсвэл хавьгүй өртөгтэй бол илүү өндөр ялган таних түвшин (жишээлбэл, 0.10) сонгоно.
+Энэ үед тэг таамаглал худал байхад $H_0$-г няцааж чадахгүй үлдэхээс сэргийлэхийг зорьж байна.
 
 ```{r}
 #| include: false
@@ -115,34 +115,34 @@ terms_chp_14 <- c(terms_chp_14, "discernibility level", "significance level")
 ```
 
 ::: {.tip data-latex=""}
-**Discernibility levels should reflect consequences of errors.**
+**Ялган таних түвшин алдааны үр дагаврыг тусгах ёстой.**
 
-The discernibility level selected for a test should reflect the real-world consequences associated with making a Type I or Type II error.
+Шалгалтад сонгосон ялган таних түвшин I эсвэл II төрлийн алдаа гаргах бодит үр дагаврыг харгалзсан байх ёстой.
 :::
 
-## Two-sided hypotheses {#sec-two-sided-hypotheses}
+## Хоёр талт таамаглал {#sec-two-sided-hypotheses}
 
 \index{hypothesis testing}
 
-In [Chapter -@sec-foundations-randomization] we explored whether women were discriminated against and whether a simple trick could make students a little thriftier.
-In these two case studies, we have actually ignored some possibilities:
+[Chapter -@sec-foundations-randomization]-т эмэгтэйчүүдийг ялгаварласан эсэх, мөн энгийн сануулгаар оюутнуудыг арай хэмнэлттэй болгож болох эсэхийг судалсан.
+Энэ хоёр тохиолдлын судалгаанд зарим боломжийг авч үзээгүй.
 
--   What if *men* are actually discriminated against?
--   What if the money trick actually makes students *spend more*?
+-   Үнэндээ *эрэгтэйчүүдийг* ялгаварласан бол яах вэ?
+-   Мөнгөний тухай сануулга оюутнуудыг *илүү их зарцуулахад* хүргэдэг бол яах вэ?
 
-These possibilities weren't considered in our original hypotheses or analyses.
-The disregard of the extra alternatives may have seemed natural since the data pointed in the directions in which we framed the problems.
-However, there are two dangers if we ignore possibilities that disagree with our data or that conflict with our world view:
+Анхны таамаглал, шинжилгээнд эдгээр боломжийг авч үзээгүй.
+Өгөгдлийн чиглэл судалгааны асуултаа томьёолсон чиглэлтэй таарч байсан тул бусад боломжийг орхих нь зүй ёсны мэт санагдсан байж болно.
+Гэвч өгөгдөл эсвэл бидний үзэл бодолтой зөрөх боломжуудыг орхиход хоёр эрсдэл бий.
 
-1.  Framing an alternative hypothesis simply to match the direction that the data point will generally inflate the Type I error rate.
-    After all the work we have done (and will continue to do) to rigorously control the error rates in hypothesis tests, careless construction of the alternative hypotheses can disrupt that hard work.
+1.  Өгөгдлийн заасан чиглэлтэй тааруулахын тулд өрсөлдөгч таамаглалыг томьёолбол I төрлийн алдаа гарах хувь ихэвчлэн өснө.
+    Таамаглал шалгалтын алдааны хувийг нягт хянахын тулд ихээхэн ажил хийдэг. Өрсөлдөгч таамаглалыг хайхрамжгүй томьёолбол тэр ажил үр дүнгүй болно.
 
-2.  If we only use alternative hypotheses that agree with our worldview, then we are going to be subjecting ourselves to **confirmation bias**\index{confirmation bias}, which means we are looking for data that supports our ideas.
-    That's not very scientific, and we can do better!
+2.  Зөвхөн өөрсдийн үзэл бодолтой нийцсэн өрсөлдөгч таамаглал хэрэглэвэл **батлах хазайлт**\index{confirmation bias} гарна. Өөрөөр хэлбэл, зөвхөн өөрсдийн санааг дэмжих өгөгдлийг эрж хайна.
+    Энэ нь шинжлэх ухаанч хандлага биш. Бид үүнээс илүү нягт ажиллаж чадна!
 
-The original hypotheses we have seen are called **one-sided hypothesis tests**\index{one-sided hypothesis test} because they only explored one direction of possibilities.
-Such hypotheses are appropriate when we are exclusively interested in the single direction, but usually we want to consider all possibilities.
-To do so, let's learn about **two-sided hypothesis tests**\index{two-sided hypothesis test} in the context of a new study that examines the impact of using blood thinners on patients who have undergone CPR.
+Анхны жишээнүүдэд боломжит ялгааг зөвхөн нэг чиглэлд шалгасан тул тэдгээрийг **нэг талт таамаглал шалгалт**\index{one-sided hypothesis test} гэнэ.
+Зөвхөн нэг чиглэлийг сонирхож байгаа үед ийм таамаглал тохирно. Гэхдээ ихэвчлэн бүх боломжийг авч үзэхийг хүсдэг.
+Үүний тулд зүрх, уушгины сэхээн амьдруулалт хийлгэсэн өвчтөнд цус шингэлэх эм хэрэглэхэд ямар нөлөө гарахыг судалсан жишээгээр **хоёр талт таамаглал шалгалтыг**\index{two-sided hypothesis test} үзье.
 
 ```{r}
 #| include: false
@@ -154,47 +154,47 @@ terms_chp_14 <- c(
 )
 ```
 
-Cardiopulmonary resuscitation (CPR) is a procedure used on individuals suffering a heart attack when other emergency resources are unavailable.
-This procedure is helpful in providing some blood circulation to keep a person alive, but CPR chest compression can also cause internal injuries.
-Internal bleeding and other injuries that can result from CPR complicate additional treatment efforts.
-For instance, blood thinners may be used to help release a clot that is causing the heart attack once a patient arrives in the hospital.
-However, blood thinners negatively affect internal injuries.
+Зүрх, уушгины сэхээн амьдруулалт (CPR) нь өөр яаралтай тусламж үзүүлэх боломжгүй үед зүрхний шигдээстэй хүнд хийдэг арга хэмжээ юм.
+Энэ арга хэмжээ цусны эргэлтийг тодорхой хэмжээнд хадгалж хүнийг амьд байлгахад тустай боловч цээж шахах үед дотор эрхтэн гэмтэж болно.
+CPR-аас үүдэж болох дотуур цус алдалт болон бусад гэмтэл дараагийн эмчилгээг хүндрүүлдэг.
+Жишээлбэл, өвчтөн эмнэлэгт ирсний дараа зүрхний шигдээс үүсгэсэн бүлэнгийн нөлөөг арилгахад цус шингэлэх эм хэрэглэж болно.
+Гэхдээ цус шингэлэх эм дотор гэмтлийн байдлыг дордуулж болзошгүй.
 
-Here we consider an experiment with patients who underwent CPR for a heart attack and were subsequently admitted to a hospital.
-Each patient was randomly assigned to either receive a blood thinner (treatment group) or not receive a blood thinner (control group).
-The outcome variable of interest was whether the patient survived for at least 24 hours.
+Зүрхний шигдээсийн улмаас CPR хийлгэсний дараа эмнэлэгт хэвтсэн өвчтөнүүдийн туршилтыг авч үзье.
+Өвчтөн бүрийг цус шингэлэх эм авах (туршилтын бүлэг) эсвэл авахгүй (хяналтын бүлэг) нөхцөлд санамсаргүйгээр хуваарилсан.
+Сонирхож буй үр дүнгийн хувьсагч нь өвчтөн дор хаяж 24 цаг амьд үлдсэн эсэх байв.
 [@Bottiger:2001]
 
 ::: {.data data-latex=""}
-The [`cpr`](http://openintrostat.github.io/openintro/reference/cpr.html) data can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[`cpr`](http://openintrostat.github.io/openintro/reference/cpr.html) өгөгдөл R-ийн [**openintro**](http://openintrostat.github.io/openintro) багцад бий.
 :::
 
 ::: {.workedexample data-latex=""}
-Form hypotheses for this study in plain and statistical language.
-Let $p_C$ represent the true survival rate of people who do not receive a blood thinner (corresponding to the control group) and $p_T$ represent the survival rate for people receiving a blood thinner (corresponding to the treatment group).
+Энэ судалгааны таамаглалыг энгийн үгээр болон статистикийн тэмдэглэгээгээр томьёол.
+Цус шингэлэх эм аваагүй хүмүүсийн (хяналтын бүлэг) амьд үлдэх бодит хувийг $p_C$, цус шингэлэх эм авсан хүмүүсийн (туршилтын бүлэг) амьд үлдэх хувийг $p_T$ гэж тэмдэглэе.
 
 ------------------------------------------------------------------------
 
-We want to understand whether blood thinners are helpful or harmful.
-We'll consider both of these possibilities using a two-sided hypothesis test.
+Цус шингэлэх эм тустай эсвэл хортой эсэхийг ойлгохыг хүсэж байна.
+Хоёр талт таамаглал шалгалтаар энэ хоёр боломжийг хоёуланг нь авч үзнэ.
 
--   $H_0:$ Blood thinners do not have an overall survival effect, i.e., the survival proportions are the same in each group.
+-   $H_0:$ Цус шингэлэх эм амьд үлдэхэд ерөнхийдөө нөлөөгүй. Хоёр бүлгийн амьд үлдэх хувь ижил.
     $p_T - p_C = 0.$
 
--   $H_A:$ Blood thinners have an impact on survival, either positive or negative, but not zero.
+-   $H_A:$ Цус шингэлэх эм амьд үлдэхэд эерэг эсвэл сөрөг нөлөөтэй. Нөлөө нь тэг биш.
     $p_T - p_C \neq 0.$
 
-Note that if we had done a one-sided hypothesis test, the resulting hypotheses would have been:
+Нэг талт таамаглал шалгасан бол дараах таамаглалууд гарах байсныг анзаараарай.
 
--   $H_0:$ Blood thinners do not have a positive overall survival effect, i.e., the survival proportions for the blood thinner group is the same or lower than the control group.
+-   $H_0:$ Цус шингэлэх эм амьд үлдэхэд эерэг нөлөөгүй. Эм авсан бүлгийн амьд үлдэх хувь хяналтын бүлэгтэй ижил эсвэл бага.
     $p_T - p_C \leq 0.$
 
--   $H_A:$ Blood thinners have a positive impact on survival.
+-   $H_A:$ Цус шингэлэх эм амьд үлдэхэд эерэг нөлөөтэй.
     $p_T - p_C > 0.$
 :::
 
-There were 50 patients in the experiment who did not receive a blood thinner and 40 patients who did.
-The study results are shown in @tbl-cpr-summary.
+Туршилтад цус шингэлэх эм аваагүй 50, авсан 40 өвчтөн байжээ.
+Судалгааны үр дүнг @tbl-cpr-summary хүснэгтэд үзүүлэв.
 
 ```{r}
 #| label: tbl-cpr-summary
@@ -225,19 +225,19 @@ cpr |>
 ```
 
 ::: {.guidedpractice data-latex=""}
-What is the observed survival rate in the control group?
-And in the treatment group?
-Also, provide a point estimate $(\hat{p}_T - \hat{p}_C)$ for the true difference in population survival proportions across the two groups: $p_T - p_C.$[^14-foundations-errors-3]
+Хяналтын бүлэгт ажиглагдсан амьд үлдэх хувь хэд вэ?
+Туршилтын бүлэгт хэд вэ?
+Мөн хоёр бүлгийн эх олонлогийн амьд үлдэх бодит хувийн ялгаа $p_T - p_C.$-ийн цэгэн үнэлгээ $(\hat{p}_T - \hat{p}_C)$-г өг.[^14-foundations-errors-3]
 :::
 
-[^14-foundations-errors-3]: Observed control survival rate: $\hat{p}_C = \frac{11}{50} = 0.22.$ Treatment survival rate: $\hat{p}_T = \frac{14}{40} = 0.35.$ Observed difference: $\hat{p}_T - \hat{p}_C = 0.35 - 0.22 = 0.13.$
+[^14-foundations-errors-3]: Хяналтын бүлгийн ажиглагдсан амьд үлдэх хувь: $\hat{p}_C = \frac{11}{50} = 0.22.$ Туршилтын бүлгийн амьд үлдэх хувь: $\hat{p}_T = \frac{14}{40} = 0.35.$ Ажиглагдсан ялгаа: $\hat{p}_T - \hat{p}_C = 0.35 - 0.22 = 0.13.$
 
-According to the point estimate, for patients who have undergone CPR outside of the hospital, an additional 13% of these patients survive when they are treated with blood thinners.
-However, we wonder if this difference could be easily explainable by chance, if the treatment has no effect on survival.
+Цэгэн үнэлгээгээр эмнэлэгт ирэхээс өмнө CPR хийлгэсэн өвчтөнүүдийн амьд үлдэх хувь цус шингэлэх эм авсан үед 13 нэгж хувиар өндөр байна.
+Харин эмчилгээ амьд үлдэхэд нөлөөгүй бол ийм ялгаа санамсаргүй тохиолдлоор амархан гарах эсэхийг сонирхоно.
 
-As we did in past studies, we will simulate what type of differences we might see from chance alone under the null hypothesis.
-By randomly assigning each of the patient's files to a "simulated treatment" or "simulated control" allocation, we get a new grouping.
-If we repeat this simulation 1,000 times, we can build a **null distribution**\index{null distribution} of the differences shown in @fig-CPR-study-right-tail.
+Өмнөх судалгаануудын адил тэг таамаглалын үед зөвхөн санамсаргүй тохиолдлоор ямар ялгаа гарахыг симуляцална.
+Өвчтөн бүрийн хувийн хэргийг "дуураймал туршилтын" эсвэл "дуураймал хяналтын" бүлэгт санамсаргүй хуваарилж шинэ бүлгүүд үүсгэнэ.
+Симуляцийг 1,000 удаа давтвал @fig-CPR-study-right-tail зурагт үзүүлсэн ялгаануудын **тэг тархалтыг**\index{null distribution} байгуулж болно.
 
 ```{r}
 #| include: false
@@ -285,14 +285,14 @@ cpr_tail <- cpr_rand_dist |>
   pull()
 ```
 
-The right tail area is `r cpr_tail`.
-(Note: it is only a coincidence that we also have $\hat{p}_T - \hat{p}_C=0.13.)$ However, contrary to how we calculated the p-value in previous studies, the p-value of this test is not actually the tail area we calculated, i.e., it's not `r cpr_tail`!
+Баруун сүүлний талбай `r cpr_tail` байна.
+($\hat{p}_T - \hat{p}_C=0.13.)$ гарсан нь давхцал юм. Өмнөх судалгаанаас ялгаатай нь уг шалгалтын p-утга бидний тооцсон ганц сүүлний талбай буюу `r cpr_tail` биш!
 
-The p-value is defined as the probability we observe a result at least as favorable to the alternative hypothesis as the observed difference.
-In this case, any differences less than or equal to -0.13 would also provide equally strong evidence favoring the alternative hypothesis as a difference of +0.13 did.
-A difference of -0.13 would correspond to 13% higher survival rate in the control group than the treatment group.
-In @fig-CPR-study-p-value we have also shaded these differences in the left tail of the distribution.
-These two shaded tails provide a visual representation of the p-value for a two-sided test.
+p-утга гэдэг нь ажиглагдсан ялгаатай дор хаяж адил хэмжээнд өрсөлдөгч таамаглалыг дэмжих үр дүн ажиглагдах магадлал юм.
+Энэ тохиолдолд -0.13-аас бага эсвэл тэнцүү ялгаа нь +0.13 ялгаатай адил хүчтэйгээр өрсөлдөгч таамаглалыг дэмжинэ.
+-0.13 ялгаа нь хяналтын бүлгийн амьд үлдэх хувь туршилтын бүлгийнхээс 13 нэгж хувиар өндөр байгааг илэрхийлнэ.
+@fig-CPR-study-p-value зурагт эдгээр ялгааг тархалтын зүүн сүүлэнд мөн будсан.
+Будсан хоёр сүүл нь хоёр талт шалгалтын p-утгыг дүрслэн харуулна.
 
 ```{r}
 #| label: fig-CPR-study-p-value
@@ -321,59 +321,59 @@ cpr_rand_dist |>
   gghighlight(stat >= 0.13 | stat <= -0.13)
 ```
 
-For a two-sided test, take the single tail (in this case, 0.131) and double it to get the p-value: 0.262.
-Since this p-value is larger than 0.05, we do not reject the null hypothesis.
-That is, we do not find convincing evidence that the blood thinner has any influence on survival of patients who undergo CPR prior to arriving at the hospital.
+Хоёр талт шалгалтын p-утгыг олохдоо нэг сүүлний талбайг (энд 0.131) хоёр дахин үржүүлж, 0.262 гаргана.
+Энэ p-утга 0.05-аас их тул тэг таамаглалыг няцаахгүй.
+Өөрөөр хэлбэл, эмнэлэгт ирэхээс өмнө CPR хийлгэсэн өвчтөнүүдийн амьд үлдэхэд цус шингэлэх эм нөлөөлдөг гэх үнэмшилтэй нотолгоо олдсонгүй.
 
 ::: {.important data-latex=""}
-**Default to a two-sided test.**
+**Ердийн нөхцөлд хоёр талт шалгалт хэрэглэ.**
 
-We want to be rigorous and keep an open mind when we analyze data and evidence.
-Use a one-sided hypothesis test only if you truly have interest in only one direction.
+Өгөгдөл, нотолгоог шинжлэхдээ нягт ажиллаж, боломжит үр дүнд нээлттэй хандахыг зорино.
+Зөвхөн нэг чиглэлийг үнэхээр сонирхож байвал нэг талт таамаглал шалгалт хэрэглэ.
 :::
 
 ::: {.important data-latex=""}
-**Computing a p-value for a two-sided test.**
+**Хоёр талт шалгалтын p-утгыг тооцох нь.**
 
-First compute the p-value for one tail of the distribution, then double that value to get the two-sided p-value.
-That's it!
+Эхлээд тархалтын нэг сүүлний p-утгыг тооцоод, хоёр дахин үржүүлж хоёр талт p-утгыг ол.
+Ингээд болно!
 :::
 
 \vspace{-3mm}
 
 ::: {.workedexample data-latex=""}
-Consider the situation of the medical consultant.
-Now that you know about one-sided and two-sided tests, which type of test do you think is more appropriate?
+Эмнэлгийн зөвлөхийн нөхцөлийг авч үзье.
+Нэг болон хоёр талт шалгалтыг мэддэг болсон тул аль нь илүү тохиромжтой гэж бодож байна вэ?
 
 ------------------------------------------------------------------------
 
-The setting has been framed in the context of the consultant being helpful (which is what led us to a one-sided test originally), but what if the consultant actually performed *worse* than the average?
-Would we care?
-More than ever!
-Since it turns out that we care about a finding in either direction, we should run a two-sided test.
-The p-value for the two-sided test is double that of the one-sided test, here the simulated p-value would be 0.2444.
+Анх зөвлөх тустай байж болох талаас асуултаа томьёолсон тул нэг талт шалгалт хэрэглэсэн. Гэхдээ зөвлөхийн ажил дунджаас *муу* байсан бол яах вэ?
+Энэ нь бидэнд хамаатай юу?
+Бүр ч их хамаатай!
+Аль ч чиглэлийн үр дүн бидэнд чухал тул хоёр талт шалгалт хийнэ.
+Хоёр талт шалгалтын p-утга нэг талтынхаас хоёр дахин их. Энд симуляциар тооцсон p-утга 0.2444 байна.
 :::
 
 \vspace{-5mm}
 
-Generally, to find a two-sided p-value we double the single tail area, which remains a reasonable approach even when the distribution is asymmetric.
-However, the approach can result in p-values larger than 1 when the point estimate is very near the mean in the null distribution; in such cases, we write that the p-value is 1.
-Also, very large p-values computed in this way (e.g., 0.85), may also be slightly inflated.
-Typically, we do not worry too much about the precision of very large p-values because they lead to the same analysis conclusion, even if the value is slightly off.
+Ерөнхийдөө хоёр талт p-утгыг олохын тулд нэг сүүлний талбайг хоёр дахин үржүүлнэ. Тархалт тэгш хэмгүй байсан ч энэ нь боломжийн арга.
+Гэхдээ цэгэн үнэлгээ тэг тархалтын дундажтай маш ойр бол энэ аргаар p-утга 1-ээс их гарч болно. Ийм үед p-утгыг 1 гэж тэмдэглэнэ.
+Энэ аргаар тооцсон аль хэдийн өндөр p-утга (жишээлбэл, 0.85) бага зэрэг хэтрүүлсэн байж болно.
+Маш өндөр p-утгын нарийвчлал ихэвчлэн чухал биш. Бага зэрэг зөрсөн ч шинжилгээний дүгнэлт ижил байна.
 
-## Controlling the Type I error rate
+## I төрлийн алдааны хувийг хянах нь
 
-Now that we understand the difference between one-sided and two-sided tests, we must recognize when to use each type of test.
-Because of the result of increased error rates, it is never okay to change two-sided tests to one-sided tests after observing the data.
-We explore the consequences of ignoring this advice in the next example.
+Нэг болон хоёр талт шалгалтын ялгааг ойлгосон тул алийг нь хэзээ хэрэглэхээ ялгах хэрэгтэй.
+Алдаа гарах хувийг өсгөдөг тул өгөгдлийг харсныхаа дараа хоёр талт шалгалтыг нэг талт болгон өөрчилж болохгүй.
+Энэ зөвлөмжийг үл тоомсорловол ямар үр дагавар гарахыг дараагийн жишээгээр үзье.
 
 ::: {.workedexample data-latex=""}
-Using $\alpha=0.05,$ we show that freely switching from two-sided tests to one-sided tests will lead us to make twice as many Type I errors as intended.
+$\alpha=0.05,$ үед хоёр талтаас нэг талт шалгалтад дур мэдэн шилжихэд I төрлийн алдаа төлөвлөснөөс хоёр дахин олон гарна гэдгийг харуулъя.
 
 ------------------------------------------------------------------------
 
-Suppose we are interested in finding any difference from 0.
-We've created a smooth-looking **null distribution** representing differences due to chance below.
+0-ээс өөр ямар ч ялгааг илрүүлэхийг зорьж байна гэж бодъё.
+Санамсаргүй тохиолдлоор гарах ялгаануудыг төлөөлөх жигд муруйтай **тэг тархалтыг** доор байгуулжээ.
 
 ```{r}
 #| label: type1ErrorDoublingExampleFigure
@@ -392,62 +392,62 @@ arrows(2, 0.17, 1.9, 0.08, length = 0.07, lwd = 1.5)
 text(2.08, 0.21, "5%", cex = 1.2)
 ```
 
-First, suppose the sample difference was larger than 0.
-In a one-sided test, we would set $H_A:$ difference $> 0.$ If the observed difference falls in the upper 5% of the distribution, we would reject $H_0$ since the p-value would just be the single tail.
-Thus, if $H_0$ is true, we incorrectly reject $H_0$ about 5% of the time when the sample mean is above the null value, as shown above.
+Эхлээд түүврийн ялгаа 0-ээс их гэж бодъё.
+Нэг талт шалгалтад $H_A:$ ялгаа $> 0.$ гэж тавина. Ажиглагдсан ялгаа тархалтын дээд 5%-д багтвал p-утга нь нэг сүүлний талбай тул $H_0$-г няцаана.
+Иймээс $H_0$ үнэн бол түүврийн дундаж тэг утгаас дээш талд байх үед нийт тохиолдлын 5% орчимд $H_0$-г буруугаар няцаана. Үүнийг дээр харуулжээ.
 
-Then, suppose the sample difference was smaller than 0.
-In a one-sided test, we would set $H_A:$ difference $< 0.$ If the observed difference falls in the lower 5% of the figure, we would reject $H_0.$ That is, if $H_0$ is true, then we would observe this situation about 5% of the time.
+Одоо түүврийн ялгаа 0-ээс бага гэж бодъё.
+Нэг талт шалгалтад $H_A:$ ялгаа $< 0.$ гэж тавина. Ажиглагдсан ялгаа зургийн доод 5%-д багтвал $H_0.$-г няцаана. Иймээс $H_0$ үнэн үед энэ нөхцөл нийт тохиолдлын 5% орчимд ажиглагдана.
 
-By examining these two scenarios, we can determine that we will make a Type I error $5\%+5\%=10\%$ of the time if we are allowed to swap to the "best" one-sided test for the data.
-This is twice the error rate we prescribed with our discernibility level: $\alpha=0.05$!
+Хоёр нөхцөлийг хамтад нь авч үзвэл өгөгдөлдөө тохирсон "хамгийн сайн" нэг талт шалгалт руу шилжиж болдог гэж үзэхэд нийт тохиолдлын $5\%+5\%=10\%$-д I төрлийн алдаа гарна.
+Энэ нь $\alpha=0.05$ ялган таних түвшнээр тогтоосон алдааны хувиас хоёр дахин их!
 :::
 
 ::: {.important data-latex=""}
-**Hypothesis tests should be set up *before* seeing the data.**
+**Таамаглал шалгалтыг өгөгдөл харахаас *өмнө* төлөвлөнө.**
 
-After observing data, it is tempting to turn a two-sided test into a one-sided test.
-Avoid this temptation.
-Hypotheses should be set up *before* observing the data.
+Өгөгдлийг харсны дараа хоёр талт шалгалтыг нэг талт болгох хүсэл төрж болно.
+Ийм өөрчлөлт хийхээс зайлсхий.
+Таамаглалыг өгөгдөл харахаас *өмнө* томьёолно.
 :::
 
 \index{hypothesis testing}
 
-## Power {#sec-pow}
+## Шалгалтын чадал {#sec-pow}
 
-Although we won't go into extensive detail here, power is an important topic for follow-up consideration after understanding the basics of hypothesis testing.
-A good power analysis is a vital preliminary step to any study as it will inform whether the data you collect are sufficient for being able to conclude your research broadly.
+Энд дэлгэрүүлэн үзэхгүй ч таамаглал шалгалтын үндсийг ойлгосны дараа шалгалтын чадлыг авч үзэх нь чухал.
+Чадлын шинжилгээ нь судалгаа бүрийн чухал бэлтгэл юм. Цуглуулах өгөгдөл судалгааныхаа талаар өргөн хүрээнд дүгнэлт хийхэд хүрэлцэх эсэхийг энэ шинжилгээ харуулна.
 
-Often times in experiment planning, there are two competing considerations:
+Туршилт төлөвлөхөд ихэвчлэн хоёр шаардлагыг зэрэг бодолцдог.
 
--   We want to collect enough data that we can detect important effects.
--   Collecting data can be expensive, and, in experiments involving people, there may be some risk to patients.
+-   Чухал нөлөөг илрүүлэхэд хангалттай өгөгдөл цуглуулахыг зорьдог.
+-   Өгөгдөл цуглуулах нь өндөр өртөгтэй байж болно. Хүн оролцуулсан туршилтад өвчтөнд эрсдэл учирч болно.
 
-When planning a study, we want to know how likely we are to detect an effect we care about.
-In other words, if there is a real effect, and that effect is large enough that it has practical value, then what is the probability that we detect that effect?
-This probability is called the **power**\index{power}, and we can compute it for different sample sizes or different effect sizes.
+Судалгаа төлөвлөхдөө бид сонирхож буй нөлөөгөө илрүүлэх магадлалыг мэдэхийг хүсдэг.
+Өөрөөр хэлбэл, бодит нөлөө байгаа бөгөөд практик ач холбогдолтой хэмжээнд хүрсэн бол түүнийг илрүүлэх магадлал хэд вэ?
+Энэ магадлалыг **шалгалтын чадал**\index{power} гэнэ. Үүнийг түүврийн хэмжээ эсвэл нөлөөний хэмжээний өөр өөр утгаар тооцож болно.
 
 ::: {.important data-latex=""}
-**Power.**
+**Шалгалтын чадал.**
 
-The power of the test is the probability of rejecting the null claim when the alternative claim is true.
+Шалгалтын чадал гэдэг нь өрсөлдөгч таамаглал үнэн үед тэг таамаглалыг няцаах магадлал юм.
 
-How easy it is to detect the effect depends on both how big the effect is (e.g., how good the medical treatment is) as well as the sample size.
+Нөлөөг илрүүлэхэд хэр хялбар байх нь нөлөө хэр их (жишээлбэл, эмчилгээ хэр сайн) болон түүврийн хэмжээнээс шалтгаална.
 :::
 
-We think of power as the probability that you will become rich and famous from your science.
-In order for your science to make a splash, you need to have good ideas!
-That is, you won't become famous if you happen to find a single Type I error which rejects the null hypothesis.
-Instead, you'll become famous if your science is very good and important (that is, if the alternative hypothesis is true).
-The better your science is (i.e., the better the medical treatment), the larger the *effect size* and the easier it will be for you to convince people of your work.
+Шалгалтын чадлыг судалгаагаараа баяжиж, алдарших магадлал гэж төсөөлье.
+Судалгаа тань олны анхаарал татахын тулд сайн санаа хэрэгтэй!
+Өөрөөр хэлбэл, I төрлийн ганц алдаагаар тэг таамаглалыг няцааснаар алдаршихгүй.
+Харин судалгаа тань чанартай, чухал үр дүнтэй (өрсөлдөгч таамаглал үнэн) бол алдарших боломжтой.
+Судалгааны санаа сайн байх тусам (жишээлбэл, эмчилгээ үр дүнтэй байх тусам) *нөлөөний хэмжээ* ихэснэ. Ингэснээр бусдад ажлынхаа ач холбогдлыг үнэмшүүлэхэд хялбар болно.
 
-Not only does your science need to be solid, but you also need to have evidence (i.e., data) that shows the effect.
-A few observations (e.g., $n = 2)$ is unlikely to be convincing because of well known ideas of natural variability.
-Indeed, the larger the dataset which provides evidence for your scientific claim, the more likely you are to convince the community that your idea is correct.
+Судалгаа үндэслэлтэй байхын зэрэгцээ нөлөөг харуулах нотолгоо (өгөгдөл) хэрэгтэй.
+Өгөгдлийн зүй ёсны хэлбэлзлээс шалтгаалан цөөн ажиглалт (жишээлбэл, $n = 2)$ бусдыг үнэмшүүлэх нь ховор.
+Шинжлэх ухааны өгүүлэмжийг тань дэмжих өгөгдлийн багц том байх тусам судлаачдад санаагаа үнэмшүүлэх боломж нэмэгдэнэ.
 
-Although a full discussion of relative power is beyond the scope of this text, you might be interested to know that, often, paired t-tests (discussed in @sec-mathpaired) are more powerful than independent t-tests (discussed in @sec-math2samp) because the pairing reduces the inherent variability across observations.
-Additionally, because the median is almost always more variable than the mean, tests based on the mean are more powerful than tests based on the median.
-That is to say, reducing variability (done in different ways depending on the experimental design and set-up of the analysis) makes a test more powerful in such that the data are more likely to reject the null hypothesis.
+Харьцангуй чадлыг бүрэн хэлэлцэх нь энэ номын хүрээнээс гадуур. Гэхдээ хослуулахад ажиглалтуудын хоорондын зүй ёсны хэлбэлзэл буурдаг тул хосолсон t-шалгалт (@sec-mathpaired хэсэгт үзнэ) нь үл хамаарах түүврийн t-шалгалтаас (@sec-math2samp хэсэгт үзнэ) олон тохиолдолд илүү чадалтай.
+Медиан нь дунджаас бараг үргэлж илүү хэлбэлздэг тул дундажид суурилсан шалгалт медианд суурилсан шалгалтаас илүү чадалтай.
+Өөрөөр хэлбэл, туршилтын төлөвлөлт, шинжилгээний зохион байгуулалтад тохирох аргаар хэлбэлзлийг бууруулбал шалгалтын чадал нэмэгдэж, өгөгдөл тэг таамаглалыг няцаах магадлал ихсэнэ.
 
 ```{r}
 #| include: false
@@ -456,20 +456,20 @@ terms_chp_14 <- c(terms_chp_14, "power")
 
 \clearpage
 
-## Chapter review {#sec-chp15-review}
+## Бүлгийн тойм {#sec-chp15-review}
 
-### Summary
+### Хураангуй
 
-Although hypothesis testing provides a strong framework for making decisions based on data, as the analyst, you need to understand how and when the process can go wrong.
-That is, always keep in mind that the conclusion to a hypothesis test may not be right!
-Sometimes when the null hypothesis is true, we will accidentally reject it and commit a Type I error; sometimes when the alternative hypothesis is true, we will fail to reject the null hypothesis and commit a Type II error.
-The power of the test quantifies how likely it is to obtain data which will reject the null hypothesis when indeed the alternative is true; the power of the test is increased when larger sample sizes are taken.
+Таамаглал шалгалт нь өгөгдлөөр шийдвэр гаргах үндэслэлтэй хүрээ болдог ч шинжээчийн хувьд үйл явц хэрхэн, хэзээ алдахад хүргэж болохыг ойлгох хэрэгтэй.
+Өөрөөр хэлбэл, таамаглал шалгалтын дүгнэлт буруу байж болохыг үргэлж санаарай!
+Заримдаа тэг таамаглал үнэн байхад андуурч няцаан I төрлийн алдаа гаргана. Заримдаа өрсөлдөгч таамаглал үнэн байхад тэг таамаглалыг няцааж чадалгүй II төрлийн алдаа гаргана.
+Өрсөлдөгч таамаглал үнэн үед тэг таамаглалыг няцаахуйц өгөгдөл авах магадлалыг шалгалтын чадал хэмжинэ. Түүврийн хэмжээ ихсэхэд шалгалтын чадал нэмэгдэнэ.
 
-### Terms
+### Нэр томьёо
 
-The terms introduced in this chapter are presented in @tbl-terms-chp-14.
-If you're not sure what some of these terms mean, we recommend you go back in the text and review their definitions.
-You should be able to easily spot them as **bolded text**.
+Энэ бүлэгт танилцуулсан нэр томьёог @tbl-terms-chp-14 хүснэгтэд жагсаав.
+Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна.
+Нэр томьёог **тод үсгээр** бичсэн тул олоход хялбар.
 
 ```{r}
 #| label: tbl-terms-chp-14
@@ -480,9 +480,9 @@ make_terms_table(terms_chp_14)
 
 \clearpage
 
-## Exercises {#sec-chp14-exercises}
+## Дасгал {#sec-chp14-exercises}
 
-Answers to odd-numbered exercises can be found in [Appendix -@sec-exercise-solutions-14].
+Сондгой дугаартай дасгалын хариуг [Appendix -@sec-exercise-solutions-14]-өөс үзнэ үү.
 
 ::: {.exercises data-latex=""}
 {{< include exercises/_14-ex-foundations-errors.qmd >}}

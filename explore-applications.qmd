@@ -3,7 +3,7 @@ output: html_document
 editor_options: 
   chunk_output_type: console
 ---
-# Applications: Explore {#sec-explore-applications}
+# Хэрэглээ: Өгөгдлийг шинжлэн судлах нь {#sec-explore-applications}
 
 ```{r}
 #| include: false
@@ -12,31 +12,31 @@ source("_common.R")
 
 \vspace{10mm}
 
-## Case study: Effective communication of exploratory results {#sec-case-study-effective-comms}
+## Тохиолдлын судалгаа: Шинжлэн судалсан үр дүнг ойлгомжтой хүргэх нь {#sec-case-study-effective-comms}
 
-Graphs can powerfully communicate ideas directly and quickly.
-We all know, after all, that "a picture is worth 1000 words." Unfortunately, however, there are times when an image conveys a message which is inaccurate or misleading.
+График нь санааг шууд, хурдан бөгөөд үр дүнтэй дамжуулдаг.
+"Зураг мянган үгтэй тэнцэнэ" гэдэг. Гэвч дүрслэл буруу эсвэл төөрөгдүүлсэн мэдээлэл дамжуулах тохиолдол бий.
 
-This chapter focuses on how graphs can best be utilized to present data accurately and effectively.
-Along with data modeling, creative visualization is somewhat of an art.
-However, even with an art, there are recommended guiding principles.
-We provide a few best practices for creating data visualizations.
+Энэ бүлэгт өгөгдлийг үнэн зөв, ойлгомжтой танилцуулахын тулд графикийг хэрхэн ашиглахыг авч үзнэ.
+Өгөгдлийг загварчлахын адил бүтээлчээр дүрслэхэд ур чадвар шаардагдана.
+Энэ ур чадварыг хэрэгжүүлэхэд баримталж болох зарчмууд бий.
+Өгөгдлийн дүрслэл хийхэд тустай хэдэн аргыг танилцуулъя.
 
-### Keep it simple
+### Энгийн байлгах
 
-When creating a graphic, keep in mind what it is that you'd like your reader to see.
-Colors should be used to group items or differentiate levels in meaningful ways.
-Colors can be distracting when they are only used to brighten up the plot.
+График хийхдээ уншигч юуг хараасай гэж хүсэж байгаагаа бодоорой.
+Өнгийг утга бүхий бүлэг үүсгэх, эсвэл түвшнүүдийг ялгахад ашиглавал зохино.
+Графикийг зөвхөн алаглуулах гэж өнгө нэмбэл анхаарал сарниулж болно.
 
-Consider a manufacturing company that has summarized its costs into five different categories.
-In the two graphics provided in @fig-pie-to-bar, notice that the magnitudes in the pie chart in @fig-pie-to-bar-1 are difficult for the eye to compare.
-That is, can your eye tell how different "Buildings and administration" is from "Workplace materials" when looking at the slices of pie?
-Additionally, the colors in the pie chart do not mean anything and are therefore distracting.
-Lastly, the three-dimensional aspect of the image does not improve the reader's ability to understand the data presented.
+Зардлаа таван ангилалд нэгтгэн дүгнэсэн үйлдвэрлэлийн компанийг жишээ болгон авч үзье.
+@fig-pie-to-bar зурагт байгаа хоёр дүрслэлээс @fig-pie-to-bar-1 дугуй диаграмын хэмжээг нүдээр харьцуулахад хэцүү байгааг анзаараарай.
+Тухайлбал, диаграмын зүсмүүдийг хараад "Барилга ба захиргаа"-ны зардал "Ажлын байрны материал"-ын зардлаас хэр ялгаатайг хэлж чадах уу?
+Дугуй диаграмын өнгө тусгай утга илэрхийлэхгүй тул анхаарал сарниулна.
+Мөн дүрслэлийг гурван хэмжээст болгосноор өгөгдлийг ойлгоход хялбар болоогүй.
 
-As an alternative, a bar plot is been provided in @fig-pie-to-bar-2.
-Notice how much easier it is to identify the magnitude of the differences across categories while not being distracted by other aspects of the image.
-Typically, a bar plot will be easier for the reader to digest than a pie chart, especially if the categorical data being plotted has more than just a few levels.
+@fig-pie-to-bar-2 зурагт уг өгөгдлийг баганан графикаар дүрсэлжээ.
+Дүрслэлийн бусад хэсэгт анхаарал сарнилгүйгээр ангиллуудын ялгааг хэмжээгээр нь харьцуулахад хэр хялбар болсныг анзаараарай.
+Ангиллын өгөгдөл хэд хэдээс олон түвшинтэй бол баганан график нь дугуй диаграмаас ихэвчлэн ойлгоход хялбар байдаг.
 
 \clearpage
 
@@ -73,15 +73,15 @@ ggplot(expenses, aes(x = fct_infreq(category))) +
   labs(x = NULL, y = NULL)
 ```
 
-### Use color to draw attention
+### Өнгөөр анхаарал чиглүүлэх
 
-There are many reasons why you might choose to add **color** to your plots.
-An important principle to keep in mind is to use color to draw attention.
-Of course, you should still think about how visually pleasing your visualization is, and if you're adding color for making it visually pleasing without drawing attention to a particular feature, that might be fine.
-However, you should be critical of default coloring and explicitly decide whether to include color and how.
-Notice that in @fig-red-bar-2 the coloring is done in such a way to draw the reader's attention to one particular piece of information.
-The default coloring in @fig-red-bar-1 can be distracting and makes the reader question, for example, is there something similar about the red and purple bars?
-Also note that not everyone sees color the same way, often it's useful to add color and one more feature (e.g., pattern) so that you can refer to the features you're drawing attention to in multiple ways, as shown in @fig-red-bar-3.
+Графикт **өнгө** нэмэх олон шалтгаан бий.
+Өнгө ашиглах нэг чухал зарчим бол уншигчийн анхаарлыг гол хэсэгт чиглүүлэх явдал юм.
+Дүрслэл харагдах байдлаараа таатай эсэхийг бас бодолцоорой. Тодорхой шинжийг онцлолгүйгээр зөвхөн үзэмжийг сайжруулах зорилгоор өнгө нэмж болно.
+Программын анхдагч өнгө тохирох эсэхийг нягталж, өнгө хэрэглэх эсэх, хэрэглэвэл хэрхэн ашиглахаа зориуд шийдээрэй.
+@fig-red-bar-2 зурагт уншигчийн анхаарлыг нэг мэдээлэлд чиглүүлэхээр өнгө сонгосныг ажиглаарай.
+@fig-red-bar-1 зургийн анхдагч өнгө анхаарал сарниулж, жишээлбэл, улаан болон нил ягаан баганад нийтлэг шинж бий юу гэж уншигчийг эргэлзүүлэх боломжтой.
+Хүн бүр өнгийг адилхан хардаггүй. @fig-red-bar-3 зурагт үзүүлсэн шиг өнгийг өөр нэг шинжтэй (жишээлбэл, хээтэй) хослуулбал онцолж буй хэсгийг хэд хэдэн аргаар ялган таньж болно.
 
 \vspace{-2mm}
 
@@ -145,13 +145,13 @@ expenses |>
 
 \clearpage
 
-### Tell a story
+### Өгөгдлийн утгыг нөхцөлтэй нь тайлбарлах
 
-For many graphs, an important aspect is the inclusion of information which is not provided in the dataset that is being plotted.
-The external information serves to contextualize the data and helps communicate the narrative of the research.
+Олон графикт дүрсэлж буй өгөгдлийн багцаас гаднах мэдээлэл нэмэх нь чухал байдаг.
+Гаднын мэдээлэл өгөгдлийг нөхцөлтэй нь ойлгож, судалгааны утгыг тайлбарлахад тустай.
 
-In @fig-duke-hires, the graph on the right is **annotated** with information about the start of the university's fiscal year which contextualizes the information provided by the data.
-Sometimes the additional information may be a diagonal line given by $y = x$, points above the line quickly show the reader which values have a $y$ coordinate larger than the $x$ coordinate; points below the line show the opposite.
+@fig-duke-hires зургийн баруун талын графикт их сургуулийн санхүүгийн жил хэзээ эхэлдгийг **тэмдэглэж**, өгөгдлийг нөхцөлтэй нь тайлбарлажээ.
+Заримдаа нэмэлт мэдээлэл нь $y = x$ диагональ шулуун байж болно. Шулуунаас дээших цэгүүд $y$ координат нь $x$ координатаасаа их утгуудыг шууд харуулна. Шулуунаас дооших цэгүүд эсрэг тохиолдлыг харуулна.
 
 ```{r}
 #| label: fig-duke-hires
@@ -230,27 +230,27 @@ ggplot(duke_hires, aes(x = month, y = n, group = year)) +
   )
 ```
 
-### Order matters
+### Ангиллын дарааллыг бодолцох
 
-Most software programs have built in methods for some of the plot details -- some order levels alphabetically, some provide functionality for arranging them in a custom order.
-As seen in @fig-brexit-bars-1, the alphabetical ordering isn't particularly meaningful for describing the data.
-Sometimes it makes sense to **order** the bars from tallest to shortest (or vice versa), as shown in @fig-brexit-bars-2.
-But in this case, the best ordering is probably the one in which the questions were asked, as shown in @fig-brexit-bars-3.
-An ordering which does not make sense in the context of the problem (e.g., alphabetically here), can mislead the reader who might take a quick glance at the axes and not read the bar labels carefully.
+Ихэнх программ графикийн зарим тохиргоог өөрөө хийдэг. Зарим нь түвшнүүдийг цагаан толгойн дарааллаар жагсаадаг бол заримд нь өөрийн сонгосон дарааллаар байрлуулж болно.
+@fig-brexit-bars-1 зургаас харахад цагаан толгойн дараалал өгөгдлийг тайлбарлахад төдийлөн тустай биш байна.
+Заримдаа @fig-brexit-bars-2 зурагт үзүүлсэн шиг багануудыг өндрөөс нам руу (эсвэл эсрэгээр) **эрэмбэлэх** нь тохиромжтой.
+Энэ тохиолдолд @fig-brexit-bars-3 зурагт харуулсан шиг хариултын сонголтуудыг санал асуулгад өгсөн дарааллаар байрлуулах нь илүү тохиромжтой байж магадгүй.
+Судалж буй асуудалд тохироогүй дараалал (энд цагаан толгойн дараалал) нь тэнхлэгийг хальт хараад баганын шошгыг нягталж уншаагүй хүнийг төөрөгдүүлж болно.
 
-In September 2019, YouGov survey asked 1,639 Great Britain adults the following question[^06-explore-applications-1]:
+2019 оны есдүгээр сард YouGov Их Британийн насанд хүрсэн 1,639 хүнээс дараах асуултыг асуужээ[^06-explore-applications-1]:
 
-[^06-explore-applications-1]: Source: [YouGov Survey Results](https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/x0msmggx08/YouGov%20-%20Brexit%20and%202019%20election.pdf), retrieved Oct 7, 2019.
+[^06-explore-applications-1]: Эх сурвалж: [YouGov-ийн санал асуулгын үр дүн](https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/x0msmggx08/YouGov%20-%20Brexit%20and%202019%20election.pdf), 2019 оны аравдугаар сарын 7-нд үзсэн.
 
 \vspace{3mm}
 
-> How well or badly do you think the government are doing at handling Britain's exit from the European Union?
+> Их Британи Европын Холбооноос гарах үйл явцыг засгийн газар хэр сайн эсвэл муу удирдаж байна гэж та бодож байна вэ?
 >
-> -   Very well
-> -   Fairly well
-> -   Fairly badly
-> -   Very badly
-> -   Don't know
+> -   Маш сайн
+> -   Харьцангуй сайн
+> -   Харьцангуй муу
+> -   Маш муу
+> -   Мэдэхгүй
 
 \clearpage
 
@@ -335,14 +335,14 @@ brexit |>
   labs(y = "Opinion", x = "Count")
 ```
 
-### Make the labels as easy to read as possible
+### Шошгыг уншихад хялбар болгох
 
-The Brexit survey results were additionally broken down by region in Great Britain.
-The stacked bar plot allows for comparison of Brexit opinion across the five regions.
-In @fig-brexit-region-1 the bars are vertical and in @fig-brexit-region-2 they are horizontal. 
-While the quantitative information in the two graphics is identical, flipping the graph and creating horizontal bars provides more space for the **axis labels**.
-The easier the categories are to read, the more the reader will learn from the visualization.
-Remember, the goal is to convey as much information as possible in a succinct and clear manner.
+Брекситийн санал асуулгын үр дүнг Их Британийн бүс нутгаар мөн задалжээ.
+Давхарласан баганан графикаар таван бүс нутгийн Брекситийн талаарх байр суурийг харьцуулж болно.
+@fig-brexit-region-1 зурагт баганууд босоо, @fig-brexit-region-2 зурагт хэвтээ байна.
+Хоёр зурагт тоон мэдээлэл ижил боловч графикийг эргүүлж баганыг хэвтээ болгоход **тэнхлэгийн шошгонд** илүү их зай гарна.
+Ангиллын нэрийг уншихад хялбар байх тусам уншигч дүрслэлээс илүү ихийг ойлгоно.
+Зорилго нь аль болох их мэдээллийг товч, тодорхой хүргэх явдал гэдгийг санаарай.
 
 ```{r}
 brexit <- brexit |>
@@ -403,23 +403,23 @@ ggplot(brexit, aes(y = region, fill = Opinion)) +
   theme(legend.position = "bottom")
 ```
 
-Stacked bar plots. Horizontal orientation makes the region labels easier to read.
+Давхарласан баганан графикууд. Хэвтээ байрлалтай графикт бүс нутгийн нэрийг уншихад хялбар.
 
 :::
 
 \clearpage
 
-### Pick a purpose
+### Дүрслэлийн зорилгоо тодорхойлох
 
-Every graphical decision should be made with a **purpose**.
-As previously mentioned, sticking with default options is not always best for conveying the narrative of your data story.
-Stacked bar plots tell one part of a story.
-Depending on your research question, they may not tell the part of the story most important to the research.
+Графиктай холбоотой шийдвэр бүр тодорхой **зорилготой** байх ёстой.
+Өмнө дурдсанчлан программын анхдагч тохиргоо өгөгдлийн утгыг тайлбарлахад тэр бүр тохирдоггүй.
+Давхарласан баганан график өгөгдлийн нэг талыг харуулна.
+Судалгааны асуултаас шалтгаалан тэр нь судалгааны хамгийн чухал тал биш байж болно.
 
-@fig-seg-three-ways provides three different ways of representing the same information.
-If the most important comparison across regions is proportion, you might prefer @fig-seg-three-ways-1. If the most important comparison across regions also considers the total number of individuals in the region, you might prefer @fig-seg-three-ways-2. If a separate bar plot for each region makes the point you'd like, use @fig-seg-three-ways-3, which has been **faceted** by region.
-@fig-seg-three-ways-3 also provides full titles and a succinct URL with the data source.
-Other deliberate decisions to consider include using informative labels and avoiding redundancy.
+@fig-seg-three-ways зурагт нэг мэдээллийг гурван өөр аргаар дүрсэлжээ.
+Бүс нутгуудыг харьцуулахад эзлэх хувь хамгийн чухал бол @fig-seg-three-ways-1 зургийг сонгож болно. Мөн бүс нутаг бүрийн нийт хүний тоог харгалзах бол @fig-seg-three-ways-2 зураг илүү тохиромжтой. Бүс нутаг бүрийг тусдаа баганан графикаар харуулах нь санаагаа ойлгуулахад тустай бол бүс нутгаар **самбарт хуваасан** @fig-seg-three-ways-3 зургийг ашиглаарай.
+@fig-seg-three-ways-3 зурагт гарчгийг бүрэн бичиж, өгөгдлийн эх сурвалжийн товч цахим хаягийг өгчээ.
+Мэдээлэлтэй шошго хэрэглэх, давхардлыг арилгах зэрэг шийдвэрийг мөн бодолцоорой.
 
 ::: {#fig-seg-three-ways layout="[[100], [100], [100]]"}
 
@@ -471,18 +471,18 @@ ggplot(brexit, aes(y = Opinion)) +
   theme(plot.title.position = "plot")
 ```
 
-Three different representations of two variables from the survey, region and opinion.
+Санал асуулгын бүс нутаг ба байр суурь гэсэн хоёр хувьсагчийг гурван өөр аргаар дүрсэлсэн нь.
 :::
 
 \clearpage
 
-### Select meaningful colors
+### Утга бүхий өнгө сонгох
 
-One last consideration for building graphs is to consider color choices.
-Default or rainbow colors are not always the choice which will best distinguish the level of your variables.
-Much research has been done to find color combinations which are distinct and which are clear for differently sighted individuals.
-The cividis scale works well with ordinal data.
-[@Nunez:2018] @fig-brexit-viridis shows the same plot with two different color themes.
+График хийхдээ эцэст нь өнгөний сонголтоо бодолцоорой.
+Анхдагч өнгө эсвэл солонгын өнгө нь хувьсагчдын түвшнүүдийг ялгахад үргэлж хамгийн тохиромжтой байдаггүй.
+Хоорондоо ялгарах бөгөөд харааны чадвар өөр өөр хүмүүст ойлгомжтой өнгөний хослолыг олох талаар олон судалгаа хийгдсэн.
+cividis өнгөний шатлал нь эрэмбэтэй өгөгдөлд тохиромжтой.
+[@Nunez:2018] @fig-brexit-viridis зурагт нэг графикийг хоёр өөр өнгөний сонголтоор харуулжээ.
 
 \vspace{5mm}
 
@@ -516,20 +516,20 @@ p +
 
 \vspace{5mm}
 
-In this chapter different representations are contrasted to demonstrate best practices in creating graphs.
-The fundamental principle is that your graph should provide maximal information succinctly and clearly.
-Labels should be clear and oriented horizontally for the reader.
-Don't forget titles and, if possible, include the source of the data.
+Энэ бүлэгт график хийх тохиромжтой аргуудыг харуулахын тулд хэд хэдэн өөр дүрслэлийг харьцууллаа.
+График аль болох их мэдээллийг товч, тодорхой хүргэх нь үндсэн зарчим юм.
+Уншигчдад ойлгомжтой байлгахын тулд шошгыг тодорхой бичиж, хэвтээ байрлуулна.
+Гарчиг тавьж, боломжтой бол өгөгдлийн эх сурвалжийг оруулахаа бүү мартаарай.
 
 \clearpage
 
-## Interactive R tutorials {#sec-explore-tutorials}
+## Интерактив R хичээлүүд {#sec-explore-tutorials}
 
-Navigate the concepts you've learned in this part in R using the following self-paced tutorials.
-All you need is your browser to get started!
+Энэ хэсэгт сурсан ойлголтуудаа өөрийн хурдаар үзэх дараах интерактив хичээлүүдээр R дээр бататгаарай.
+Эхлэхэд зөвхөн веб хөтөч хэрэгтэй!
 
 ::: {.alltutorials data-latex=""}
-[Tutorial 2: Exploratory data analysis](https://openintrostat.github.io/ims-tutorials/02-explore/)
+[Сургалт 2: Өгөгдлийг шинжлэн судлах нь](https://openintrostat.github.io/ims-tutorials/02-explore/)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://openintrostat.github.io/ims-tutorials/02-explore>
@@ -537,7 +537,7 @@ All you need is your browser to get started!
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 2 - Lesson 1: Visualizing categorical data](https://openintro.shinyapps.io/ims-02-explore-01/)
+[Сургалт 2 - Хичээл 1: Ангиллын өгөгдлийг дүрслэх нь](https://openintro.shinyapps.io/ims-02-explore-01/)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://openintro.shinyapps.io/ims-02-explore-01>
@@ -545,7 +545,7 @@ All you need is your browser to get started!
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 2 - Lesson 2: Visualizing numerical data](https://openintro.shinyapps.io/ims-02-explore-02/)
+[Сургалт 2 - Хичээл 2: Тоон өгөгдлийг дүрслэх нь](https://openintro.shinyapps.io/ims-02-explore-02/)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://openintro.shinyapps.io/ims-02-explore-02>
@@ -553,7 +553,7 @@ All you need is your browser to get started!
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 2 - Lesson 3: Summarizing with statistics](https://openintro.shinyapps.io/ims-02-explore-03/)
+[Сургалт 2 - Хичээл 3: Статистик хэмжигдэхүүнээр хураангуйлах нь](https://openintro.shinyapps.io/ims-02-explore-03/)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://openintro.shinyapps.io/ims-02-explore-03>
@@ -561,7 +561,7 @@ All you need is your browser to get started!
 :::
 
 ::: {.singletutorial data-latex=""}
-[Tutorial 2 - Lesson 4: Case study](https://openintro.shinyapps.io/ims-02-explore-04/)
+[Сургалт 2 - Хичээл 4: Тохиолдлын судалгаа](https://openintro.shinyapps.io/ims-02-explore-04/)
 
 ::: {.content-hidden unless-format="pdf"}
 <https://openintro.shinyapps.io/ims-02-explore-04>
@@ -569,19 +569,19 @@ All you need is your browser to get started!
 :::
 
 ::: {.content-hidden unless-format="pdf"}
-You can also access the full list of tutorials supporting this book at <https://openintrostat.github.io/ims-tutorials>.
+Энэ номын дагалдах хичээлүүдийн бүрэн жагсаалтыг <https://openintrostat.github.io/ims-tutorials> хаягаас үзэж болно.
 :::
 
 ::: {.content-visible when-format="html"}
-You can also access the full list of tutorials supporting this book [here](https://openintrostat.github.io/ims-tutorials).
+Энэ номын дагалдах хичээлүүдийн бүрэн жагсаалтыг [эндээс](https://openintrostat.github.io/ims-tutorials) үзэж болно.
 :::
 
-## R labs {#sec-explore-labs}
+## R лабораторийн ажил {#sec-explore-labs}
 
-Further apply the concepts you've learned in this part in R with computational labs that walk you through a data analysis case study.
+Өгөгдлийн шинжилгээний тохиолдлын судалгааг алхам алхмаар тайлбарласан тооцооллын лабораторийн ажлаар энэ хэсэгт сурсан ойлголтоо R дээр хэрэглээрэй.
 
 ::: {.singlelab data-latex=""}
-[Intro to data - Flight delays](https://www.openintro.org/go?id=ims-r-lab-intro-to-data)\
+[Өгөгдлийн удиртгал - Нислэгийн саатал](https://www.openintro.org/go?id=ims-r-lab-intro-to-data)\
 
 ::: {.content-hidden unless-format="pdf"}
 <https://www.openintro.org/go?id=ims-r-lab-intro-to-data>
@@ -589,9 +589,9 @@ Further apply the concepts you've learned in this part in R with computational l
 :::
 
 ::: {.content-hidden unless-format="pdf"}
-You can also access the full list of labs supporting this book at <https://www.openintro.org/go?id=ims-r-labs>.
+Энэ номын дагалдах лабораторийн ажлын бүрэн жагсаалтыг <https://www.openintro.org/go?id=ims-r-labs> хаягаас үзэж болно.
 :::
 
 ::: {.content-visible when-format="html"}
-You can also access the full list of labs supporting this book [here](https://www.openintro.org/go?id=ims-r-labs).
+Энэ номын дагалдах лабораторийн ажлын бүрэн жагсаалтыг [эндээс](https://www.openintro.org/go?id=ims-r-labs) үзэж болно.
 :::

@@ -1,7 +1,7 @@
 ::: welcome
 
 ::: {.content-hidden unless-format="html"}
-# Welcome to IMS2 {.unnumbered .unlisted}
+# IMS2-т тавтай морилно уу {.unnumbered .unlisted}
 :::
 
 \chapter*{}
@@ -9,15 +9,15 @@
 \vfill
 
 ::: {.content-visible when-format="html"}
-This is the website for **Introduction to Modern Statistics**, Second Edition by Mine Çetinkaya-Rundel and Johanna Hardin.
-This website is hosted by [Netlify](https://www.netlify.com).
-Introduction to Modern Statistics, which we'll refer to as IMS going forward, is a textbook from the [OpenIntro](https://www.openintro.org/) project.
+Энэ бол Mine Çetinkaya-Rundel, Johanna Hardin нарын **Орчин үеийн статистикийн удиртгал** сурах бичгийн хоёрдугаар хэвлэлийн цахим хуудас юм.
+Энэ цахим хуудсыг [Netlify](https://www.netlify.com) дээр байршуулсан.
+Цаашид IMS гэж товчлох «Орчин үеийн статистикийн удиртгал» нь [OpenIntro](https://www.openintro.org/) төслийн сурах бичиг юм.
 
-The book will always be available for free here. It is also available in PDF (for free or for the amount you choose to contribute) on Leanpub and in black&white paperback for purchase for $25.
+Энэ номыг эндээс ямагт үнэ төлбөргүй унших боломжтой. Мөн Leanpub дээрх PDF хувилбарыг үнэ төлбөргүй (эсвэл өөрийн сонгосон дүнгээр хандив өгч) авах боломжтой бөгөөд хар цагаан, зөөлөн хавтастай хэвлэмэл хувилбарыг $25-оор худалдан авч болно.
 <br><br>
-<a href="https://leanpub.com/imstat" target="_blank"><img src="images/_icons/file.png" width="30px">&nbsp;<strong>Download PDF</strong></a>
+<a href="https://leanpub.com/imstat" target="_blank"><img src="images/_icons/file.png" width="30px">&nbsp;<strong>PDF татах</strong></a>
 <br>
-<a href="https://www.openintro.org/go?id=ims2_bw_pb&referrer=/book/ims/online"><img src="images/_icons/book.png" width="30px">&nbsp;<strong>Purchase paperback</strong></a>
+<a href="https://www.openintro.org/go?id=ims2_bw_pb&referrer=/book/ims/online"><img src="images/_icons/book.png" width="30px">&nbsp;<strong>Зөөлөн хавтастай ном худалдаж авах</strong></a>
 <br><br>
 :::
 
@@ -29,25 +29,25 @@ IMS2 is currently under construction, it's planned to be released in Spring 2024
 -->
 ```
 ::: {.content-visible when-format="html"}
-Copyright © 2024.
+Зохиогчийн эрх © 2024.
 :::
 
 ::: {.content-hidden unless-format="pdf"}
-Copyright $\copyright$ 2024.
+Зохиогчийн эрх $\copyright$ 2024.
 :::
 
-Second Edition.
+Хоёрдугаар хэвлэл.
 
-Version date: `r format(Sys.Date(), "%B %d, %Y")`.
+Хувилбарын огноо: `r format(Sys.Date(), "%B %d, %Y")`.
 
-This textbook and its supplements, including slides, labs, and interactive tutorials, may be downloaded for free at\
+Энэхүү сурах бичиг болон түүний дагалдах материал болох слайд, лабораторийн ажил, интерактив хичээлүүдийг дараах хаягаас үнэ төлбөргүй татаж авах боломжтой.\
 [**openintro.org/book/ims**](http://openintro.org/book/ims).
 
-This textbook is a derivative of *OpenIntro Statistics* 4th Edition and *Introduction to Statistics with Randomization and Simulation* 1st Edition by Diez, Barr, and Çetinkaya-Rundel, and it's available under a Creative Commons Attribution-ShareAlike 3.0 Unported United States License.
-License details are available at the Creative Commons website:\
+Энэхүү сурах бичгийг Diez, Barr, Çetinkaya-Rundel нарын *OpenIntro статистик* номын дөрөвдүгээр хэвлэл болон *Санамсаргүй хуваарилалт ба симуляци ашиглах статистикийн удиртгал* номын нэгдүгээр хэвлэлд тулгуурлан боловсруулсан бөгөөд Creative Commons Attribution-ShareAlike 3.0 Unported United States лицензийн нөхцөлөөр ашиглах боломжтой.
+Лицензийн дэлгэрэнгүйг Creative Commons-ийн цахим хуудаснаас үзнэ үү:\
 [**creativecommons.org**](https://www.openintro.org/go/?id=creativecommons_org&referrer=ims1_pdf).
 
-Source files for this book can be found on GitHub at\
+Номын эх файлуудыг GitHub дээрх дараах хаягаас үзэх боломжтой.\
 [github.com/openintrostat/ims](https://github.com/openintrostat/ims).
 :::
 

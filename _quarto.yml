@@ -1,47 +1,42 @@
 project:
   type: book
   output-dir: _book
-  resources: 
+  resources:
     - _redirects
 
 book:
-  title: "Introduction to Modern Statistics (2e)"
+  title: "Орчин үеийн статистикийн удиртгал (2-р хэвлэл)"
   reader-mode: true
-  page-footer:
-    left: |
-      This is IMS2e!
-    right: |
-      This book was built with <a href="https://quarto.org/">Quarto</a>.
   cover-image: images/IMS2_front_cover.png
   favicon: images/openintro.png
-  repo-url: https://github.com/openintrostat/ims/
-  repo-branch: main
-  repo-actions: [edit, issue]
+  #repo-url: https://github.com/openintrostat/ims/
+  #repo-branch: main
+  #repo-actions: [edit, issue]
   chapters:
     - index.qmd
 
     - authors.qmd
     - preface.qmd
-    
+
     - part: introduction-to-data.qmd
       chapters:
         - data-hello.qmd
         - data-design.qmd
         - data-applications.qmd
-    
+
     - part: exploratory-data-analysis.qmd
       chapters:
         - explore-categorical.qmd
         - explore-numerical.qmd
         - explore-applications.qmd
-        
+
     - part: regression-modeling.qmd
       chapters:
         - model-slr.qmd
         - model-mlr.qmd
         - model-logistic.qmd
         - model-applications.qmd
-    
+
     - part: foundations-of-inference.qmd
       chapters:
         - foundations-randomization.qmd
@@ -49,7 +44,7 @@ book:
         - foundations-mathematical.qmd
         - foundations-errors.qmd
         - foundations-applications.qmd
-    
+
     - part: statistical-inference.qmd
       chapters:
         - inference-one-prop.qmd
@@ -60,7 +55,7 @@ book:
         - inference-paired-means.qmd
         - inference-many-means.qmd
         - inference-applications.qmd
-    
+
     - part: inferential-modeling.qmd
       chapters:
         - inf-model-slr.qmd
@@ -72,7 +67,7 @@ book:
     - exercise-solutions.qmd
     - references.qmd
 
-bibliography: 
+bibliography:
   - book.bib
   - eoce.bib
   - packages.bib
@@ -86,7 +81,7 @@ format:
     mainfont: Atkinson Hyperlegible
     monofont: Source Code Pro
     author-meta: "Mine Çetinkaya-Rundel and Johanna Hardin"
-    lightbox: 
+    lightbox:
       match: auto
       loop: false
     fig-dpi: 300
@@ -96,7 +91,7 @@ format:
   #  include-in-header: latex/ims-style.tex
   #  include-after-body: latex/after-body.tex
   #  documentclass: book
-  #  classoption: 
+  #  classoption:
   #    - 10pt
   #    - openany
   #  pdf-engine: xelatex
@@ -111,20 +106,32 @@ format:
   #  fig-align: center
   #  toc: true
   #  toc-depth: 2
-    
+
 editor: source
 
 execute:
   freeze: auto
   echo: false
   cache: false
-  warning: false 
+  warning: false
 
 knitr:
-  opts_chunk: 
+  opts_chunk:
     dev: "ragg_png"
     fig-asp: 0.618  # 1 / phi
     fig-width: 8
 
 comments:
   hypothesis: false
+
+lang: mn
+
+language:
+  toc-title-document: "Гарчиг"
+  search-text-placeholder: "Хайх"
+  search-no-results-text: "Үр дүн олдсонгүй"
+  search-copy-link-title: "Холбоос хуулах"
+  search-matching-documents-text: "таарах хуудас"
+  search-hide-matches-text: "Нэмэлт үр дүнг нуух"
+  search-more-match-text: "нэмэлт үр дүн"
+  search-more-matches-text: "нэмэлт үр дүн"

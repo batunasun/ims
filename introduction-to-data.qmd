@@ -1,15 +1,15 @@
-# Introduction to data {.unnumbered}
+# Өгөгдлийн удиртгал {.unnumbered}
 
-The first part of the book will introduce you to data, their properties, how they are collected, and the structure of the design used for the study.
-Different data and settings lead to different **types** of conclusions, so you'll always want to keep in mind the data provenance, especially as you move on to modeling and inference.
+Номын эхний хэсэгт өгөгдөл, түүний шинж чанар, өгөгдөл цуглуулах арга болон судалгааны төлөвлөлтийн бүтцийг танилцуулна.
+Өгөгдөл болон судалгааны нөхцөлөөс шалтгаалан гаргаж болох дүгнэлтийн **төрөл** өөр байдаг. Иймээс ялангуяа загварчлал, дүгнэлт хийхэд өгөгдлийн гарал үүслийг байнга харгалзаарай.
 
--   In [Chapter -@sec-data-hello] you'll be introduced to tidy data, an important structure for describing, visualizing, and analyzing data.
+-   [Chapter -@sec-data-hello]-т өгөгдлийг тайлбарлах, дүрслэх, шинжлэхэд чухал бүтэц болох цэгцтэй өгөгдөлтэй танилцана.
 
--   In [Chapter -@sec-data-design] the focus is on study design.
-    In particular, the critical distinction between random sampling and randomization is made.
+-   [Chapter -@sec-data-design]-т судалгааны төлөвлөлтийг голлон авч үзнэ.
+    Тухайлбал, санамсаргүй түүвэрлэлт болон санамсаргүй хуваарилалтын чухал ялгааг тайлбарлана.
 
--   [Chapter -@sec-data-applications] includes an application on the Paralympics case study where the topics from the Introduction to data part of the book are fully developed.
+-   [Chapter -@sec-data-applications]-т Паралимпын наадмын тохиолдлын судалгаагаар Өгөгдлийн удиртгал хэсгийн сэдвүүдийг дэлгэрүүлэн хэрэглэнэ.
 
-We recommend you come back to review this foundational part after you cover each new part in the textbook.
-In particular, it is worthwhile to consider @fig-randsampValloc in all of the inferential settings you cover.
-Each dataset you analyze will have a slightly different context which will require thoughtful consideration of the appropriate conclusions.
+Сурах бичгийн шинэ хэсэг бүрийг үзэж дууссаныхаа дараа энэхүү суурь хэсгийг эргэн харахыг зөвлөж байна.
+Тухайлбал, дүгнэлт хийх нөхцөл бүрд @fig-randsampValloc зургийг эргэн харах нь тустай.
+Шинжлэх өгөгдлийн багц бүрийн нөхцөл бага зэрэг ялгаатай тул ямар дүгнэлт хийж болохыг нухацтай бодолцох хэрэгтэй.
