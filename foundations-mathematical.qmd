@@ -71,9 +71,7 @@ tappers_listeners_sim_dist <- tibble(stat = rbinom(10000, 120, 0.5) / 120)
 ```{r}
 #| label: fig-FourCaseStudies
 #| fig-cap: |
-#|   The null distribution for each of the four case studies presented previously.
-#|   Note that the center of each distribution is given by the value of the parameter
-#|   set in the null hypothesis.
+#|   Өмнө танилцуулсан дөрвөн тохиолдлын судалгаа тус бүрийн тэг тархалт. Тархалт бүрийн төв нь тэг таамаглалд заасан параметрийн утга байгааг анхаараарай.
 #| fig-alt: |
 #|   Four null hypothesis histograms for examples in the book including 
 #|   opportunity cost, sex discrimination, medical consultant, and tappers 
@@ -166,7 +164,8 @@ terms_chp_13 <- c(terms_chp_13, "Central Limit Theorem")
 
 ```{r}
 #| label: fig-simpleNormal
-#| fig-cap: A normal curve.
+#| fig-cap: |
+#|   Хэвийн муруй.
 #| fig-alt: A normal curve centered at 0 with a standard deviation of one.
 #| fig-asp: 0.4
 #| out-width: 60%
@@ -245,10 +244,10 @@ terms_chp_13 <- c(terms_chp_13, "normal curve", "normal model", "normal distribu
 ```{r}
 #| label: fig-twoSampleNormals
 #| fig-cap: |
-#|   Two normal distributions with different centers and spreads.
+#|   Өөр өөр төв ба сарнилтай хоёр хэвийн тархалт.
 #| fig-subcap:
-#|   - Mean = 0, SD = 1
-#|   - Mean = 19, SD = 4
+#|   - Дундаж = 0, СХ = 1
+#|   - Дундаж = 19, СХ = 4
 #| fig-alt: |
 #|   Two normal curves. The first one has a mean at zero with a standard
 #|   deviation of one and is called the standard normal distribution. The 
@@ -294,8 +293,7 @@ terms_chp_13 <- c(terms_chp_13, "standard normal distribution")
 ```{r}
 #| label: fig-twoSampleNormalsStacked
 #| fig-cap: |
-#|   The two normal models shown in @fig-twoSampleNormals but plotted together
-#|   on the same scale.
+#|   @fig-twoSampleNormals\-д үзүүлсэн хоёр хэвийн загварыг нэг масштабтайгаар хамтад нь зурсан.
 #| fig-alt: |
 #|   Two normal curves plotted on the same axis. One is a
 #|   standard normal curve with a mean at zero and a standard
@@ -356,7 +354,7 @@ ACT шалгалтын оноо ч 21 онооны дундаж, 5 онооны 
 ```{r}
 #| label: fig-satActNormals
 #| fig-cap: |
-#|   Nel's and Sian's scores shown with the distributions of SAT and ACT scores.
+#|   SAT ба ACT оноонуудын тархалттай хамт харуулсан Nel болон Sian-ы оноо.
 #| fig-alt: |
 #|   Nel's SAT score is plotted on a normal curve with a
 #|   mean of 1500 and a standard deviation of 300. Sian's ACT
@@ -505,8 +503,7 @@ terms_chp_13 <- c(terms_chp_13, "percentile")
 ```{r}
 #| label: fig-satBelow1800
 #| fig-cap: |
-#|   The normal model for SAT scores, shading the area of those individuals who
-#|   scored below Nel.
+#|   SAT оноонуудын хэвийн загвар, Nel-ээс бага оноо авсан хүмүүсийн талбайг сүүдэрлэсэн.
 #| fig-alt: |
 #|   Nel's SAT score of 1800 is plotted on a normal curve
 #|   with mean of 1500 and standard deviation of 300. The scores
@@ -596,8 +593,7 @@ $Z=0.43,$-аас *дээших* талбайг олохдоо доор үзүү�
 ```{r}
 #| label: fig-subtractingArea
 #| fig-cap: |
-#|   Visual calculation of the probability that Shannon scores at 
-#|   least 1630 on the SAT.
+#|   Shannon SAT-д хамгийн багадаа 1630 оноо авах магадлалын дүрслэн тооцоолол.
 #| fig-alt: |
 #|   Three normal curves visualizing that probabilities can
 #|   be calculated using arithmetic on areas. The area above
@@ -949,8 +945,7 @@ SAT-д 1500–2000 оноо авсан хүмүүсийн эзлэх хувий�
 ```{r}
 #| label: fig-er6895997
 #| fig-cap: |
-#|   Probabilities for falling within 1, 2, and 3 standard deviations of the mean
-#|   in a normal distribution.
+#|   Хэвийн тархалтад дунджаас 1, 2, 3 стандарт хазайлтын дотор орох магадлал.
 #| fig-alt: |
 #|   A normal curve showing the area within one standard
 #|   deviation of the mean (which is 0.68), the area within two
@@ -1076,8 +1071,7 @@ terms_chp_13 <- c(terms_chp_13, "margin of error")
 ```{r}
 #| label: fig-OpportunityCostDiffs-w-normal
 #| fig-cap: |
-#|   Null distribution of differences with an overlaid normal curve for the
-#|   opportunity cost study. 10,000 simulations were run for this figure.
+#|   Боломжийн зардлын судалгааны зөрүүгийн тэг тархалт ба давхарласан хэвийн муруй. Энэ зурагт 10,000 симуляци гүйцэтгэсэн.
 #| fig-alt: |
 #|   Normal curve overlaid on the histogram of the simulated
 #|   differences in sample proportions in the opportunity cost study. The
@@ -1157,9 +1151,7 @@ $$Z = \frac{\text{point estimate} - \text{null value}}{SE}$$
 ```{r}
 #| label: fig-MedConsNullSim-w-normal
 #| fig-cap: |
-#|   The null distribution for the sample proportion, created from 10,000
-#|   simulated studies from the medical consultant, along with the best-fitting
-#|   normal model.
+#|   Эмнэлгийн зөвлөхийн 10,000 симуляцитай судалгаанаас үүсгэсэн түүврийн пропорцийн тэг тархалт ба хамгийн сайн тохирсон хэвийн загвар.
 #| fig-alt: |
 #|   Normal curve overlaid on the histogram of the simulated
 #|   sample proportions in the medical consultant study. The
@@ -1299,7 +1291,8 @@ $$\text{point estimate} \pm 1.96 \times SE = 0.20 \pm 1.96 \times 0.078 = (0.047
 
 ```{r}
 #| label: tbl-stentStudyResultsCIsection
-#| tbl-cap: Descriptive statistics for 30-day results for the stent study.
+#| tbl-cap: |
+#|   Стентийн судалгааны 30 хоногийн үр дүнгийн тодорхойлох статистик.
 #| tbl-pos: H
 stent30 |>
   count(group, outcome) |>
@@ -1346,9 +1339,7 @@ $p=0.3$-ыг хамруулаагүй интервал нь судалгааг �
 ```{r}
 #| label: fig-95PercentConfidenceInterval
 #| fig-cap: |
-#|   Twenty-five samples of size $n=300$ were collected from a population with
-#|   $p = 0.30.$ For each sample, a confidence interval was created to try to capture
-#|   the true proportion $p.$ However, 1 of these 25 intervals did not capture $p = 0.30.$
+#|   $p = 0.30$ популяциас $n=300$ хэмжээтэй хорин таван түүвэр цуглуулсан. Түүвэр бүрийн хувьд жинхэнэ пропорц $p$-г агуулахыг оролдсон итгэлийн завсар үүсгэсэн. Гэвч эдгээр 25 завсрын 1 нь $p = 0.30$-г агуулаагүй.
 #| fig-asp: 0.5
 #| fig-alt: |
 #|   A series of 25 horizontal lines are drawn, representing each of 25 different
@@ -1441,7 +1432,8 @@ for (i in 1:num.sim) {
 
 ```{r}
 #| label: tbl-chp13-summary
-#| tbl-cap: Summary of mathematical models as an inferential statistical method.
+#| tbl-cap: |
+#|   Математик загварыг статистик дүгнэлтийн арга болгон нэгтгэсэн.
 #| tbl-pos: H
 inference_method_summary_table |>
   filter(question != "What are the technical conditions?") |>
@@ -1467,7 +1459,8 @@ inference_method_summary_table |>
 
 ```{r}
 #| label: tbl-terms-chp-13
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_13)
 ```

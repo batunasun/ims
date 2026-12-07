@@ -16,8 +16,7 @@ source("_common.R")
 ```{r}
 #| label: tbl-foundations-summary
 #| tbl-cap: |
-#|   Summary and comparison of randomization, bootstrapping, and mathematical
-#|   models as inferential statistical methods.
+#|   Санамсаргүйжүүлэлт, бутстрэп болон математик загварыг статистик дүгнэлтийн арга болгон нэгтгэж харьцуулсан.
 inference_method_summary_table |>
   filter(question != "What are the technical conditions?") |>
   kbl(
@@ -93,7 +92,8 @@ inference_method_summary_table |>
 
 ```{r}
 #| label: tbl-malaria-vaccine-20-ex-summary
-#| tbl-cap: Summary results for the malaria vaccine experiment.
+#| tbl-cap: |
+#|   Хумхаагийн вакцины туршилтын нэгтгэсэн үр дүн.
 #| tbl-pos: H
 malaria |>
   count(treatment, outcome, .drop = FALSE) |>
@@ -178,8 +178,7 @@ malaria |>
 ```{r}
 #| label: tbl-malaria-vaccine-20-ex-summary-rand-1
 #| tbl-cap: |
-#|   Simulation results, where any difference in infection ratio is purely
-#|   due to chance.
+#|   Халдварын харьцааны аливаа зөрүү зөвхөн санамсаргүй байдлаас үүссэн симуляцийн үр дүн.
 #| tbl-pos: H
 # matching OS4
 malaria_rand <- tibble(
@@ -230,10 +229,7 @@ malaria_rand |>
 ```{r}
 #| label: fig-malaria-rand-dot-plot
 #| fig-cap: |
-#|   A stacked dot plot of differences from 100 simulations produced under
-#|   the independence mode, $H_0,$ where in these simulations infections are
-#|   unaffected by the vaccine. Two of the 100 simulations had a difference
-#|   of at least 64.3%, the difference observed in the study.
+#|   Бие даасан байдлын загвар $H_0,$ -ийн дор гүйцэтгэсэн 100 симуляцийн зөрүүгийн овоолсон цэгэн диаграмм. Эдгээр симуляцид халдвар вакцинд нөлөөлөгдөөгүй. 100 симуляцийн хоёр нь судалгаанд ажиглагдсан зөрүү болох 64.3%-аас багагүй зөрүүтэй байсан.
 #| fig-alt: |
 #|   A stacked dot plot of differences from 100 simulations produced under
 #|   the independence mode, $H_0,$ where in these simulations infections are

@@ -62,7 +62,8 @@ terms_chp_04 <- c("contingency table", "row totals", "column totals")
 
 ```{r}
 #| label: tbl-loan-home-app-type-totals
-#| tbl-cap: A contingency table for application type and homeownership.
+#| tbl-cap: |
+#|   Өргөдлийн төрөл ба өөрийн орон сууцтай байдлын хуваарилалтын хүснэгт.
 #| tbl-pos: H
 loans |>
   count(application_type, homeownership) |>
@@ -82,8 +83,7 @@ loans |>
 ```{r}
 #| label: tbl-loan-homeownership-totals
 #| tbl-cap: |
-#|   A table summarizing the frequencies for each value of the homeownership
-#|   variable -- mortgage, own, and rent.
+#|   Өөрийн орон сууцтай байдал хувьсагчийн утга бүрийн давтамжийг нэгтгэсэн хүснэгт: ипотек, өмчлөгч, түрээслэгч.
 #| tbl-pos: H
 loans |>
   count(homeownership, name = "Count") |>
@@ -103,10 +103,11 @@ loans |>
 
 ```{r}
 #| label: fig-loan-homeownership-bar-plot
-#| fig-cap: Distribution of homeownership.
+#| fig-cap: |
+#|   Өөрийн орон сууцтай байдлын тархалт.
 #| fig-subcap:
-#|   - Counts of homeownership.
-#|   - Proportions of homeownership.
+#|   - Өөрийн орон сууцтай байдлын тоо.
+#|   - Өөрийн орон сууцтай байдлын пропорц.
 #| fig-alt: |
 #|   Counts and proportions of values of the homeownership variable. The
 #|   highest proportion of borrowers have a home mortgage. The next highest
@@ -156,11 +157,11 @@ terms_chp_04 <- c(
 ```{r}
 #| label: fig-loan-homeownership-app-type-bar-plot
 #| fig-cap: |
-#|   Three bar plots displaying homeownership and application type variables.
+#|   Өөрийн орон сууцтай байдал ба өргөдлийн төрөл хувьсагчдыг харуулсан гурван баганан диаграмм.
 #| fig-subcap:
-#|   - Stacked bar plot
-#|   - Standardized bar plot
-#|   - Dodged bar plot
+#|   - Овоолсон баганан диаграмм
+#|   - Стандартчилсан баганан диаграмм
+#|   - Зэрэгцүүлсэн баганан диаграмм
 #| fig-alt: |
 #|   Three bar plots (stacked, dodged, and standardized) displaying homeownership
 #|   and application type variables. There are three or four times as many
@@ -234,11 +235,10 @@ terms_chp_04 <- c(terms_chp_04, "mosaic plot")
 ```{r}
 #| label: fig-loan-homeownership-type-mosaic-plot
 #| fig-cap: |
-#|   Two mosaic plots, one for homeownership alone and the other displaying the
-#|   relationship between homeownership and application type.
+#|   Хоёр мозайк диаграмм: нэг нь зөвхөн өөрийн орон сууцтай байдлыг, нөгөө нь өөрийн орон сууцтай байдал ба өргөдлийн төрлийн хамаарлыг харуулна.
 #| fig-subcap:
-#|   - Homeownership.
-#|   - Homeownership vs. application type.
+#|   - Өөрийн орон сууцтай байдал.
+#|   - Өөрийн орон сууцтай байдал ба өргөдлийн төрөл.
 #| fig-alt: |
 #|   Two mosaic plots, one for homeownership alone and the other displaying the
 #|   relationship between homeownership and application type. Again, the majority
@@ -273,8 +273,7 @@ ggplot(loans) +
 ```{r}
 #| label: fig-loan-app-type-mosaic-plot
 #| fig-cap: |
-#|   Mosaic plot where loans are grouped by homeownership after they have been
-#|   divided into individual and joint application types.
+#|   Зээлүүдийг хувь хүн болон хамтарсан өргөдлийн төрлөөр хуваасны дараа өөрийн орон сууцтай байдлаар бүлэглэсэн мозайк диаграмм.
 #| fig-alt: |
 #|   Mosaic plot where loans are grouped by homeownership after they have been
 #|   divided into individual and joint application types. Again, the majority of
@@ -305,8 +304,7 @@ ggplot(loans) +
 ```{r}
 #| label: tbl-loan-home-app-type-row-proportions
 #| tbl-cap: |
-#|   A contingency table with row proportions for application type and
-#|   homeownership.
+#|   Өргөдлийн төрөл ба өөрийн орон сууцтай байдлын мөрийн харьцаатай хуваарилалтын хүснэгт.
 #| tbl-pos: H
 loans |>
   count(application_type, homeownership) |>
@@ -333,8 +331,7 @@ loans |>
 ```{r}
 #| label: tbl-loan-home-app-type-column-proportions
 #| tbl-cap: |
-#|   A contingency table with column proportions for application type
-#|   and homeownership.
+#|   Өргөдлийн төрөл ба өөрийн орон сууцтай байдлын баганын харьцаатай хуваарилалтын хүснэгт.
 #| tbl-pos: H
 loans |>
   count(application_type, homeownership) |>
@@ -409,7 +406,8 @@ terms_chp_04 <- c(
 
 ```{r}
 #| label: tbl-email-count-table
-#| tbl-cap: A contingency table for spam and format.
+#| tbl-cap: |
+#|   Спам ба форматын хуваарилалтын хүснэгт.
 #| tbl-pos: H
 email |>
   mutate(
@@ -450,10 +448,11 @@ email |>
 
 ```{r}
 #| label: fig-loan-homeownership-pie-chart
-#| fig-cap: A pie chart and bar plot of homeownership.
+#| fig-cap: |
+#|   Өөрийн орон сууцтай байдлын бялуун диаграмм ба баганан диаграмм.
 #| fig-subcap:
-#|   - Pie chart
-#|   - Bar plot
+#|   - Бялуун диаграмм
+#|   - Баганан диаграмм
 #| fig-alt: |
 #|   A pie chart and bar plot of homeownership. Both plots show that about half
 #|   of the individuals taking out a loan have a mortgage. A slightly smaller
@@ -492,10 +491,11 @@ loans |>
 
 ```{r}
 #| label: fig-loan-grade-pie-chart
-#| fig-cap: A pie chart and bar plot of loan grades.
+#| fig-cap: |
+#|   Зээлийн зэрэглэлийн бялуун диаграмм ба баганан диаграмм.
 #| fig-subcap:
-#|   - Pie chart
-#|   - Bar plot
+#|   - Бялуун диаграмм
+#|   - Баганан диаграмм
 #| fig-alt: |
 #|   A pie chart and a bar plot of loan grades. Both plots shows that
 #|   the most frequent grades are A, B, and C. The bar plot makes it easier to
@@ -537,10 +537,11 @@ loans |>
 
 ```{r}
 #| label: fig-loan-waffle
-#| fig-cap: Waffle charts of homeownership and loan status.
+#| fig-cap: |
+#|   Өөрийн орон сууцтай байдал ба зээлийн төлөвийн вафль диаграммууд.
 #| fig-subcap:
-#|   - "Homeownership: rent, mortgage, and own"
-#|   - "Loan status: fully paid, in grace period, and late"
+#|   - "Өөрийн орон сууцтай байдал: түрээс, ипотек, өмчлөл"
+#|   - "Зээлийн төлөв: бүрэн төлсөн, хөнгөлөлтийн хугацаанд, хоцорсон"
 #| fig-alt: |
 #|   Waffle chart of homeownership, with levels rent, mortgage, and own, and
 #|   waffle chart of loan status, with levels current, fully paid, in grace
@@ -638,9 +639,7 @@ n_pop_gain <- county |>
 ```{r}
 #| label: tbl-countyIncomeSplitByPopGainTable
 #| tbl-cap: |
-#|   The median household income from a random sample of four counties with
-#|   population gain between 2010 to 2017 and another random sample of four counties
-#|   with no population gain.
+#|   2010-аас 2017 оны хооронд хүн ам нэмэгдсэн дөрвөн мужийн санамсаргүй түүвэр болон хүн ам нэмэгдээгүй дөрвөн мужийн өөр санамсаргүй түүврийн өрхийн орлогын медиан.
 #| tbl-pos: H
 county |>
   select(state, name, pop_change, pop_change_2levels, median_hh_income) |>
@@ -679,11 +678,10 @@ terms_chp_04 <- c(terms_chp_04, "side-by-side box plot")
 ```{r}
 #| label: fig-countyIncomeSplitByPopGain
 #| fig-cap: |
-#|   Visualizations of median household income of counties by change in
-#|   population (gain or loss).
+#|   Хүн амын өөрчлөлтөөр (өсөлт эсвэл бууралт) мужуудын өрхийн орлогын медианыг дүрсэлсэн графикууд.
 #| fig-subcap:
-#|   - Histograms
-#|   - Side by-side box plots
+#|   - Гистограммууд
+#|   - Зэрэгцүүлсэн хайрцагт диаграммууд
 #| fig-alt: |
 #|   Histograms and side by-side box plots of median household income, where
 #|   counties are split by whether there was a population gain or not.
@@ -749,8 +747,7 @@ terms_chp_04 <- c(terms_chp_04, "ridge plot")
 ```{r}
 #| label: fig-countyIncomeSplitByPopGainRidge
 #| fig-cap: |
-#|   Ridge plot for median household income, where counties are split by whether
-#|   there was a population gain or not.
+#|   Мужуудыг хүн ам өссөн эсэхээр хуваасан өрхийн орлогын медианы ridge график.
 #| fig-alt: |
 #|   Ridge plot for median household income, where counties are split by whether
 #|   there was a population gain or not. The figure shows that the counties who
@@ -807,7 +804,8 @@ terms_chp_04 <- c(terms_chp_04, "faceted plot")
 
 ```{r}
 #| label: fig-countyIncomeSplitByPopGainFacetHist-1
-#| fig-cap: By population gain.
+#| fig-cap: |
+#|   Хүн амын өсөлтөөр.
 #| fig-alt: |
 #|   Distribution of median income in counties, faceted by whether there was a population gain or not.
 #| fig-width: 2.14
@@ -832,7 +830,8 @@ county |>
 
 ```{r}
 #| label: fig-countyIncomeSplitByPopGainFacetHist-2
-#| fig-cap: By both population gain and metropolitan area.
+#| fig-cap: |
+#|   Хүн амын өсөлт ба мегаполис бүсийн аль алиныхаар.
 #| fig-alt: |
 #|   Distribution of median income in counties, faceted by whether there was a
 #|   population gain and whether the county is in a metropolitan area.
@@ -879,9 +878,7 @@ county |>
 ```{r}
 #| label: fig-countyIncomeRidgeMulti
 #| fig-cap: |
-#|   Distribution of median income in counties using a ridge plot, faceted by
-#|   whether the county had a population gain or not as well as whether the county is
-#|   in a metropolitan area and colored by the median education level in the county.
+#|   Мужуудын орлогын медианы тархалтыг ridge графикаар харуулсан бөгөөд мужид хүн ам өссөн эсэх, мужийн мегаполис бүсэд хамаарах эсэхээр хуваан, мужийн боловсролын медиан түвшнээр өнгөлсөн.
 #| fig-alt: |
 #|   Distribution of median income in counties using a ridge plot, faceted by
 #|   whether the county had a population gain or not as well as whether the county is
@@ -938,7 +935,8 @@ county |>
 
 ```{r}
 #| label: tbl-terms-chp-04
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_04)
 ```

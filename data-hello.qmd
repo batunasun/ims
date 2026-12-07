@@ -51,7 +51,8 @@ R-ийн [**openintro**](http://openintrostat.github.io/openintro) багцад 
 
 ```{r}
 #| label: tbl-stentStudyResultsDF
-#| tbl-cap: Results for five patients from the stent study.
+#| tbl-cap: |
+#|   Стентийн судалгааны таван өвчтөний үр дүн.
 #| tbl-pos: H
 stent30_renamed <- stent30 |> rename(`30 days` = outcome)
 stent365_renamed <- stent365 |> rename(`365 days` = outcome)
@@ -87,7 +88,8 @@ stent |>
 
 ```{r}
 #| label: tbl-stentStudyResultsDFsummary
-#| tbl-cap: Descriptive statistics for the stent study.
+#| tbl-cap: |
+#|   Стентийн судалгааны тодорхойлох статистик.
 #| tbl-pos: H
 stent |>
   mutate(group = str_to_title(group)) |>
@@ -202,7 +204,8 @@ terms_chp_1 <- c(
 
 ```{r}
 #| label: tbl-loan50-df
-#| tbl-cap: Six observations from the `loan50` dataset.
+#| tbl-cap: |
+#|   `loan50` өгөгдлийн багцын зургаан ажиглалт.
 #| tbl-pos: H
 loan50 |>
   select(
@@ -229,7 +232,8 @@ loan50 |>
 
 ```{r}
 #| label: tbl-loan-50-variables
-#| tbl-cap: Variables and their descriptions for the `loan50` dataset.
+#| tbl-cap: |
+#|   `loan50` өгөгдлийн багцын хувьсагчид ба тэдгээрийн тайлбар.
 #| tbl-pos: H
 loan50_var_def <- tribble(
   ~variable       , ~description                                                                                                              ,
@@ -292,7 +296,8 @@ terms_chp_1 <- c(terms_chp_1, "data frame", "tidy data")
 
 ```{r}
 #| label: tbl-county-df
-#| tbl-cap: Six observations and six variables from the `county` dataset.
+#| tbl-cap: |
+#|   `county` өгөгдлийн багцын зургаан ажиглалт ба зургаан хувьсагч.
 #| tbl-pos: H
 county |>
   select(name, state, pop2017, pop_change, unemployment_rate, median_edu) |>
@@ -310,7 +315,8 @@ county |>
 
 ```{r}
 #| label: tbl-county-variables
-#| tbl-cap: Variables and their descriptions for the `county` dataset.
+#| tbl-cap: |
+#|   `county` өгөгдлийн багцын хувьсагчид ба тэдгээрийн тайлбар.
 #| tbl-pos: H
 county_var_def <- tribble(
   ~variable           , ~description                                                                                                                 ,
@@ -393,7 +399,8 @@ terms_chp_1 <- c(terms_chp_1, "ordinal", "nominal")
 
 ```{r}
 #| label: fig-variables
-#| fig-cap: Breakdown of variables into their respective types.
+#| fig-cap: |
+#|   Хувьсагчдыг тус тусын төрлөөр нь ангилсан задаргаа.
 #| fig-asp: 0.4
 #| fig-alt: |
 #|   Types of variables are broken down into numerical (which can be discrete
@@ -480,10 +487,8 @@ par(par_og) # restore original par
 
 ```{r}
 #| label: fig-county-multi-unit-homeownership
-#| fig-cap: A scatterplot of homeownership versus the percent of housing units that are
-#|   in multi-unit structures for US counties. The highlighted dot represents Chattahoochee
-#|   County, Georgia, which has a multi-unit rate of 39.4% and a homeownership rate
-#|   of 31.3%.
+#| fig-cap: |
+#|   АНУ-ын мужуудын өөрийн орон сууцтай байх хувь ба олон нэгжтэй байшин дахь орон сууцны нэгжийн хувийн сарнилын диаграмм. Тодруулсан цэг нь Жорджиа мужийн Chattahoochee мужийг илэрхийлэх бөгөөд олон нэгжийн хувь 39.4%, өөрийн орон сууцтай байх хувь 31.3% байна.
 #| fig-alt: A scatterplot of homeownership (on the y-axis) versus the percent of
 #|   housing units that are in multi-unit structures (on the x-axis) for US
 #|   counties. The observation from Chattahoochee County, Georgia
@@ -566,10 +571,8 @@ terms_chp_1 <- c(terms_chp_1, "associated")
 
 ```{r}
 #| label: fig-county-pop-change-med-hh-income
-#| fig-cap: A scatterplot showing population change
-#|   against median household income.
-#|   Owsley County of Kentucky is highlighted, which lost 3.63% of its population from
-#|   2010 to 2017 and had median household income of $22,736.
+#| fig-cap: |
+#|   Хүн амын өөрчлөлт ба өрхийн орлогын медианы сарнилын диаграмм. Кентакки мужийн Owsley мужийг тодруулсан бөгөөд 2010-аас 2017 онд хүн амаа 3.63%-иар алдаж, өрхийн орлогын медиан нь $22,736 байсан.
 #| fig-alt: A scatterplot showing population change (on the y-axis)
 #|   against median household income (on the x-axis).
 #|   Owsley County of Kentucky is highlighted, which lost 3.63% of its population from
@@ -739,7 +742,8 @@ terms_chp_1 <- c(terms_chp_1, "observational study", "cohort")
 
 ```{r}
 #| label: tbl-terms-chp-1
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_1)
 ```

@@ -29,9 +29,7 @@ terms_chp_26 <- c("inference on logistic regression")
 ```{r}
 #| label: tbl-resume-variables
 #| tbl-cap: |
-#|   Variables and their descriptions for the `email` dataset. Many of the
-#|   variables are indicator variables, meaning they take the value 1 if the
-#|   specified characteristic is present and 0 otherwise.
+#|   `email` өгөгдлийн багцын хувьсагчид ба тэдгээрийн тайлбар. Олон хувьсагч нь заагч хувьсагч бөгөөд заасан шинж чанар байвал 1, үгүй бол 0 утга авна.
 email_variables <- tribble(
   ~variable      , ~description                                                                                                 ,
   "spam"         , "Indicator for whether the email was spam."                                                                  ,
@@ -98,9 +96,7 @@ terms_chp_26 <- c(terms_chp_26, "technical conditions")
 ```{r}
 #| label: fig-spam-predict
 #| fig-cap: |
-#|   The predicted probability that each of the 3921 emails are spam. Points
-#|   have been jittered so that those with nearly identical values aren’t plotted
-#|   exactly on top of one another.
+#|   3921 имэйл тус бүрийн спам байх таамагласан магадлал. Бараг ижил утгатай цэгүүд бие биенийхээ яг дээр зурагдахгүйн тулд цэгүүдийг життерлэсэн.
 #| fig-alt: |
 #|   Scatterplot with predicted probability of being spam on the x-axis and
 #|   original class, either spam or not spam, on the y-axis. We can see that
@@ -144,12 +140,7 @@ ggplot(spam_pred, aes(x = .pred_1, y = spam)) +
 ```{r}
 #| label: fig-logisticModelBucketDiag
 #| fig-cap: |
-#|   A reconfiguration of @fig-spam-predict. Again, the predicted probabilities
-#|   are on the x-axis and the truth is on the y-axis for each email. After data
-#|   have been bucketed into predicted probability groups, the proportion of spam
-#|   emails (i.e., the observed probability) is given by the black circles. The
-#|   dashed line is within the confidence bound of the 95% confidence intervals
-#|   for many of the buckets, suggesting the logistic fit is reasonable.
+#|   @fig-spam-predict\-ийн дахин зохион байгуулалт. Дахин, таамагласан магадлал x тэнхлэгт, бодит үр дүн имэйл бүрийн хувьд y тэнхлэгт байна. Өгөгдлийг таамагласан магадлалын бүлгүүдэд хуваасны дараа спам имэйлийн пропорцыг (өөрөөр хэлбэл ажиглагдсан магадлал) хар тойргоор харуулсан. Тасархай шугам олон бүлгийн 95%-ийн итгэлийн завсрын хүрээнд байгаа нь логистик тохируулга боломжийн гэдгийг илтгэнэ.
 #| fig-alt: |
 #|   Scatterplot with predicted probability of being spam on the x-axis and
 #|   original class, either spam or not spam, on the y-axis. Superimposed are
@@ -291,9 +282,7 @@ $$
 ```{r}
 #| label: tbl-emaillogmodel
 #| tbl-cap: |
-#|   Summary of a logistic model for predicting whether an email is spam based
-#|   on the variables to_multiple, cc, dollar, and urgent_subj. Each of the
-#|   variables has its own coefficient estimate and p-value.
+#|   to_multiple, cc, dollar, urgent_subj хувьсагчдад суурилан имэйл спам эсэхийг таамаглах логистик загварын нэгтгэл. Хувьсагч бүр өөрийн коэффициентийн үнэлгээ ба p-утгатай.
 #| tbl-pos: H
 glm(
   spam ~ to_multiple + cc + dollar + urgent_subj,
@@ -374,9 +363,7 @@ $$\log_e\bigg(\frac{\hat{p}}{1-\hat{p}}\bigg) =  -2.12 + -1.81 \times \texttt{to
 ```{r}
 #| label: tbl-emaillogmodel1
 #| tbl-cap: |
-#|   The smaller model. Summary of a logistic model for predicting whether an
-#|   email is spam based on only the predictor variable to_multiple. Each of
-#|   the variables has its own coefficient estimate and p-value.
+#|   Жижиг загвар. Зөвхөн to_multiple таамаглагч хувьсагчид суурилан имэйл спам эсэхийг таамаглах логистик загварын нэгтгэл. Хувьсагч бүр өөрийн коэффициентийн үнэлгээ ба p-утгатай.
 #| tbl-pos: H
 glm(spam ~ to_multiple, data = email, family = "binomial") |>
   tidy() |>
@@ -401,10 +388,7 @@ glm(spam ~ to_multiple, data = email, family = "binomial") |>
 ```{r}
 #| label: fig-emailCV1
 #| fig-cap: |
-#|   The smaller model. The coefficients are estimated using the least squares
-#|   model on 3/4 of the data with a single predictor variable. Predictions
-#|   are made on the remaining 1/4 of the observations. Note that the prediction
-#|   error rate is quite high.
+#|   Жижиг загвар. Коэффициентүүдийг нэг таамаглагч хувьсагчтай өгөгдлийн 3/4 дээр хамгийн бага квадратын загвараар үнэлсэн. Таамаглалыг үлдсэн 1/4 ажиглалт дээр хийсэн. Таамаглалын алдааны түвшин нэлээд өндөр байгааг анхаараарай.
 #| fig-alt: |
 #|   The left panel shows the logistic model predicting the probability of an
 #|   email being spam as a function of whether the email was sent to multiple
@@ -491,14 +475,7 @@ logCV1 <- data.frame(
 ```{r}
 #| label: tbl-email-spam
 #| tbl-cap: |
-#|   The smaller model. One quarter at a time, the data were removed from the
-#|   model building, and whether the email was spam (TRUE) or not (FALSE) was
-#|   predicted. The logistic regression model was fit independently of the
-#|   removed emails. Only `to_multiple` is used to predict whether the email is
-#|   spam. Because we used a cutoff designed to identify spam emails, the
-#|   accuracy of the non-spam email predictions is very low. `spamTP` is the
-#|   proportion of true spam emails that were predicted to be spam. `notspamTP`
-#|   is the proportion of true not spam emails that were predicted to be not spam.
+#|   Жижиг загвар. Өгөгдлийг дөрөвний нэгээр нь загвар байгуулахаас хасаж, имэйл спам (TRUE) эсвэл спам биш (FALSE) эсэхийг таамагласан. Логистик регрессийн загварыг хасагдсан имэйлүүдээс хамааралгүйгээр тохируулсан. Имэйл спам эсэхийг таамаглахад зөвхөн `to_multiple`-ийг ашигласан. Спам имэйлийг илрүүлэхэд зориулсан таслалтыг ашигласан тул спам биш имэйлийн таамаглалын нарийвчлал маш бага. `spamTP` нь бодит спам имэйлүүдээс спам гэж таамагласан хэсгийн пропорц. `notspamTP` нь бодит спам биш имэйлүүдээс спам биш гэж таамагласан хэсгийн пропорц.
 #| tbl-pos: H
 logCV1 |>
   group_by(fold) |>
@@ -545,10 +522,7 @@ $$
 ```{r}
 #| label: tbl-emaillogmodel2
 #| tbl-cap: |
-#|   The larger model. Summary of a logistic model for predicting whether an
-#|   email is spam based on the variables `to_multiple`, `attach`, `winner`,
-#|   `format`, `re_subj`, `exclaim_mess`, and `number`. Each of the variables
-#|   has its own coefficient estimate and p-value.
+#|   Том загвар. `to_multiple`, `attach`, `winner`, `format`, `re_subj`, `exclaim_mess`, `number` хувьсагчдад суурилан имэйл спам эсэхийг таамаглах логистик загварын нэгтгэл. Хувьсагч бүр өөрийн коэффициентийн үнэлгээ ба p-утгатай.
 #| tbl-pos: H
 glm(
   spam ~ to_multiple +
@@ -580,12 +554,7 @@ glm(
 ```{r}
 #| label: fig-emailCV2
 #| fig-cap: |
-#|   The larger model. The coefficients are estimated using the least squares
-#|   model on 3/4 of the dataset with the seven specified predictor variables.
-#|   Predictions are made on the remaining 1/4 of the observations. Note that the
-#|   predictions are independent of the estimated model coefficients. The
-#|   predictions are now much better for both the spam and the non-spam emails
-#|   (than they were with a single predictor variable).
+#|   Том загвар. Коэффициентүүдийг заасан долоон таамаглагч хувьсагчтай өгөгдлийн 3/4 дээр хамгийн бага квадратын загвараар үнэлсэн. Таамаглалыг үлдсэн 1/4 ажиглалт дээр хийсэн. Таамаглалууд үнэлсэн загварын коэффициентүүдээс хамааралгүй гэдгийг анхаараарай. Таамаглалууд спам болон спам биш имэйл аль алинд нь (нэг таамаглагч хувьсагчтай үеийнхээс) одоо хамаагүй сайн байна.
 #| fig-alt: |
 #|   The left panel shows the logistic model predicting the probability of an
 #|   email being spam as a function of the email being sent to multiple
@@ -732,14 +701,7 @@ logCV2 <- data.frame(
 ```{r}
 #| label: tbl-email-spam2
 #| tbl-cap: |
-#|   The larger model. One quarter at a time, the data were removed from the
-#|   model building, and whether the email was spam (TRUE) or not (FALSE) was
-#|   predicted. The logistic regression model was fit independently of the
-#|   removed emails. Now, the variables `to_multiple`, `attach`, `winner`,
-#|   `format`, `re_subj`, `exclaim_mess`, and `number` are used to predict
-#|   whether the email is  spam. `spamTP` is the proportion of true spam emails
-#|   that were predicted to be spam. `notspamTP` is the proportion of true not
-#|   spam emails that were predicted to be not spam.'
+#|   Том загвар. Өгөгдлийг дөрөвний нэгээр нь загвар байгуулахаас хасаж, имэйл спам (TRUE) эсвэл спам биш (FALSE) эсэхийг таамагласан. Логистик регрессийн загварыг хасагдсан имэйлүүдээс хамааралгүйгээр тохируулсан. Одоо имэйл спам эсэхийг таамаглахад `to_multiple`, `attach`, `winner`, `format`, `re_subj`, `exclaim_mess`, `number` хувьсагчдыг ашигласан. `spamTP` нь бодит спам имэйлүүдээс спам гэж таамагласан хэсгийн пропорц. `notspamTP` нь бодит спам биш имэйлүүдээс спам биш гэж таамагласан хэсгийн пропорц.'
 #| tbl-pos: H
 logCV2 |>
   group_by(fold) |>
@@ -792,7 +754,8 @@ logCV2 |>
 
 ```{r}
 #| label: tbl-terms-chp-26
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_26)
 ```

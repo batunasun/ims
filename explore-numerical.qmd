@@ -39,8 +39,7 @@ terms_chp_05 <- c("scatterplot")
 ```{r}
 #| label: fig-loan50-amount-income
 #| fig-cap: |
-#|   A scatterplot of loan amount versus total income for the `loan50`
-#|   dataset.
+#|   `loan50` өгөгдлийн багцын зээлийн хэмжээ ба нийт орлогын сарнилын диаграмм.
 #| fig-alt: |
 #|   A scatterplot with total income on the x-axis and loan amount on the
 #|   y-axis. The relationship is moderately positive.
@@ -57,9 +56,7 @@ ggplot(loan50, aes(x = total_income, y = loan_amount)) +
 ```{r}
 #| label: fig-median-hh-income-poverty
 #| fig-cap: |
-#|   A scatterplot of the median household income against the poverty
-#|   rate for the `county` dataset. Data are from 2017. A statistical model has
-#|   also been fit to the data and is shown as a dashed line.
+#|   `county` өгөгдлийн багцын өрхийн орлогын медиан ба ядуурлын түвшний сарнилын диаграмм. Өгөгдөл 2017 оных. Өгөгдөлд статистик загвар тохируулсан бөгөөд тасархай шугамаар харуулсан.
 #| fig-alt: |
 #|   A scatterplot with poverty rate on the x-axis and median household
 #|   income on the y-axis. The relationship is negative and curvilinear.
@@ -130,9 +127,7 @@ terms_chp_05 <- c(terms_chp_05, "dot plot")
 ```{r}
 #| label: fig-loan-int-rate-dotplot
 #| fig-cap: |
-#|   A dot plot of interest rate for the `loan50` dataset. The rates
-#|   have been rounded to the nearest percent in this plot, and the
-#|   distribution's mean is shown as a red triangle.
+#|   `loan50` өгөгдлийн багцын хүүгийн түвшний цэгэн диаграмм. Энэ графикт хүүгийн түвшнийг хамгийн ойр бүхэл хувь хүртэл бөөрөнхийлсөн бөгөөд тархалтын дунджийг улаан гурвалжингаар харуулсан.
 #| fig-alt: |
 #|   A dot plot of interest rate (ranging from about 5% to 25%).
 #|   The distribution is right skewed, and the mean is shown at an interest
@@ -246,7 +241,8 @@ terms_chp_05 <- c(terms_chp_05, "point estimate")
 
 ```{r}
 #| label: tbl-drug-asthma-results
-#| tbl-cap: Results of a trial of 1500 adults that suffer from asthma.
+#| tbl-cap: |
+#|   Астма өвчтэй 1500 насанд хүрэгчийн туршилтын үр дүн.
 #| tbl-pos: H
 drug_asthma <- tribble(
   ~x                     , ~`New drug` , ~`Standard drug` ,
@@ -334,7 +330,8 @@ terms_chp_05 <- c(terms_chp_05, "histogram")
 
 ```{r}
 #| label: tbl-binnedIntRateAmountTable
-#| tbl-cap: Counts for the binned interest rate data.
+#| tbl-cap: |
+#|   Хүүгийн түвшний бүлэглэсэн өгөгдлийн тоо.
 #| tbl-pos: H
 loan50 |>
   mutate(interest_rate_cat = cut(interest_rate, breaks = seq(5, 27.5, 2.5))) |>
@@ -361,8 +358,7 @@ loan50 |>
 ```{r}
 #| label: fig-loan50IntRateHist
 #| fig-cap: |
-#|   A histogram of interest rate. This distribution is strongly skewed
-#|   to the right.
+#|   Хүүгийн түвшний гистограмм. Энэ тархалт баруун тийш хүчтэй гажсан.
 #| fig-alt: |
 #|   A histogram of interest rate (ranging from about 5% to 25%).
 #|   The distribution is right skewed.
@@ -395,8 +391,7 @@ terms_chp_05 <- c(terms_chp_05, "data density")
 ```{r}
 #| label: fig-loan50IntRateDensity
 #| fig-cap: |
-#|   A density plot of interest rate. Again, the distribution is strongly skewed
-#|   to the right.
+#|   Хүүгийн түвшний нягтын график. Энэ тархалт дахин баруун тийш хүчтэй гажсан.
 #| fig-alt: |
 #|   A density plot of interest rate (ranging from about 5% to 25%).
 #|   The distribution is right skewed.
@@ -467,9 +462,7 @@ terms_chp_05 <- c(terms_chp_05, "unimodal", "bimodal", "multimodal")
 ```{r}
 #| label: fig-singleBiMultiModalPlots
 #| fig-cap: |
-#|   Counting only prominent peaks, the distributions are (left to right)
-#|   unimodal, bimodal, and multimodal. Note that the left plot is unimodal
-#|   because we are counting prominent peaks, not just any peak.
+#|   Зөвхөн тодорхой оргилуудыг тоолбол тархалтууд (зүүнээс баруун тийш) нэг оройт, хоёр оройт, олон оройт байна. Зүүн талын график нь зөвхөн тодорхой оргилыг тоолдог тул нэг оройт гэдгийг анхаараарай.
 #| fig-alt: |
 #|   Three separate histograms on fabricated data. The first histogram
 #|   shows a unimodal distribution, the second histogram shows a bimodal
@@ -647,11 +640,7 @@ terms_chp_05 <- c(terms_chp_05, "standard deviation")
 ```{r}
 #| label: sdRuleForIntRate
 #| fig-cap: |
-#|   For the interest rate variable, 34 of the 50 loans (68%) had
-#|   interest rates within 1 standard deviation of the mean, and 48 of the 50
-#|   loans (96%) had rates within 2 standard deviations. Usually about 68% of
-#|   the data are within 1 standard deviation of the mean and 95% within 2
-#|   standard deviations, though this is far from a hard rule.
+#|   Хүүгийн түвшний хувьсагчийн хувьд 50 зээлийн 34 нь (68%) дунджаас 1 стандарт хазайлтын дотор, 50 зээлийн 48 нь (96%) 2 стандарт хазайлтын дотор хүүтэй байсан. Ихэвчлэн өгөгдлийн ойролцоогоор 68% нь дунджаас 1 стандарт хазайлтын дотор, 95% нь 2 стандарт хазайлтын дотор байдаг ч энэ нь хатуу дүрэм биш.
 #| fig-alt: |
 #|   A histogram of the right-skewed variable, interest rates. Grey
 #|   shading indicates the empirical rule cutoffs of one and two standard
@@ -723,8 +712,7 @@ ggplot(loan50, aes(x = interest_rate)) +
 ```{r}
 #| label: fig-severalDiffDistWithSdOf1
 #| fig-cap: |
-#|   Three different population distributions with the same mean (0)
-#|   and standard deviation (1).
+#|   Ижил дундаж (0) ба стандарт хазайлттай (1) гурван өөр популяцийн тархалт.
 #| fig-alt: |
 #|   Three histograms of fabricated data with empirical rule shading of
 #|   one and two standard deviations superimposed. The bimodal and right
@@ -812,10 +800,11 @@ terms_chp_05 <- c(terms_chp_05, "box plot")
 
 ```{r}
 #| label: fig-loan-int-rate-boxplot-dotplot
-#| fig-cap: Distribution of interest rates from the `loan50` dataset.
+#| fig-cap: |
+#|   `loan50` өгөгдлийн багцын хүүгийн түвшний тархалт.
 #| fig-subcap:
-#|   - Dot plot
-#|   - Box plot
+#|   - Цэгэн диаграмм
+#|   - Хайрцагт диаграмм
 #| fig-alt: |
 #|   Two plots showing the same variable, interests rates. The top image is a
 #|   dot plot, the bottom image is a box plot. Both images re-establish that
@@ -857,7 +846,7 @@ $25^{th}$ болон $26^{th}$ утга хоёулаа `r sort(loan50$interest_r
 ```{r}
 #| label: tbl-loan50-int-rate-sorted
 #| tbl-cap: |
-#|   Interest rates from the `loan50` dataset, arranged in ascending order.
+#|   `loan50` өгөгдлийн багцын хүүгийн түвшнийг өсөх дарааллаар эрэмбэлсэн.
 #| tbl-pos: H
 loan50_interest_rate_sorted <- sort(loan50$interest_rate)
 matrix(
@@ -978,9 +967,7 @@ terms_chp_05 <- c(terms_chp_05, "outlier", "whiskers")
 ```{r}
 #| label: tbl-robustOrNotTable
 #| tbl-cap: |
-#|   A comparison of how the median, IQR, mean, and standard deviation
-#|   change as the value of an extreme observation from the original interest
-#|   data changes.
+#|   Анхны хүүгийн өгөгдлөөс авсан туйлын ажиглалтын утга өөрчлөгдөхөд медиан, IQR, дундаж, стандарт хазайлт хэрхэн өөрчлөгдөхийг харьцуулсан.
 #| tbl-pos: H
 loan50_original <- loan50 |>
   select(interest_rate) |>
@@ -1034,11 +1021,12 @@ loan50_robust_check |>
 
 ```{r}
 #| label: fig-loan-int-rate-robust-ex
-#| fig-cap: Dot plots of the original interest rate data and two modified datasets.
+#| fig-cap: |
+#|   Анхны хүүгийн өгөгдөл болон хоёр өөрчилсөн өгөгдлийн багцын цэгэн диаграммууд.
 #| fig-subcap:
-#|   - Original data
-#|   - Move 26.3% to 15%
-#|   - Move 26.3% to 35%
+#|   - Анхны өгөгдөл
+#|   - 26.3%-ийг 15% болгон шилжүүлсэн
+#|   - 26.3%-ийг 35% болгон шилжүүлсэн
 #| fig-alt: |
 #|   Three dot plots are displayed where a single point is highlighted.
 #|   In the top plot is the original data where the highlighted point is the
@@ -1161,16 +1149,12 @@ terms_chp_05 <- c(terms_chp_05, "robust statistics")
 ```{r}
 #| label: fig-county-unemployed-pop-transform
 #| fig-cap: |
-#|   Histograms of percentage unenmployed, population, and their log transformed
-#|   versions in all US counties. For the plots of transformed variables, the
-#|   x-value corresponds to the power of 10, e.g., 1 on the x-axis corresponds
-#|   to $10^1 =$ 10 and 5 on the x-axis corresponds to $10^5=$ 100,000. Data
-#|   are from 2017.
+#|   АНУ-ын бүх мужуудын ажилгүйдлийн хувь, хүн ам болон тэдгээрийн логарифмаар хувиргасан хувилбаруудын гистограммууд. Хувиргасан хувьсагчдын графикт x утга нь 10-ын зэрэгт харгалзах бөгөөд жишээ нь x тэнхлэг дээрх 1 нь $10^1 =$ 10, 5 нь $10^5=$ 100,000 юм. Өгөгдөл 2017 оных.
 #| fig-subcap:
-#|   - Percentage unemployed
-#|   - log$_{10}$-transformed percentage unemployed
-#|   - Population
-#|   - log$_{10}$-transformed populations
+#|   - Ажилгүйдлийн хувь
+#|   - log$_{10}$-ээр хувиргасан ажилгүйдлийн хувь
+#|   - Хүн ам
+#|   - log$_{10}$-ээр хувиргасан хүн ам
 #| fig-alt: |
 #|   Two pairs of histograms are shown. In the first pair of histograms,
 #|   percentage of unemployed in all US counties is shown next to the log-10
@@ -1239,11 +1223,10 @@ terms_chp_05 <- c(terms_chp_05, "transformation")
 ```{r}
 #| label: fig-county-pop-change-transform
 #| fig-cap: |
-#|   Scatterplots of population change and log$_{10}$-transformed population
-#|   change vs. population before change.
+#|   Хүн амын өөрчлөлт болон log$_{10}$-ээр хувиргасан хүн амын өөрчлөлтийг өөрчлөлтөөс өмнөх хүн амтай харьцуулсан сарнилын диаграммууд.
 #| fig-subcap:
-#|   - Population change
-#|   - log$_{10}$-transformed population change
+#|   - Хүн амын өөрчлөлт
+#|   - log$_{10}$-ээр хувиргасан хүн амын өөрчлөлт
 #| fig-alt: |
 #|   A pair of scatterplots is given. In both plots the y-axis is
 #|   population change. In the first plot, the x-axis is given by the raw variable
@@ -1355,12 +1338,13 @@ map_county <- map_county |>
 
 ```{r}
 #| label: fig-county-intensity-maps
-#| fig-cap: Intensity maps of US counties
+#| fig-cap: |
+#|   АНУ-ын мужуудын эрчмийн газрын зураг
 #| fig-subcap:
-#|   - Poverty rate
-#|   - Unemployment rate
-#|   - Homeownership rate
-#|   - Median household income, in thousands of USD
+#|   - Ядуурлын түвшин
+#|   - Ажилгүйдлийн түвшин
+#|   - Өөрийн орон сууцтай байх түвшин
+#|   - Өрхийн орлогын медиан, мянган USD-ээр
 #| fig-alt: |
 #|   Four intensity map (also called heatmaps) of the United States.
 #|   Each county is colored by the value of a variables. In the first plot, the
@@ -1463,7 +1447,8 @@ ggplot(map_county, aes(x = long, y = lat, group = group)) +
 
 ```{r}
 #| label: tbl-terms-chp-05
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_05)
 ```

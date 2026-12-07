@@ -126,6 +126,12 @@ comments:
 
 lang: mn
 
+crossref:
+  fig-title: "Зураг"
+  tbl-title: "Хүснэгт"
+  fig-prefix: "Зураг"
+  tbl-prefix: "Хүснэгт"
+
 language:
   toc-title-document: "Гарчиг"
   search-text-placeholder: "Хайх"

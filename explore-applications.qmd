@@ -55,10 +55,11 @@ expenses <- tribble(
 
 ```{r}
 #| label: fig-pie-to-bar
-#| fig-cap: Same information displayed with two very different visualizations.
+#| fig-cap: |
+#|   Ижил мэдээллийг хоёр маш өөр дүрслэлээр харуулсан.
 #| fig-subcap:
-#|   - A three-dimensional pie chart.
-#|   - A bar plot.
+#|   - Гурван хэмжээст бялуун диаграмм.
+#|   - Баганан диаграмм.
 #| fig-alt: |
 #|   A three dimensional pie chart and a bar plot. Both plots show that the
 #|   biggest sources of cost are labor, machinery, and buildings & administration,
@@ -88,12 +89,11 @@ ggplot(expenses, aes(x = fct_infreq(category))) +
 ```{r}
 #| label: fig-red-bar
 #| fig-cap: |
-#|   Three bar charts visualizing the same information with different coloring
-#|   to highlight different aspects.
+#|   Ижил мэдээллийг өөр өөр өнгөөр харуулж, өөр өөр талыг онцолсон гурван баганан диаграмм.
 #| fig-subcap:
-#|   - Default coloring does nothing for the understanding of the data.
-#|   - Color draws attention directly to the bar on Buildings and Administration.
-#|   - Color and linetype draw attention directly to the bar on Buildings and Administration.
+#|   - Өгөгдмөл өнгө нь өгөгдлийг ойлгоход тус болохгүй.
+#|   - Өнгө нь анхаарлыг шууд Барилга ба захиргааны баганад хандуулна.
+#|   - Өнгө болон шугамын төрөл нь анхаарлыг шууд Барилга ба захиргааны баганад хандуулна.
 #| fig-alt: |
 #|   Three bar charts visualizing the same information with different coloring
 #|   to highlight different aspects. First plot colors each bar (Cutting tools,
@@ -156,14 +156,13 @@ expenses |>
 ```{r}
 #| label: fig-duke-hires
 #| fig-cap: |
-#|   Time series plot showing monthly Duke University hiring trends
-#|   over five calendar years.
+#|   Дюкийн их сургуулийн сар бүрийн ажилд авах хандлагыг таван жилийн турш харуулсан цаг хугацааны цуваа график.
 #| fig-alp: |
 #|   Time series plot showing monthly Duke University hiring trends
 #|   over five calendar years. Hiring spikes in July.
 #| fig-subcap:
-#|   - Colored by year
-#|   - Same color for all years, annotation summarizing trend
+#|   - Жилээр өнгөлсөн
+#|   - Бүх жилд ижил өнгө, хандлагыг нэгтгэсэн тэмдэглэгээтэй
 #| out-width: 100%
 #| fig-asp: 0.3
 #| fig-width: 10
@@ -296,11 +295,11 @@ brexit <- tibble(
 ```{r}
 #| label: fig-brexit-bars
 #| fig-cap: |
-#|   Three bar charts visualizing the same information with arrangement of levels.
+#|   Ижил мэдээллийг түвшнүүдийн өөр өөр эрэмбээр харуулсан гурван баганан диаграмм.
 #| fig-subcap:
-#|   - Alphabetic order
-#|   - Frequecy order
-#|   - Same order as presented in the survey question
+#|   - Цагаан толгойн дараалал
+#|   - Давтамжийн дараалал
+#|   - Судалгааны асуултад дурдсантай ижил дараалал
 #| fig-alt: |
 #|   Three bar plots with the bars (Very well, Fairly well, Fairly badly,
 #|   Very badly, Don't know) arranged differently in each plot. In the first
@@ -376,7 +375,8 @@ brexit <- brexit |>
 
 ```{r}
 #| label: fig-brexit-region-1
-#| fig-cap: Vertical bars across the x-axis.
+#| fig-cap: |
+#|   x тэнхлэгийн дагуух босоо баганууд.
 #| fig-alt: |
 #|   Stacked bar plot of region and opinion, where vertical bars are on
 #|   the x-axis.
@@ -390,7 +390,8 @@ ggplot(brexit, aes(x = region, fill = Opinion)) +
 
 ```{r}
 #| label: fig-brexit-region-2
-#| fig-cap: Horizontal bars across the y-axis.
+#| fig-cap: |
+#|   y тэнхлэгийн дагуух хэвтээ баганууд.
 #| fig-alt: |
 #|   Stacked bar plot of region and opinion, where horizontal bars are on
 #|   the y-axis.
@@ -425,7 +426,8 @@ ggplot(brexit, aes(y = region, fill = Opinion)) +
 
 ```{r}
 #| label: fig-seg-three-ways-1
-#| fig-cap: Stacked bar plot of region and opinion, showing percentages.
+#| fig-cap: |
+#|   Бүс нутаг ба санал бодлын овоолсон баганан диаграмм, хувиар харуулсан.
 #| fig-alt: Stacked bar plot of region and opinion, showing percentages.
 #| fig-asp: 0.3
 #| out-width: 100%
@@ -439,7 +441,8 @@ ggplot(brexit, aes(y = region, fill = Opinion)) +
 
 ```{r}
 #| label: fig-seg-three-ways-2
-#| fig-cap: Stacked bar plot of region and opinion, showing counts.
+#| fig-cap: |
+#|   Бүс нутаг ба санал бодлын овоолсон баганан диаграмм, тоогоор харуулсан.
 #| fig-alt: Stacked bar plot of region and opinion, showing counts.
 #| fig-asp: 0.3
 #| out-width: 100%
@@ -452,7 +455,8 @@ ggplot(brexit, aes(y = region, fill = Opinion)) +
 
 ```{r}
 #| label: fig-seg-three-ways-3
-#| fig-cap: Dodged bar plot of region and opinion, showing counts.
+#| fig-cap: |
+#|   Бүс нутаг ба санал бодлын зэрэгцүүлсэн баганан диаграмм, тоогоор харуулсан.
 #| fig-alt: Dodged bar plot of region and opinion, showing counts.
 #| fig-asp: 0.4
 #| out-width: 100%
@@ -488,10 +492,11 @@ cividis өнгөний шатлал нь эрэмбэтэй өгөгдөлд т�
 
 ```{r}
 #| label: fig-brexit-viridis
-#| fig-cap: Identical bar plots with two different coloring options.
+#| fig-cap: |
+#|   Хоёр өөр өнгөний сонголттой ижил баганан диаграммууд.
 #| fig-subcap:
-#|   - Default color scale
-#|   - Cividis scale
+#|   - Өгөгдмөл өнгөний хэмжүүр
+#|   - Cividis хэмжүүр
 #| fig-alt: Identical bar plots with two different coloring options.
 #| fig-asp: 0.4
 #| out-width: 100%

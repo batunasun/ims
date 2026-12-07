@@ -48,8 +48,7 @@ terms_chp_09 <- c("logistic regression", "generalized linear model")
 ```{r}
 #| label: tbl-resume-names
 #| tbl-cap: |
-#|   List of all 36 unique names along with the commonly inferred
-#|   race and sex associated with these names.
+#|   Бүх 36 өвөрмөц нэр болон эдгээр нэртэй холбоотой түгээмэл таамагласан race ба хүйсийн жагсаалт.
 #| tbl-pos: H
 resume_names_full <- resume |>
   select(firstname, race, gender) |>
@@ -140,10 +139,7 @@ resume <- resume |>
 ```{r}
 #| label: tbl-resume-variables
 #| tbl-cap: |
-#|   Descriptions of nine variables from the `resume` dataset. Many
-#|   of the variables are indicator variables, meaning they take
-#|   the value 1 if the specified characteristic is present and
-#|   0 otherwise.
+#|   `resume` өгөгдлийн багцын есөн хувьсагчийн тайлбар. Олон хувьсагч нь заагч хувьсагч бөгөөд заасан шинж чанар байвал 1, үгүй бол 0 утга авна.
 #| tbl-pos: H
 resume_variables <- tribble(
   ~variable           , ~description                                                                                               ,
@@ -227,7 +223,8 @@ $$
 
 ```{r}
 #| label: fig-logit-transformation
-#| fig-cap: Values of $p_i$ against values of $logit(p_i)$.
+#| fig-cap: |
+#|   $p_i$-ийн утга ба $logit(p_i)$-ийн утгын харьцуулалт.
 #| fig-alt: |
 #|   A scatterplot with a superimposed line connecting values of p from -5
 #|   to +6 (on the x-axis) with their logit transformed value (on the y-axis).
@@ -351,8 +348,7 @@ b.  Намтарт шагнал, өргөмжлөл дурдсан бол заг
 ```{r}
 #| label: tbl-resume-full-fit
 #| tbl-cap: |
-#|   Summary table for the full logistic regression model for the
-#|   resume callback example.
+#|   Ажилд авах хүсэлтийн хариу өгөх жишээний бүтэн логистик регрессийн загварын нэгтгэсэн хүснэгт.
 #| tbl-pos: H
 resume_full_fit <- logistic_reg() |>
   fit(
@@ -398,8 +394,7 @@ AIC нь загвар бусад загвартай харьцуулахад х�
 ```{r}
 #| label: tbl-resume-full-fit-aic
 #| tbl-cap: |
-#|   AIC for the full logistic regression model fit to the full
-#|   resume callback example.
+#|   Ажилд авах хүсэлтийн хариу өгөх жишээнд тохируулсан бүтэн логистик регрессийн загварын AIC.
 #| tbl-pos: H
 resume_full_fit <- logistic_reg() |>
   fit(
@@ -436,8 +431,7 @@ AIC багатай загварыг хойш чиглэсэн хасалтын �
 ```{r}
 #| label: tbl-resume-fit-aic
 #| tbl-cap: |
-#|   AIC for the logistic regression model fit to the
-#|   resume callback example without `college_degree`.
+#|   `college_degree`-гүй ажилд авах хүсэлтийн хариу өгөх жишээнд тохируулсан логистик регрессийн загварын AIC.
 #| tbl-pos: H
 resume_fit <- logistic_reg() |>
   fit(
@@ -478,9 +472,7 @@ terms_chp_09 <- c(terms_chp_09, "Akaike information criterion", "AIC")
 ```{r}
 #| label: tbl-resume-fit
 #| tbl-cap: |
-#|   Summary table for the logistic regression model for the resume
-#|   callback example, where variable selection has been performed
-#|   using AIC and `college_degree` has been dropped from the model.
+#|   AIC ашиглан хувьсагч сонгож, `college_degree`-г загвараас хассан ажилд авах хүсэлтийн хариу өгөх жишээний логистик регрессийн загварын нэгтгэсэн хүснэгт.
 #| tbl-pos: H
 resume_fit <- logistic_reg() |>
   fit(
@@ -635,7 +627,8 @@ $$
 
 ```{r}
 #| label: tbl-terms-chp-09
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_09)
 ```

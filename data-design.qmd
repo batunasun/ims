@@ -121,8 +121,7 @@ terms_chp_2 <- c(terms_chp_2, "anecdotal evidence")
 ```{r}
 #| label: fig-pop-to-sample
 #| fig-cap: |
-#|   10 graduates are randomly selected from the population to
-#|   be included in the sample.
+#|   Популяциас 10 төгсөгчийг санамсаргүй сонгож түүвэрт оруулсан.
 #| fig-asp: 0.43
 #| fig-width: 8.0
 #| fig-alt: |
@@ -199,8 +198,7 @@ terms_chp_2 <- c(terms_chp_2, "sample bias")
 ```{r}
 #| label: fig-pop-to-sub-sample-graduates
 #| fig-cap: |
-#|   Asked to pick a sample of graduates, a nutrition major might inadvertently
-#|   pick a disproportionate number of graduates from health-related majors.
+#|   Төгсөгчдийн түүвэр сонгохыг хүссэн үед хоол тэжээлийн мэргэжлийн хүн эрүүл мэндтэй холбоотой мэргэжлийн төгсөгчдийг санамсаргүй байдлаар хэт олноор сонгож магадгүй.
 #| fig-asp: 0.43
 #| fig-width: 8.0
 #| fig-alt: |
@@ -307,9 +305,7 @@ terms_chp_2 <- c(
 ```{r}
 #| label: fig-survey-sample
 #| fig-cap: |
-#|   Due to the possibility of non-response, survey studies may only reach a certain
-#|   group within the population. It is difficult, and oftentimes impossible,
-#|   to completely fix this problem.
+#|   Хариу өгөхгүй байх боломжоос болоод судалгаа популяцийн зөвхөн тодорхой бүлэгт хүрч магадгүй. Энэ асуудлыг бүрэн засах нь хэцүү, ихэнхдээ боломжгүй байдаг.
 #| fig-asp: 0.43
 #| fig-width: 8.0
 #| fig-alt: |
@@ -423,11 +419,7 @@ terms_chp_2 <- c(terms_chp_2, "convenience sample")
 ```{r}
 #| label: fig-simple-stratified
 #| fig-cap: |
-#|   Examples of simple random and stratified sampling. In the top panel, simple
-#|   random sampling was used to randomly select the 18 cases (denoted in red). In the
-#|   bottom panel, stratified sampling was used: cases were first grouped into strata,
-#|   then simple random sampling was employed to randomly select 3 cases within each
-#|   stratum.'
+#|   Энгийн санамсаргүй болон давхраалсан түүвэрлэлтийн жишээ. Дээд хэсэгт 18 тохиолдлыг (улаанаар тэмдэглэсэн) санамсаргүй сонгохдоо энгийн санамсаргүй түүвэрлэлт ашигласан. Доод хэсэгт давхраалсан түүвэрлэлт ашигласан бөгөөд тохиолдлуудыг эхлээд давхарга болгон бүлэглэж, дараа нь давхарга бүрээс энгийн санамсаргүй түүвэрлэлтээр 3 тохиолдол санамсаргүй сонгосон.'
 #| fig-width: 10.0
 #| out-width: 80%
 #| fig-alt: |
@@ -495,12 +487,7 @@ terms_chp_2 <- c(
 ```{r}
 #| label: fig-cluster-multistage
 #| fig-cap: |
-#|   Examples of cluster and multistage sampling. In the top panel, cluster sampling
-#|   was used: data were binned into nine clusters, three of these clusters were sampled,
-#|   and all observations within these three clusters were included in the sample. In
-#|   the bottom panel, multistage sampling was used, which differs from cluster sampling
-#|   only in that we randomly select a subset of each cluster to be included in the sample
-#|   rather than measuring every case in each sampled cluster.'
+#|   Бөөгнөрлийн болон олон шатлалт түүвэрлэлтийн жишээ. Дээд хэсэгт бөөгнөрлийн түүвэрлэлт ашигласан: өгөгдлийг есөн бөөгнөрөлд хуваан, тэдгээрийн гурвыг түүвэрлэж, эдгээр гурван бөөгнөрлийн бүх ажиглалтыг түүвэрт оруулсан. Доод хэсэгт олон шатлалт түүвэрлэлт ашигласан бөгөөд энэ нь бөөгнөрлийн түүвэрлэлтээс зөвхөн сонгогдсон бөөгнөрөл бүрийн бүх тохиолдлыг хэмжихийн оронд бөөгнөрөл бүрийн дэд олонлогийг санамсаргүй сонгон түүвэрт оруулдгаараа ялгаатай.'
 #| fig-width: 10.0
 #| out-width: 80%
 #| fig-alt: |
@@ -620,10 +607,7 @@ terms_chp_2 <- c(terms_chp_2, "blocking")
 ```{r}
 #| label: fig-blocking
 #| fig-cap: |
-#|   Blocking for patient risk. Patients are first divided into low-risk and
-#|   high-risk blocks, then patients in each block are evenly randomized into
-#|   the treatment groups. This strategy ensures equal representation of
-#|   patients in each treatment group from both risk categories.
+#|   Өвчтөний эрсдэлээр блоклох. Өвчтөнүүдийг эхлээд бага эрсдэлтэй ба өндөр эрсдэлтэй блокуудад хувааж, дараа нь блок бүрийн өвчтөнүүдийг эмчилгээний бүлгүүдэд жигд санамсаргүйжүүлнэ. Энэ стратеги нь эмчилгээний бүлэг бүрт эрсдэлийн хоёр ангиллын өвчтөнүүд тэнцүү төлөөлөгдөхийг хангана.
 #| warning: false
 #| fig-width: 6.0
 #| fig-asp: 0.97
@@ -760,7 +744,7 @@ terms_chp_2 <- c(terms_chp_2, "observational study")
 #| fig-align: center
 #| fig-asp: 0.4
 #| fig-cap: |
-#|   Sun exposure may be the root cause of both sunscreen use and skin cancer.
+#|   Нарны гэрэлд өртөх нь нарнаас хамгаалах тос хэрэглэх болон арьсны хорт хавдрын хоёр аль алиных нь үндсэн шалтгаан байж болно.
 #| fig-alt: |
 #|   Three boxes are shown in a triangle arrangement representing: sun exposure,
 #|   using sunscreen, and skin cancer. A solid arrow connects sun exposure as a causal
@@ -834,12 +818,7 @@ terms_chp_2 <- c(terms_chp_2, "prospective study", "retrospective study")
 #| label: fig-randsampValloc
 #| out-width: 96%
 #| fig-cap: |
-#|   Analysis conclusions should be made carefully according to how the data
-#|   were collected. Very few datasets come from the top left box because
-#|   usually ethics require that random assignment of treatments can only be
-#|   given to volunteers. Both representative (ideally random) sampling and
-#|   experiments (random assignment of treatments) are important for how
-#|   statistical conclusions can be made on populations.
+#|   Шинжилгээний дүгнэлтийг өгөгдлийг хэрхэн цуглуулсанд нийцүүлэн болгоомжтой хийх ёстой. Дээд зүүн талын нүднээс ирдэг өгөгдлийн багц маш цөөн, учир нь ихэвчлэн ёс зүйн шаардлагаар эмчилгээг санамсаргүй хуваарилах зөвхөн сайн дурынханд хийгдэж болдог. Төлөөлөх (хамгийн тохиромжтой нь санамсаргүй) түүвэрлэлт болон туршилт (эмчилгээг санамсаргүй хуваарилах) хоёулаа популяцийн тухай статистик дүгнэлтийг хэрхэн хийж болох талаар чухал.
 #| fig-alt: |
 #|   A two by two table describing the scenarios of random sample or not and
 #|   random allocation or not. Selecting randomly from a population allows for
@@ -857,7 +836,8 @@ knitr::include_graphics("images/randsampValloc.png")
 
 ```{r}
 #| label: tbl-terms-chp-2
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_2)
 ```

@@ -125,7 +125,8 @@ perc_diff <- label_percent(accuracy = 0.1)(p_diff)
 
 ```{r}
 #| label: tbl-sex-discrimination-obs
-#| tbl-cap: Summary results for the sex discrimination study.
+#| tbl-cap: |
+#|   Хүйсийн ялгаварлалын судалгааны нэгтгэсэн үр дүн.
 #| tbl-pos: H
 sex_discrimination |>
   count(decision, sex) |>
@@ -148,7 +149,7 @@ sex_discrimination |>
 ```{r}
 #| label: fig-sex-rand-obs
 #| fig-cap: |
-#|   The sex discrimination study can be thought of as 48 red and white cards.
+#|   Хүйсийн ялгаварлалын судалгааг 48 улаан ба цагаан картаар төсөөлж болно.
 #| fig-alt: |
 #|   48 cards are laid out; 24 indicating male files, 24 indicated female files.
 #|   Of the 24 male files 3 of the cards are colored white, and 21 of the cards
@@ -249,8 +250,7 @@ terms_chp_11 <- c(terms_chp_11, "permutation test")
 ```{r}
 #| label: fig-sex-rand-shuffle-1
 #| fig-cap: |
-#|   The sex discrimination data are shuffled and reallocated to new groups of
-#|   male and female files.
+#|   Хүйсийн ялгаварлалын өгөгдлийг холиж, эрэгтэй ба эмэгтэй хавтаснуудын шинэ бүлгүүдэд дахин хуваарилсан.
 #| fig-alt: |
 #|   The 48 red and white cards which denote the original data are shuffled and
 #|   reassigned, 24 to each group indicating 24 male files and 24 female files.
@@ -271,8 +271,7 @@ terms_chp_11 <- c(terms_chp_11, "simulation")
 ```{r}
 #| label: tbl-sex-discrimination-rand-1
 #| tbl-cap: |
-#|   Simulation results, where the difference in promotion rates between male
-#|   and female is purely due to random chance.
+#|   Эрэгтэй ба эмэгтэйн дэвшилтийн хувийн зөрүү зөвхөн санамсаргүй байдлаас үүссэн симуляцийн үр дүн.
 #| tbl-pos: H
 sex_discrimination_rand_1 <- tibble(
   sex = c(rep("male", 24), rep("female", 24)),
@@ -325,9 +324,7 @@ terms_chp_11 <- c(terms_chp_11, "statistic", "test statistic")
 ```{r}
 #| label: fig-sex-rand-shuffle-1-sort
 #| fig-cap: |
-#|   We summarize the randomized data to produce one estimate of the difference
-#|   in proportions given no sex discrimination. Note that the sort step is only used
-#|   to make it easier to visually calculate the simulated sample proportions.
+#|   Хүйсийн ялгаварлалгүй гэсэн нөхцөлд пропорцуудын зөрүүгийн нэг үнэлгээг гаргахын тулд санамсаргүйжүүлсэн өгөгдлийг нэгтгэнэ. Эрэмбэлэх алхмыг зөвхөн симуляцитай түүврийн пропорцуудыг нүдээр тооцоолоход хөнгөн болгохын тулд ашигласныг анхаараарай.
 #| fig-alt: |
 #|   The 48 red and white cards are show in three panels. The first panel
 #|   represents the original data and original allocation of the male and
@@ -355,11 +352,7 @@ knitr::include_graphics("images/sex-rand-03-shuffle-1-sort.png")
 ```{r}
 #| label: fig-sex-rand-dot-plot
 #| fig-cap: |
-#|    A stacked dot plot of differences from 100 simulations produced under
-#|    the null hypothesis, $H_0,$ where the simulated sex and decision are
-#|    independent. Two of the 100 simulations had a difference of at least
-#|    29.2%, the difference observed in the study, and are shown as solid
-#|    blue dots.
+#|   Тэг таамаглал $H_0,$ -ийн дор гүйцэтгэсэн 100 симуляцийн зөрүүгийн овоолсон цэгэн диаграмм. Энд симуляцитай хүйс ба шийдвэр бие даасан. 100 симуляцийн хоёр нь судалгаанд ажиглагдсан зөрүү болох 29.2%-аас багагүй зөрүүтэй байсан бөгөөд хатуу цэнхэр цэгээр харуулав.
 #| fig-alt: |
 #|   A stacked dot plot of the 100 simulated differences between the
 #|   proportion of male and female files recommended for promotion. The differences
@@ -481,7 +474,8 @@ terms_chp_11 <- c(terms_chp_11, "statistical inference")
 
 ```{r}
 #| label: tbl-opportunity-cost-obs
-#| tbl-cap: Summary results of the opportunity cost study.
+#| tbl-cap: |
+#|   Боломжийн зардлын судалгааны нэгтгэсэн үр дүн.
 #| tbl-pos: H
 opportunity_cost |>
   count(group, decision) |>
@@ -502,7 +496,8 @@ opportunity_cost |>
 
 ```{r}
 #| label: fig-opportunity-cost-obs-bar
-#| fig-cap: Stacked bar plot of results of the opportunity cost study.
+#| fig-cap: |
+#|   Боломжийн зардлын судалгааны үр дүнгийн овоолсон баганан диаграмм.
 #| fig-alt: |
 #|   Stacked bar plot with groups of control and treatment and filled
 #|   using the proportion who did and did not buy the video. 74% of the control
@@ -527,9 +522,7 @@ ggplot(opportunity_cost, aes(y = fct_rev(group), fill = fct_rev(decision))) +
 ```{r}
 #| label: tbl-opportunity-cost-obs-row-prop
 #| tbl-cap: |
-#|   The opportunity cost data are summarized using row proportions. Row
-#|   proportions are particularly useful here since we can view the proportion
-#|   of *buy* and *not buy* decisions in each group.
+#|   Боломжийн зардлын өгөгдлийг мөрийн пропорцоор нэгтгэсэн. Бүлэг бүрийн *худалдаж авсан* ба *худалдаж аваагүй* шийдвэрийн пропорцыг харж болох тул мөрийн пропорц энд онцгой хэрэгтэй.
 #| tbl-pos: H
 opportunity_cost |>
   count(group, decision) |>
@@ -600,9 +593,7 @@ $$\hat{p}_{T} - \hat{p}_{C} = \frac{34}{75} - \frac{19}{75} = 0.453 - 0.253 = 0.
 ```{r}
 #| label: tbl-opportunity-cost-obs-simulated
 #| tbl-cap: |
-#|   Summary of student choices against their simulated groups. The group
-#|   assignment had no connection to the student decisions, so any difference
-#|   between the two groups is due to chance.
+#|   Оюутнуудын сонголтыг симуляцитай бүлгүүдтэй харьцуулсан нэгтгэл. Бүлгийн хуваарилалт оюутнуудын шийдвэртэй холбоогүй тул хоёр бүлгийн аливаа зөрүү санамсаргүй байдлаас үүссэн.
 #| tbl-pos: H
 opportunity_cost_rand_1 <- tibble(
   group = c(rep("control", 75), rep("treatment", 75)),
@@ -662,9 +653,7 @@ opportunity_cost_rand_dist <- opportunity_cost |>
 ```{r}
 #| label: fig-opportunity-cost-rand-dot-plot
 #| fig-cap: |
-#|   A stacked dot plot of 1,000 simulated (null) differences produced under
-#|   the null hypothesis, $H_0.$ Six of the 1,000 simulations had a difference
-#|   of at least 20%, which was the difference observed in the study.
+#|   Тэг таамаглал $H_0.$ -ийн дор гүйцэтгэсэн 1,000 симуляцитай (тэг) зөрүүгийн овоолсон цэгэн диаграмм. 1,000 симуляцийн зургаа нь судалгаанд ажиглагдсан зөрүү болох 20%-иас багагүй зөрүүтэй байсан.
 #| fig-alt: |
 #|   A stacked dot plot of the 1000 simulated differences between the
 #|   proportion of students who bought the video (treamtment minus control).
@@ -693,9 +682,7 @@ ggplot(opportunity_cost_rand_dist, aes(x = stat)) +
 ```{r}
 #| label: fig-opportunity-cost-rand-hist
 #| fig-cap: |
-#|   A histogram of 1,000 chance differences produced under the null hypothesis.
-#|   Histograms like this one are a convenient representation of data or results
-#|   when there are a large number of simulations.
+#|   Тэг таамаглалын дор гарсан 1,000 санамсаргүй зөрүүгийн гистограмм. Ийм гистограмм нь олон тооны симуляцитай үед өгөгдөл буюу үр дүнг дүрслэх тохиромжтой арга юм.
 #| fig-alt: |
 #|   A histogram of the 1000 simulated differences between the
 #|   proportion of students who bought the video (treamtment minus control).
@@ -900,9 +887,7 @@ terms_chp_11 <- c(terms_chp_11, "randomization test")
 ```{r}
 #| label: fig-fullrand
 #| fig-cap: |
-#|   An example of one simulation of the full randomization procedure from a
-#|   hypothetical dataset as visualized in the first panel. We repeat the
-#|   steps hundreds or thousands of times.
+#|   Таамагласан өгөгдлийн багцаас санамсаргүйжүүлэлтийн бүтэн процедурын нэг симуляцийн жишээ, эхний самбарт дүрсэлсэн. Бид алхмуудыг хэдэн зуу, мянган удаа давтана.
 #| fig-alt: |
 #|   48 red and white cards are show in three panels. The first panel represents
 #|   original data and original allocation of Group 1 and Group 2 (in the
@@ -928,7 +913,8 @@ knitr::include_graphics("images/fullrand.png")
 
 ```{r}
 #| label: tbl-chp11-summary
-#| tbl-cap: Summary of randomization as an inferential statistical method.
+#| tbl-cap: |
+#|   Санамсаргүйжүүлэлтийг статистик дүгнэлтийн арга болгон нэгтгэсэн.
 #| tbl-pos: H
 inference_method_summary_table |>
   filter(question != "What are the technical conditions?") |>
@@ -954,7 +940,8 @@ inference_method_summary_table |>
 
 ```{r}
 #| label: tbl-terms-chp-11
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_11)
 ```

@@ -65,7 +65,8 @@ n_rows_to_show_string <- "six"
 
 ```{r}
 #| label: tbl-loans-data-matrix
-#| tbl-cap: First six rows of the `loans` dataset.
+#| tbl-cap: |
+#|   `loans` өгөгдлийн багцын эхний зургаан мөр.
 #| tbl-pos: H
 loans |>
   slice_head(n = n_rows_to_show) |>
@@ -83,7 +84,8 @@ loans |>
 
 ```{r}
 #| label: tbl-loans-variables
-#| tbl-cap: Variables and their descriptions for the `loans` dataset.
+#| tbl-cap: |
+#|   `loans` өгөгдлийн багцын хувьсагчид ба тэдгээрийн тайлбар.
 #| tbl-pos: H
 loans_var_def <- tribble(
   ~variable         , ~description                                                                                                                                                                                                       ,
@@ -126,9 +128,7 @@ $$
 ```{r}
 #| label: tbl-int-rate-bankruptcy
 #| tbl-cap: |
-#|   Summary of a linear model for predicting `interest_rate`
-#|   based on whether the borrower has a bankruptcy in their
-#|   record. Degrees of freedom for this model is 9998.
+#|   Зээлдэгчийн бүртгэлд дампуурал байгаа эсэхэд суурилан `interest_rate`-ийг таамаглах шугаман загварын нэгтгэл. Энэ загварын чөлөөний зэрэг 9998.
 #| tbl-pos: H
 m_bankruptcy <- lm(interest_rate ~ bankruptcy, data = loans)
 
@@ -174,10 +174,7 @@ terms_chp_08 <- c("reference level")
 ```{r}
 #| label: tbl-int-rate-ver-income
 #| tbl-cap: |
-#|   Summary of a linear model for predicting `interest_rate` from
-#|   the borrower’s income source and amount verification.
-#|   This predictor has three levels, which results in 2
-#|   rows in the regression output.
+#|   Зээлдэгчийн орлогын эх үүсвэр ба дүнгийн баталгаажуулалтаас `interest_rate`-ийг таамаглах шугаман загварын нэгтгэл. Энэ таамаглагч гурван түвшинтэй тул регрессийн гаралтад 2 мөр үүснэ.
 #| tbl-pos: H
 m_verified_income <- lm(interest_rate ~ verified_income, data = loans)
 
@@ -332,9 +329,7 @@ $$
 ```{r}
 #| label: tbl-loans-full
 #| tbl-cap: |
-#|   Output for the regression model, where interest rate is the
-#|   outcome and the variables listed are the predictors. Degrees
-#|   of freedom for this model is 9990.
+#|   Хүүгийн түвшин нь үр дүн, жагсаасан хувьсагчид нь таамаглагч байх регрессийн загварын гаралт. Энэ загварын чөлөөний зэрэг 9990.
 #| tbl-pos: H
 m_full <- lm(interest_rate ~ ., data = loans)
 
@@ -568,7 +563,7 @@ terms_chp_08 <- c(terms_chp_08, "backward elimination", "forward selection")
 ```{r}
 #| label: tbl-loans-full-for-model-selection
 #| tbl-cap: |
-#|   The fit for the full regression model, including the adjusted $R^2$.
+#|   Тохируулсан $R^2$-ийг оруулсан бүтэн регрессийн загварын тохируулга.
 #| tbl-pos: H
 options(digits = 6) # to get more digits
 m_full_r_sq_adj <- glance(m_full)$adj.r.squared |> round(4)
@@ -606,8 +601,7 @@ m_full_w_rsq |>
 ```{r}
 #| label: tbl-loans-full-except-issue-month
 #| tbl-cap: |
-#|   The fit for the regression model after dropping issue month,
-#|   including the adjusted $R^2$.
+#|   Олгосон сарыг хассаны дараах регрессийн загварын тохируулга, тохируулсан $R^2$-ийг оруулсан.
 #| tbl-pos: H
 m_full_minus_issue_month <- lm(interest_rate ~ . - issue_month, data = loans)
 
@@ -809,7 +803,8 @@ $$
 
 ```{r}
 #| label: tbl-terms-chp-08
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_08)
 ```

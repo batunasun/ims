@@ -22,7 +22,8 @@ library(ggpubr)
 
 ```{r}
 #| label: tbl-duke-data-frame
-#| tbl-cap: Top four rows of `duke_forest`.
+#| tbl-cap: |
+#|   `duke_forest`-ийн эхний дөрвөн мөр.
 #| tbl-pos: H
 duke_forest |>
   select(price, bed, bath, area, year_built, cooling, lot) |>
@@ -41,7 +42,8 @@ duke_forest |>
 
 ```{r}
 #| label: tbl-duke-variables
-#| tbl-cap: Variables and their descriptions for the `duke_forest` dataset.
+#| tbl-cap: |
+#|   `duke_forest` өгөгдлийн багцын хувьсагчид ба тэдгээрийн тайлбар.
 #| tbl-pos: H
 duke_forest_var_def <- tribble(
   ~variable    , ~description                                           ,
@@ -81,8 +83,7 @@ duke_forest_var_def |>
 #| out-width: 100%
 #| fig-asp: 0.78
 #| fig-cap: |
-#|   Scatterplots describing six different predictor variables'
-#|   relationship with the price of a home.
+#|   Зургаан өөр таамаглагч хувьсагчийн байшингийн үнэтэй хамаарлыг дүрсэлсэн сарнилын диаграммууд.
 #| fig-alt: |
 #|   Six scatterplots where the observations are different homes.
 #|   All plots have sale price on the y axis.  The x axes are number of
@@ -177,7 +178,8 @@ pr_bed + pr_bath + pr_area + pr_year + pr_cool + pr_lot + plot_layout(ncol = 2)
 
 ```{r}
 #| label: tbl-price-slr
-#| tbl-cap: Summary of least squares fit for price on area.
+#| tbl-cap: |
+#|   Үнийг талбайгаар таамаглах хамгийн бага квадратын тохируулгын нэгтгэл.
 #| tbl-pos: H
 m_small <- duke_forest |>
   lm(price ~ area, data = _)
@@ -232,8 +234,7 @@ $b_1$ = 159 утгыг бодлогын нөхцөлтэй холбон тайл
 ```{r}
 #| label: fig-price-resid-slr
 #| fig-cap: |
-#|   Residuals versus predicted values for the model predicting
-#|   sale price from area of home.
+#|   Байшингийн талбайгаас борлуулалтын үнийг таамаглах загварын үлдэгдэл ба таамагласан утгын харьцуулалт.
 #| fig-alt: |
 #|   Residual scatterplot showing predicted sale price on the y axis and
 #|   residual on the y axis from the model on square feet only. There is a fan
@@ -272,8 +273,7 @@ duke_forest |>
 ```{r}
 #| label: tbl-price-mlr
 #| tbl-cap: |
-#|   Summary of least squares fit for price on multiple predictor
-#|   variables.
+#|   Олон таамаглагч хувьсагчаар үнийг таамаглах хамгийн бага квадратын тохируулгын нэгтгэл.
 #| tbl-pos: H
 m_full <- duke_forest |>
   lm(price ~ area + bed + bath + year_built + cooling + lot, data = _)
@@ -444,8 +444,7 @@ m_lot_r_sq_adj <- update(m_full_no_bed, . ~ . - lot, data = duke_forest) |>
 ```{r}
 #| label: tbl-price-full-except-bed
 #| tbl-cap: |
-#|   Summary of least squares fit for price on multiple predictor
-#|   variables, excluding number of bedrooms.
+#|   Унтлагын өрөөний тоог хассан олон таамаглагч хувьсагчаар үнийг таамаглах хамгийн бага квадратын тохируулгын нэгтгэл.
 #| tbl-pos: H
 m_full_no_bed_r_sq_adj <- glance(m_full_no_bed)$adj.r.squared |> round(4)
 m_full_no_bed_df_residual <- glance(m_full_no_bed)$df.residual |> round(4)
@@ -508,8 +507,7 @@ $$
 ```{r}
 #| label: fig-price-resid-mlr-nobed
 #| fig-cap: |
-#|   Residuals versus predicted values for the model predicting
-#|   sale price from all predictors except for number of bedrooms.
+#|   Унтлагын өрөөний тооноос бусад бүх таамаглагчаар борлуулалтын үнийг таамаглах загварын үлдэгдэл ба таамагласан утгын харьцуулалт.
 #| fig-alt: |
 #|   Residual scatterplot showing predicted sale price on the y axis
 #|   and residual on the y axis from the model on all variables except number

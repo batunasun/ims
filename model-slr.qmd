@@ -31,10 +31,7 @@ source("_common.R")
 ```{r}
 #| label: fig-perfLinearModel
 #| fig-cap: |
-#|   Requests from twelve separate buyers were simultaneously placed with a
-#|   trading company to purchase Target Corporation stock (ticker TGT, December
-#|   28th, 2018), and the total cost of the shares was reported. Because the
-#|   cost is computed using a linear formula, the linear fit is perfect.
+#|   Арван хоёр тусдаа худалдан авагчийн хүсэлтийг Target Corporation-ы хувьцааг (тикер TGT, 2018 оны 12-р сарын 28) худалдан авахаар арилжааны компанид нэгэн зэрэг илгээж, хувьцааны нийт зардлыг мэдээлсэн. Зардлыг шугаман томьёогоор тооцдог тул шугаман тохируулга төгс байна.
 #| fig-alt: |
 #|   A scatterplot showing a perfect linear relationship between number of
 #|   stocks to purchase on the x-axis and total cost of the share purchase
@@ -100,8 +97,7 @@ terms_chp_07 <- c("predictor", "outcome")
 ```{r}
 #| label: fig-imperfLinearModel
 #| fig-cap: |
-#|   Three datasets where a linear model may be useful even though the data do
-#|   not all fall exactly on the line.
+#|   Өгөгдөл бүгд шугам дээр яг байхгүй ч шугаман загвар хэрэгтэй байж болох гурван өгөгдлийн багц.
 #| fig-alt: |
 #|   Three scatterplots with fabricated data. The first panel shows a
 #|   strong negative linear relationship. The second panel shows a moderate
@@ -140,9 +136,7 @@ p_neg + p_pos + p_ran
 ```{r}
 #| label: fig-notGoodAtAllForALinearModel
 #| fig-cap: |
-#|   The best fitting line for these data is flat, which is not a useful way
-#|   to describe the non-linear relationship. These data are from a physics
-#|   experiment.
+#|   Эдгээр өгөгдөлд хамгийн сайн тохирох шугам нь хэвтээ бөгөөд шугаман бус хамаарлыг тайлбарлахад хэрэггүй. Эдгээр өгөгдөл физикийн туршилтаас авсан.
 #| fig-alt: |
 #|   A scatterplot showing a perfect quadratic relationship between angle of
 #|   incline on the x-axis and distance traveled on the y-axis. The line of
@@ -173,8 +167,7 @@ ggplot(bad, aes(x = x, y = y)) +
 #| label: fig-brushtail-possum
 #| fig-alt: Photograph of a common brushtail possum of Australia.
 #| fig-cap: |
-#|   The common brushtail possum of Australia. Photo by Greg Schecter,
-#|   [flic.kr/p/9BAFbR](https://flic.kr/p/9BAFbR), CC BY 2.0 license.
+#|   Австралийн нийтлэг сойз сүүлт поссум. Гэрэл зургийг Greg Schecter авсан, [flic.kr/p/9BAFbR](https://flic.kr/p/9BAFbR), CC BY 2.0 лиценз.
 #| out-width: 50%
 
 knitr::include_graphics("images/brushtail-possum/brushtail-possum.jpg")
@@ -192,9 +185,7 @@ knitr::include_graphics("images/brushtail-possum/brushtail-possum.jpg")
 ```{r}
 #| label: fig-scattHeadLTotalL
 #| fig-cap: |
-#|   A scatterplot showing head length against total length for 104 brushtail
-#|   possums. A point representing a possum with head length 86.7 mm and total
-#|   length 84 cm is highlighted.
+#|   104 сойз сүүлт поссумын толгойн урт ба нийт уртын сарнилын диаграмм. Толгойн урт 86.7 мм, нийт урт 84 см поссумыг илэрхийлэх цэгийг тодруулсан.
 #| fig-alt: |
 #|   A scatterplot with total length on the x-axis and head length on the
 #|   y-axis. The variables show a moderately strong positive linear
@@ -225,8 +216,7 @@ ggplot(possum, aes(x = total_l, y = head_l)) +
 ```{r}
 #| label: fig-scattHeadLTotalLLine
 #| fig-cap: |
-#|   A reasonable linear model was fit to represent the relationship between
-#|   head length and total length.
+#|   Толгойн урт ба нийт уртын хамаарлыг илэрхийлэхэд боломжийн шугаман загвар тохируулсан.
 #| fig-alt: |
 #|   A scatterplot with total length on the x-axis and head length on the
 #|   y-axis. The variables show a moderately strong positive linear relationship.
@@ -272,11 +262,10 @@ $$
 ```{r}
 #| label: fig-scattHeadLTotalL-sex-age
 #| fig-cap: |
-#|   Relationship between total length and head length of brushtail possums,
-#|   taking into consideration their sex or age.
+#|   Сойз сүүлт поссумуудын нийт урт ба толгойн уртын хамаарал, тэдний хүйс эсвэл насыг харгалзан үзсэн.
 #| fig-subcap:
-#|   - By sex
-#|   - By age
+#|   - Хүйсээр
+#|   - Насаар
 #| fig-alt: |
 #|   Two scatterplots, both with total length on the x-axis and head
 #|   length on the y-axis. The top plot colors the points by sex where the female
@@ -347,8 +336,7 @@ terms_chp_07 <- c(terms_chp_07, "residuals")
 ```{r}
 #| label: fig-scattHeadLTotalLLine-highlighted
 #| fig-cap: |
-#|   A reasonable linear model was fit to represent the relationship between
-#|   head length and total length, with three points highlighted.
+#|   Толгойн урт ба нийт уртын хамаарлыг илэрхийлэхэд боломжийн шугаман загвар тохируулсан бөгөөд гурван цэгийг тодруулсан.
 #| fig-alt: |
 #|   A scatterplot with total length on the x-axis and head length on the
 #|   y-axis. A least squares line is superimposed onto the scatterplot.
@@ -450,8 +438,7 @@ $$
 ```{r}
 #| label: fig-scattHeadLTotalLResidualPlot
 #| fig-cap: |
-#|   Residual plot for the model predicting head length from total length for
-#|   brushtail possums.
+#|   Сойз сүүлт поссумуудын нийт уртаас толгойн уртыг таамаглах загварын үлдэгдлийн график.
 #| fig-alt: |
 #|   A residual plot based on @fig-scattHeadLTotalLLine-highlighted
 #|   displaying predicted values on the x-axis and residual values on the y-axis.
@@ -662,10 +649,7 @@ $$
 ```{r}
 #| label: fig-posNegCorPlots
 #| fig-cap: |
-#|   Sample scatterplots and their correlations. The first row shows variables
-#|   with a positive relationship, represented by the trend up and to the right.
-#|   The second row shows variables with a negative trend, where a large value
-#|   in one variable is associated with a lower value in the other.
+#|   Сарнилын диаграммууд ба тэдгээрийн корреляци. Эхний мөр баруун дээш чиглэсэн хандлагаар илэрхийлэгдсэн эерэг хамааралтай хувьсагчдыг харуулна. Хоёр дахь мөр нэг хувьсагчийн их утга нөгөөгийн бага утгатай холбоотой сөрөг хандлагатай хувьсагчдыг харуулна.
 #| fig-alt: |
 #|   Eight scatterplots on fabricated data. The first seven plots show
 #|   linear trends with correlations ranging from -1 to +1. The eighth plot shows
@@ -697,9 +681,7 @@ simulated_scatter |>
 ```{r}
 #| label: fig-corForNonLinearPlots
 #| fig-cap: |
-#|   Sample scatterplots and their correlations. In each case, there is a strong
-#|   relationship between the variables. However, because the relationship is
-#|   not linear, the correlation is relatively weak.
+#|   Сарнилын диаграммууд ба тэдгээрийн корреляци. Тохиолдол бүрд хувьсагчдын хооронд хүчтэй хамаарал бий. Гэвч хамаарал шугаман биш тул корреляци харьцангуй сул байна.
 #| fig-alt: |
 #|   Three scatterplots on fabricated data which demonstrate strong
 #|   patterns between the x and y variables. The first plot shows a
@@ -903,12 +885,10 @@ $$
 ```{r}
 #| label: fig-bdims-units
 #| fig-cap: |
-#|   Two scatterplots, both displaying the relationship between weights and
-#|   heights of 507 physically healthy adults and the correlation coefficient,
-#|   $r = 0.72$.
+#|   Биеийн хувьд эрүүл 507 насанд хүрэгчийн жин ба өндрийн хамаарал болон корреляцийн коэффициент $r = 0.72$-ийг харуулсан хоёр сарнилын диаграмм.
 #| fig-subcap:
-#|   - The units are kilograms and centimeters.
-#|   - The units are pounds and inches.
+#|   - Нэгж нь килограмм ба сантиметр.
+#|   - Нэгж нь фунт ба инч.
 #| fig-alt: |
 #|   Two scatterplots, both displaying the relationship between weights and
 #|   heights of 507 physically healthy adults. In the first plot height is
@@ -963,8 +943,7 @@ p_2
 ```{r}
 #| label: fig-elmhurstScatterWLine
 #| fig-cap: |
-#|   Gift aid and family income for a random sample of 50 first-year
-#|   students from Elmhurst College.
+#|   Elmhurst College-ийн 50 нэгдүгээр курсын оюутны санамсаргүй түүврийн тэтгэлэг ба гэр бүлийн орлого.
 #| fig-alt: |
 #|   Scatterplot with family income on the x-axis and gift aid on the
 #|   y-axis. The relationship is moderate negative and linear.
@@ -1003,10 +982,7 @@ $$
 ```{r}
 #| label: fig-elmhurstScatterW2Lines
 #| fig-cap: |
-#|   Gift aid and family income for a random sample of 50 first-year Elmhurst
-#|   College students. The dashed line is the line that minimizes
-#|   the sum of the absolute value of residuals, the solid line is the
-#|   line that minimizes the sum of squared residuals, i.e., the least squares line.
+#|   Elmhurst College-ийн 50 нэгдүгээр курсын оюутны санамсаргүй түүврийн тэтгэлэг ба гэр бүлийн орлого. Тасархай шугам нь үлдэгдлийн абсолют утгуудын нийлбэрийг минимумчилдаг шугам, шулуун шугам нь үлдэгдлийн квадратуудын нийлбэрийг минимумчилдаг буюу хамгийн бага квадратын шугам юм.
 #| fig-alt: |
 #|   Scatterplot with family income on the x-axis and gift aid on the
 #|   y-axis. The relationship is moderate negative and linear. Two lines are
@@ -1080,7 +1056,8 @@ $\beta_0$ болон $\beta_1,$ нь регрессийн шулууны пар�
 
 ```{r}
 #| label: tbl-elmhurst-data
-#| tbl-cap: First five rows of the `elmhurst` dataset.
+#| tbl-cap: |
+#|   `elmhurst` өгөгдлийн багцын эхний таван мөр.
 #| tbl-pos: H
 elmhurst |>
   slice_head(n = 5) |>
@@ -1113,7 +1090,8 @@ m_ga_fi_slope <- m_ga_fi |>
 
 ```{r}
 #| label: tbl-rOutputForIncomeAidLSRLine
-#| tbl-cap: Summary of least squares fit for the Elmhurst data.
+#| tbl-cap: |
+#|   Elmhurst-ийн өгөгдлийн хамгийн бага квадратын тохируулгын нэгтгэл.
 #| tbl-pos: H
 m_ga_fi |>
   mutate(p.value = ifelse(p.value < .0001, "<0.0001", round(p.value, 4))) |>
@@ -1181,7 +1159,8 @@ $(102, 19.9)$ цэгийг @fig-elmhurstScatterWLine зурагт тэмдэгл
 
 ```{r}
 #| label: tbl-summaryStatsElmhurstRegr
-#| tbl-cap: Summary statistics for family income and gift aid.
+#| tbl-cap: |
+#|   Гэр бүлийн орлого ба тэтгэлгийн хураангуй статистик.
 #| tbl-pos: H
 elmhurst |>
   select(family_income, gift_aid) |>
@@ -1454,9 +1433,7 @@ mariokart_lt100 <- mariokart |>
 ```{r}
 #| label: fig-marioKartNewUsed
 #| fig-cap: |
-#|   Total auction prices for the video game Mario Kart, divided into used
-#|   ($x = 0$) and new ($x = 1$) condition games. The least squares regression
-#|   line is also shown.
+#|   Mario Kart видео тоглоомын дуудлага худалдааны нийт үнэ, хэрэглэсэн ($x = 0$) ба шинэ ($x = 1$) нөхцөлтэй тоглоомоор хуваасан. Хамгийн бага квадратын регрессийн шугамыг мөн харуулсан.
 #| fig-alt: |
 #|   Scatterplot of Mario Kart data with condion (used or new) on the
 #|   x-axis and total price on the y-axis. Despite the x-axis being categorical, a
@@ -1497,8 +1474,7 @@ terms_chp_07 <- c(terms_chp_07, "indicator variable")
 ```{r}
 #| label: tbl-marioKartNewUsedRegrSummary
 #| tbl-cap: |
-#|   Least squares regression summary for the final auction price against the
-#|   condition of the game.
+#|   Тоглоомын нөхцөлөөс дуудлага худалдааны эцсийн үнийг таамаглах хамгийн бага квадратын регрессийн нэгтгэл.
 #| tbl-pos: H
 m_total_pr_cond <- lm(total_pr ~ cond, data = mariokart_lt100)
 m_total_pr_cond_tidy <- tidy(m_total_pr_cond)
@@ -1600,11 +1576,10 @@ F: Бөөгнөрлөөс хол нэг онцгой утга байна ($x$ б
 ```{r}
 #| label: fig-outlier-plots
 #| fig-cap: |
-#|   Plots of six datasets, each with a least squares line and
-#|   corresponding residual plot. Each dataset has at least one outlier.
+#|   Тус бүр хамгийн бага квадратын шугам ба харгалзах үлдэгдлийн графиктай зургаан өгөгдлийн багцын график. Өгөгдлийн багц бүр дор хаяж нэг гажуудсан утгатай.
 #| fig-subcap:
-#|   - Plots A, B, and C
-#|   - Plots D, E, and F
+#|   - A, B, C графикууд
+#|   - D, E, F графикууд
 #| fig-alt: |
 #|   A grid of 2 by 3 scatterplots with fabricated data, all of which
 #|   contain at least one outlying observation. The top row of plots contains
@@ -1922,7 +1897,8 @@ terms_chp_07 <- c(
 
 ```{r}
 #| label: tbl-terms-chp-07
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_07)
 ```

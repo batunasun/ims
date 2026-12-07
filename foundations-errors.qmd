@@ -25,7 +25,8 @@ source("_common.R")
 
 ```{r}
 #| label: tbl-fourHTScenarios
-#| tbl-cap: Four different scenarios for hypothesis tests.
+#| tbl-cap: |
+#|   Таамаглал шалгах дөрвөн өөр хувилбар.
 #| tbl-pos: H
 ht_scenarios <- tribble(
   ~Truth                           , ~`Reject null hypothesis` , ~`Fail to reject null hypothesis` ,
@@ -199,8 +200,7 @@ CPR-аас үүдэж болох дотуур цус алдалт болон б�
 ```{r}
 #| label: tbl-cpr-summary
 #| tbl-cap: |
-#|   Results for the CPR study. Patients in the treatment group were given a
-#|   blood thinner, and patients in the control group were not.
+#|   CPR судалгааны үр дүн. Эмчилгээний бүлгийн өвчтөнүүдэд цус шингэрүүлэгч өгсөн бол хяналтын бүлгийн өвчтөнүүдэд өгөөгүй.
 #| tbl-pos: H
 cpr |>
   mutate(
@@ -247,9 +247,7 @@ terms_chp_14 <- c(terms_chp_14, "null distribution")
 ```{r}
 #| label: fig-CPR-study-right-tail
 #| fig-cap: |
-#|   Null distribution of the point estimate for the difference in proportions,
-#|   $\hat{p}_T - \hat{p}_C.$ The shaded right tail shows observations that are
-#|   at least as large as the observed difference, 0.13.
+#|   Пропорцуудын зөрүүгийн цэгэн үнэлгээний тэг тархалт, $\hat{p}_T - \hat{p}_C.$ Сүүдэрлэсэн баруун сүүл нь ажиглагдсан зөрүү 0.13-тай адил буюу түүнээс их ажиглалтуудыг харуулна.
 #| fig-alt: |
 #|   Histogram of the null distribution of the point estimate for the difference
 #|   in proportions, $\hat{p}_T - \hat{p}_C.$ The shaded right tail shows
@@ -297,9 +295,7 @@ p-утга гэдэг нь ажиглагдсан ялгаатай дор хая
 ```{r}
 #| label: fig-CPR-study-p-value
 #| fig-cap: |
-#|   Null distribution of the point estimate for the difference in proportions,
-#|   $\hat{p}_T - \hat{p}_C.$ All values that are at least as extreme as +0.13
-#|   but in either direction away from 0 are shaded.
+#|   Пропорцуудын зөрүүгийн цэгэн үнэлгээний тэг тархалт, $\hat{p}_T - \hat{p}_C.$ 0-ээс аль ч чиглэлд +0.13-тай адил буюу түүнээс туйлын утгууд бүгд сүүдэрлэгдсэн.
 #| fig-alt: |
 #|   Histogram of the null distribution of the point estimate for the difference
 #|   in proportions, $\hat{p}_T - \hat{p}_C.$ All values that are at least as
@@ -473,7 +469,8 @@ terms_chp_14 <- c(terms_chp_14, "power")
 
 ```{r}
 #| label: tbl-terms-chp-14
-#| tbl-cap: Terms introduced in this chapter.
+#| tbl-cap: |
+#|   Энэ бүлэгт танилцуулсан нэр томьёонууд.
 #| tbl-pos: H
 make_terms_table(terms_chp_14)
 ```

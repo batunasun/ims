@@ -24,7 +24,8 @@ source("_common.R")
 
 ```{r}
 #| label: tbl-mariokart-data-frame
-#| tbl-cap: Top four rows of the `mariokart` dataset.
+#| tbl-cap: |
+#|   `mariokart` өгөгдлийн багцын эхний дөрвөн мөр.
 #| tbl-pos: H
 mariokart <- mariokart |>
   mutate(price = total_pr, cond_new = forcats::fct_rev(cond)) |>
@@ -44,7 +45,8 @@ mariokart |>
 
 ```{r}
 #| label: tbl-mariokart-var-def
-#| tbl-cap: Variables and their descriptions for the `mariokart` dataset.
+#| tbl-cap: |
+#|   `mariokart` өгөгдлийн багцын хувьсагчид ба тэдгээрийн тайлбар.
 #| tbl-pos: H
 mariokart_var_def <- tribble(
   ~variable     , ~description                                                                                                                             ,
@@ -82,7 +84,8 @@ $$E[\texttt{price}] = \beta_0 + \beta_1\times \texttt{cond\_new}$$
 
 ```{r}
 #| label: tbl-mariokart-model-output
-#| tbl-cap: Summary of a linear model for predicting `price` based on `cond_new`.
+#| tbl-cap: |
+#|   `cond_new`-д суурилан `price`-ийг таамаглах шугаман загварын нэгтгэл.
 #| tbl-pos: H
 mariokart <- mariokart |>
   mutate(
@@ -127,8 +130,7 @@ $$
 ```{r}
 #| label: tbl-mariokart-full-model-output
 #| tbl-cap: |
-#|   Summary of a linear model for predicting `price` based on `cond_new`,
-#|   `stock_photo`, `duration`, and `wheels`.
+#|   `cond_new`, `stock_photo`, `duration`, `wheels`-д суурилан `price`-ийг таамаглах шугаман загварын нэгтгэл.
 #| tbl-pos: H
 lm(price ~ cond_new + stock_photo + duration + wheels, data = mariokart) |>
   tidy() |>
@@ -183,9 +185,7 @@ $\beta_4?$ параметрийн цэгэн үнэлгээ хэд вэ?[^27-inf
 ```{r}
 #| label: fig-mariokart-rand-dist
 #| fig-cap: |
-#|   Estimated slopes from linear models (`price` regressed on `cond_new`)
-#|   built on 1,000 randomized datasets. Each dataset was permuted under the
-#|   null hypothesis.
+#|   1,000 санамсаргүйжүүлсэн өгөгдлийн багц дээр байгуулсан шугаман загваруудын (`price`-ийг `cond_new`-ээр регрессдсэн) үнэлсэн налуунууд. Өгөгдлийн багц бүрийг тэг таамаглалын дор сэлгэсэн.
 #| fig-alt: |
 #|   Estimated slopes from linear models (of price regressed on cond_new)
 #|   built on 1,000 randomized datasets. Each dataset was permuted under the
@@ -245,9 +245,7 @@ mariokart |>
 ```{r}
 #| label: fig-mariokart-boot-dist
 #| fig-cap: |
-#|   Estimated slopes from linear models (`price` regressed on `cond_new`)
-#|   built on 1,000 bootstrapped datasets. Each bootstrap sample was
-#|   taken from the original Mario Kart auction data.
+#|   1,000 бутстрэп өгөгдлийн багц дээр байгуулсан шугаман загваруудын (`price`-ийг `cond_new`-ээр регрессдсэн) үнэлсэн налуунууд. Бутстрэп түүвэр бүрийг Mario Kart-ын анхны дуудлага худалдааны өгөгдлөөс авсан.
 #| fig-alt: |
 #|   Estimated slopes from linear models (of price regressed on cond new)
 #|   built on 1,000 bootstrapped datasets. Each bootstrap sample was
@@ -315,11 +313,10 @@ mariokart |>
 ```{r}
 #| label: fig-mariokart-cv-residuals
 #| fig-cap: |
-#|   Cross-validation predictions and errors from linear models built on
-#|   two different sets of variables.
+#|   Хоёр өөр хувьсагчийн олонлог дээр байгуулсан шугаман загваруудын хөндлөн баталгаажуулалтын таамаглал ба алдаа.
 #| fig-subcap:
-#|   - "`price` vs. `cond_new`"
-#|   - "`price` vs. `cond_new`, `stock_photo`, `duration`, and `wheels`"
+#|   - "`price` ба `cond_new`"
+#|   - "`price` ба `cond_new`, `stock_photo`, `duration`, `wheels`"
 #| fig-alt: |
 #|   Cross-validation predictions and errors from linear models built on
 #|   two different sets of variables. Left regressed price on cond new;

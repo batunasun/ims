@@ -33,7 +33,8 @@ T12, T13 ангиллын тамирчид тодорхой хэмжээний �
 
 ```{r}
 #| label: tbl-paralympic-df-tail
-#| tbl-cap: Last five rows of the `paralympic_1500` dataset.
+#| tbl-cap: |
+#|   `paralympic_1500` өгөгдлийн багцын сүүлийн таван мөр.
 #| tbl-pos: H
 paralympic_1500 |>
   rowid_to_column() |>
@@ -68,7 +69,8 @@ paralympic_1500 |>
 
 ```{r}
 #| label: tbl-paralympic-df-head
-#| tbl-cap: First five rows of the `paralympic_1500` dataset.
+#| tbl-cap: |
+#|   `paralympic_1500` өгөгдлийн багцын эхний таван мөр.
 #| tbl-pos: H
 paralympic_1500 |>
   rowid_to_column() |>
@@ -122,7 +124,8 @@ paralympic_1500 |>
 
 ```{r}
 #| label: tbl-paralympic-var-def
-#| tbl-cap: Variables and their descriptions for the `paralympic_1500` dataset.
+#| tbl-cap: |
+#|   `paralympic_1500` өгөгдлийн багцын хувьсагчид ба тэдгээрийн тайлбар.
 #| tbl-pos: H
 paralympic_var_def <- tribble(
   ~variable            , ~description                                                  ,
@@ -187,10 +190,10 @@ paralympic_var_def |>
 ```{r}
 #| label: fig-paralympic-cat
 #| fig-cap: |
-#|   Distributions of categorical variables in the `paralympic_1500` dataset.
+#|   `paralympic_1500` өгөгдлийн багц дахь ангилсан хувьсагчдын тархалт.
 #| fig-subcap:
-#|   - Country in which the Games took place
-#|   - Country of origin of the athlete
+#|   - Наадам болсон улс
+#|   - Тамирчны харьяалах улс
 #| fig-alt: |
 #|   Two separate bar plots. The left panel shows a bar plot counting the number
 #|   of gold medal athletes from each country. Great Britain has had 8 top
@@ -245,8 +248,7 @@ paralympic_1500 |>
 ```{r}
 #| label: tbl-paralympic-summary
 #| tbl-cap: |
-#|   Mean, minimum, and maximum of the gold medal times for the 1500m race
-#|   broken down by division and type of race.
+#|   1500м гүйлтийн алт медальт хугацааны дундаж, хамгийн бага ба хамгийн их утга, дивиз болон уралдааны төрлөөр задалсан.
 #| tbl-pos: H
 paralympic_1500 |>
   group_by(division, type) |>
@@ -271,8 +273,7 @@ paralympic_1500 |>
 ```{r}
 #| label: fig-paralympic-rio
 #| fig-cap: |
-#|   1500m race time for Men's Olympic and Paralympic athletes. Dashed grey line
-#|   represents the Rio Games in 2016.
+#|   Эрэгтэй олимп ба паралимпийн тамирчдын 1500м гүйлтийн хугацаа. Тасархай саарал шугам 2016 оны Рио наадмыг илэрхийлнэ.
 #| fig-alt: |
 #|   A scatterplot with year on the x-axis and gold medal 1500m time on the y-axis.
 #|   The points are colored by which group the athlete is in - T11, T12, T13, or
@@ -326,8 +327,7 @@ paralympic_1500 |>
 ```{r}
 #| label: fig-paralympic-ungrouped
 #| fig-cap: |
-#|   1500m race time for Men's Olympic and Paralympic (T11) athletes. The line
-#|   represents a line of best fit to the entire dataset.
+#|   Эрэгтэй олимп ба паралимпийн (T11) тамирчдын 1500м гүйлтийн хугацаа. Шугам нь бүх өгөгдөлд тохируулсан хамгийн сайн тохирох шугамыг илэрхийлнэ.
 #| fig-alt: |
 #|   A scatterplot with year on the x-axis and gold medal 1500m time on the
 #|   y-axis. A line of best fit is drawn over the points.
@@ -353,8 +353,7 @@ paralympic_1500 |>
 ```{r}
 #| label: fig-paralympic-grouped
 #| fig-cap: |
-#|   1500m race time for Men's Olympic and Paralympic (T11) athletes. The best fit
-#|   line is now fit separately to the Olympic and Paralympic athletes.
+#|   Эрэгтэй олимп ба паралимпийн (T11) тамирчдын 1500м гүйлтийн хугацаа. Хамгийн сайн тохирох шугамыг одоо олимп болон паралимпийн тамирчдад тусад нь тохируулсан.
 #| fig-alt: |
 #|   A scatterplot with year on the x-axis and gold medal 1500m time on the y-axis.
 #|   The points are colored by the type of athlete - T11 or Olympic. Lines of best fit
