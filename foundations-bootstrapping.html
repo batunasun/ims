@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Mine Çetinkaya-Rundel and Johanna Hardin">
+<title>12&nbsp; Бутстрэп аргаар итгэлцүүр интервал байгуулах нь – Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./foundations-mathematical.html" rel="next">
+<link href="./foundations-randomization.html" rel="prev">
+<link href="./images/openintro.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-31f71cfee8fb6cb433a9ce015cec3520.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bad277ada0eb1bc553670a36450029fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Үр дүн олдсонгүй",
+    "search-matching-documents-text": "таарах хуудас",
+    "search-copy-link-title": "Холбоос хуулах",
+    "search-hide-matches-text": "Нэмэлт үр дүнг нуух",
+    "search-more-match-text": "нэмэлт үр дүн",
+    "search-more-matches-text": "нэмэлт үр дүн",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="site_libs/kePrint-0.0.1/kePrint.js"></script><link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="site_libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./foundations-of-inference.html">Дүгнэлтийн үндэс</a></li><li class="breadcrumb-item"><a href="./foundations-bootstrapping.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IMS2-т тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Зохиогчид</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./introduction-to-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Өгөгдлийн удиртгал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Өгөгдлийн удиртгал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдөлтэй танилцах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдөл</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./exploratory-data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Exploratory data analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Exploratory data analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ангиллын өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-numerical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Тоон өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./regression-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Регрессийн загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Регрессийн загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./foundations-of-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Дүгнэлтийн үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Дүгнэлтийн үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-randomization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Санамсаргүйжүүлэлтээр таамаглал шалгах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-bootstrapping.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-mathematical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Шийдвэрийн алдаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлтийн үндэс</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./statistical-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Статистик дүгнэлт</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Статистик дүгнэлт">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-prop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-props.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-paired-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Хосолсон дундажуудыг харьцуулах дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-many-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Олон дунджийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./inferential-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Дүгнэлт хийх загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Дүгнэлт хийх загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Логистик регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал ба статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exercise-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Дасгалын хариу</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ашигласан материал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Гарчиг</h2>
+   
+  <ul>
+<li>
+<a href="#sec-case-study-med-consult" id="toc-sec-case-study-med-consult" class="nav-link active" data-scroll-target="#sec-case-study-med-consult"><span class="header-section-number">12.1</span> Эмнэлгийн зөвлөхийн тохиолдлын судалгаа</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB" id="toc-ажиглагдсан-өгөгдөл" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB"><span class="header-section-number">12.1.1</span> Ажиглагдсан өгөгдөл</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB" id="toc-статистик-хэмжигдэхүүний-хэлбэлзэл" class="nav-link" data-scroll-target="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB"><span class="header-section-number">12.1.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-tapperscasestudy" id="toc-sec-tapperscasestudy" class="nav-link" data-scroll-target="#sec-tapperscasestudy"><span class="header-section-number">12.2</span> Товшигч ба сонсогчийн тохиолдлын судалгаа</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-1" id="toc-ажиглагдсан-өгөгдөл-1" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-1"><span class="header-section-number">12.2.1</span> Ажиглагдсан өгөгдөл</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB-1" id="toc-статистик-хэмжигдэхүүний-хэлбэлзэл-1" class="nav-link" data-scroll-target="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB-1"><span class="header-section-number">12.2.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-ConfidenceIntervals" id="toc-sec-ConfidenceIntervals" class="nav-link" data-scroll-target="#sec-ConfidenceIntervals"><span class="header-section-number">12.3</span> Итгэлцүүр интервал</a>
+  <ul class="collapse">
+<li><a href="#%D1%8D%D1%85-%D0%BE%D0%BB%D0%BE%D0%BD%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9%D0%BD-%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%B9%D0%BD-%D2%AF%D0%BD%D0%B4%D1%8D%D1%81%D0%BB%D1%8D%D0%BB%D1%82%D1%8D%D0%B9-%D1%83%D1%82%D0%B3%D1%83%D1%83%D0%B4%D1%8B%D0%BD-%D0%BC%D1%83%D0%B6" id="toc-эх-олонлогийн-параметрийн-үндэслэлтэй-утгуудын-муж" class="nav-link" data-scroll-target="#%D1%8D%D1%85-%D0%BE%D0%BB%D0%BE%D0%BD%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9%D0%BD-%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D0%B9%D0%BD-%D2%AF%D0%BD%D0%B4%D1%8D%D1%81%D0%BB%D1%8D%D0%BB%D1%82%D1%8D%D0%B9-%D1%83%D1%82%D0%B3%D1%83%D1%83%D0%B4%D1%8B%D0%BD-%D0%BC%D1%83%D0%B6"><span class="header-section-number">12.3.1</span> Эх олонлогийн параметрийн үндэслэлтэй утгуудын муж</a></li>
+  <li><a href="#%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D1%8D%D0%BF-%D0%B8%D1%82%D0%B3%D1%8D%D0%BB%D1%86%D2%AF%D2%AF%D1%80-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D0%B0%D0%BB" id="toc-бутстрэп-итгэлцүүр-интервал" class="nav-link" data-scroll-target="#%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D1%8D%D0%BF-%D0%B8%D1%82%D0%B3%D1%8D%D0%BB%D1%86%D2%AF%D2%AF%D1%80-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D0%B0%D0%BB"><span class="header-section-number">12.3.2</span> Бутстрэп итгэлцүүр интервал</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-chp12-review" id="toc-sec-chp12-review" class="nav-link" data-scroll-target="#sec-chp12-review"><span class="header-section-number">12.4</span> Бүлгийн тойм</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9" id="toc-хураангуй" class="nav-link" data-scroll-target="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9"><span class="header-section-number">12.4.1</span> Хураангуй</a></li>
+  <li><a href="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE" id="toc-нэр-томьёо" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE"><span class="header-section-number">12.4.2</span> Нэр томьёо</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-chp12-exercises" id="toc-sec-chp12-exercises" class="nav-link" data-scroll-target="#sec-chp12-exercises"><span class="header-section-number">12.5</span> Дасгал</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./foundations-of-inference.html">Дүгнэлтийн үндэс</a></li><li class="breadcrumb-item"><a href="./foundations-bootstrapping.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-foundations-bootstrapping" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="chapterintro">
+<p>Энэ бүлэгт түүврийн эзлэх хувиар эх олонлогийн эзлэх хувийг үнэлэх танил санааг өргөтгөнө. Эх олонлогийн бодит утга байж болох үндэслэлтэй утгуудын мужийг <strong>итгэлцүүр интервал</strong> гэнэ. Итгэлцүүр интервал байгуулахын тулд олон өөр түүврээс статистик хэмжигдэхүүн (энд түүврийн эзлэх хувь) тооцоход тэдгээр нь параметрийн (энд эх олонлогийн эзлэх хувь) орчимд хэрхэн <em>хэлбэлздэгийг</em> ойлгох хэрэгтэй.</p>
+<p>Боломжтой бол эх олонлогоос дахин дахин түүвэр авч, түүвэр бүрийн эзлэх хувийг тооцон статистик хэмжигдэхүүний хэлбэлзлийг хэмжих байлаа. Дараа нь дахин түүвэр авна. Тэгээд дахиад авна. Энэ мэтээр анхны үнэлгээний хэлбэлзлийг сайн ойлгох хүртэл үргэлжлүүлнэ.</p>
+<p>Түүвэр хоорондын хэлбэлзэл их бол анхны статистик хэмжигдэхүүн сонирхож буй эх олонлогийн бодит параметрээс хол байж болно гэж үзнэ (интервал үнэлгээ өргөн байна). Түүвэр хоорондын хэлбэлзэл бага бол түүврийн статистик хэмжигдэхүүн сонирхож буй бодит параметрт ойр байна гэж хүлээнэ (интервал үнэлгээ нарийн байна).</p>
+<p>Бодит нөхцөлд түүвэр авах нь үнэгүй эсвэл маш хямд байх нь ховор бөгөөд эх олонлогоос олон удаа түүвэр авах нь ихэвчлэн боломжгүй. Тиймээс бутстрэп арга “эх олонлогоос дахин түүвэрлэх”-ийн оронд “түүврээс дахин түүвэрлэх” зарчмыг ашигладаг. Энэ бүлэгт бутстрэп аргыг дэлгэрүүлэн авч үзнэ.</p>
+</div>
+<p><a href="foundations-randomization.html" class="quarto-xref">Chapter&nbsp;<span>11</span></a>-т үзсэнээр түүврийн хувийн ялгаа санамсаргүй тохиолдлоос үүдсэн эсэхийг үнэлэхэд санамсаргүйжүүлэлт тохиромжтой.</p>
+<p>Санамсаргүйжүүлэлтийн шалгалт нь арга хэмжээг (тайлбарлагч хувьсагчийг) ажиглалтын нэгжүүдэд санамсаргүй оноосон бөгөөд тийм, үгүй гэсэн энгийн асуултад хариулахыг зорьсон туршилтад хамгийн тохиромжтой.</p>
+<p>Жишээлбэл, санамсаргүйжүүлэлтийн шалгалтаар дараах асуултуудыг үнэлэхэд тохиромжтой.</p>
+<ul>
+<li>Энэ вакцин хүн хумхаагаар өвчлөх магадлалыг бууруулдаг уу?</li>
+<li>Кофеин хэрэглэх нь хүн хуруугаараа хэр хурдан товшиход нөлөөлдөг үү?</li>
+<li>Ирэх сонгуульд А нэр дэвшигч ялах эсэхийг таамаглаж болох уу?</li>
+</ul>
+<p>Энэ бүлэгт эх олонлогийн параметрийг ойлгох өөр аргыг сонирхоно. Одоо зорилго нь өгүүлэмжийг шалгахын оронд эх олонлогийн параметрийн үл мэдэгдэх утгыг үнэлэх юм.</p>
+<p>Жишээлбэл, дараах асуултуудыг авч үзье.</p>
+<ul>
+<li>Вакцин хийлгэвэл хумхаагаар өвчлөх магадлал маань хэр буурах вэ?</li>
+<li>Кофеин урьдчилан хэрэглэвэл хүн хуруугаараа дунджаар хэр хурдан (эсвэл удаан) товших вэ?</li>
+<li>Нийт саналын хэдэн хувийг А нэр дэвшигч авах вэ?</li>
+</ul>
+<p>Энд нэг эзлэх хувийг сонирхож буй нөхцөлийг авч үзэж, <strong>бутстрэп</strong> гэсэн шинэ симуляцийн аргыг танилцуулна.</p>
+<p>Эх олонлогоос санамсаргүй түүвэрлэж өгөгдөл цуглуулсан судалгаанд бутстрэп арга хамгийн тохиромжтой. Санамсаргүйжүүлэлтийн шалгалтын адил бутстрэпийн зорилго нь статистик хэмжигдэхүүний хэлбэлзлийг ойлгох юм. Санамсаргүйжүүлэлтийн шалгалтаар арга хэмжээг өөрөөр хуваарилсан бол статистик хэмжигдэхүүн яаж өөрчлөгдөхийг загварчилсан. Бутстрэпээр нэг эх олонлогоос авсан өөр өөр түүвэрт статистик хэмжигдэхүүн хэрхэн хэлбэлзэхийг загварчилна. Энэ нь статистик хэмжигдэхүүн сонирхож буй параметрээс хэр зөрж болохыг ойлгоход тусална.</p>
+<p>Статистик хэмжигдэхүүний түүвэр хоорондын хэлбэлзлийг хэмжих нь амаргүй. Гэвч зарим хэмжигдэхүүний хэлбэлзлийг тайлбарлах математик онол сайн боловсорсон байдаг. <a href="foundations-mathematical.html" class="quarto-xref"><span>Chapter 13</span></a> хэсэгт үзэх түүврийн эзлэх хувь бол ийм жишээ юм.</p>
+<p>Зарим статистик хэмжигдэхүүний хэлбэлзлийг тайлбарлах энгийн онол байдаггүй. Бутстрэп арга нь эх олонлогийн бараг ямар ч параметрийн интервал үнэлгээг тооцооллоор гаргах боломж олгодог. Энэ бүлэгт нэг эзлэх хувийг бутстрэп аргаар үнэлнэ. <a href="inference-one-mean.html" class="quarto-xref">Chapter&nbsp;<span>19</span></a>-ээс <a href="inference-paired-means.html" class="quarto-xref">Chapter&nbsp;<span>21</span></a> хүртэл бутстрэп аргыг дахин авч үзэх тул олон янзын өгөгдөлд хэрэглэх дадлага хийнэ.</p>
+<p>Бутстрэп аргаар эх олонлогийн параметрийн интервал үнэлгээг (үндэслэлтэй байж болох утгуудын мужийг) гаргахыг зорино.</p>
+<section id="sec-case-study-med-consult" class="level2" data-number="12.1"><h2 data-number="12.1" class="anchored" data-anchor-id="sec-case-study-med-consult">
+<span class="header-section-number">12.1</span> Эмнэлгийн зөвлөхийн тохиолдлын судалгаа</h2>
+<p>Эрхтний донор болох хүмүүс заримдаа эмнэлгийн мэргэшсэн зөвлөхөөс тусламж авдаг. Эдгээр зөвлөх мэс ажилбар болон эдгэрэлтийн үеийн хүндрэл гарах магадлалыг бууруулах зорилгоор мэс засалтай холбоотой бүхий л талаар өвчтөнд тусалдаг. Өвчтөнүүд зөвлөх сонгохдоо түүний өмнөх үйлчлүүлэгчдэд хүндрэл гарсан хувийг харгалзаж болно.</p>
+<section id="ажиглагдсан-өгөгдөл" class="level3" data-number="12.1.1"><h3 data-number="12.1.1" class="anchored" data-anchor-id="ажиглагдсан-өгөгдөл">
+<span class="header-section-number">12.1.1</span> Ажиглагдсан өгөгдөл</h3>
+<p>Нэг зөвлөх үйлчлүүлэгч татахдаа АНУ-д элэгний донорын мэс заслын хүндрэлийн дундаж хувь ойролцоогоор 10% байхад өөрийнх нь дэмжиж ажилласан 62 мэс засалд гуравхан хүндрэл гарсныг онцолжээ. Тэрээр үүнийг ажил нь хүндрэлийг бууруулахад бодитой хувь нэмэр оруулдгийн хүчтэй нотолгоо гэж үзэж байна (тиймээс түүнийг ажиллуулах хэрэгтэй гэжээ!).</p>
+<div class="workedexample">
+<p>Энэ зөвлөхтэй ажилласан элэгний доноруудын хүндрэлийн бодит хувийг <span class="math inline">\(p\)</span> гэж тэмдэглэе. (Хүндрэлийн “бодит” хувийг <strong>параметр</strong> гэнэ.) Өгөгдлөөр <span class="math inline">\(p\)</span>-г үнэлж, үнэлгээг <span class="math inline">\(\hat{p}.\)</span> гэж тэмдэглэнэ.</p>
+<hr>
+<p>Хүндрэлийн түүврийн хувийг зөвлөхийн ажилласан 62 мэс засалд гарсан гурван хүндрэлийг нийт мэс заслын тоонд хувааж олно. <span class="math inline">\(\hat{p} = 3/62 = 0.048.\)</span></p>
+</div>
+<div class="workedexample">
+<p>Зөвлөхийн ажил хүндрэлийг бууруулсан гэсэн өгүүлэмжийг энэ өгөгдлөөр үнэлэх боломжтой юу?</p>
+<hr>
+<p>Үгүй. Өгүүлэмж нь шалтгаант холбооны тухай боловч өгөгдөл ажиглалтынх тул хутгалдуулагч хувьсагч байж болохыг бодолцоно. Жишээлбэл, эмнэлгийн зөвлөх хөлслөх боломжтой өвчтөнүүд илүү сайн эмнэлгийн тусламж авах боломжтой байж болно. Энэ нь ч хүндрэлийн хувийг бууруулж болно. Шалтгаант холбооны тухай өгүүлэмжийг үнэлэх боломжгүй ч зөвлөхийн үйлчлүүлэгчдийн хүндрэлийн бодит хувийг судалж болно.</p>
+</div>
+<div class="important">
+<p><strong>Параметр.</strong></p>
+<p><strong>Параметр</strong> гэдэг нь сонирхож буй “бодит” утга юм.</p>
+<p>Параметрийг ихэвчлэн түүврийн өгөгдлөөс гаргасан цэгэн үнэлгээгээр үнэлдэг. Цэгэн үнэлгээг мөн <strong>статистик хэмжигдэхүүн</strong> гэж нэрлэдэг.</p>
+<p>Жишээлбэл, өмнөх үйлчлүүлэгчдийн хүндрэлийн хувийг судалж, эмнэлгийн зөвлөхийн үйлчлүүлэгчид хүндрэл гарах <span class="math inline">\(p\)</span> магадлалыг үнэлнэ.</p>
+<p><span class="math display">\[\hat{p} = 3 / 62 = 0.048~\text{is used to estimate}~p\]</span></p>
+</div>
+</section><section id="статистик-хэмжигдэхүүний-хэлбэлзэл" class="level3" data-number="12.1.2"><h3 data-number="12.1.2" class="anchored" data-anchor-id="статистик-хэмжигдэхүүний-хэлбэлзэл">
+<span class="header-section-number">12.1.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</h3>
+<p>Эмнэлгийн зөвлөхийн тохиолдлын судалгаанд параметр <span class="math inline">\(p,\)</span> нь түүний үйлчлүүлэгчид хүндрэл гарах бодит магадлал юм. <span class="math inline">\(p\)</span> нь яг <span class="math inline">\(\hat{p} = 3/62,\)</span> гэж үзэх үндэсгүй. Гэхдээ <span class="math inline">\(p\)</span> нь <span class="math inline">\(\hat{p} = 3/62.\)</span>-оос онцгой хол гэж үзэх үндэс ч байхгүй. Өгөгдлийн багцаас буцаалттай түүвэрлэж (үүнийг бутстрэп гэнэ), боломжит <span class="math inline">\(\hat{p}\)</span> утгуудын хэлбэлзлийг ойролцоолж болно.</p>
+<p>Энэ номын дүгнэлтийн ихэнх арга нэг эх олонлогоос авсан хоёр өгөгдлийн багц хоорондоо хэр ялгаатайг хэмжихэд тулгуурладаг. Нэг эх олонлогоос илүү их өгөгдөл авах боломжтой бол яг ижил хэмжээтэй хоёр түүврийг тусад нь шинжлэхээс нэг том түүвэр авах нь илүү өгөөжтэй. Иймээс ижил хэмжээтэй түүврийг давтан авах нь оновчтой биш. Харин эх олонлогийг ойролцоолсон нөхцөлд түүврүүд хэрхэн өөрчлөгдөхийг хэмжинэ.</p>
+<p><a href="#fig-boot1" class="quarto-xref">Figure&nbsp;<span>12.1</span></a> зурагт түүврээр амжилт, амжилтгүй тохиолдлын эзлэх хувийг (энэ жишээнд зөвлөхийн үйлчлүүлэгчдийн хүндрэлтэй, хүндрэлгүй тохиолдлын хувийг) ойролцоолж, үл мэдэгдэх анхны эх олонлогийг хэрхэн үнэлэхийг харуулжээ.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A small sample of 3 red marbles and 4 white marbles is taken from a large population with predominately unknown individual values. The sample is then replicated infinitely many times to create a proxy population where the values are known to be 3/7 red and 4/7 white. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot1prop1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;12.1: The unknown population is estimated using the observed sample data. Note that we can use the sample to create an estimated or bootstrapped population from which to sample. The observed data include three red and four white marbles, so the estimated population contains 3/7 red marbles and 4/7 white marbles."><img src="images/boot1prop1.png" class="img-fluid figure-img" style="width:50.0%" alt="A small sample of 3 red marbles and 4 white marbles is taken from a large population with predominately unknown individual values. The sample is then replicated infinitely many times to create a proxy population where the values are known to be 3/7 red and 4/7 white. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: The unknown population is estimated using the observed sample data. Note that we can use the sample to create an estimated or bootstrapped population from which to sample. The observed data include three red and four white marbles, so the estimated population contains 3/7 red marbles and 4/7 white marbles.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Ойролцоолсон эх олонлогоос давтан түүвэр авахад түүвэр хоорондын хэлбэлзэл ажиглагдана. <a href="#fig-boot2" class="quarto-xref">Figure&nbsp;<span>12.2</span></a> зурагт давтан авсан бутстрэп түүврүүд хоорондоо болон анхны эх олонлогоос ялгаатай байна. Бутстрэп түүврүүдийг ижил (ойролцоолсон) эх олонлогоос авсан тул ялгаа нь бүхэлдээ түүвэрлэлтийн зүй ёсны хэлбэлзлээс үүдсэнийг санаарай.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same unknown large population is given with a sample of 3 red and 4 white marbles. After the proxy population is created (infinite replicates of the sample), new resamples of size 7 can be taken from the proxy population. Three resamples of size 7 are shown: Resample 1 has 2/7 red; Resample 2 has 4/7 red; and Resample k has 5/7 red. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot1prop2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;12.2: Bootstrap sampling provides a measure of the sample to sample variability. Note that we are taking samples from the estimated population that was created from the observed data."><img src="images/boot1prop2.png" class="img-fluid figure-img" style="width:60.0%" alt="The same unknown large population is given with a sample of 3 red and 4 white marbles. After the proxy population is created (infinite replicates of the sample), new resamples of size 7 can be taken from the proxy population. Three resamples of size 7 are shown: Resample 1 has 2/7 red; Resample 2 has 4/7 red; and Resample k has 5/7 red. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.2: Bootstrap sampling provides a measure of the sample to sample variability. Note that we are taking samples from the estimated population that was created from the observed data.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Бутстрэп түүвэр бүрийг хураангуйлснаар (энд түүврийн эзлэх хувийг тооцсоноор) түүврийн эзлэх хувь <span class="math inline">\(\hat{p},\)</span> түүврээс түүвэрт хэр хэлбэлзэхийг шууд харна. Жишээний <span class="math inline">\(\hat{p}_{boot}\)</span> тархалтыг <a href="#fig-boot3" class="quarto-xref">Figure&nbsp;<span>12.3</span></a> зурагт, эмнэлгийн зөвлөхийн өгөгдлийн бутстрэп тархалтыг бүрэн хэмжээгээр <a href="#fig-MedConsBSSim" class="quarto-xref">Figure&nbsp;<span>12.6</span></a> зурагт харуулав.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same unknown large population with a sample of 3 red and 4 white marbles; the proxy population which is infinite with 3/7 red marbles; and the k Resamples of size 7 are shown. From each of the resamples the bootstrapped proportion of red is calculated (shown as 2/7, 4/7, and 5/7). Many many resamples are taken and summarized in a dotplot of the bootstrapped proportions. The proportions range from 0/7 to 7/7 in a bell shape with the majority of bootstrapped proportions falling between 1/7 and 6/7. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot1prop3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;12.3: The bootstrapped proportion is estimated for each bootstrap sample. The resulting bootstrap distribution (dotplot) provides a measure for how the proportions vary from sample to sample"><img src="images/boot1prop3.png" class="img-fluid figure-img" style="width:100.0%" alt="The same unknown large population with a sample of 3 red and 4 white marbles; the proxy population which is infinite with 3/7 red marbles; and the k Resamples of size 7 are shown. From each of the resamples the bootstrapped proportion of red is calculated (shown as 2/7, 4/7, and 5/7). Many many resamples are taken and summarized in a dotplot of the bootstrapped proportions. The proportions range from 0/7 to 7/7 in a bell shape with the majority of bootstrapped proportions falling between 1/7 and 6/7. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.3: The bootstrapped proportion is estimated for each bootstrap sample. The resulting bootstrap distribution (dotplot) provides a measure for how the proportions vary from sample to sample
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Практикт түүвэртэй ижил харьцаатай хязгааргүй эх олонлогийг компьютерээр боловсруулахад тун хэцүү. Гэхдээ түүврийн эзлэх хувийн ижил бутстрэп тархалтыг үр ашигтай гаргах, биетээр ч компьютерээр ч хэрэгжүүлэх арга бий.</p>
+<p>Ажиглагдсан өгөгдлийг ууттай бөмбөлгөөр төлөөлүүлье. Гурав нь амжилтыг (улаан), дөрөв нь амжилтгүй тохиолдлыг (цагаан) илэрхийлнэ. Уутнаас бөмбөлөг сугалж буцааж хийхэд хязгааргүй хэмжээтэй ойролцоолсон эх олонлогоос түүвэрлэсэнтэй яг ижил <strong>үйл явцыг</strong> дүрсэлнэ.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Shown is the unknown large population with a sample of 3 red and 4 white marbles. Without creating the infinitely large proxy population, resamples are taken from the original sample (by sampling with replacement from the sample). Three resamples of size 7 are shown: Resample 1 has 2/7 red; Resample 2 has 4/7 red; and Resample k has 5/7 red. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot1prop4.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;12.4: Taking repeated resamples from the sample data is the same process as creating an infinitely large estimate of the population. It is computationally more feasible to take resamples directly from the sample. Note that the resampling is now done with replacement (that is, the original sample does not ever change) so that the original sample and estimated hypothetical population are equivalent."><img src="images/boot1prop4.png" class="img-fluid figure-img" style="width:70.0%" alt="Shown is the unknown large population with a sample of 3 red and 4 white marbles. Without creating the infinitely large proxy population, resamples are taken from the original sample (by sampling with replacement from the sample). Three resamples of size 7 are shown: Resample 1 has 2/7 red; Resample 2 has 4/7 red; and Resample k has 5/7 red. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.4: Taking repeated resamples from the sample data is the same process as creating an infinitely large estimate of the population. It is computationally more feasible to take resamples directly from the sample. Note that the resampling is now done with replacement (that is, the original sample does not ever change) so that the original sample and estimated hypothetical population are equivalent.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot1prop" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Top image includes the steps of (1) a large unknown population, (2) observed sample of size 7 (with 3 red and 4 white), (3) creation of an infinitely large proxy population, and (4) three resamples. (5) Many resamples are considered with a dotplot of bootstrapped proportions. The bottom image follows the same process without the infinitely large proxy population. That is, in the bottom image a (1) single sample is taken from the original population and (2) the three resamples are taken directly from the observed data (using sampling with replacement). (3) Again, many resamples are considered with a dotplot of bootstrapped proportions. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot1prop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot1propboth.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;12.5: A comparison of the process of sampling from the estimate infinite population and resampling with replacement from the original sample. Note that the dotplot of bootstrapped proportions is the same because the process by which the statistics were estimated is equivalent."><img src="images/boot1propboth.png" class="img-fluid figure-img" style="width:100.0%" alt="Top image includes the steps of (1) a large unknown population, (2) observed sample of size 7 (with 3 red and 4 white), (3) creation of an infinitely large proxy population, and (4) three resamples. (5) Many resamples are considered with a dotplot of bootstrapped proportions. The bottom image follows the same process without the infinitely large proxy population. That is, in the bottom image a (1) single sample is taken from the original population and (2) the three resamples are taken directly from the observed data (using sampling with replacement). (3) Again, many resamples are considered with a dotplot of bootstrapped proportions. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot1prop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.5: A comparison of the process of sampling from the estimate infinite population and resampling with replacement from the original sample. Note that the dotplot of bootstrapped proportions is the same because the process by which the statistics were estimated is equivalent.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Бутстрэп түүвэрлэлтийг эмнэлгийн зөвлөхийн жишээнд хэрэглэхдээ үйлчлүүлэгч бүрийг уутан дахь нэг бөмбөлөг гэж үзнэ. Уутанд 59 цагаан (хүндрэлгүй), гурван улаан (хүндрэлтэй) бөмбөлөг байна. Уутнаас нэг нэгээр нь буцаалттайгаар 62 удаа бөмбөлөг сугалж, симуляцид хүндрэл гарсан өвчтөнүүдийн хувийг <span class="math inline">\(\hat{p}_{boot},\)</span> гэж тооцно. Энэ “бутстрэп” хувь нь түүврээс дахин түүвэрлэх аргаар симуляцалсан нэг эзлэх хувь юм.</p>
+<div class="guidedpractice">
+<p>62 өвчтөний симуляцид ойролцоогоор хэдэн хүнд хүндрэл гарна гэж хүлээх вэ?<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+<p>Бутстрэп хувиудын хоорондын хэлбэлзлийг ойлгоход ганц симуляци хангалтгүй тул компьютерээр 10,000 удаа давтана.</p>
+<p><a href="#fig-MedConsBSSim" class="quarto-xref">Figure&nbsp;<span>12.6</span></a> зурагт бутстрэпийн 10,000 симуляциас гарсан тархалтыг харуулав. Бутстрэпээр гаргасан эзлэх хувиуд ойролцоогоор тэгээс 11.3% хүртэл хэлбэлзэнэ. Дахин түүвэрлэсэн бутстрэп утгуудын 95% нь 0%–11.3%-ийн хооронд багтаж байна. Иймээс хүндрэл гарах бодит магадлал (параметр <span class="math inline">\(p\)</span>) энэ завсарт байх үндэслэлтэй гэж үзнэ.</p>
+<p>Бодит эзлэх хувийн энэ мужийг <strong>бутстрэп процентилийн итгэлцүүр интервал</strong> гэнэ. Дараагийн хэд хэдэн хэсэг, бүлэгт үүнийг дахин авч үзнэ.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-MedConsBSSim" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Histogram of 10,000 bootstrapped proportions. The bootstrap 2.5 percentile proportion is zero and the 97.5 percentile is 0.113. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-MedConsBSSim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-bootstrapping_files/figure-html/fig-MedConsBSSim-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;12.6: The original medical consultant data is bootstrapped 10,000 times. Each simulation creates a sample from the original data where the probability of a complication is \hat{p} = 3/62. The bootstrap 2.5 percentile proportion is 0 and the 97.5 percentile is 0.113. The result is: we are confident that, in the population, the true probability of a complication is between 0% and 11.3%."><img src="foundations-bootstrapping_files/figure-html/fig-MedConsBSSim-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Histogram of 10,000 bootstrapped proportions. The bootstrap 2.5 percentile proportion is zero and the 97.5 percentile is 0.113. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-MedConsBSSim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.6: The original medical consultant data is bootstrapped 10,000 times. Each simulation creates a sample from the original data where the probability of a complication is <span class="math inline">\(\hat{p} = 3/62.\)</span> The bootstrap 2.5 percentile proportion is 0 and the 97.5 percentile is 0.113. The result is: we are confident that, in the population, the true probability of a complication is between 0% and 11.3%.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="workedexample">
+<p>Зөвлөхийн анхны өгүүлэмж нь түүний үйлчлүүлэгчдийн хүндрэлийн бодит хувь улсын 10%-ийн түвшнээс бага гэсэн санаа байв. Хүндрэл гарах бодит магадлалын 0%–11.3%-ийн интервал үнэлгээ нь зөвлөхийн үйлчлүүлэгчдийн хүндрэлийн хувь улсын дунджаас бага гэдгийг илтгэж байна уу? Тайлбарла.</p>
+<hr>
+<p>Үгүй. Энэ интервал 10%-ийг агуулж байгаа тул зөвлөхийн ажил хүндрэлийн эрсдэл багатай ч, өндөр эрсдэлтэй (10%-аас их) ч хамааралтай байж болно! Мөн энэ нь ажиглалтын судалгаа тул хамаарлыг хэмжиж чадсан ч хүндрэлийн хувь өндөр эсвэл бага байх шалтгаан зөвлөхийн ажил мөн гэх нотолгоо байхгүй.</p>
+</div>
+</section></section><section id="sec-tapperscasestudy" class="level2" data-number="12.2"><h2 data-number="12.2" class="anchored" data-anchor-id="sec-tapperscasestudy">
+<span class="header-section-number">12.2</span> Товшигч ба сонсогчийн тохиолдлын судалгаа</h2>
+<p>Найз нөхөд, гэр бүлийнхэнтэйгээ тоглож болох нэг тоглоом бий. Энгийн, олонд танил дуу сонгоод аяыг нь ширээн дээр товшиж, нөгөө хүн ямар дуу болохыг таах эсэхийг үзээрэй. Энэ тоглоомд та товшигч, нөгөө хүн сонсогч юм.</p>
+<section id="ажиглагдсан-өгөгдөл-1" class="level3" data-number="12.2.1"><h3 data-number="12.2.1" class="anchored" data-anchor-id="ажиглагдсан-өгөгдөл-1">
+<span class="header-section-number">12.2.1</span> Ажиглагдсан өгөгдөл</h3>
+<p>Стэнфордын их сургуулийн ахисан түвшний оюутан Элизабет Ньютон энэ тоглоомыг ашиглан туршилт хийжээ.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Судалгаанд 120 товшигч, 120 сонсогчийг оролцуулжээ. Товшигчдын ойролцоогоор 50% нь сонсогч дууг таана гэж хүлээж байв. 50% гэдэг нь үндэслэлтэй хүлээлт мөн үү гэж Ньютон асуужээ.</p>
+<p>Ньютоны судалгаанд 120 сонсогчоос ердөө гурав нь аяыг таажээ (<span class="math inline">\(\hat{p} = 0.025\)</span>)! Энэ тоо нэлээд бага тул аяыг тааж чадах хүмүүсийн бодит эзлэх хувь хэд вэ гэсэн асуулт гарч ирнэ.</p>
+</section><section id="статистик-хэмжигдэхүүний-хэлбэлзэл-1" class="level3" data-number="12.2.2"><h3 data-number="12.2.2" class="anchored" data-anchor-id="статистик-хэмжигдэхүүний-хэлбэлзэл-1">
+<span class="header-section-number">12.2.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</h3>
+<p>Асуултад хариулахын тулд дахин симуляци ашиглана. 120 тоглоомыг симуляцлахын тулд 120 бөмбөлөгтэй уут ашиглая. Үүний гурав нь улаан (зөв таасан хүн), 117 нь цагаан (тааж чадаагүй хүн) байна. Уутнаас 120 удаа сугалахад нэг бутстрэп түүвэр гарна. Улаан бөмбөлгийн эзлэх хувийг тогтмол байлгахын тулд сугалсан бөмбөлөг бүрийг уутанд буцааж хийхээ санаарай.</p>
+<p>Жишээлбэл, гурван улаан, 117 цагаан бөмбөлөгтэй уутнаас таван бөмбөлөг сугалж, товшигч ба сонсогчийн таван хосыг симуляцлахаас эхэлье.</p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th style="text-align: center;">W</th>
+<th style="text-align: center;">W</th>
+<th style="text-align: center;">W</th>
+<th style="text-align: center;">R</th>
+<th style="text-align: center;">W</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td style="text-align: center;">Буруу</td>
+<td style="text-align: center;">Буруу</td>
+<td style="text-align: center;">Буруу</td>
+<td style="text-align: center;">Зөв</td>
+<td style="text-align: center;">Буруу</td>
+</tr></tbody>
+</table>
+<p>120 бөмбөлөг сугалсны дараа хоёр улаан бөмбөлөг тоологдож, <span class="math inline">\(\hat{p}_{boot1} = 0.0167.\)</span> гарлаа. Санамсаргүйжүүлэлтийн аргад үзсэнчлэн ганц симуляциас юу болохыг харах нь хангалтгүй. Ажиглагдсан 0.025 хувь бодит параметрээс хэр хол байж болохыг ойлгохын тулд дахин олон удаа симуляци хийнэ. Энд симуляцийг бүхэлд нь арван удаа давтсан.</p>
+<p><span class="math display">\[0.0417 \quad 0.025 \quad 0.025 \quad 0.0083 \quad 0.05 \quad 0.0333 \quad 0.025 \quad 0 \quad 0.0083 \quad 0\]</span> <!-- % round(rbinom(10, 120, 0.5) / 120, 3) --></p>
+<p>Өмнөхийн адил компьютерээр нийт 10,000 симуляци хийнэ. <a href="#fig-tappers-bs-sim" class="quarto-xref">Figure&nbsp;<span>12.7</span></a> зурагт үзүүлснээр дахин түүвэрлэсэн <span class="math inline">\(\hat{p}_{boot}\)</span> утгуудын 95% нь 0.000–0.0583 хооронд багтжээ. Өөрөөр хэлбэл, товшигчийн аяыг үнэхээр тааж чадах хүмүүсийн эзлэх хувь 0%–5.83%-ийн хооронд байна гэж тооцож байна.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-tappers-bs-sim" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Histogram of 10,000 bootstrapped proportions. The bootstrap 2.5 percentile proportion is zero and the 97.5 percentile is 0.0583. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-tappers-bs-sim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-bootstrapping_files/figure-html/fig-tappers-bs-sim-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;12.7: The original listener-tapper data is bootstrapped 10,000 times. Each simulation creates a sample where the probability of being correct is \hat{p} = 3/120. The 2.5 percentile proportion is 0 and the 97.5 percentile is 0.0583. The result is that we are confident that, in the population, the true percent of people who can guess correctly is between 0% and 5.83%."><img src="foundations-bootstrapping_files/figure-html/fig-tappers-bs-sim-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Histogram of 10,000 bootstrapped proportions. The bootstrap 2.5 percentile proportion is zero and the 97.5 percentile is 0.0583. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tappers-bs-sim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.7: The original listener-tapper data is bootstrapped 10,000 times. Each simulation creates a sample where the probability of being correct is <span class="math inline">\(\hat{p} = 3/120.\)</span> The 2.5 percentile proportion is 0 and the 97.5 percentile is 0.0583. The result is that we are confident that, in the population, the true percent of people who can guess correctly is between 0% and 5.83%.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="guidedpractice">
+<p>Сонсогчдын 50% нь товшигчийн аяыг тааж чадна гэсэн өгүүлэмжийн эсрэг өгөгдөл үнэмшилтэй нотолгоо өгч байна уу?<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+</div>
+</section></section><section id="sec-ConfidenceIntervals" class="level2" data-number="12.3"><h2 data-number="12.3" class="anchored" data-anchor-id="sec-ConfidenceIntervals">
+<span class="header-section-number">12.3</span> Итгэлцүүр интервал</h2>
+<p></p>
+<p>Цэгэн үнэлгээ нь параметрийн үндэслэлтэй байж болох нэг утгыг өгнө. Гэхдээ цэгэн үнэлгээ бодит утгатай яг таарах нь ховор. Үнэлгээнд ихэвчлэн тодорхой алдаа байна. Параметрийн цэгэн үнэлгээнээс гадна үндэслэлтэй байж болох <em>утгуудын мужийг</em> өгөх нь дараагийн алхам юм.</p>
+<section id="эх-олонлогийн-параметрийн-үндэслэлтэй-утгуудын-муж" class="level3" data-number="12.3.1"><h3 data-number="12.3.1" class="anchored" data-anchor-id="эх-олонлогийн-параметрийн-үндэслэлтэй-утгуудын-муж">
+<span class="header-section-number">12.3.1</span> Эх олонлогийн параметрийн үндэслэлтэй утгуудын муж</h3>
+<p>Эх олонлогийн параметрийн үндэслэлтэй байж болох утгуудын мужийг <strong>итгэлцүүр интервал</strong> гэнэ. Зөвхөн цэгэн үнэлгээ хэрэглэх нь булингартай нууранд жад шидэж загас барихтай, итгэлцүүр интервал хэрэглэх нь тороор загас барихтай төстэй. Загас харсан газраа жад шидсэн ч онохгүй байх магадлалтай. Харин тэр хавьд тор хаявал загас барих боломж их.</p>
+<p>Цэгэн үнэлгээ өгвөл эх олонлогийн параметртэй яг таарах магадлал бага. Харин үндэслэлтэй утгуудын муж буюу итгэлцүүр интервал өгвөл параметрийг хамруулах боломж сайн.</p>
+<div class="guidedpractice">
+<p>Эх олонлогийн параметрийг хамруулна гэдэгт илүү итгэлтэй байхын тулд өргөн (жишээлбэл, 99%) эсвэл нарийн (жишээлбэл, 80%) интервалын алийг хэрэглэх вэ?<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+</div>
+</section><section id="бутстрэп-итгэлцүүр-интервал" class="level3" data-number="12.3.2"><h3 data-number="12.3.2" class="anchored" data-anchor-id="бутстрэп-итгэлцүүр-интервал">
+<span class="header-section-number">12.3.2</span> Бутстрэп итгэлцүүр интервал</h3>
+<p>Дээр үзсэнээр <strong>бутстрэп түүвэр</strong> нь анхны түүврээс авсан түүвэр юм. Эмнэлгийн хүндрэлийн өгөгдөлд дараах байдлаар ажиллана.</p>
+<ul>
+<li>62 өвчтөнөөс нэг ажиглалтыг санамсаргүй сонго (эх олонлогийн бүрэлдэхүүнийг тогтмол байлгахын тулд бөмбөлгийг уутанд буцааж хий).</li>
+<li>62 өвчтөнөөс хоёр дахь ажиглалтыг санамсаргүй сонго. Буцаалттай түүвэрлэж байгаа (бөмбөлгийг уутнаас бүрмөсөн хасаагүй) тул эхний ажиглалт дахин сонгогдох магадлал 62-т нэг байна!</li>
+<li>Ажиглалтыг нэг нэгээр нь үргэлжлүүлэн сонго …</li>
+<li>62 өвчтөнөөс 62 дахь ажиглалтыг санамсаргүй сонго.</li>
+</ul>
+<p>Бутстрэп түүвэрлэлтийг ихэвчлэн <strong>буцаалттай түүвэрлэлт</strong> гэнэ.</p>
+<p>Бутстрэп түүвэр нь эх олонлогоос авсан бодит түүвэртэй төстэй үйлчилдэг. Түүнээс сонирхож буй цэгэн үнэлгээг (энд <span class="math inline">\(\hat{p}_{boot}\)</span>-ийг) тооцно.</p>
+<p>Энэ номын хамрах хүрээнээс гаднах онолоор бутстрэп хувь <span class="math inline">\(\hat{p}_{boot}\)</span> нь <span class="math inline">\(\hat{p}\)</span> орчимд хэлбэлзэх нь өөр өөр түүврийн хувь (өөрөөр хэлбэл, <span class="math inline">\(\hat{p}\)</span> утгууд) бодит параметр <span class="math inline">\(p.\)</span> орчимд хэлбэлзэхтэй төстэй. Иймээс <span class="math inline">\(p\)</span>-ийн интервал үнэлгээг <span class="math inline">\(\hat{p}_{boot}\)</span> утгуудаас шууд гаргаж болно.</p>
+<div class="important">
+<p><strong>Параметрийн 95%-ийн бутстрэп процентилийн итгэлцүүр интервал</strong> <span class="math inline">\(p.\)</span></p>
+<p> Параметр <span class="math inline">\(p\)</span>-ийн 95%-ийн бутстрэп итгэлцүүр интервалыг эрэмбэлсэн <span class="math inline">\(\hat{p}_{boot}\)</span> утгуудаас шууд олж болно.</p>
+<p>Эрэмбэлсэн <span class="math inline">\(\hat{p}_{boot}\)</span> утгуудыг авч үзье. Бутстрэп хувиудын 2.5-р процентилийг “доод”, 97.5-р процентилийг “дээд” хязгаар гэнэ.</p>
+<p>95%-ийн итгэлцүүр интервал нь (доод, дээд) байна.</p>
+</div>
+<p><a href="inference-one-prop.html#sec-one-prop-null-boot" class="quarto-xref"><span>Section 16.1</span></a> хэсэгт 90% эсвэл 99% гэх мэт өөр түвшинтэй итгэлцүүр интервалыг авч үзнэ.</p>
+<p>Мөн <a href="inference-one-prop.html#sec-one-prop-null-boot" class="quarto-xref"><span>Section 16.1</span></a> хэсэгт “95%-ийн итгэлцүүр” яг юу гэсэн үг болохыг дэлгэрүүлэн тайлбарлана.</p>
+</section></section><section id="sec-chp12-review" class="level2" data-number="12.4"><h2 data-number="12.4" class="anchored" data-anchor-id="sec-chp12-review">
+<span class="header-section-number">12.4</span> Бүлгийн тойм</h2>
+<section id="хураангуй" class="level3" data-number="12.4.1"><h3 data-number="12.4.1" class="anchored" data-anchor-id="хураангуй">
+<span class="header-section-number">12.4.1</span> Хураангуй</h3>
+<p><a href="#fig-bootboth" class="quarto-xref">Figure&nbsp;<span>12.8</span></a> зурагт бутстрэп итгэлцүүр интервал байгуулах үйл явцыг дүрслэн хураангуйлжээ.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-bootboth" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Full depiction of the bootstrapping process. Cartoon of the population and potential bootstrap samples is shown, each with a different bootstrap proportion. A dot plot of the bootstrapped proportions shows how they are naturally variable. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bootboth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot1propboth.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;12.8: We will use sampling with replacement to measure the variability of the statistic of interest (here the proportion). Sampling with replacement is a computational tool which is equivalent to using the sample as a way of estimating an infinitely large population from which to sample."><img src="images/boot1propboth.png" class="img-fluid figure-img" style="width:100.0%" alt="Full depiction of the bootstrapping process. Cartoon of the population and potential bootstrap samples is shown, each with a different bootstrap proportion. A dot plot of the bootstrapped proportions shows how they are naturally variable. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bootboth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.8: We will use sampling with replacement to measure the variability of the statistic of interest (here the proportion). Sampling with replacement is a computational tool which is equivalent to using the sample as a way of estimating an infinitely large population from which to sample.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Бутстрэп аргыг дараах байдлаар хураангуйлж болно.</p>
+<ul>
+<li>
+<strong>Судалгааны асуултыг үнэлэх параметрээр томьёол.</strong> Эх олонлогийн тоон утга (параметр) үнэлэх зорилготой судалгааны асуултад итгэлцүүр интервал тохиромжтой.</li>
+<li>
+<strong>Ажиглалтын судалгаа эсвэл туршилтаар өгөгдөл цуглуул.</strong> Судалгааны асуултыг параметрийн тухай асуулт болгон томьёолж болбол өгөгдөл цуглуулж, параметрийн хамгийн сайн баримжаа болох статистик хэмжигдэхүүнийг тооцно. Гэхдээ зүй ёсны хэлбэлзлээс болж энэ хэмжигдэхүүн параметртэй яг тэнцэхгүйг мэднэ.</li>
+<li>
+<strong>Өгөгдлийг эх олонлогийн ойролцоо төлөөлөл болгон санамсаргүй байдлыг загварчил.</strong> Статистик хэмжигдэхүүн параметрээс хэр хол байж болохыг үнэлэхдээ өгөгдлийн багцаас дахин дахин түүвэр авч бутстрэп хэмжигдэхүүнүүдийн хэлбэлзлийг хэмжинэ. Ажиглагдсан хэмжигдэхүүний орчим дахь бутстрэп хэмжигдэхүүнүүдийн хэлбэлзэл (тооцооллын аргаар хэмжиж болно) нь параметрийн орчим дахь олон түүврийн статистик хэмжигдэхүүний хэлбэлзэлтэй ойролцоо. Сүүлийнхийг бодит амьдралд ганц түүвэр авдаг тул хэмжихэд тун хэцүү.</li>
+</ul>
+<ul>
+<li>
+<strong>Интервал байгуул.</strong> Итгэлцүүрийн түвшнийг сонгосны дараа бутстрэп хэмжигдэхүүнүүдийн хэлбэлзлээр бодит параметрийг хамруулах зорилготой интервал үнэлгээ гаргана. Тухайн түүврийн интервал параметрийг хамруулж ч болно, хамруулахгүй ч байж болно. Олон удаа судалгаа хийхэд бодит параметрийг хамруулах интервалын хувийг итгэлцүүрийн түвшин тодорхойлно.</li>
+<li>
+<strong>Дүгнэлт гарга.</strong> Шинжилгээнээс гарсан итгэлцүүр интервалыг ашиглан сонирхож буй параметрийн интервал үнэлгээг мэдээл. Мөн мэргэжлийн бус уншигч үр дүнг ойлгохоор дүгнэлтээ энгийн хэлээр бич.</li>
+</ul>
+<p><a href="#tbl-chp12-summary" class="quarto-xref">Table&nbsp;<span>12.1</span></a> хүснэгтэд бутстрэпийн үйл явцыг өөр хэлбэрээр хураангуйлжээ.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-chp12-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-chp12-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.1: Summary of bootstrapping as an inferential statistical method.
+</figcaption><div aria-describedby="tbl-chp12-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Question</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Answer</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 15em;">What does it do?</td>
+<td style="text-align: left;">Resamples (with replacement) from the observed data to mimic the sampling variability found by collecting data from a population</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 15em;">What is the random process described?</td>
+<td style="text-align: left;">Random sampling from a population</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 15em;">What other random processes can be approximated?</td>
+<td style="text-align: left;">Can also be used to describe random allocation in an experiment</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 15em;">What is it best for?</td>
+<td style="text-align: left;">Confidence intervals (can also be used for bootstrap hypothesis testing for one proportion as well)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 15em;">What physical object represents the simulation process?</td>
+<td style="text-align: left;">Pulling marbles from a bag with replacement</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="нэр-томьёо" class="level3" data-number="12.4.2"><h3 data-number="12.4.2" class="anchored" data-anchor-id="нэр-томьёо">
+<span class="header-section-number">12.4.2</span> Нэр томьёо</h3>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-12" class="quarto-xref">Table&nbsp;<span>12.2</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-terms-chp-12" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.2: Terms introduced in this chapter.
+</figcaption><div aria-describedby="tbl-terms-chp-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">bootstrap percentile confidence interval</td>
+<td style="text-align: left; width: 12em;">confidence interval</td>
+<td style="text-align: left; width: 12em;">sampling with replacement</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">bootstrap sample</td>
+<td style="text-align: left; width: 12em;">parameter</td>
+<td style="text-align: left; width: 12em;">statistic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">bootstrapping</td>
+<td style="text-align: left; width: 12em;">point estimate</td>
+<td style="text-align: left; width: 12em;"></td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section id="sec-chp12-exercises" class="level2" data-number="12.5"><h2 data-number="12.5" class="anchored" data-anchor-id="sec-chp12-exercises">
+<span class="header-section-number">12.5</span> Дасгал</h2>
+<p>Сондгой дугаартай дасгалын хариуг <a href="exercise-solutions.html#sec-exercise-solutions-12" class="quarto-xref">Appendix&nbsp;<span>A.12</span></a>-оос үзнэ үү.</p>
+<div class="exercises">
+<ol type="1">
+<li>
+<p><strong>Outside YouTube videos.</strong> Let’s say that you want to estimate the proportion of YouTube videos which take place outside (define “outside” to be if any part of the video takes place outdoors). You take a random sample of 128 YouTube videos<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> and determine that 37 of them take place outside. You’d like to estimate the proportion of all YouTube videos which take place outside, so you decide to create a bootstrap interval from the original sample of 128 videos.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="foundations-bootstrapping_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="foundations-bootstrapping_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Describe in words the relevant statistic and parameter for this problem. If you know the numerical value for either one, provide it. If you don’t know the numerical value, explain why the value is unknown.</p></li>
+<li><p>What notation is used to describe, respectively, the statistic and the parameter?</p></li>
+<li><p>If using software to bootstrap the original dataset, what is the statistic calculated on each bootstrap sample?</p></li>
+<li><p>When creating a bootstrap sampling distribution (histogram) of the bootstrapped sample proportions, where should the center of the histogram lie?</p></li>
+<li><p>The histogram provides a bootstrap sampling distribution for the sample proportion (with 1000 bootstrap repetitions). Using the histogram, estimate a 90% confidence interval for the proportion of YouTube videos which take place outdoors.</p></li>
+<li><p>Interpret the confidence interval in context of the data.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="2" type="1">
+<li>
+<p><strong>Chronic illness.</strong> In 2012 the Pew Research Foundation reported that “45% of US adults report that they live with one or more chronic conditions.” However, this value was based on a sample, so it may not be a perfect estimate for the population parameter of interest on its own. The study was based on a sample of 3014 adults. Below is a distribution of 1000 bootstrapped sample proportions from the Pew dataset. <span class="citation" data-cites="data:pewdiagnosis:2013">(<a href="references.html#ref-data:pewdiagnosis:2013" role="doc-biblioref">Pew Research Center 2013</a>)</span> Using the distribution of 1,000 bootstrapped proportions, approximate a 92% confidence interval for the true proportion of US adults who live with one or more chronic conditions and interpret it.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="foundations-bootstrapping_files/figure-html/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="foundations-bootstrapping_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<ol start="3" type="1">
+<li>
+<p><strong>Social media users and news, bootstrapping.</strong> A poll conducted in 2022 found that 50% of U.S. adults get news from social media sometimes or often. However, the value was based on a sample, so it may not be a perfect estimate for the population parameter of interest on its own. The study was based on a sample of 12,147 adults. Below is a distribution of 1,000 bootstrapped sample proportions from the Pew dataset. <span class="citation" data-cites="data:socialmedianews:2022">(<a href="references.html#ref-data:socialmedianews:2022" role="doc-biblioref">Pew Research Center 2022</a>)</span> Using the distribution of 1,000 bootstrapped proportions, approximate a 98% confidence interval for the true proportion of US adult social media users (in 2022) who get at least some of their news from Twitter. Interpret the interval in the context of the problem.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="foundations-bootstrapping_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="foundations-bootstrapping_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<ol start="4" type="1">
+<li>
+<p><strong>Bootstrap distributions of</strong> <span class="math inline">\(\hat{p}\)</span><strong>, I.</strong> Each of the following four distributions was created using a different dataset. Each dataset was based on <span class="math inline">\(n=23\)</span> observations. The original datasets had the following proportions of successes: <span class="math display">\[\hat{p} = 0.13 \ \ \hat{p} = 0.22 \ \ \hat{p} = 0.30 \ \ \hat{p} = 0.43.\]</span> Match each histogram with the original data proportion of success.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="foundations-bootstrapping_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="foundations-bootstrapping_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<ol start="5" type="1">
+<li>
+<p><strong>Bootstrap distributions of</strong> <span class="math inline">\(\hat{p}\)</span><strong>, II.</strong> Each of the following four distributions was created using a different dataset. Each dataset was based on <span class="math inline">\(n=23\)</span> observations.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="foundations-bootstrapping_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="foundations-bootstrapping_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Consider each of the following values for the true popluation <span class="math inline">\(p\)</span> (proportion of success). Datasets A, B, C, D were bootstrapped 1000 times, with bootstrap proportions as given in the histograms provided. For each parameter value, list the datasets which could plausibly have come from that population. (Hint: there may be more than one dataset for each parameter value.)</p>
+<ol type="a">
+<li><p><span class="math inline">\(p = 0.05\)</span></p></li>
+<li><p><span class="math inline">\(p = 0.25\)</span></p></li>
+<li><p><span class="math inline">\(p = 0.45\)</span></p></li>
+<li><p><span class="math inline">\(p = 0.55\)</span></p></li>
+<li><p><span class="math inline">\(p = 0.75\)</span></p></li>
+</ol>
+</li>
+</ol>
+<ol start="6" type="1">
+<li>
+<p><strong>Bootstrap distributions of</strong> <span class="math inline">\(\hat{p}\)</span><strong>, III.</strong> Each of the following four distributions was created using a different dataset. Each dataset had the same proportion of successes <span class="math inline">\((\hat{p} = 0.4)\)</span> but a different sample size. The four datasets were given by <span class="math inline">\(n = 10, 100, 500\)</span>, and <span class="math inline">\(1000\)</span>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="foundations-bootstrapping_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="foundations-bootstrapping_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Consider each of the following values for the true popluation <span class="math inline">\(p\)</span> (proportion of success). Datasets A, B, C, D were bootstrapped 1000 times, with bootstrap proportions as given in the histograms provided. For each parameter value, list the datasets which could plausibly have come from that population. (Hint: there may be more than one dataset for each parameter value.)</p>
+<ol type="a">
+<li><p><span class="math inline">\(p = 0.05\)</span></p></li>
+<li><p><span class="math inline">\(p = 0.25\)</span></p></li>
+<li><p><span class="math inline">\(p = 0.45\)</span></p></li>
+<li><p><span class="math inline">\(p = 0.55\)</span></p></li>
+<li><p><span class="math inline">\(p = 0.75\)</span></p></li>
+</ol>
+</li>
+</ol>
+<ol start="7" type="1">
+<li>
+<p><strong>Cyberbullying rates.</strong> Teens were surveyed about cyberbullying, and 54% to 64% reported experiencing cyberbullying (95% confidence interval). Answer the following questions based on this interval. <span class="citation" data-cites="pewcyberbully2018">(<a href="references.html#ref-pewcyberbully2018" role="doc-biblioref">Pew Research Center 2018</a>)</span></p>
+<ol type="a">
+<li><p>A newspaper claims that a majority of teens have experienced cyberbullying. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
+<li><p>A researcher conjectured that 70% of teens have experienced cyberbullying. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
+<li><p>Without actually calculating the interval, determine if the claim of the researcher from part&nbsp;(b) would be supported based on a 90% confidence interval?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="8" type="1">
+<li>
+<p><strong>Waiting at an ER.</strong> A 95% confidence interval for the mean waiting time at an emergency room (ER) of (128 minutes, 147 minutes). Answer the following questions based on this interval.</p>
+<ol type="a">
+<li><p>A local newspaper claims that the average waiting time at this ER exceeds 3 hours. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
+<li><p>The Dean of Medicine at this hospital claims the average wait time is 2.2 hours. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
+<li><p>Without actually calculating the interval, determine if the claim of the Dean from part&nbsp;(b) would be supported based on a 99% confidence interval?</p></li>
+</ol>
+</li>
+</ol>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-data:pewdiagnosis:2013" class="csl-entry" role="listitem">
+Pew Research Center. 2013. <em>The Diagnosis Difference</em>. <a href="https://www.openintro.org/go?id=textbook-pew-2013-diagnosis-difference">https://www.openintro.org/go?id=textbook-pew-2013-diagnosis-difference</a>.
+</div>
+<div id="ref-pewcyberbully2018" class="csl-entry" role="listitem">
+Pew Research Center. 2018. <em>A Majority of Teens Have Experienced Some Form of Cyberbullying, data collected March 7 - April 10, 2018</em>. <a href="https://www.openintro.org/go?id=textbook-pew-2018-cyberbullying">https://www.openintro.org/go?id=textbook-pew-2018-cyberbullying</a>.
+</div>
+<div id="ref-data:socialmedianews:2022" class="csl-entry" role="listitem">
+Pew Research Center. 2022. <em>News consumption across digital platforms</em>. <a href="https://www.pewresearch.org/journalism/fact-sheet/news-platform-fact-sheet/pj_2022-09-20_news-platforms_0-03b/">https://www.pewresearch.org/journalism/fact-sheet/news-platform-fact-sheet/pj_2022-09-20_news-platforms_0-03b/</a>.
+</div>
+</div>
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>Түүвэрт ажигласантай адил симуляцийн өвчтөнүүдийн ойролцоогоор 4.8%-д (дунджаар гурван хүнд) хүндрэл гарна. Гэхдээ нэг симуляциас нөгөөд бага зэрэг хэлбэлзэл гарна.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Энэ тохиолдлын судалгааг Чип, Дэн Хит нарын <a href="https://en.wikipedia.org/wiki/Made_to_Stick">Made to Stick</a> номд тайлбарласан. Сонирхуулахад, OpenIntro-ийн олон материалын сургалтын зарчим <em>Made to Stick</em> номд тулгуурласан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>50% нь бодит параметрийн интервал үнэлгээнд багтаагүй тул сонсогчдын 50% нь аяыг тааж чадна гэсэн таамаглалын эсрэг үнэмшилтэй нотолгоо байна гэж хэлж болно. Түүнчлэн 50% нь дахин авсан түүврийн хамгийн их статистик хэмжигдэхүүнээс ч нэлээд хол тул уг таамаглалын эсрэг <strong>маш</strong> үнэмшилтэй нотолгоо байна.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Загас барих боломжоо нэмэгдүүлэхийг хүсвэл илүү өргөн тор хэрэглэж болно. Үүний адил параметрийг хамруулахдаа илүү итгэлтэй байхын тулд өргөн итгэлцүүр интервал хэрэглэнэ.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>There are many choices for implementing a random selection of YouTube videos, but it isn’t clear how “random” they are.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./foundations-randomization.html" class="pagination-link" aria-label="Санамсаргүйжүүлэлтээр таамаглал шалгах нь">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Санамсаргүйжүүлэлтээр таамаглал шалгах нь</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./foundations-mathematical.html" class="pagination-link" aria-label="Математик загвараар дүгнэлт хийх нь">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>

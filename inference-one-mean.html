@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Mine Çetinkaya-Rundel and Johanna Hardin">
+<title>19&nbsp; Нэг дундажийн статистик дүгнэлт – Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./inference-two-means.html" rel="next">
+<link href="./inference-tables.html" rel="prev">
+<link href="./images/openintro.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-31f71cfee8fb6cb433a9ce015cec3520.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bad277ada0eb1bc553670a36450029fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Үр дүн олдсонгүй",
+    "search-matching-documents-text": "таарах хуудас",
+    "search-copy-link-title": "Холбоос хуулах",
+    "search-hide-matches-text": "Нэмэлт үр дүнг нуух",
+    "search-more-match-text": "нэмэлт үр дүн",
+    "search-more-matches-text": "нэмэлт үр дүн",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="site_libs/kePrint-0.0.1/kePrint.js"></script><link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="site_libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./statistical-inference.html">Статистик дүгнэлт</a></li><li class="breadcrumb-item"><a href="./inference-one-mean.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IMS2-т тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Зохиогчид</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./introduction-to-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Өгөгдлийн удиртгал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Өгөгдлийн удиртгал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдөлтэй танилцах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдөл</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./exploratory-data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Exploratory data analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Exploratory data analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ангиллын өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-numerical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Тоон өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./regression-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Регрессийн загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Регрессийн загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./foundations-of-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Дүгнэлтийн үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Дүгнэлтийн үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-randomization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Санамсаргүйжүүлэлтээр таамаглал шалгах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-bootstrapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-mathematical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Шийдвэрийн алдаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлтийн үндэс</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./statistical-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Статистик дүгнэлт</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Статистик дүгнэлт">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-prop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-props.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-mean.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-paired-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Хосолсон дундажуудыг харьцуулах дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-many-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Олон дунджийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./inferential-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Дүгнэлт хийх загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Дүгнэлт хийх загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Логистик регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал ба статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exercise-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Дасгалын хариу</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ашигласан материал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Гарчиг</h2>
+   
+  <ul>
+<li>
+<a href="#sec-boot1mean" id="toc-sec-boot1mean" class="nav-link active" data-scroll-target="#sec-boot1mean"><span class="header-section-number">19.1</span> Дундажийн бутстрэп итгэх завсар</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB" id="toc-ажиглагдсан-өгөгдөл" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB"><span class="header-section-number">19.1.1</span> Ажиглагдсан өгөгдөл</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB" id="toc-статистикийн-хэлбэлзэл" class="nav-link" data-scroll-target="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB"><span class="header-section-number">19.1.2</span> Статистикийн хэлбэлзэл</a></li>
+  <li><a href="#%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D1%8D%D0%BF-se-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B7%D0%B0%D0%B2%D1%81%D0%B0%D1%80" id="toc-бутстрэп-se-итгэх-завсар" class="nav-link" data-scroll-target="#%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D1%8D%D0%BF-se-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B7%D0%B0%D0%B2%D1%81%D0%B0%D1%80"><span class="header-section-number">19.1.3</span> Бутстрэп SE итгэх завсар</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82-%D1%85%D0%B0%D0%B7%D0%B0%D0%B9%D0%BB%D1%82%D1%8B%D0%BD-%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D1%8D%D0%BF-%D1%85%D1%83%D0%B2%D0%B8%D0%B9%D0%BD-%D0%B7%D0%B0%D0%B2%D1%81%D1%80%D1%8B%D0%BD-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B7%D0%B0%D0%B2%D1%81%D0%B0%D1%80" id="toc-стандарт-хазайлтын-бутстрэп-хувийн-завсрын-итгэх-завсар" class="nav-link" data-scroll-target="#%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82-%D1%85%D0%B0%D0%B7%D0%B0%D0%B9%D0%BB%D1%82%D1%8B%D0%BD-%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D1%8D%D0%BF-%D1%85%D1%83%D0%B2%D0%B8%D0%B9%D0%BD-%D0%B7%D0%B0%D0%B2%D1%81%D1%80%D1%8B%D0%BD-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B7%D0%B0%D0%B2%D1%81%D0%B0%D1%80"><span class="header-section-number">19.1.4</span> Стандарт хазайлтын бутстрэп хувийн завсрын итгэх завсар</a></li>
+  <li><a href="#%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D1%8D%D0%BF-%D0%BD%D1%8C-%D0%B6%D0%B8%D0%B6%D0%B8%D0%B3-%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D1%8D%D1%8D%D0%BD%D0%B8%D0%B9-%D1%88%D0%B8%D0%B9%D0%B4%D1%8D%D0%BB-%D0%B1%D0%B8%D1%88" id="toc-бутстрэп-нь-жижиг-түүврийн-хэмжээний-шийдэл-биш" class="nav-link" data-scroll-target="#%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D1%8D%D0%BF-%D0%BD%D1%8C-%D0%B6%D0%B8%D0%B6%D0%B8%D0%B3-%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D1%8D%D1%8D%D0%BD%D0%B8%D0%B9-%D1%88%D0%B8%D0%B9%D0%B4%D1%8D%D0%BB-%D0%B1%D0%B8%D1%88"><span class="header-section-number">19.1.5</span> Бутстрэп нь жижиг түүврийн хэмжээний шийдэл биш!</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-one-mean-math" id="toc-sec-one-mean-math" class="nav-link" data-scroll-target="#sec-one-mean-math"><span class="header-section-number">19.2</span> Дундажийн математик загвар</a>
+  <ul class="collapse">
+<li><a href="#%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-%D0%B4%D1%83%D0%BD%D0%B4%D0%B0%D0%B6%D0%B8%D0%B9%D0%BD-%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA-%D1%82%D0%B0%D1%80%D1%85%D0%B0%D0%BB%D1%82" id="toc-түүврийн-дундажийн-математик-тархалт" class="nav-link" data-scroll-target="#%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-%D0%B4%D1%83%D0%BD%D0%B4%D0%B0%D0%B6%D0%B8%D0%B9%D0%BD-%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA-%D1%82%D0%B0%D1%80%D1%85%D0%B0%D0%BB%D1%82"><span class="header-section-number">19.2.1</span> Түүврийн дундажийн математик тархалт</a></li>
+  <li><a href="#barx-%D0%B8%D0%B9%D0%B3-%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%D1%87%D0%BB%D0%B0%D1%85%D0%B0%D0%B4-%D1%88%D0%B0%D0%B0%D1%80%D0%B4%D0%BB%D0%B0%D0%B3%D0%B0%D1%82%D0%B0%D0%B9-%D1%85%D0%BE%D1%91%D1%80-%D0%BD%D3%A9%D1%85%D1%86%D0%BB%D0%B8%D0%B9%D0%B3-%D2%AF%D0%BD%D1%8D%D0%BB%D1%8D%D1%85" id="toc-barx-ийг-загварчлахад-шаардлагатай-хоёр-нөхцлийг-үнэлэх" class="nav-link" data-scroll-target="#barx-%D0%B8%D0%B9%D0%B3-%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%D1%87%D0%BB%D0%B0%D1%85%D0%B0%D0%B4-%D1%88%D0%B0%D0%B0%D1%80%D0%B4%D0%BB%D0%B0%D0%B3%D0%B0%D1%82%D0%B0%D0%B9-%D1%85%D0%BE%D1%91%D1%80-%D0%BD%D3%A9%D1%85%D1%86%D0%BB%D0%B8%D0%B9%D0%B3-%D2%AF%D0%BD%D1%8D%D0%BB%D1%8D%D1%85"><span class="header-section-number">19.2.2</span> <span class="math inline">\(\bar{x}\)</span>-ийг загварчлахад шаардлагатай хоёр нөхцлийг үнэлэх</a></li>
+  <li><a href="#t-%D1%82%D0%B0%D1%80%D1%85%D0%B0%D0%BB%D1%82%D1%82%D0%B0%D0%B9-%D1%82%D0%B0%D0%BD%D0%B8%D0%BB%D1%86%D0%B0%D1%85" id="toc-t-тархалттай-танилцах" class="nav-link" data-scroll-target="#t-%D1%82%D0%B0%D1%80%D1%85%D0%B0%D0%BB%D1%82%D1%82%D0%B0%D0%B9-%D1%82%D0%B0%D0%BD%D0%B8%D0%BB%D1%86%D0%B0%D1%85"><span class="header-section-number">19.2.3</span> t-тархалттай танилцах</a></li>
+  <li><a href="#%D0%BD%D1%8D%D0%B3-%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-t-%D0%B7%D0%B0%D0%B2%D1%81%D1%80%D1%83%D1%83%D0%B4" id="toc-нэг-түүврийн-t-завсрууд" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D0%B3-%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-t-%D0%B7%D0%B0%D0%B2%D1%81%D1%80%D1%83%D1%83%D0%B4"><span class="header-section-number">19.2.4</span> Нэг түүврийн t-завсрууд</a></li>
+  <li><a href="#%D0%BD%D1%8D%D0%B3-%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-t-%D1%88%D0%B0%D0%BB%D0%B3%D1%83%D1%83%D1%80%D1%83%D1%83%D0%B4" id="toc-нэг-түүврийн-t-шалгуурууд" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D0%B3-%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-t-%D1%88%D0%B0%D0%BB%D0%B3%D1%83%D1%83%D1%80%D1%83%D1%83%D0%B4"><span class="header-section-number">19.2.5</span> Нэг түүврийн t-шалгуурууд</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-chp19-review" id="toc-sec-chp19-review" class="nav-link" data-scroll-target="#sec-chp19-review"><span class="header-section-number">19.3</span> Бүлгийн тойм</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9" id="toc-хураангуй" class="nav-link" data-scroll-target="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9"><span class="header-section-number">19.3.1</span> Хураангуй</a></li>
+  <li><a href="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE" id="toc-нэр-томьёо" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE"><span class="header-section-number">19.3.2</span> Нэр томьёо</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-chp19-exercises" id="toc-sec-chp19-exercises" class="nav-link" data-scroll-target="#sec-chp19-exercises"><span class="header-section-number">19.4</span> Дасгалууд</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./statistical-inference.html">Статистик дүгнэлт</a></li><li class="breadcrumb-item"><a href="./inference-one-mean.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-inference-one-mean" class="quarto-section-identifier"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="chapterintro">
+<p>Одоо <strong>тоон өгөгдлийн</strong> статистик дүгнэлт рүү шилжиж, <a href="foundations-randomization.html" class="quarto-xref"><span>11</span></a>-р бүлгийн таамаглал шалгалтын үндсэн ойлголтуудыг дахин авч үзэж, өргөжүүлнэ.</p>
+<p>Энэ бүлгийн гол өгөгдлийн бүтэц нь тоон хариу хувьсагч (өөрөөр хэлбэл үр дүн нь тоон хэмжигдэхүүн) юм. Бидний нарийвчлан авч үзэх дөрвөн өгөгдлийн бүтэц нь: нэг тоон хариу хувьсагч, хос ажиглалтын зөрүү болох нэг тоон хариу хувьсагч, хоёртын тайлбарлагч хувьсагчаар задалсан тоон хариу хувьсагч, мөн хоёр ба түүнээс дээш түвшинтэй тайлбарлагч хувьсагчаар задалсан тоон хариу хувьсагч юм. Тохиромжтой үед өгөгдлийн бүтэц бүрийг <a href="foundations-randomization.html" class="quarto-xref"><span>11</span></a>-р, <a href="foundations-bootstrapping.html" class="quarto-xref"><span>12</span></a>-р, <a href="foundations-mathematical.html" class="quarto-xref"><span>13</span></a>-р бүлгийн гурван аргаар, тухайлбал санамсаргүй сэлгэлтийн шалгалт, бутстрэп, математик загвар гэсэн аргуудаар тус тус шинжилнэ.</p>
+<p>Статистик дүгнэлтийн санаан дээр тулгуурлан бид статистик дүгнэлтийн шинэ суурь ойлголтуудтай танилцана. Нэг гол шинэ санаа нь түүврийн дундаж (түүврийн хувь хэмжээнээс ялгаатай нь) түүвэр бүрд хэрхэн өөрчлөгдөж байгааг тооцоолоход оршино; үр дүнд гарах утгыг дундажийн стандарт алдаа гэнэ. Мөн бид <span class="math inline">\(t\)</span>-тархалт (<span class="math inline">\(t\)</span>-шалгуурын үндэс) хэмээх шинэ чухал математик загварыг танилцуулна.</p>
+</div>
+<p>Энэ бүлэгт бид (жишээлбэл, түүврийн медиан эсвэл ажиглалтуудын хүрээнээс илүүтэйгээр) түүврийн дундаж дээр анхаарлаа төвлөрүүлнэ, учир нь түүврийн дундажийн зан төлвийг дүрсэлдэг математик загвар сайн судлагдсан байдаг. Бид бусад статистикийг дүрсэлдэг математик загваруудыг авч үзэхгүй ч доор тайлбарласан бутстрэп болон санамсаргүй сэлгэлтийн аргууд нь ажиглагдсан өгөгдлийн дурын функцэд шууд өргөтгөгдөнө. Түүврийн дундажийг нэг бүлэг, хос бүлэг, хоёр бие даасан бүлэг, олон бүлгийн тохиолдлуудад тооцоолно. Тохиолдол бүрт хэрэглэх аргууд бага зэрэг ялгаатай боловч өөр өөр тохиолдлуудын бүтцийн ижил төстэй байдлыг олж харах нь танд тустай болно.</p>
+<p>Түүврийн хувь хэмжээ <span class="math inline">\(\hat{p}\)</span>-ийн зан төлвийг хэвийн тархалтаар загварчилж болдогтой адил, тодорхой нөхцөл хангагдсан үед түүврийн дундаж <span class="math inline">\(\bar{x}\)</span>-ийг мөн хэвийн тархалтаар загварчилж болно. Гэсэн хэдий ч түүврийн дундажтай ажиллахад <span class="math inline">\(t\)</span>-тархалт хэмээх шинэ тархалт илүү тохиромжтойг удахгүй бид мэдэх болно. Бид эхлээд энэ шинэ тархалттай танилцаж, дараа нь үүнийг дундажийн итгэх завсар болон таамаглал шалгалтад ашиглана.</p>
+<section id="sec-boot1mean" class="level2" data-number="19.1"><h2 data-number="19.1" class="anchored" data-anchor-id="sec-boot1mean">
+<span class="header-section-number">19.1</span> Дундажийн бутстрэп итгэх завсар</h2>
+<p>Та Awesome Autos хэмээх хуучин машины дэлгүүрийн франчайз худалдан авах эсэхээ шийдэх гэж буй нөхцөл байдлыг авч үзье. Төлөвлөгөө гаргахдаа Awesome Autos-ын дундаж машин хэдэн төгрөг (доллараар) зарагддагийг мэдэхийг хүснэ. Жишээг илүү ойлгомжтой болгохын тулд та Awesome Auto-оос ердөө таван машиныг санамсаргүй түүвэрлэж чадна гэж үзье. (Хэрэв энэ бодит жишээ байсан бол та хавьгүй том хэмжээтэй түүвэр авч, бүр бүх ерөнхий олонлогийг хэмжиж чадах нь тодорхой!)</p>
+<section id="ажиглагдсан-өгөгдөл" class="level3" data-number="19.1.1"><h3 data-number="19.1.1" class="anchored" data-anchor-id="ажиглагдсан-өгөгдөл">
+<span class="header-section-number">19.1.1</span> Ажиглагдсан өгөгдөл</h3>
+<p><a href="#fig-5cars" class="quarto-xref">Figure&nbsp;<span>19.1</span></a>-д Awesome Auto-оос авсан (жижиг) санамсаргүй түүврийн ажиглалтуудыг харуулав. Бодит машинууд болон тэдгээрийн борлуулах үнийг үзүүлсэн.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-5cars" class="quarto-float quarto-figure quarto-figure-center anchored" alt="5 өөр автомашины гэрэл зураг. Машинууд өөр өөр өнгө, өөр өөр марк, загвартай. Машин бүрийн зургийн дээр түүний үнийг харуулсан; таван үнэ 9600 доллараас 27000 доллар хүртэл хэлбэлзэнэ.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-5cars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/5cars.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;19.1: Awesome Auto-оос авсан таван машины түүвэр."><img src="images/5cars.png" class="img-fluid figure-img" style="width:70.0%" alt="5 өөр автомашины гэрэл зураг. Машинууд өөр өөр өнгө, өөр өөр марк, загвартай. Машин бүрийн зургийн дээр түүний үнийг харуулсан; таван үнэ 9600 доллараас 27000 доллар хүртэл хэлбэлзэнэ."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-5cars-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.1: Awesome Auto-оос авсан таван машины түүвэр.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Түүврийн дундаж машины үнэ $17140.00 нь Awesome Auto-ын дундаж машины үнийн анхны таамаглал юм. Гэхдээ статистикийн оюутны хувьд таван ажиглалтад суурилсан нэг түүврийн дундаж нь Awesome Auto-ын бүх машины ерөнхий олонлогийн жинхэнэ дундаж үнэтэй заавал тэнцүү байх албагүйг та ойлгож байна. Үнэхээр ч ажиглагдсан машины үнүүд $7170.29-ийн стандарт хазайлттай хэлбэлзэж байгааг харж болох бөгөөд ерөнхий олонлогоос таван хэмжээтэй өөр түүвэр авсан бол дундаж машины үнэ мэдээж өөр байх байсан. Аз болоход, өмнөх бүлгүүдэд түүврийн хувь хэмжээний хувьд хийснийхээ адил бутстрэп нь түүврийн дундажийн түүвэр бүрийн хоорондох хэлбэлзлийг ойролцоолно.</p>
+</section><section id="статистикийн-хэлбэлзэл" class="level3" data-number="19.1.2"><h3 data-number="19.1.2" class="anchored" data-anchor-id="статистикийн-хэлбэлзэл">
+<span class="header-section-number">19.1.2</span> Статистикийн хэлбэлзэл</h3>
+<p><a href="foundations-randomization.html" class="quarto-xref"><span>11</span></a>-р, <a href="foundations-bootstrapping.html" class="quarto-xref"><span>12</span></a>-р, <a href="foundations-mathematical.html" class="quarto-xref"><span>13</span></a>-р бүлгүүдэд авч үзсэн статистик дүгнэлтийн санаануудын адил энэ бүлгийн статистик дүгнэлтийн шинжилгээний аргууд нь нэг ерөнхий олонлогоос авсан хоёр өгөгдлийн багц хоорондоо хэрхэн ялгаатай байхыг тоон байдлаар хэмжих явдалд тулгуурладаг. Дахин хэлэхэд, бид өгөгдлийн багцууд хоорондоо хэрхэн ялгаатай байдгийг мэдэхийг хүсдэг ч нэгээс олон түүвэр ажиглалт хэзээ ч авахгүй. Нэг ерөнхий олонлогоос давтан түүвэр авах нь утгагүй, учир нь түүвэр авах боломж танд байгаа бол ерөнхий олонлогоос хоёр түүвэр авахаас илүү том хэмжээтэй нэг түүвэр авах нь танд илүү ашигтай байдаг. Бодит ерөнхий олонлогоос давтан түүвэр авахын оронд бид ерөнхий олонлогийн ойролцоо тооцоолол дор түүвэрүүд хэрхэн биеэ авч явахыг хэмжихийн тулд бутстрэп ашигладаг.</p>
+<p>Өмнө дурдсанчлан Awesome Auto-ын машинуудын талаар ойлголт авахын тулд та машинуудын үнийг үнэлэх зорилгоор өөрийн ойролцоох Awesome Auto салбараас таван машины түүвэр авна. <a href="#fig-bootpop1mean" class="quarto-xref">Figure&nbsp;<span>19.2</span></a>-д Awesome Auto-ын машины үнийн үл мэдэгдэх ерөнхий олонлогийг түүврээр хэрхэн ойролцоолж болохыг харуулав.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-bootpop1mean" class="quarto-float quarto-figure quarto-figure-center anchored" alt="5 машины түүврийг бусад утга (өөрөөр хэлбэл бусад машины үнэ) нь үл мэдэгдэх том ерөнхий олонлогоос авсан. Таван машины түүврийг төгсгөлгүй олон удаа хуулбарлан орлуулагч ерөнхий олонлог үүсгэсэн бөгөөд тэнд машины үнэ нь түүвэрт хэмжигдсэнтэй ижил харьцангуй тархалттайгаар анхны өгөгдлийн багцаар өгөгдөнө.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bootpop1mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/bootpop1mean.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;19.2: Өмнө харсанчлан бутстрэпийн цаад санаа нь гарт буй түүврийг ерөнхий олонлогийн тооцоолол гэж үзэх явдал юм. Түүвэр (5 машин)-ээс түүвэр авах нь зөвхөн анхны түүвэрт байгаа машинуудаас бүрдсэн төгсгөлгүй ерөнхий олонлогоос түүвэр авахтай адил юм."><img src="images/bootpop1mean.png" class="img-fluid figure-img" style="width:90.0%" alt="5 машины түүврийг бусад утга (өөрөөр хэлбэл бусад машины үнэ) нь үл мэдэгдэх том ерөнхий олонлогоос авсан. Таван машины түүврийг төгсгөлгүй олон удаа хуулбарлан орлуулагч ерөнхий олонлог үүсгэсэн бөгөөд тэнд машины үнэ нь түүвэрт хэмжигдсэнтэй ижил харьцангуй тархалттайгаар анхны өгөгдлийн багцаар өгөгдөнө."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bootpop1mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.2: Өмнө харсанчлан бутстрэпийн цаад санаа нь гарт буй түүврийг ерөнхий олонлогийн тооцоолол гэж үзэх явдал юм. Түүвэр (5 машин)-ээс түүвэр авах нь зөвхөн анхны түүвэрт байгаа машинуудаас бүрдсэн төгсгөлгүй ерөнхий олонлогоос түүвэр авахтай адил юм.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Ойролцоолсон ерөнхий олонлогоос давтан түүвэр авснаар түүвэр бүрийн хоорондох хэлбэлзлийг ажиглаж болно. <a href="foundations-bootstrapping.html#fig-boot2" class="quarto-xref">Figure&nbsp;<span>12.2</span></a>-т давтан бутстрэп түүврүүд бие биенээсээ болон анхны ерөнхий олонлогоос ялгаатай байгааг харж болно. Бутстрэп түүврүүдийг ижил (ойролцоолсон) ерөнхий олонлогоос авсан тул бутстрэп түүврүүдийн ялгаа нь бүхэлдээ түүвэрлэлтийн процессын байгалийн хэлбэлзлээс үүдэлтэй гэдгийг санаарай. Түүврийн дундаж нь сонирхож буй статистик байх энэ нөхцөлд түүвэр бүрийн хоорондох хэлбэлзлийг <a href="#fig-bootsamps1mean" class="quarto-xref">Figure&nbsp;<span>19.3</span></a>-д харж болно.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-bootsamps1mean" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Түүврийг том үл мэдэгдэх ерөнхий олонлогоос авч байгааг харуулсан. Харин бутстрэп дахин түүврүүдийг дахин түүврүүд нь төгсгөлгүй том орлуулагч ерөнхий олонлогоос авагдсан юм шиг анхны түүврээс шууд (буцаан оруулан түүвэрлэх аргаар) авдаг. Тус бүр 5 машинтай гурван бутстрэп дахин түүврийг харуулсан бөгөөд буцаан оруулан дахин түүвэрлэх процессоос шалтгаалан дахин түүвэр бүр бага зэрэг өөр байна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bootsamps1mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/bootsamps1mean.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;19.3: Түүврийн дундажийн байгалийн хэлбэлзлийг тооцоолохын тулд анхны түүврээс өөр өөр бутстрэп түүврүүдийг авна. Бутстрэп дахин түүвэр бүр бие биенээсээ болон анхны түүврээс ялгаатай байгааг анзаараарай"><img src="images/bootsamps1mean.png" class="img-fluid figure-img" style="width:90.0%" alt="Түүврийг том үл мэдэгдэх ерөнхий олонлогоос авч байгааг харуулсан. Харин бутстрэп дахин түүврүүдийг дахин түүврүүд нь төгсгөлгүй том орлуулагч ерөнхий олонлогоос авагдсан юм шиг анхны түүврээс шууд (буцаан оруулан түүвэрлэх аргаар) авдаг. Тус бүр 5 машинтай гурван бутстрэп дахин түүврийг харуулсан бөгөөд буцаан оруулан дахин түүвэрлэх процессоос шалтгаалан дахин түүвэр бүр бага зэрэг өөр байна."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bootsamps1mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.3: Түүврийн дундажийн байгалийн хэлбэлзлийг тооцоолохын тулд анхны түүврээс өөр өөр бутстрэп түүврүүдийг авна. Бутстрэп дахин түүвэр бүр бие биенээсээ болон анхны түүврээс ялгаатай байгааг анзаараарай
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Бутстрэп түүвэр бүрийг (энд түүврийн дундажаар) нэгтгэснээр бид түүврийн дундаж <span class="math inline">\(\bar{x}\)</span>-ийн түүвэр бүрийн хоорондох хэлбэлзлийг шууд харна. Awesome Auto-ын машинуудын <span class="math inline">\(\bar{x}_{bs}\)</span>-ийн тархалтыг <a href="#fig-bootmeans1mean" class="quarto-xref">Figure&nbsp;<span>19.4</span></a>-д үзүүлэв.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-bootmeans1mean" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Түүврийг том үл мэдэгдэх ерөнхий олонлогоос авч байгааг харуулсан. Тус бүр 5 машинтай гурван бутстрэп дахин түүврийг харуулсан бөгөөд гурван дахин түүврийн дундаж машины үнэ харгалзан 11780 доллар, 19020 доллар, 20260 доллар байна. Олон бутстрэп дахин түүврийг илэрхийлэх гистограмм нь бутстрэп дундажууд ойролцоогоор 10000 доллараас 25000 доллар хүртэл хэлбэлзэж байгааг харуулна. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bootmeans1mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/bootmeans1mean.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;19.4: Бутстрэп дахин түүвэр бүр өөр өөр машинуудын олонлогийг төлөөлдөг тул бутстрэп дахин түүвэр бүрийн дундаж өөр өөр утгатай байна. Бутстрэп дундаж бүрийг тооцоолж, утгуудын гистограмм нь түүвэрлэлтийн процессоос үүдэлтэй түүврийн дундажийн угаасаа байгаа байгалийн хэлбэлзлийг дүрсэлнэ."><img src="images/bootmeans1mean.png" class="img-fluid figure-img" style="width:100.0%" alt="Түүврийг том үл мэдэгдэх ерөнхий олонлогоос авч байгааг харуулсан. Тус бүр 5 машинтай гурван бутстрэп дахин түүврийг харуулсан бөгөөд гурван дахин түүврийн дундаж машины үнэ харгалзан 11780 доллар, 19020 доллар, 20260 доллар байна. Олон бутстрэп дахин түүврийг илэрхийлэх гистограмм нь бутстрэп дундажууд ойролцоогоор 10000 доллараас 25000 доллар хүртэл хэлбэлзэж байгааг харуулна. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bootmeans1mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.4: Бутстрэп дахин түүвэр бүр өөр өөр машинуудын олонлогийг төлөөлдөг тул бутстрэп дахин түүвэр бүрийн дундаж өөр өөр утгатай байна. Бутстрэп дундаж бүрийг тооцоолж, утгуудын гистограмм нь түүвэрлэлтийн процессоос үүдэлтэй түүврийн дундажийн угаасаа байгаа байгалийн хэлбэлзлийг дүрсэлнэ.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p><a href="#fig-carsbsmean" class="quarto-xref">Figure&nbsp;<span>19.5</span></a>-д мянган бутстрэп түүврийг бутстрэп түүврийн дундажуудын гистограммд нэгтгэн харуулав. Бутстрэп дундаж машины үнэ ойролцоогоор $10,000-аас $25,000 хүртэл хэлбэлзэнэ. Бутстрэп хувийн завсрын итгэх завсрыг бутстрэп статистикуудын дунд хэсгийн 90% (90%-ийн итгэх завсарт) эсвэл 95% (95%-ийн итгэх завсарт)-ийг олох замаар тодорхойлно.</p>
+<div class="workedexample">
+<p><a href="#fig-carsbsmean" class="quarto-xref">Figure&nbsp;<span>19.5</span></a>-г ашиглан Awesome Auto-ын машины жинхэнэ дундаж үнийн 90% ба 95%-ийн бутстрэп хувийн завсрын итгэх завсруудыг ол.</p>
+<hr>
+<p>90%-ийн итгэх завсар нь $12,140-аас $22,007 хүртэл байна. Дүгнэлт нь: Awesome Auto-ын машины жинхэнэ дундаж үнэ $12,140-аас $22,007-ын хооронд оршиж байна гэдэгт бид 90% итгэлтэй байна.</p>
+<p>95%-ийн итгэх завсар нь $11,778-аас $22,500 хүртэл байна. Дүгнэлт нь: Awesome Auto-ын машины жинхэнэ дундаж үнэ $11,778-аас $22,500-ын хооронд оршиж байна гэдэгт бид 95% итгэлтэй байна.</p>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-carsbsmean" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Awesome Auto-ын өгөгдлөөс авсан 1000 бутстрэп түүврийн дундажуудын гистограмм. Бутстрэп дундажуудын хувийн утгуудыг ерөнхий олонлогийн жинхэнэ дундажийн 80%, 90%, 95%, эсвэл 99%-ийн бутстрэп итгэх завсрыг үүсгэхийн тулд өгсөн. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-carsbsmean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-one-mean_files/figure-html/fig-carsbsmean-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;19.5: Awesome Auto-ын анхны өгөгдлөөс 1,000 удаа бутстрэп түүвэр авсан. Гистограмм нь дундаж машины үнийн түүвэр бүрийн хоорондох хэлбэлзлийн талаар ойлголт өгнө."><img src="inference-one-mean_files/figure-html/fig-carsbsmean-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Awesome Auto-ын өгөгдлөөс авсан 1000 бутстрэп түүврийн дундажуудын гистограмм. Бутстрэп дундажуудын хувийн утгуудыг ерөнхий олонлогийн жинхэнэ дундажийн 80%, 90%, 95%, эсвэл 99%-ийн бутстрэп итгэх завсрыг үүсгэхийн тулд өгсөн. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-carsbsmean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.5: Awesome Auto-ын анхны өгөгдлөөс 1,000 удаа бутстрэп түүвэр авсан. Гистограмм нь дундаж машины үнийн түүвэр бүрийн хоорондох хэлбэлзлийн талаар ойлголт өгнө.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="бутстрэп-se-итгэх-завсар" class="level3" data-number="19.1.3"><h3 data-number="19.1.3" class="anchored" data-anchor-id="бутстрэп-se-итгэх-завсар">
+<span class="header-section-number">19.1.3</span> Бутстрэп SE итгэх завсар</h3>
+<p><a href="inference-two-props.html#sec-two-prop-boot-ci" class="quarto-xref"><span>Section 17.2</span></a>-д харсанчлан бутстрэп итгэх завсар үүсгэх өөр нэг арга нь бутстрэп статистикуудын (энд бутстрэп дундажуудын) хэлбэлзлийн тооцооллыг шууд ашигладаг. Хэрэв бутстрэп тархалт харьцангуй тэгш хэмтэй, хонхны хэлбэртэй бол 95%-ийн бутстрэп SE итгэх завсрыг өмнөх бүлгүүдийн математик загваруудаас танил болсон томъёогоор байгуулж болно:</p>
+<p><span class="math display">\[\mbox{point estimate} \pm 2 \cdot SE_{BS}\]</span> 2 гэсэн тоо нь итгэх завсрын “95%” хэсэгтэй холбоотой ойролцоолол юм (68-95-99.7 дүрмийг санаарай). <a href="#sec-one-mean-math" class="quarto-xref"><span>Section 19.2</span></a>-д харуулах ёсоор тоон хувьсагчийн ихэнх математик статистик дүгнэлтэд шинэ тархалт (<span class="math inline">\(t\)</span>-тархалт) хэрэглэгдэнэ. Гэхдээ бутстрэп нь энэ бүлэгт өгөгдсөн математик аргатай ижил онолд тулгуураагүй тул 95%-иас өөр итгэлийн хувьд бид стандарт хэвийн квантилуудыг (R-д 95%-иас бусад хэвийн хувийн утгыг олохдоо <code><a href="https://rdrr.io/r/stats/Normal.html">qnorm()</a></code> функцийг ашиглана) баримтална.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="workedexample">
+<p>Бутстрэп дундажуудын стандарт алдаа (SE)-г хэрхэн тооцдог болон юуг хэмждэгийг тайлбарла.</p>
+<hr>
+<p>Бутстрэп дундажуудын SE нь дундажууд дахин түүвэр бүрийн хооронд хэр хэлбэлздэгийг хэмждэг. Бутстрэп SE нь анхны ерөнхий олонлогоос давтан түүвэр авсан бол гарах дундажуудын SE-ийн сайн ойролцоолол юм (ийм зүйлийг нөөц дэмий үрэх тул хийхгүй гэдэгтэй бид санал нэгдсэн).</p>
+<p>Логикийн хувьд бид бутстрэп дундажуудын стандарт хазайлтыг <a href="explore-numerical.html" class="quarto-xref"><span>5</span></a>-р бүлгийн ижил тооцооллоор олж болно. Өөрөөр хэлбэл, бутстрэп дундажууд нь бидний хэлбэлзлийг хэмжиж буй бие даасан ажиглалтууд болно.</p>
+</div>
+<p>Бид энэ ойлголтод тийм их анхаарал хандуулахгүй ч стандарт алдаа ба стандарт хазайлтын хооронд ямар ялгаа байдаг бол гэж та гайхаж магадгүй. <strong>Стандарт алдаа</strong> нь статистик (жишээлбэл, түүврийн дундаж эсвэл түүврийн хувь хэмжээ) түүвэр бүрд хэрхэн өөрчлөгддөгийг дүрсэлнэ. <strong>Стандарт хазайлт</strong> нь аливаа тоонуудын жагсаалтад хэрэглэгдэж, тэдгээр тоонууд өөрсдийн дундажаасаа хэр холдохыг хэмждэг функц гэж үзэж болно. Тиймээс та нохойнуудын өндрийн баганад стандарт хазайлт тооцож болно, эсвэл дахин түүвэрлэсэн өгөгдлөөс гарсан бутстрэп дундажуудын баганад стандарт хазайлт тооцож болно. Бутстрэп дундажууд дээр тооцсон стандарт хазайлтыг дундажийн бутстрэп стандарт алдаа гэж нэрлэдгийг анхаараарай.</p>
+<div class="guidedpractice">
+<p><a href="#fig-carsbsmean" class="quarto-xref">Figure&nbsp;<span>19.5</span></a>-ий бутстрэп дундажуудын стандарт хазайлт $2,891.87 болох нь харагдаж байна (ерөнхий олонлогоос давтан түүвэр авбал түүврийн дундажуудын стандарт алдааны маш сайн ойролцоолол болох утга). (Тэмдэглэл: R-д тооцооллыг <code><a href="https://rdrr.io/r/stats/sd.html">sd()</a></code> функцээр хийсэн.) Ажиглагдсан үнийн дундаж $17,140 бөгөөд бид түүврийн дундажийг <span class="math inline">\(\mu\)</span>-ийн хамгийн сайн таамаглал буюу цэгэн үнэлгээ гэж үзнэ. Бутстрэп SE итгэх завсрын томъёог ашиглан <span class="math inline">\(\mu\)</span> (Awesome Auto-ын машины жинхэнэ дундаж үнэ)-ийн итгэх завсрыг ол, мөн тайлбарла.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</div>
+<div class="workedexample">
+<p>Бутстрэп дундажуудын хувийн утгыг олох болон бутстрэп дундажуудын SE-г олох замаар үүсгэсэн <span class="math inline">\(\mu\)</span>-ийн хоёр өөр 95%-ийн итгэх завсрыг харьцуул. Завсрууд адилхан байх <em>ёстой</em> гэж та бодож байна уу?</p>
+<hr>
+<ul>
+<li>Хувийн завсар: ($11,778, $22,500)</li>
+<li>SE завсар: ($11,356.26, $22,923.74)</li>
+</ul>
+<p>Завсруудыг өөр өөр аргаар үүсгэсэн тул тэдгээр нь адилхан биш байгаа нь гайхмаар зүйл биш. Гэсэн хэдий ч хоёр арга маш төстэй завсрын тооцоолол өгч байгаад бид сэтгэл хангалуун байна. Хувийн завсарт ямар өгөгдлийн бүтэц, SE завсарт ямар өгөгдлийн бүтэц хамгийн тохиромжтой талаарх техникийн нарийн ширийн зүйл энэ номын хамрах хүрээнээс гадуур юм. Гэхдээ түүвэр том байх тусам завсрын тооцоолол илүү сайн (мөн илүү ойр) байх болно.</p>
+</div>
+</section><section id="стандарт-хазайлтын-бутстрэп-хувийн-завсрын-итгэх-завсар" class="level3" data-number="19.1.4"><h3 data-number="19.1.4" class="anchored" data-anchor-id="стандарт-хазайлтын-бутстрэп-хувийн-завсрын-итгэх-завсар">
+<span class="header-section-number">19.1.4</span> Стандарт хазайлтын бутстрэп хувийн завсрын итгэх завсар</h3>
+<p>Awesome Auto-ын машинуудын үнэ хэр хэлбэлздэгийг ойлгохыг хүсэж байна гэж бодъё. Өөрөөр хэлбэл, таны сонирхол дундаж машины үнэ биш, харин Awesome Auto-ын бүх машины үнийн <em>стандарт хазайлт</em> <span class="math inline">\(\sigma\)</span> болсон. Түүврийн стандарт хазайлт <span class="math inline">\(s\)</span> нь сонирхож буй параметр буюу ерөнхий олонлогийн стандарт хазайлт <span class="math inline">\(\sigma\)</span>-ийн сайн <strong>цэгэн үнэлгээ</strong> болно гэдгийг та аль хэдийн ойлгосон байж магадгүй. Таван ажиглалтын цэгэн үнэлгээг <span class="math inline">\(s = \$7,170.286\)</span> гэж тооцоолсон. <span class="math inline">\(s = \$7,170.286\)</span> нь <span class="math inline">\(\sigma\)</span>-ийн сайн таамаглал байж болох ч бид сонирхож буй параметрийнхээ завсарт үнэлгээг илүүд үзнэ. <span class="math inline">\(s\)</span> түүвэр бүрд хэрхэн өөрчлөгддөгийг дүрсэлдэг математик загвар байдаг боловч тэр математик загварыг энэ номд танилцуулахгүй. Үүний оронд <span class="math inline">\(\sigma\)</span> параметрийн итгэх завсрыг олохын тулд бутстрэпийг ашиглаж болно. <span class="math inline">\(\mu\)</span>-ийн итгэх завсарт танилцуулсан ижил аргыг ашиглан энд бид <span class="math inline">\(\sigma\)</span>-ийн бутстрэп хувийн завсрын итгэх завсрыг олно.</p>
+<div class="workedexample">
+<p><a href="#fig-carsbssd" class="quarto-xref">Figure&nbsp;<span>19.6</span></a>-д үзүүлсэн стандарт хазайлтын бутстрэп тархалтыг дүрсэл.</p>
+<hr>
+<p>Тархалт зүүн тийш ташуу бөгөөд анхны өгөгдлөөс гарсан цэгэн үнэлгээ болох $7,170.286-ийн орчимд төвлөрсөн байна. Энэ тархалтын ихэнх ажиглалт $0-оос $10,000-ын хооронд оршино.</p>
+</div>
+<div class="guidedpractice">
+<p><a href="#fig-carsbssd" class="quarto-xref">Figure&nbsp;<span>19.6</span></a>-г ашиглан Awesome Auto-ын машины үнийн ерөнхий олонлогийн стандарт хазайлтын 90%-ийн бутстрэп хувийн завсрын итгэх завсрыг ол, мөн тайлбарла.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-carsbssd" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Awesome Auto-ын өгөгдлөөс авсан 1000 бутстрэп түүврийн стандарт хазайлтуудын гистограмм. Бутстрэп стандарт хазайлтуудын хувийн утгуудыг ерөнхий олонлогийн жинхэнэ стандарт хазайлтын 80%, 90%, 95%, эсвэл 99%-ийн бутстрэп итгэх завсрыг үүсгэхийн тулд өгсөн. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-carsbssd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-one-mean_files/figure-html/fig-carsbssd-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;19.6: Awesome Auto-ын анхны өгөгдлөөс 1,000 удаа бутстрэп түүвэр авсан. Гистограмм нь машины үнийн стандарт хазайлтын түүвэр бүрийн хоорондох хэлбэлзлийн талаар ойлголт өгнө."><img src="inference-one-mean_files/figure-html/fig-carsbssd-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Awesome Auto-ын өгөгдлөөс авсан 1000 бутстрэп түүврийн стандарт хазайлтуудын гистограмм. Бутстрэп стандарт хазайлтуудын хувийн утгуудыг ерөнхий олонлогийн жинхэнэ стандарт хазайлтын 80%, 90%, 95%, эсвэл 99%-ийн бутстрэп итгэх завсрыг үүсгэхийн тулд өгсөн. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-carsbssd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.6: Awesome Auto-ын анхны өгөгдлөөс 1,000 удаа бутстрэп түүвэр авсан. Гистограмм нь машины үнийн стандарт хазайлтын түүвэр бүрийн хоорондох хэлбэлзлийн талаар ойлголт өгнө.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="бутстрэп-нь-жижиг-түүврийн-хэмжээний-шийдэл-биш" class="level3" data-number="19.1.5"><h3 data-number="19.1.5" class="anchored" data-anchor-id="бутстрэп-нь-жижиг-түүврийн-хэмжээний-шийдэл-биш">
+<span class="header-section-number">19.1.5</span> Бутстрэп нь жижиг түүврийн хэмжээний шийдэл биш!</h3>
+<p>Дээр толилуулсан жишээг ердөө таван ажиглалттай түүвэрт хийсэн. Математик загварт суурилсан шинжилгээний аргуудын нэгэн адил ерөнхий олонлогоос том санамсаргүй түүвэр авсан үед бутстрэп хамгийн сайн ажилладаг. Бутстрэп нь математик загвар нь үл мэдэгдэх үед статистикийн хэлбэлзлийг тодорхойлох арга юм (жижиг түүвэртэй ажиллах арга биш). Таны таамаглаж байгаагаар санамсаргүй түүвэр том байх тусам тэр түүвэр сонирхож буй ерөнхий олонлогийг илүү нарийвчлалтай төлөөлнө.</p>
+</section></section><section id="sec-one-mean-math" class="level2" data-number="19.2"><h2 data-number="19.2" class="anchored" data-anchor-id="sec-one-mean-math">
+<span class="header-section-number">19.2</span> Дундажийн математик загвар</h2>
+<p>Түүврийн хувь хэмжээний нэгэн адил түүврийн дундажийн хэлбэлзлийг Төвийн хязгаарын теоремоор өгөгдсөн математик онол сайн дүрсэлдэг. Гэсэн хэдий ч ерөнхий олонлог дахь угаасаа байгаа хэлбэлзлийн (<span class="math inline">\(\sigma\)</span>) талаарх мэдээлэл дутмаг тул таамаглал шалгалт эсвэл итгэх завсрын шинжилгээ хийхдээ стандарт хэвийн тархалтын оронд <span class="math inline">\(t\)</span>-тархалтыг ашигладаг.</p>
+<section id="түүврийн-дундажийн-математик-тархалт" class="level3" data-number="19.2.1"><h3 data-number="19.2.1" class="anchored" data-anchor-id="түүврийн-дундажийн-математик-тархалт">
+<span class="header-section-number">19.2.1</span> Түүврийн дундажийн математик тархалт</h3>
+<p>Тодорхой нөхцөл хангагдсан үед түүврийн дундаж нь ерөнхий олонлогийн дундаж <span class="math inline">\(\mu\)</span>-д төвлөрсөн хэвийн тархалтыг дагах хандлагатай. Нэмж хэлэхэд, бид ерөнхий олонлогийн стандарт хазайлт <span class="math inline">\(\sigma\)</span> болон түүврийн хэмжээ <span class="math inline">\(n\)</span>-ийг ашиглан түүврийн дундажийн стандарт алдааг тооцоолж чадна.</p>
+<div class="important">
+<p><strong>Түүврийн дундажийн Төвийн хязгаарын теорем.</strong></p>
+<p>Дундаж нь <span class="math inline">\(\mu\)</span>, стандарт хазайлт нь <span class="math inline">\(\sigma\)</span> байх ерөнхий олонлогоос <span class="math inline">\(n\)</span> бие даасан ажиглалтаас бүрдсэн хангалттай том түүвэр авбал <span class="math inline">\(\bar{x}\)</span>-ийн түүвэрлэлтийн тархалт нь дараах параметртэй бараг хэвийн тархалттай байна:</p>
+<p> </p>
+<p><span class="math display">\[\text{Mean} = \mu \qquad \text{Standard Error }(SE) = \frac{\sigma}{\sqrt{n}}\]</span></p>
+</div>
+<p><span class="math inline">\(\bar{x}\)</span>-г ашиглан итгэх завсар болон таамаглал шалгалт руу орохын өмнө бид эхлээд хоёр сэдвийг хамрах хэрэгтэй:</p>
+<ul>
+<li>Бид <span class="math inline">\(\hat{p}\)</span>-ийг хэвийн тархалтаар загварчлахдаа тодорхой нөхцлүүд хангагдах ёстой байсан. <span class="math inline">\(\bar{x}\)</span>-тай ажиллах нөхцлүүд арай төвөгтэй бөгөөд доор бид математик загвар ашиглан статистик дүгнэлт хийх нөхцлийг хэрхэн шалгахыг авч үзнэ.</li>
+<li>Стандарт алдаа нь ерөнхий олонлогийн стандарт хазайлт <span class="math inline">\(\sigma\)</span>-аас хамаарна. Гэвч бид <span class="math inline">\(\sigma\)</span>-г ховор мэддэг бөгөөд үүний оронд үүнийг тооцоолох ёстой. Энэ тооцоолол нь өөрөө төгс бус тул энэ асуудлыг засахын тулд бид <span class="math inline">\(t\)</span>-тархалт хэмээх шинэ тархалтыг ашигладаг.</li>
+</ul>
+<p></p>
+</section><section id="barx-ийг-загварчлахад-шаардлагатай-хоёр-нөхцлийг-үнэлэх" class="level3" data-number="19.2.2"><h3 data-number="19.2.2" class="anchored" data-anchor-id="barx-ийг-загварчлахад-шаардлагатай-хоёр-нөхцлийг-үнэлэх">
+<span class="header-section-number">19.2.2</span> <span class="math inline">\(\bar{x}\)</span>-ийг загварчлахад шаардлагатай хоёр нөхцлийг үнэлэх</h3>
+<p>Түүврийн дундаж <span class="math inline">\(\bar{x}\)</span>-д Төвийн хязгаарын теоремыг хэрэглэхэд хоёр нөхцөл шаардлагатай:</p>
+<ul>
+<li><p><strong>Бие даасан байдал.</strong> Түүврийн ажиглалтууд бие даасан байх ёстой. Энэ нөхцлийг хангах хамгийн түгээмэл арга нь түүвэр нь ерөнхий олонлогоос авсан энгийн санамсаргүй түүвэр байх явдал юм. Хэрэв өгөгдөл нь шоо шидэхтэй адил санамсаргүй процессоос гарсан бол энэ нь мөн бие даасан байдлын нөхцлийг хангана.</p></li>
+<li><p><strong>Хэвийн байдал.</strong> Түүвэр жижиг үед бид мөн түүврийн ажиглалтууд хэвийн тархалттай ерөнхий олонлогоос гарсан байхыг шаарддаг. Түүврийн хэмжээ улам том болох тусам энэ нөхцлийг улам сулруулж болно. Энэ нөхцөл бүрхэг байдаг тул үнэлэхэд хэцүү байдаг, иймд дараа нь бид үүнийг шалгах хэдэн эмпирик дүрмийг танилцуулна.</p></li>
+</ul>
+<div class="important">
+<p><strong>Хэвийн байдлын шалгалтыг хийх ерөнхий дүрэм.</strong></p>
+<p>Хэвийн байдлын нөхцлийг шалгах төгс арга байхгүй тул бид үүний оронд хэт хазайсан ажиглалтуудын тоо болон хэмжээнд суурилсан хоёр ерөнхий дүрмийг ашигладаг. Хэвийн ойролцоолол тохиромжтой эсэхийг мэдрэхэд ихэвчлэн дадлага хэрэгтэйг анхаараарай.</p>
+<ul>
+<li>Жижиг <span class="math inline">\(n\)</span>: Хэрэв түүврийн хэмжээ <span class="math inline">\(n\)</span> жижиг бөгөөд өгөгдөлд <strong>тодорхой гажуудал (outlier)</strong> байхгүй бол нөхцлийг хангахын тулд өгөгдөл бараг хэвийн тархалтаас гарсан гэж бид ихэвчлэн үздэг.</li>
+<li>Том <span class="math inline">\(n\)</span>: Хэрэв түүврийн хэмжээ <span class="math inline">\(n\)</span> том бөгөөд <strong>онцгой хэт</strong> гажуудал байхгүй бол ганц ганц ажиглалтуудын суурь тархалт хэвийн биш байсан ч <span class="math inline">\(\bar{x}\)</span>-ийн түүвэрлэлтийн тархалт бараг хэвийн гэж бид ихэвчлэн үздэг.</li>
+</ul>
+<p><span class="math inline">\(n\)</span> жижиг эсвэл том гэж тооцогдох эсэхийг тодорхойлох зарим удирдамж нь: 15 хэмжээтэй түүвэрт бага зэргийн ташуурал, 30 хэмжээтэй түүвэрт дунд зэргийн ташуурал, 60 хэмжээтэй түүвэрт хүчтэй ташуурал зөвшөөрөгдөнө.</p>
+</div>
+<p>Статистикийн энэ анхны хичээлд хэвийн байдлын нөхцөл дээр төгс дүгнэлт хийх чадвар таннаас хүлээгдэхгүй. Гэхдээ эмпирик дүрмүүдэд тулгуурлан тодорхой тохиолдлуудыг шийдвэрлэж чадахыг танаас хүлээнэ.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<div class="workedexample">
+<p>Өөр өөр ерөнхий олонлогоос авсан энгийн санамсаргүй түүврүүдээс гарсан <a href="#fig-outliersandsscondition" class="quarto-xref">Figure&nbsp;<span>19.7</span></a>-д өгөгдсөн дөрвөн графикийг авч үзье. Тэдгээрийн түүврийн хэмжээ нь <span class="math inline">\(n_1 = 15\)</span> ба <span class="math inline">\(n_2 = 50\)</span> юм.</p>
+<p>Тохиолдол бүрт бие даасан байдал болон хэвийн байдлын нөхцлүүд хангагдаж байна уу?</p>
+<hr>
+<p>Түүвэр бүр нь харгалзах ерөнхий олонлогоос авсан энгийн санамсаргүй түүвэр тул бие даасан байдлын нөхцөл хангагдана. Дараа нь эмпирик дүрмийг ашиглан түүвэр бүрийн хэвийн байдлын нөхцлийг шалгая.</p>
+<p>Эхний түүвэр 30-аас цөөн ажиглалттай тул бид тодорхой гажуудал байгаа эсэхийг ажиглана. Нэг ч байхгүй; гистограммын баруун талд жижиг сүв байгаа боловч энэ сүв жижиг бөгөөд энэ жижиг түүврийн ажиглалтуудын 20%-иас илүү нь сүвийн зүүн талд төлөөлөгдсөн тул бид эдгээрийг тодорхой гажуудал гэж бараг хэлж чадахгүй. Тодорхой гажуудалгүй тул хэвийн байдлын нөхцөл хангагдсан гэж үндэслэлтэйгээр таамаглаж болно.</p>
+<p>Хоёр дахь түүврийн хэмжээ 30-аас их бөгөөд тархалтын төвөөс дараагийн хамгийн алслагдсан ажиглалтаас ойролцоогоор 5 дахин хол байгаа гажуудал агуулж байна. Энэ нь онцгой хэт гажуудлын жишээ тул хэвийн байдлын нөхцөл хангагдахгүй.</p>
+<p>Хазайлт болон гажуудал байгаа эсэхийг үнэлэхийн тулд өгөгдлийг хайрцган диаграммаар дүрслэх нь ихэвчлэн тустай байдаг. Гистограмм бүрийн доор өгөгдсөн хайрцган диаграммууд нь эхний түүвэрт гажуудал байхгүй, хоёр дахь түүвэрт гажуудал байгаа бөгөөд нэг гажуудал бусдаасаа онцгой хэт байгаа гэсэн бидний дүгнэлтийг баталж байна.</p>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-outliersandsscondition" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Хоёр гистограмм ба хайрцган диаграммын хос. Эхний хос график нь 15 хэмжээтэй түүврийг дүрсэлсэн бөгөөд цэгүүд тэгээс зургаагийн хооронд гажуудалгүйгээр тархсан. Хоёр дахь хос график нь 50 хэмжээтэй түүврийг дүрсэлсэн бөгөөд цэгүүд тэгээс зургаагийн хооронд тархсан ба 20-оос дээш нэг нэмэлт гажсан цэг байна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-outliersandsscondition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-one-mean_files/figure-html/fig-outliersandsscondition-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;19.7: Хоёр өөр ерөнхий олонлогоос авсан түүврүүдийн гистограммууд."><img src="inference-one-mean_files/figure-html/fig-outliersandsscondition-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Хоёр гистограмм ба хайрцган диаграммын хос. Эхний хос график нь 15 хэмжээтэй түүврийг дүрсэлсэн бөгөөд цэгүүд тэгээс зургаагийн хооронд гажуудалгүйгээр тархсан. Хоёр дахь хос график нь 50 хэмжээтэй түүврийг дүрсэлсэн бөгөөд цэгүүд тэгээс зургаагийн хооронд тархсан ба 20-оос дээш нэг нэмэлт гажсан цэг байна."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-outliersandsscondition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.7: Хоёр өөр ерөнхий олонлогоос авсан түүврүүдийн гистограммууд.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Практикт бид ерөнхий олонлог нь дунд зэргийн хазайлттай (<span class="math inline">\(n &lt; 30\)</span> бол) эсвэл бидний ажигласнаас өөр онцгой хэт гажуудалтай (<span class="math inline">\(n \geq 30\)</span>) гэж үзэх шалтгаан бидэнд байгаа эсэхийг оюун ухаандаа шалгах нь түгээмэл байдаг. Жишээлбэл, Twitter дээрх акаунт бүрийн дагагчдын тоог авч үзээд энэ тархалтыг төсөөл. Акаунтуудын дийлэнх нь хэд хэдэн мянган дагагчтай эсвэл түүнээс цөөн дагагчтай байдаг бол харьцангуй маш бага хэсэг нь хэдэн арван сая дагагчтай болсон нь тархалт туйлын хазгай гэсэн үг юм. Өгөгдөл нь ийм туйлын хазгай тархалтаас гарсан гэдгийг бид мэдэж байгаа үед хэвийн байдлын нөхцөл хангагдахад ямар түүврийн хэмжээ хангалттай том болохыг ойлгоход зарим хүчин чармайлт шаардагдана.</p>
+<p></p>
+</section><section id="t-тархалттай-танилцах" class="level3" data-number="19.2.3"><h3 data-number="19.2.3" class="anchored" data-anchor-id="t-тархалттай-танилцах">
+<span class="header-section-number">19.2.3</span> t-тархалттай танилцах</h3>
+<p></p>
+<p>Практикт бид ерөнхий олонлогийн стандарт хазайлт <span class="math inline">\(\sigma\)</span>-г мэдэхгүй тул <span class="math inline">\(\bar{x}\)</span>-ийн стандарт алдааг шууд тооцоолж чадахгүй. Бид түүврийн хувь хэмжээний стандарт алдааг тооцохдоо ерөнхий олонлогийн хувь хэмжээ <span class="math inline">\(p\)</span>-аас хамаарч байсан үед ижил төстэй асуудалтай тулгарсан. Хувь хэмжээний хувьд бидний шийдэл нь стандарт алдааг тооцохдоо ерөнхий олонлогийн утгын оронд түүврийн утгыг ашиглах байсан. Бид <span class="math inline">\(\bar{x}\)</span>-ийн стандарт алдааг тооцоолохдоо <span class="math inline">\(\sigma\)</span>-ийн оронд түүврийн стандарт хазайлт <span class="math inline">\(s\)</span>-ийг ашиглан ижил төстэй стратеги баримтална:</p>
+<p><span class="math display">\[SE = \frac{\sigma}{\sqrt{n}} \approx \frac{s}{\sqrt{n}}\]</span></p>
+<p>Энэ стратеги нь бидэнд өгөгдөл их байж, <span class="math inline">\(s\)</span>-ээр <span class="math inline">\(\sigma\)</span>-г нарийн тооцоолж чадах үед сайн ажилладаг. Гэсэн хэдий ч жижиг түүврийн хувьд тооцоолол нарийвчлал багатай байдаг бөгөөд энэ нь <span class="math inline">\(\bar{x}\)</span>-г загварчлахад хэвийн тархалт ашиглахад асуудал үүсгэдэг.</p>
+<p>Бид статистик дүгнэлтийн тооцоололд <span class="math inline">\(t\)</span>-тархалт хэмээх шинэ тархалтыг ашиглахыг тустай гэж үзнэ. <a href="#fig-tDistCompareToNormalDist" class="quarto-xref">Figure&nbsp;<span>19.8</span></a>-д цул шугамаар харуулсан <span class="math inline">\(t\)</span>-тархалт нь хонхны хэлбэртэй. Гэсэн хэдий ч түүний сүүлүүд хэвийн тархалтынхаас зузаан бөгөөд энэ нь ажиглалтууд дундажаасаа хоёр стандарт хазайлтаас цааш унах магадлал хэвийн тархалтынхаас өндөр гэсэн үг юм.</p>
+<p><span class="math inline">\(t\)</span>-тархалтын онцгой зузаан сүүлүүд нь <span class="math inline">\(SE\)</span>-г тооцоолохдоо <span class="math inline">\(\sigma\)</span>-ийн оронд <span class="math inline">\(s\)</span>-ийг ашиглахад (T оноогоор нэмэлт хэлбэлзлээс болж) үүсэх асуудлыг шийдэхэд яг хэрэгтэй залруулга юм.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-tDistCompareToNormalDist" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Бие биенийхээ дээр давхцуулсан хоёр тэгш хэмтэй хонхон муруй. Нэг нь жижиг сүүлтэй, голдоо илүү өндөр оройтой хэвийн муруй. Нөгөө нь урт сүүлтэй t-тархалт бөгөөд энэ нь t-тархалтын төвөөс хол ажиглалтууд хэвийн тархалтынхаас илүү олон байна гэсэн үг. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-tDistCompareToNormalDist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-one-mean_files/figure-html/fig-tDistCompareToNormalDist-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;19.8: t-тархалт ба хэвийн тархалтын харьцуулалт."><img src="inference-one-mean_files/figure-html/fig-tDistCompareToNormalDist-1.png" class="img-fluid figure-img" style="width:60.0%" alt="Бие биенийхээ дээр давхцуулсан хоёр тэгш хэмтэй хонхон муруй. Нэг нь жижиг сүүлтэй, голдоо илүү өндөр оройтой хэвийн муруй. Нөгөө нь урт сүүлтэй t-тархалт бөгөөд энэ нь t-тархалтын төвөөс хол ажиглалтууд хэвийн тархалтынхаас илүү олон байна гэсэн үг. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tDistCompareToNormalDist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.8: <span class="math inline">\(t\)</span>-тархалт ба хэвийн тархалтын харьцуулалт.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p><span class="math inline">\(t\)</span>-тархалт үргэлж тэг дээр төвлөрсөн бөгөөд нэг л параметртэй: чөлөөний зэрэг. <strong>Чөлөөний зэрэг</strong> нь хонхны хэлбэртэй <span class="math inline">\(t\)</span>-тархалтын нарийн хэлбэрийг тодорхойлдог. <a href="#fig-tDistConvergeToNormalDist" class="quarto-xref">Figure&nbsp;<span>19.9</span></a>-д хэд хэдэн <span class="math inline">\(t\)</span>-тархалтыг хэвийн тархалттай харьцуулан үзүүлэв. Хи-квадрат тархалттай адилаар <span class="math inline">\(t\)</span>-тархалтын хэлбэр мөн чөлөөний зэргээс хамаарна.</p>
+<p>Ерөнхийдөө бид түүврийн хэмжээ <span class="math inline">\(n\)</span> үед түүврийн дундажийг загварчлахдаа <span class="math inline">\(df = n - 1\)</span> чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалтыг ашиглана. Өөрөөр хэлбэл, ажиглалт олон байх тусам чөлөөний зэрэг том болж, <span class="math inline">\(t\)</span>-тархалт стандарт хэвийн тархалттай илүү төстэй харагдана; чөлөөний зэрэг ойролцоогоор 30 ба түүнээс дээш үед <span class="math inline">\(t\)</span>-тархалт хэвийн тархалтаас бараг ялгагдахгүй.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-tDistConvergeToNormalDist" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Нэг хэвийн тархалт ба дөрвөн t тархалтыг бүгдийг нь бие биенийх нь дээр давхцуулсан. Чөлөөний зэрэг бага байх тусам t тархалтын сүүлүүд өргөн болно. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-tDistConvergeToNormalDist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-one-mean_files/figure-html/fig-tDistConvergeToNormalDist-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;19.9: Чөлөөний зэрэг том байх тусам t-тархалт стандарт хэвийн тархалттай илүү төстэй болно."><img src="inference-one-mean_files/figure-html/fig-tDistConvergeToNormalDist-1.png" class="img-fluid figure-img" style="width:60.0%" alt="Нэг хэвийн тархалт ба дөрвөн t тархалтыг бүгдийг нь бие биенийх нь дээр давхцуулсан. Чөлөөний зэрэг бага байх тусам t тархалтын сүүлүүд өргөн болно. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tDistConvergeToNormalDist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.9: Чөлөөний зэрэг том байх тусам <span class="math inline">\(t\)</span>-тархалт стандарт хэвийн тархалттай илүү төстэй болно.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="important">
+<p><strong>Чөлөөний зэрэг: df.</strong></p>
+<p>Чөлөөний зэрэг нь <span class="math inline">\(t\)</span>-тархалтын хэлбэрийг тодорхойлдог. Чөлөөний зэрэг том байх тусам тархалт хэвийн тархалтад илүү ойр болно.</p>
+<p><span class="math inline">\(\bar{x}\)</span>-ийг <span class="math inline">\(t\)</span>-тархалтаар загварчлахдаа <span class="math inline">\(df = n - 1\)</span>-ийг ашигла.</p>
+</div>
+<p><span class="math inline">\(t\)</span>-тархалт нь тоон өгөгдлийг шинжлэхэд хэвийн тархалтаас илүү уян хатан байдлыг бидэнд олгодог. Практикт эдгээр шинжилгээнд R, Python эсвэл SAS зэрэг статистикийн программ хангамжийг ашиглах нь түгээмэл байдаг. R-д <span class="math inline">\(t\)</span>-тархалтын магадлалыг тооцоолоход ашигладаг функц нь <code><a href="https://rdrr.io/r/stats/TDist.html">pt()</a></code> (энэ нь өмнөх R функцууд болох <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code> ба <code><a href="https://rdrr.io/r/stats/Chisquare.html">pchisq()</a></code>-тэй төстэй санагдах ёстой). <span class="math inline">\(t\)</span>-тархалттай ажиллахад чөлөөний зэргийг үргэлж заах ёстойг мартаж болохгүй!</p>
+<p>Доорх жишээнүүд болон удирдамжтай дасгалуудад хариултыг олохын тулд та хүснэгт эсвэл статистикийн программ хангамж ашиглах хэрэгтэй байж магадгүй. Чөлөөний зэргээс хамаарч <span class="math inline">\(t\)</span>-тархалтын өргөн хэрхэн өөрчлөгдөж болохыг мэдрэхийн тулд бодлогуудыг хийж үзэхийг бид зөвлөж байна. Та ямар аргыг сонгосон ч <span class="math inline">\(t\)</span>-тархалтын талаарх өөрийн ойлголтыг баталгаажуулахын тулд доорх жишээнүүдэд аргаа хэрэглэ.</p>
+<div class="workedexample">
+<p>18 чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалтын хэдэн хувь нь -2.10-оос бага байх вэ?</p>
+<hr>
+<p>Эхлээд зургийг зурж, -2.10-оос доош талбайг будъя.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="inference-one-mean_files/figure-html/tDistDF18LeftTail2Point10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="inference-one-mean_files/figure-html/tDistDF18LeftTail2Point10-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="18 чөлөөний зэрэгтэй t тархалт. -2.10-оос доош талбайг будсан. "></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Статистикийн программ хангамжийг ашиглан бид нарийн утгыг олж болно: 0.0250.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># use pt() to find probability under the t-distribution</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">pt</a></span><span class="op">(</span><span class="op">-</span><span class="fl">2.10</span>, df <span class="op">=</span> <span class="fl">18</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.025</code></pre>
+</div>
+</div>
+</div>
+<div class="workedexample">
+<p>20 чөлөөний зэрэгтэй 𝑡-тархалтын хэдэн хувь нь 1.65-аас их байх вэ?</p>
+<hr>
+<p>20 чөлөөний зэрэгтэй үед <span class="math inline">\(t\)</span>-тархалт хэвийн тархалттай харьцангуй ойр байгааг анхаараарай. Хэвийн тархалтын хувьд энэ нь ойролцоогоор 0.05 байх тул <span class="math inline">\(t\)</span>-тархалт бидэнд ижил төстэй утга өгнө гэж бид хүлээх ёстой. Статистикийн программ хангамжийг ашиглан бид нарийн утгыг олж болно: 0.0573.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># use pt() to find probability under the t-distribution</span></span>
+<span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">pt</a></span><span class="op">(</span><span class="fl">1.65</span>, df <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.0573</code></pre>
+</div>
+</div>
+</div>
+<div class="workedexample">
+<p>2 чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалтыг доор үзүүлэв. Тархалтын дундажаас 3-аас олон нэгжээр (дээш эсвэл доош) хол байх хэсгийн хувийг тооцоол.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="inference-one-mean_files/figure-html/tDistDF23UnitsFromMean-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="inference-one-mean_files/figure-html/tDistDF23UnitsFromMean-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="2 чөлөөний зэрэгтэй t тархалт. Сөрөг 3-аас доош болон эерэг 3-аас дээш талбайг будсан. "></a></p>
+</figure>
+</div>
+</div>
+</div>
+<hr>
+<p>Чөлөөний зэрэг ийм цөөн үед <span class="math inline">\(t\)</span>-тархалт хэвийн тархалтаас мэдэгдэхүйц өөр утга өгнө. Хэвийн тархалтын хувьд 68-95-99.7 дүрмийг ашиглахад талбай ойролцоогоор 0.003 байна. <span class="math inline">\(df = 2\)</span> чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалтын хувьд 3 нэгжээс цаших хоёр сүүлний талбай нийт 0.0955 болно. Энэ талбай нь хэвийн тархалтаас бидний олж авсан утгаас эрс өөр байна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># use pt() to find probability under the t-distribution</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">pt</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3</span>, df <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">pt</a></span><span class="op">(</span><span class="fl">3</span>, df <span class="op">=</span> <span class="fl">2</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.0955</code></pre>
+</div>
+</div>
+</div>
+<div class="guidedpractice">
+<p>19 чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалтын хэдэн хувь нь -1.79 нэгжээс дээш байх вэ? Сүүлний талбайг олох өөрт тохиромжтой аргаа ашигла.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+</div>
+<p></p>
+</section><section id="нэг-түүврийн-t-завсрууд" class="level3" data-number="19.2.4"><h3 data-number="19.2.4" class="anchored" data-anchor-id="нэг-түүврийн-t-завсрууд">
+<span class="header-section-number">19.2.4</span> Нэг түүврийн t-завсрууд</h3>
+<p>Далайн гахайн булчин дахь мөнгөн усны агуулгын тухай жишээнд <span class="math inline">\(t\)</span>-тархалтыг хэрэглэх эхний туршлагатай танилцъя. Мөнгөн усны өндөр агууламж нь далайн гахайнуудад болон тэднийг хааяа иддэг хүн зэрэг бусад амьтдад чухал асуудал болдог.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-rissosDolphin" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Усан дахь Риссогийн далайн гахайн гэрэл зураг.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-rissosDolphin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/rissosDolphin.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;19.10: Риссогийн далайн гахай. Зургийг Mike Baird, www.bairdphotos.com авсан. CC BY 2.0 лиценз."><img src="images/rissosDolphin.jpg" class="img-fluid figure-img" style="width:65.0%" alt="Усан дахь Риссогийн далайн гахайн гэрэл зураг."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rissosDolphin-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;19.10: Риссогийн далайн гахай. Зургийг Mike Baird, www.bairdphotos.com авсан. CC BY 2.0 лиценз.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Бид Японы Тайжи орчмын Риссогийн 19 далайн гахайн түүврийг ашиглан далайн гахайн булчин дахь мөнгөн усны дундаж агууламжийн итгэх завсрыг тодорхойлно. Өгөгдлийг <a href="#tbl-summaryStatsOfHgInMuscleOfRissosDolphins" class="quarto-xref">Table&nbsp;<span>19.1</span></a>-д нэгтгэн харуулав. Тодорхой гажуудал байгаа эсэхийг үнэлэхэд ажиглагдсан хамгийн бага ба хамгийн их утгуудыг ашиглаж болно.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-summaryStatsOfHgInMuscleOfRissosDolphins" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-summaryStatsOfHgInMuscleOfRissosDolphins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;19.1: Тайжи орчмын Риссогийн 19 далайн гахайн булчин дахь мөнгөн усны агууламжийн хураангуй. Хэмжилтийг нойтон булчингийн грамм тутам дахь мөнгөн усны микрограммаар <span class="math inline">\((\mu\)</span>g/wet g) илэрхийлсэн.
+</figcaption><div aria-describedby="tbl-summaryStatsOfHgInMuscleOfRissosDolphins-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">n</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Mean</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">SD</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Min</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Max</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td style="text-align: center; width: 6em;">19</td>
+<td style="text-align: center; width: 6em;">4.4</td>
+<td style="text-align: center; width: 6em;">2.3</td>
+<td style="text-align: center; width: 6em;">1.7</td>
+<td style="text-align: center; width: 6em;">9.2</td>
+</tr></tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="workedexample">
+<p>Энэ өгөгдлийн багцад бие даасан байдал болон хэвийн байдлын нөхцлүүд хангагдаж байна уу?</p>
+<hr>
+<p>Ажиглалтууд нь энгийн санамсаргүй түүвэр тул далайн гахайнууд бие даасан гэж үзэх нь үндэслэлтэй. <a href="#tbl-summaryStatsOfHgInMuscleOfRissosDolphins" class="quarto-xref">Table&nbsp;<span>19.1</span></a>-ийн хураангуй статистикууд нь тодорхой гажуудал байгааг харуулахгүй бөгөөд бүх ажиглалт дундажаас 2.5 стандарт хазайлтын дотор байна. Энэ нотолгоонд үндэслэн хэвийн байдлын нөхцөл үндэслэлтэй мэт харагдаж байна.</p>
+</div>
+<p>Хэвийн загварт бид итгэх завсрын өргөнийг тодорхойлохдоо <span class="math inline">\(z^{\star}\)</span> ба стандарт алдааг ашигласан. <span class="math inline">\(t\)</span>-тархалтыг ашиглахдаа бид итгэх завсрын томъёог бага зэрэг шинэчилнэ:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{point estimate} \ &amp;\pm\  t^{\star}_{df} \times SE \\
+\bar{x} \ &amp;\pm\  t^{\star}_{df} \times \frac{s}{\sqrt{n}}
+\end{aligned}
+\]</span></p>
+<div class="workedexample">
+<p><a href="#tbl-summaryStatsOfHgInMuscleOfRissosDolphins" class="quarto-xref">Table&nbsp;<span>19.1</span></a>-ийн хураангуй статистикуудыг ашиглан <span class="math inline">\(n = 19\)</span> далайн гахайн мөнгөн усны дундаж агууламжийн стандарт алдааг тооцоол.</p>
+<hr>
+<p>Бид <span class="math inline">\(s\)</span> ба <span class="math inline">\(n\)</span>-ийг томъёонд орлуулна: <span class="math inline">\(SE = \frac{s}{\sqrt{n}} = \frac{2.3}{\sqrt{19}} = 0.528.\)</span></p>
+</div>
+<p><span class="math inline">\(t^{\star}_{df}\)</span> утга нь итгэлийн түвшин болон <span class="math inline">\(df\)</span> чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалтад үндэслэн бидний олж авдаг хязгаар утга юм. Тэр хязгаар утгыг хэвийн тархалттай ижилхэн олдог: <span class="math inline">\(df\)</span> чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалтын 0-ээс <span class="math inline">\(t^{\star}_{df}\)</span> зайн дотор орших хэсэг нь сонирхож буй итгэлийн түвшинтэй тэнцэх <span class="math inline">\(t^{\star}_{df}\)</span>-ийг бид олно.</p>
+<div class="workedexample">
+<p><span class="math inline">\(n = 19\)</span> үед тохирох чөлөөний зэрэг хэд вэ? Энэ чөлөөний зэрэг болон 95%-ийн итгэлийн түвшний хувьд <span class="math inline">\(t^{\star}_{df}\)</span>-ийг ол</p>
+<hr>
+<p>Чөлөөний зэргийг тооцоолоход хялбар: <span class="math inline">\(df = n - 1 = 18.\)</span></p>
+<p>Статистикийн программ хангамжийг ашиглан бид дээд сүүл нь 2.5%-тай тэнцэх хязгаарыг олно: <span class="math inline">\(t^{\star}_{18} = 2.10.\)</span> -2.10-аас доош талбай ч мөн 2.5%-тай тэнцүү байна. Өөрөөр хэлбэл, <span class="math inline">\(df = 18\)</span> чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалтын 95% нь 0-ээс 2.10 нэгжийн дотор оршино.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># use qt() to find the t-cutoff (with 95% in the middle)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">qt</a></span><span class="op">(</span><span class="fl">0.025</span>, df <span class="op">=</span> <span class="fl">18</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -2.1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">qt</a></span><span class="op">(</span><span class="fl">0.975</span>, df <span class="op">=</span> <span class="fl">18</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.1</code></pre>
+</div>
+</div>
+</div>
+<div class="important">
+<p><strong>Нэг түүврийн чөлөөний зэрэг.</strong></p>
+<p>Хэрэв түүвэр <span class="math inline">\(n\)</span> ажиглалттай бөгөөд бид нэг дундажийг шалгаж байгаа бол <span class="math inline">\(df=n-1\)</span> чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалтыг ашиглана.</p>
+</div>
+<div class="workedexample">
+<p>Риссогийн далайн гахайн мөнгөн усны дундаж агууламжийн 95%-ийн итгэх завсрыг тооцоолж, тайлбарла.</p>
+<hr>
+<p>Бид итгэх завсрыг дараах байдлаар байгуулж болно</p>
+<p><span class="math display">\[
+\begin{aligned}
+\bar{x} \ &amp;\pm\  t^{\star}_{18} \times SE \\
+4.4 \ &amp;\pm\  2.10 \times 0.528 \\
+(3.29 \  &amp;, \ 5.51)
+\end{aligned}
+\]</span> Риссогийн далайн гахайн булчин дахь мөнгөн усны дундаж агууламж нойтон грамм тутамд 3.29-5.51 <span class="math inline">\(\mu\)</span>g-ийн хооронд байна гэдэгт бид 95% итгэлтэй байна, энэ нь туйлын өндөр гэж тооцогдоно.</p>
+</div>
+<div class="important">
+<p><strong>Дундаж</strong> <span class="math inline">\(\mu\)</span><strong>-ийн</strong> <span class="math inline">\(t\)</span><strong>-итгэх завсрыг тооцоолох.</strong></p>
+<p></p>
+<p><span class="math inline">\(n\)</span> бие даасан бөгөөд бараг хэвийн ажиглалтын түүвэрт үндэслэн ерөнхий олонлогийн дундажийн итгэх завсар нь</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{point estimate} \ &amp;\pm\  t^{\star}_{df} \times SE \\
+\bar{x} \ &amp;\pm\  t^{\star}_{df} \times \frac{s}{\sqrt{n}}
+\end{aligned}
+\]</span></p>
+<p>байна, энд <span class="math inline">\(\bar{x}\)</span> нь түүврийн дундаж, <span class="math inline">\(t^{\star}_{df}\)</span> нь итгэлийн түвшин ба чөлөөний зэрэг <span class="math inline">\(df\)</span>-д харгалзах утга, <span class="math inline">\(SE\)</span> нь түүврээс тооцоолсон стандарт алдаа юм.</p>
+</div>
+<div class="guidedpractice">
+<p>FDA-гийн вэбсайт загасны мөнгөн усны агууламжийн талаар зарим өгөгдлийг өгдөг. 15 croaker цагаан загасны (Номхон далай) түүвэрт үндэслэн түүврийн дундаж ба стандарт хазайлтыг харгалзан 0.287 ба 0.069 ppm (саяд ногдох хэсэг) гэж тооцоолсон. 15 ажиглалт 0.18-аас 0.41 ppm хүртэл хэлбэлзсэн. Бид эдгээр ажиглалтыг бие даасан гэж таамаглана. Өгөгдлийн хураангуй статистикуудад үндэслэн ганц ганц ажиглалтуудын хэвийн байдлын нөхцөлд танд ямар нэг эсэргүүцэл байна уу?<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+</div>
+<div class="workedexample">
+<p>Өмнөх Удирдамжтай дасгалын өгөгдлийн хураангуйг ашиглан <span class="math inline">\(\bar{x} = 0.287\)</span> ppm-ийн стандарт алдааг тооцоол. Хэрэв бид мөнгөн усны агууламжийн бодит дундажийн 90%-ийн итгэх завсрыг үүсгэхийн тулд <span class="math inline">\(t\)</span>-тархалтыг ашиглах бол чөлөөний зэрэг болон <span class="math inline">\(t^{\star}_{df}\)</span>-ийг тодорхойл.</p>
+<hr>
+<p>Стандарт алдаа: <span class="math inline">\(SE = \frac{0.069}{\sqrt{15}} = 0.0178.\)</span> Чөлөөний зэрэг: <span class="math inline">\(df = n - 1 = 14.\)</span> Зорилго нь 90%-ийн итгэх завсар тул бид хоёр сүүлний талбай 0.1 байхаар <span class="math inline">\(t_{14}^{\star}\)</span>-ийг сонгоно: <span class="math inline">\(t^{\star}_{14} = 1.76.\)</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># use qt() to find the t-cutoff (with 90% in the middle)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">qt</a></span><span class="op">(</span><span class="fl">0.05</span>, df <span class="op">=</span> <span class="fl">14</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.76</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">qt</a></span><span class="op">(</span><span class="fl">0.95</span>, df <span class="op">=</span> <span class="fl">14</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.76</code></pre>
+</div>
+</div>
+</div>
+<div class="guidedpractice">
+<p>Өмнөх Удирдамжтай дасгал ба Жишээний мэдээлэл болон үр дүнг ашиглан croaker цагаан загасны (Номхон далай) мөнгөн усны дундаж агууламжийн 90%-ийн итгэх завсрыг тооцоол.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+</div>
+<div class="guidedpractice">
+<p>Өмнөх Удирдамжтай дасгалын 90%-ийн итгэх завсар нь 0.256 ppm-ээс 0.318 ppm хүртэл байна. Croaker цагаан загасны (Номхон далай) 90% нь 0.256-аас 0.318 ppm-ийн хоорондох мөнгөн усны түвшинтэй гэж хэлж болох уу?<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+</div>
+<p>Алдааны хязгаар нь стандарт алдаагаар тодорхойлогддогийг санаарай. <span class="math inline">\(\bar{x}\)</span>-ийн алдааны хязгаарыг <span class="math inline">\(SE(\bar{x})\)</span>-аас шууд гаргаж авч болно.</p>
+<div class="important">
+<p><strong><span class="math inline">\(\bar{x}\)</span>-ийн алдааны хязгаар.</strong></p>
+<p>Алдааны хязгаар нь <span class="math inline">\(t^\star_{df} \times s/\sqrt{n}\)</span> бөгөөд энд <span class="math inline">\(t^\star_{df}\)</span> нь <em>df</em> чөлөөний зэрэгтэй t-тархалтын заасан хувийн утгаас тооцогдоно.</p>
+</div>
+</section><section id="нэг-түүврийн-t-шалгуурууд" class="level3" data-number="19.2.5"><h3 data-number="19.2.5" class="anchored" data-anchor-id="нэг-түүврийн-t-шалгуурууд">
+<span class="header-section-number">19.2.5</span> Нэг түүврийн t-шалгуурууд</h3>
+<p></p>
+<p>Одоо бид дундажийн итгэх завсар байгуулахад <span class="math inline">\(t\)</span>-тархалтыг ашигласан тул дундажийн таамаглал шалгалт руу хурдан шилжье.</p>
+<div class="important">
+<p><strong>Нэг дундажийг үнэлэх шалгуур статистик нь T юм.</strong></p>
+<p>T оноо нь түүврийн дундаж таамаглаж буй дундажаас хэр ялгаатай байгааг ажиглалтууд хэр хэлбэлзэж байгаатай харьцуулсан харьцаа юм.</p>
+<p><span class="math display">\[ T = \frac{\bar{x} - \mbox{null value}}{s/\sqrt{n}} \]</span></p>
+<p>Тэг таамаглал үнэн бөгөөд нөхцлүүд хангагдсан үед T нь <span class="math inline">\(df = n - 1\)</span> чөлөөний зэрэгтэй t-тархалттай байна.</p>
+<p>Нөхцлүүд:</p>
+<ul>
+<li>Бие даасан ажиглалтууд.</li>
+<li>Том түүвэр ба онцгой хэт гажуудалгүй байх.</li>
+</ul>
+</div>
+<p>АНУ-ын ердийн гүйгч цаг хугацаа өнгөрөх тусам хурдсах уу, удаашрах уу? Бид энэ асуултыг жил бүрийн хавар Вашингтон ДС-д болдог 10 мильийн гүйлт болох Cherry Blossom Race-ийн хүрээнд авч үзнэ. 2006 онд Cherry Blossom Race-ийг дуусгасан бүх гүйгчдийн дундаж хугацаа 93.29 минут (93 минут ба ойролцоогоор 17 секунд) байсан. 2017 оны Cherry Blossom Race-ийн 100 оролцогчийн өгөгдлийг ашиглан энэ гүйлтийн гүйгчид хурдсаж байна уу, удааширч байна уу, эсвэл өөрчлөлт гараагүй гэсэн нөгөө боломжтой харьцуулахад хэрхэн байгааг бид тодорхойлохыг хүсч байна.</p>
+<div class="data">
+<p><a href="http://openintrostat.github.io/cherryblossom/reference/run17.html"><code>run17</code></a> өгөгдлийг <a href="http://openintrostat.github.io/cherryblossom"><strong>cherryblossom</strong></a> R багцаас олж болно.</p>
+</div>
+<div class="guidedpractice">
+<p>Энэ нөхцөлд тохиромжтой таамаглалууд юу вэ?<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+</div>
+<p>Нэг түүврийн дундажийн таамаглал шалгалтыг гүйцэтгэх үйл явц нь нэг хувь хэмжээний таамаглал шалгалтыг гүйцэтгэхтэй бараг адилхан. Эхлээд бид ажиглагдсан утга, тэг утга, стандарт алдааг ашиглан Z оноог олно; гэхдээ сүүлний талбайг тооцоолоход <span class="math inline">\(t\)</span>-тархалт ашигладаг тул бид үүнийг <strong>T оноо</strong> гэж нэрлэнэ. Дараа нь бид өмнө ашигласан ижил санаагаар p-утгыг олно: түүвэрлэлтийн тархалтын нэг сүүлний талбайг олоод, түүнийг хоёр дахин нэмэгдүүлнэ.</p>
+<p>Гэхдээ эхлээд нөхцлүүдийг шалгана.</p>
+<div class="guidedpractice">
+<p>Өгөгдөл нь бүх оролцогчдын энгийн санамсаргүй түүвэрээс гарсан тул ажиглалтууд бие даасан. t-шалгуурыг үргэлжлүүлж болох эсэхийг үнэлэхийн тулд гүйлтийн хугацааны гистограммыг доор өгөв. Хэвийн байдлын нөхцөл хангагдаж байна уу?<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-mean_files/figure-html/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="inference-one-mean_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" style="width:60.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="workedexample">
+<p>Бие даасан байдал болон хэвийн байдлын хоёр нөхцөл хоёулаа хангагдсан тул бид <span class="math inline">\(t\)</span>-тархалтыг ашиглан таамаглал шалгалтыг үргэлжлүүлж болно. 2017 оны Cherry Blossom Race-ийн 100 гүйгчийн түүврийн дундаж болон түүврийн стандарт хазайлт нь харгалзан 98.78 ба 16.59 минут байна. 2006 онд дундаж гүйлтийн хугацаа 93.29 минут байсныг санаарай. Шалгуур статистик болон p-утгыг ол. Таны дүгнэлт юу вэ?</p>
+<hr>
+<p>Шалгуур статистикийг (T оноо) олохын тулд бид эхлээд стандарт алдааг тодорхойлох ёстой:</p>
+<p><span class="math display">\[  SE = 16.6 / \sqrt{100} = 1.66 \]</span> Одоо бид түүврийн дундаж (98.78), тэг утга (93.29), <span class="math inline">\(SE\)</span>-г ашиглан <strong>T оноог</strong> тооцоолж болно:</p>
+<p><span class="math display">\[ T = \frac{98.8 - 93.29}{1.66} = 3.32 \]</span> <span class="math inline">\(df = 100 - 1 = 99\)</span> үед статистикийн программ хангамж (эсвэл <span class="math inline">\(t\)</span>-хүснэгт) ашиглан нэг сүүлний талбай 0.000631 болохыг тодорхойлж болох бөгөөд үүнийг хоёр дахин нэмэгдүүлж p-утгыг гаргана: 0.00126.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># use pt() to find the left tail and multiply by 2 to get both tails</span></span>
+<span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html">pt</a></span><span class="op">(</span><span class="fl">3.32</span>, df <span class="op">=</span> <span class="fl">99</span><span class="op">)</span><span class="op">)</span> <span class="op">*</span> <span class="fl">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.00126</code></pre>
+</div>
+</div>
+<p>p-утга 0.05-аас бага тул бид тэг таамаглалыг няцаана. Өөрөөр хэлбэл, өгөгдөл нь 2017 онд Cherry Blossom Run-ийн дундаж гүйлтийн хугацаа 2006 оны дундажаас ялгаатай гэсэн үнэмшилтэй нотолгоо өгч байна.</p>
+</div>
+<div class="important">
+<p><strong><span class="math inline">\(t\)</span>-тархалтыг ашиглахдаа бид T оноог (Z оноотой төстэй) ашигладаг.</strong></p>
+<p><span class="math inline">\(t\)</span>-тархалтыг ашиглахаа санахад туслахын тулд бид шалгуур статистикийг илэрхийлэхэд <span class="math inline">\(T\)</span>-г ашигладаг бөгөөд үүнийг ихэвчлэн <strong>T оноо</strong> гэж нэрлэдэг. Z оноо ба T оноог яг ижил аргаар тооцдог бөгөөд ойлголтын хувьд адилхан: тус бүр нь ажиглагдсан утга тэг утгаас хэдэн стандарт алдаагаар хол байгааг илэрхийлнэ.</p>
+</div>
+</section></section><section id="sec-chp19-review" class="level2" data-number="19.3"><h2 data-number="19.3" class="anchored" data-anchor-id="sec-chp19-review">
+<span class="header-section-number">19.3</span> Бүлгийн тойм</h2>
+<section id="хураангуй" class="level3" data-number="19.3.1"><h3 data-number="19.3.1" class="anchored" data-anchor-id="хураангуй">
+<span class="header-section-number">19.3.1</span> Хураангуй</h3>
+<p>Энэ бүлэгт бид санамсаргүй сэлгэлт / бутстрэп / математик загварын парадигмыг сонирхож буй тоон хувьсагчтай холбоотой асуултуудад өргөтгөсөн. Сонирхож буй хувьсагч ганцхан байх үед бид ихэвчлэн ерөнхий олонлогийн дундажийн талаар таамаглал дэвшүүлдэг эсвэл итгэх завсар олдог. Гэхдээ бутстрэп аргыг ерөнхий олонлогийн медиан эсвэл ерөнхий олонлогийн IQR зэрэг бусад статистикт хэрэглэж болохыг анхаараарай. Хоёр бүлгийн хооронд тоон хувьсагчийг харьцуулахад асуулт ихэвчлэн ерөнхий олонлогийн дундажуудын зөрүүнд (эсвэл заримдаа дундажуудын хосолсон зөрүүнд) төвлөрдөг. Нэг, хоёр, хосолсон түүврийн дундажуудтай холбоотой асуултуудыг t-тархалтыг ашиглан шийддэг; иймд тэдгээрийг “t-шалгуур” ба “t-завсар” гэж нэрлэдэг. Тоон хувьсагчийг 3 ба түүнээс дээш бүлгийн хооронд авч үзэхэд ANOVA хэмээх аргыг хэрэглэнэ. Дахин хэлэхэд, судалгааны бараг бүх асуултад тооцоолоход суурилсан аргууд (жишээлбэл, санамсаргүй сэлгэлтийн шалгалт эсвэл бутстрэп) эсвэл математик загваруудыг ашиглан хандаж болно. Бид судалгааны нэхэмжлэлийн талаар дүгнэлт хийхэд туршилтын загварчлалын чухлыг үргэлжлүүлэн онцолж байна. Ялангуяа хэлбэлзэл нь өөр өөр эх үүсвэрээс (жишээлбэл, санамсаргүй түүвэрлэлт ба санамсаргүй хуваарилалт, <a href="data-design.html#fig-randsampValloc" class="quarto-xref">Figure&nbsp;<span>2.8</span></a>-ийг үз) гарч болдгийг санаарай.</p>
+</section><section id="нэр-томьёо" class="level3" data-number="19.3.2"><h3 data-number="19.3.2" class="anchored" data-anchor-id="нэр-томьёо">
+<span class="header-section-number">19.3.2</span> Нэр томьёо</h3>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-19" class="quarto-xref">Table&nbsp;<span>19.2</span></a>-д үзүүлэв. Хэрэв эдгээр нэр томьёоны зарим нь юу гэсэн үг болохыг сайн мэдэхгүй байвал бид текст рүү буцаж очиж тодорхойлолтуудыг нь дахин үзэхийг зөвлөж байна. Та тэдгээрийг <strong>тод текст</strong> болгон хялбархан олж харах боломжтой.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-terms-chp-19" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-19-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;19.2: Энэ бүлэгт танилцуулсан нэр томьёо.
+</figcaption><div aria-describedby="tbl-terms-chp-19-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">Central Limit Theorem</td>
+<td style="text-align: left; width: 12em;">point estimate</td>
+<td style="text-align: left; width: 12em;">t-distribution</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">degrees of freedom</td>
+<td style="text-align: left; width: 12em;">SD of observations</td>
+<td style="text-align: left; width: 12em;">t-test</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">numerical data</td>
+<td style="text-align: left; width: 12em;">SE single mean</td>
+<td style="text-align: left; width: 12em;">T score single mean</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section id="sec-chp19-exercises" class="level2" data-number="19.4"><h2 data-number="19.4" class="anchored" data-anchor-id="sec-chp19-exercises">
+<span class="header-section-number">19.4</span> Дасгалууд</h2>
+<p>Сондгой дугаартай дасгалуудын хариултыг <a href="exercise-solutions.html#sec-exercise-solutions-19" class="quarto-xref"><span>A.19</span></a>-р хавсралтаас олж болно.</p>
+<div class="exercises">
+<ol type="1">
+<li>
+<p><strong>Статистик ба параметр: нэг дундаж.</strong> Дараах нөхцөл бүрийг дундаж утгыг үнэлэхээр зохион байгуулсан. Тус бүрийн хувьд статистик болон параметрийг үгээр тодорхойл.</p>
+<ol type="a">
+<li><p>Нью-Йоркчуудын 25-ын түүвэрээс шөнөдөө хэр их унтдаг талаар асуусан.</p></li>
+<li><p>Калифорниа дахь хоёр өөр их сургуулийн судлаачид бакалаврын оюутнуудын өндрийн мэдээлэл цуглуулсан.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="2" type="1">
+<li>
+<p><strong>Статистик ба параметр: нэг дундаж.</strong> Дараах нөхцөл бүрийг дундаж утгыг үнэлэхээр зохион байгуулсан. Тус бүрийн хувьд статистик болон параметрийг үгээр тодорхойл.</p>
+<ol type="a">
+<li><p>Жоржианна тодорхой нэг хотоос 20 хүүхдийг түүвэрлэж, тэд тус бүр хэдэн жил төгөлдөр хуур тоглосныг хэмжсэн.</p></li>
+<li><p>Замын хөдөлгөөний цагдаа нар (автомашины яндангийн утаанаас хар тугалганд тогтмол өртдөг хүмүүс) цусан дахь хар тугалганы түвшингээ хэмжүүлсэн.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="3" type="1">
+<li>
+<p><strong>Насанд хүрэгчдийн өндөр.</strong> Антропометрийг судалж буй судлаачид бие бялдрын хувьд идэвхтэй 507 насанд хүрэгчийн биеийн хэмжилт, мөн нас, жин, өндөр, хүйсийн мэдээллийг цуглуулсан. Өндрийн тархалтын хураангуй статистик (сантиметрээр, см), мөн гистограммыг доор өгөв.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> <span class="citation" data-cites="Heinz:2003">(<a href="references.html#ref-Heinz:2003" role="doc-biblioref">Heinz et al. 2003</a>)</span></p>
+<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<table class="table table-striped table-condensed caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left;">Min</td>
+<td style="text-align: right;">147.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Q1</td>
+<td style="text-align: right;">163.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Median</td>
+<td style="text-align: right;">170.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mean</td>
+<td style="text-align: right;">171.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Q3</td>
+<td style="text-align: right;">177.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Max</td>
+<td style="text-align: right;">198.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SD</td>
+<td style="text-align: right;">9.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">IQR</td>
+<td style="text-align: right;">14.0</td>
+</tr>
+</tbody></table>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><a href="inference-one-mean_files/figure-html/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="inference-one-mean_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid"></a></p>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Идэвхтэй насанд хүрэгчдийн өндрийн дундаж болон медианы цэгэн үнэлгээ юу вэ?</p></li>
+<li><p>Идэвхтэй насанд хүрэгчдийн өндрийн стандарт хазайлт болон IQR-ийн цэгэн үнэлгээ юу вэ?</p></li>
+<li><p>1м 80см (180 см) өндөртэй хүнийг ер бусын өндөр гэж үзэх үү? Мөн 1м 55см (155 см) өндөртэй хүнийг ер бусын намхан гэж үзэх үү? Үндэслэлээ тайлбарла.</p></li>
+<li><p>Судлаачид бие бялдрын хувьд идэвхтэй насанд хүрэгчдээс өөр санамсаргүй түүвэр авлаа. Энэ шинэ түүврийн дундаж болон стандарт хазайлт дээр өгсөн утгууд байна гэж та хүлээх үү? Үндэслэлээ тайлбарла.</p></li>
+<li><p>Хэрэв хүмүүсийн түүвэр энгийн санамсаргүй түүвэртэй тэнцүү бол гарсан түүврийн дундажууд нь бүх идэвхтэй хүмүүсийн өндрийн дундажийн цэгэн үнэлгээ болно. Ийм үнэлгээний хувьсах чанарыг хэмжихэд бид ямар хэмжүүр хэрэглэдэг вэ? Өгөгдөл энгийн санамсаргүй түүвэр гэсэн нөхцөлд анхны түүврийн өгөгдлийг ашиглан энэ хэмжигдэхүүнийг тооцоол.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="4" type="1">
+<li>
+<p><strong>Насанд хүрэгчдийн өндөр, стандарт алдаа.</strong> Бие бялдрын хувьд идэвхтэй 507 насанд хүрэгчийн өндрийн дундаж 171 см, стандарт хазайлт 9.4 см байна. Дараах хэмжээтэй түүврүүдийн дундажийн стандарт алдааны үнэлгээг гарга.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> <span class="citation" data-cites="Heinz:2003">(<a href="references.html#ref-Heinz:2003" role="doc-biblioref">Heinz et al. 2003</a>)</span></p>
+<ol type="a">
+<li><p>n = 10</p></li>
+<li><p>n = 50</p></li>
+<li><p>n = 100</p></li>
+<li><p>n = 1000</p></li>
+<li><p>Дундажийн стандарт алдаа нь юуг дүрсэлдэг тоо вэ?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="5" type="1">
+<li>
+<p><strong>Насанд хүрэгчид ба цэцэрлэгийн хүүхдүүдийн өндөр.</strong> Бие бялдрын хувьд идэвхтэй 507 насанд хүрэгчийн өндрийн дундаж 171 см, стандарт хазайлт 9.4 см байна.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> <span class="citation" data-cites="Heinz:2003">(<a href="references.html#ref-Heinz:2003" role="doc-biblioref">Heinz et al. 2003</a>)</span></p>
+<ol type="a">
+<li><p>Хэдэн зуун цэцэрлэгийн хүүхдийн өндрийн стандарт хазайлт 9.4 см-ээс их үү, бага уу гэж та хүлээх вэ? Үндэслэлээ тайлбарла.</p></li>
+<li><p>100 насанд хүрэгчийн олон түүвэр, мөн тусад нь 100 цэцэрлэгийн хүүхдийн олон түүвэр авсан гэе. Олон түүвэр бүрийн хувьд дундаж өндрийг тооцно. Насанд хүрэгчдийн түүврийн дундажууд эсвэл цэцэрлэгийн хүүхдүүдийн түүврийн дундажууд аль нь дундажийн илүү их стандарт алдаатай байх вэ?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="6" type="1">
+<li>
+<p><strong>Насанд хүрэгчдийн өндөр, бутстрап интервал.</strong> Антропометрийг судалж буй судлаачид бие бялдрын хувьд идэвхтэй 507 насанд хүрэгчийн биеийн хэмжилт, мөн нас, жин, өндөр, хүйсийн мэдээллийг цуглуулсан. Доорх гистограмм нь 1,000 өөр бутстрап түүврээс гарсан бутстрап дундажуудын түүврийн тархалтыг харуулж байна.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> <span class="citation" data-cites="Heinz:2003">(<a href="references.html#ref-Heinz:2003" role="doc-biblioref">Heinz et al. 2003</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-mean_files/figure-html/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="inference-one-mean_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Түүврийн дундажийн бутстрап түүврийн тархалтад үндэслэн дундажийн стандарт алдааны ойролцоо утгыг ол.</p></li>
+<li><p>Бутстрап түүврийн тархалтыг (1,000 бутстрап түүвэр авсан) харж, өгөгдлийг санамсаргүйгээр түүвэрлэсэн популяци дахь насанд хүрэгчдийн жинхэнэ дундаж өндрийн ойролцоо 90%-ийн бутстрап перцентилийн итгэх интервалыг ол. Интервалыг, мөн интервалын нэг өгүүлбэрт багтах тайлбарыг өг.</p></li>
+<li><p>Бутстрап түүврийн тархалтыг (1,000 бутстрап түүвэр авсан) харж, өгөгдлийг санамсаргүйгээр түүвэрлэсэн популяци дахь насанд хүрэгчдийн жинхэнэ дундаж өндрийн ойролцоо 90%-ийн бутстрап SE итгэх интервалыг ол. Интервалыг, мөн интервалын нэг өгүүлбэрт багтах тайлбарыг өг.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="7" type="1">
+<li>
+<p><strong>Критик</strong> <span class="math inline">\(t\)</span><strong>-г тодорхойл.</strong> Стандарт хазайлт нь үл мэдэгдэх, ойролцоогоор нормаль популяциас санамсаргүй түүвэр сонгов. Өгөгдсөн түүврийн хэмжээ болон итгэлийн түвшинд чөлөөний зэрэг болон критик <span class="math inline">\(t\)</span>-утгыг (t<span class="math inline">\(^\star\)</span>) ол.</p>
+<ol type="a">
+<li><p><span class="math inline">\(n = 6\)</span>, CL = 90%</p></li>
+<li><p><span class="math inline">\(n = 21\)</span>, CL = 98%</p></li>
+<li><p><span class="math inline">\(n = 29\)</span>, CL = 95%</p></li>
+<li><p><span class="math inline">\(n = 12\)</span>, CL = 99%</p></li>
+</ol>
+</li>
+</ol>
+<ol start="8" type="1">
+<li>
+<p><strong><span class="math inline">\(t\)</span>-тархалт.</strong> Доорх зураг нь нэг оройтой, тэгш хэмтэй гурван муруйг харуулж байна: стандарт нормаль (z) тархалт, 5 чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалт, 1 чөлөөний зэрэгтэй <span class="math inline">\(t\)</span>-тархалт. Аль нь аль болохыг тодорхойлж, үндэслэлээ тайлбарла.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-mean_files/figure-html/unnamed-chunk-20-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="inference-one-mean_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<ol start="9" type="1">
+<li>
+<p><strong>p-утгыг ол, I.</strong> Стандарт хазайлт нь үл мэдэгдэх, ойролцоогоор нормаль популяциас санамсаргүй түүвэр сонгов. Өгөгдсөн түүврийн хэмжээ болон шалгуур статистикийн p-утгыг ол. Мөн <span class="math inline">\(\alpha = 0.05\)</span> үед тэг таамаглалыг няцаах эсэхийг тодорхойл.</p>
+<div class="quarto-layout-panel" data-layout="[-0.05, 0.425, 0.425]">
+<div class="quarto-layout-row">
+<div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 5.6%;justify-content: flex-start;">
+<p>&nbsp;</p>
+</div>
+<div id="ab" class="quarto-layout-cell" style="flex-basis: 47.2%;justify-content: flex-start;">
+<ol type="a">
+<li><p><span class="math inline">\(n = 11\)</span>, <span class="math inline">\(T = 1.91\)</span></p></li>
+<li><p><span class="math inline">\(n = 17\)</span>, <span class="math inline">\(T = -3.45\)</span></p></li>
+</ol>
+</div>
+<div id="cd" class="quarto-layout-cell" style="flex-basis: 47.2%;justify-content: flex-start;">
+<ol start="3" type="a">
+<li><p><span class="math inline">\(n = 7\)</span>, <span class="math inline">\(T = 0.83\)</span></p></li>
+<li><p><span class="math inline">\(n = 28\)</span>, <span class="math inline">\(T = 2.13\)</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<ol start="10" type="1">
+<li>
+<p><strong>p-утгыг ол, II.</strong> Стандарт хазайлт нь үл мэдэгдэх, ойролцоогоор нормаль популяциас санамсаргүй түүвэр сонгов. Өгөгдсөн түүврийн хэмжээ болон шалгуур статистикийн p-утгыг ол. Мөн <span class="math inline">\(\alpha = 0.01\)</span> үед тэг таамаглалыг няцаах эсэхийг тодорхойл.</p>
+<ol type="a">
+<li><p><span class="math inline">\(n = 26\)</span>, <span class="math inline">\(T = 2.485\)</span></p></li>
+<li><p><span class="math inline">\(n = 18\)</span>, <span class="math inline">\(T = 0.5\)</span></p></li>
+</ol>
+</li>
+</ol>
+<ol start="11" type="1">
+<li>
+<p><strong>Жирэмслэлтийн үргэлжлэх хугацаа, итгэх интервал.</strong> АНУ-ын Эрүүл мэнд, хүний үйлчилгээний яам жил бүр тус улсад бүртгэгдсэн төрөлтийн мэдээлэл агуулсан том өгөгдлийн санг олон нийтэд нээлттэй болгодог. Энэ өгөгдлийн сан жирэмсэн эхчүүдийн зуршил, дадал болон хүүхдүүдийнх нь төрөлтийн хоорондын хамаарлыг судалж буй эмнэлгийн судлаачдад сонирхолтой байсаар ирсэн. Энэ дасгалд бид 2014 онд нээлттэй болсон өгөгдлийн сангаас авсан 1,000 тохиолдлын санамсаргүй түүвэртэй ажиллана. Жирэмслэлтийн үргэлжлэх хугацааг долоо хоногоор хэмждэг бөгөөд үүнийг ихэвчлэн жирэмсний хугацаа гэж нэрлэдэг. Доорх гистограммууд нь 1,000 төрөлтийн санамсаргүй түүврийн жирэмсний хугацааны тархалтыг (зүүн талд), мөн 1,500 өөр бутстрап түүврээс гарсан жирэмсний хугацааны бутстрап дундажуудын тархалтыг (баруун талд) харуулж байна.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-mean_files/figure-html/unnamed-chunk-21-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="inference-one-mean_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Түүврийн дундажийн бутстрап түүврийн тархалтад үндэслэн дундажийн стандарт алдааны ойролцоо утгыг ол.</p></li>
+<li><p>Бутстрап түүврийн тархалтыг (1,500 бутстрап түүвэр авсан) харж, өгөгдлийг санамсаргүйгээр түүвэрлэсэн популяци дахь жирэмсний хугацааны жинхэнэ дундажийн ойролцоо 99%-ийн бутстрап перцентилийн итгэх интервалыг ол. Интервалыг, мөн интервалын нэг өгүүлбэрт багтах тайлбарыг өг.</p></li>
+<li><p>Бутстрап түүврийн тархалтыг (1,500 бутстрап түүвэр авсан) харж, өгөгдлийг санамсаргүйгээр түүвэрлэсэн популяци дахь жирэмсний хугацааны жинхэнэ дундажийн ойролцоо 99%-ийн бутстрап SE итгэх интервалыг ол. Интервалыг, мөн интервалын нэг өгүүлбэрт багтах тайлбарыг өг.</p></li>
+</ol>
+</li>
+<li>
+<p><strong>Жирэмслэлтийн үргэлжлэх хугацаа, таамаглал шалгалт.</strong> Энэ дасгалд бид АНУ-ын Эрүүл мэнд, хүний үйлчилгээний яамнаас 2014 онд нээлттэй болгосон өгөгдлийн сангаас авсан 1,000 тохиолдлын санамсаргүй түүвэртэй ажиллана. Энэ түүвэр дэх төрөлтүүдийн жирэмсний хугацааны (жирэмслэлтийн үргэлжлэх хугацаа, долоо хоногоор) түүврийн статистикийг доор өгөв.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">Min</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Q1</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Median</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Mean</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Q3</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Max</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">SD</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">IQR</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">38</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;">38.7</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">46</td>
+<td style="text-align: center;">2.6</td>
+<td style="text-align: center;">2</td>
+</tr></tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Бүх эмэгтэйчүүдийн жирэмсний дундаж хугацааны цэгэн үнэлгээ юу вэ? Медианых нь?</p></li>
+<li><p>Хүний жирэмслэлт ихэвчлэн 40 долоо хоног байдаг гэж та сонсож байсан байх. Өгөгдлийг ашиглан математик загвараар 40 долоо хоногийн мэдэгдлийг үнэлэх бүрэн таамаглал шалгалт хий. Тэг ба өөр таамаглалуудыг бичиж, T оноог ол, p-утгыг ол, өгөгдлийн контекстэд дүгнэлт гарга.</p></li>
+<li><p>Интернэтээс хурдан хайхад хүний “40 долоо хоногийн жирэмслэлт” гэсэн мэдэгдэл баталгаажиж байна. Таны нэг найз жирэмслэлтийг хэмжих өөр өөр арга (сүүлчийн сарын тэмдгийн эхний өдрөөс, өндгөвчний ялгаралтаас эсвэл жирэмслэлтээс эхлэх) байдаг бөгөөд тэдгээр нь долоо хоног, хоёр долоо хоногоор ялгаатай үнэлгээ өгдөг гэж мэдэгдэв. Өөр нэг найз тань сүүлийн үед кесаревын хагалгаагаар төрөх нь нэмэгдсэн нь жирэмслэлтийн хугацааг багасгасан байх магадлалтай гэж дурдав. Өгөгдөл таны хоёр найзын мэдэгдлийг ялгах механизм өгч байна уу?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="13" type="1">
+<li>
+<p><strong>Популяцийн дундажийн итгэх интервалыг тайлбарлах.</strong> Дараах мэдэгдэл бүрийн хувьд итгэх интервалын зөв эсвэл буруу тайлбар мөн эсэхийг заа. Хэрэв буруу бол буруу тайлбарын шалтгаан эсвэл засварыг өг. Та том түүвэр цуглуулж, АНУ-ын насанд хүрэгч нэг хүнд жилд ногдох ундааны лааз хэрэглээний дундажийн 95%-ийн итгэх интервалыг (440 лааз, 520 лааз) гэж тооцоолсон, өөрөөр хэлбэл АНУ-ын насанд хүрэгчид дунджаар өдөрт хоёр лаазаас бага зэрэг дутуу ундаа хэрэглэдэг.</p>
+<ol type="a">
+<li><p>АНУ-ын насанд хүрэгчдийн 95% нь жилд 440-520 лааз ундаа хэрэглэдэг.</p></li>
+<li><p>Насанд хүрэгч нэг хүнд ногдох жилийн ундааны хэрэглээний популяцийн жинхэнэ дундаж 440-520 лаазын хооронд байх магадлал 95% байна.</p></li>
+<li><p>Насанд хүрэгч нэг хүнд ногдох жилийн ундааны хэрэглээний популяцийн жинхэнэ дундаж 95%-ийн итгэлтэйгээр 440-520 лаазын хооронд байна.</p></li>
+<li><p>Түүвэрт хамрагдсан хүмүүсийн ундааны хэрэглээний дундаж 95%-ийн итгэлтэйгээр жилд 440-520 лаазын хооронд байна.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="14" type="1">
+<li>
+<p><strong>Популяцийн дундажийн p-утгыг тайлбарлах.</strong> Дараах мэдэгдэл бүрийн хувьд p-утгын зөв эсвэл буруу тайлбар мөн эсэхийг заа. Хэрэв буруу бол буруу тайлбарын шалтгаан эсвэл засварыг өг. Та 10 унцын үр тарианы хайрцаг дахь үр тарианы дундаж хэмжээ 10 унцаас их эсэхийг гайхаж байна. Та 50 хайрцаг үр тариа цуглуулж, болгоомжтой жигнэж, T оноо болон 0.23 p-утгыг олсон.</p>
+<ol type="a">
+<li><p>Бүх үр тарианы хайрцгийн дундаж жин 10 унц байх магадлал 0.23.</p></li>
+<li><p>Бүх үр тарианы хайрцгийн дундаж жин 10 унцаас их байх магадлал 0.23.</p></li>
+<li><p>p-утга 0.23 учраас бүх үр тарианы хайрцгийн дундаж жин 10 унц байна.</p></li>
+<li><p>p-утга бага учраас популяцийн дундаж 10 унцаас дөнгөж давсан байх ёстой.</p></li>
+<li><p>Хэрэв <span class="math inline">\(H_0\)</span> үнэн бол өгөгдөлтэй адил буюу түүнээс илүү туйлын дундажтай өөр түүвэр ажиглагдах магадлал 0.23.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="15" type="1">
+<li>
+<strong>Урвуу тооцоо, I.</strong> Популяцийн дундаж <span class="math inline">\(\mu\)</span>-ийн 95%-ийн итгэх интервал (18.985, 21.015) гэж өгөгдсөн. Популяцийн тархалт ойролцоогоор нормаль бөгөөд популяцийн стандарт хазайлт үл мэдэгдэх. Энэ итгэх интервал нь 36 ажиглалттай энгийн санамсаргүй түүвэрт тулгуурласан. Дүгнэлт хийхэд шаардлагатай бүх нөхцөл биелсэн гэж үзэж, <span class="math inline">\(t\)</span>-тархалтыг ашиглан түүврийн дундаж, алдааны хязгаар болон түүврийн стандарт хазайлтыг тооц.</li>
+</ol>
+<ol start="16" type="1">
+<li>
+<strong>Урвуу тооцоо, II.</strong> Популяцийн дундажийн 90%-ийн итгэх интервал нь (65, 77). Популяцийн тархалт ойролцоогоор нормаль бөгөөд популяцийн стандарт хазайлт үл мэдэгдэх. Энэ итгэх интервал нь 25 ажиглалттай энгийн санамсаргүй түүвэрт тулгуурласан. Дүгнэлт хийхэд шаардлагатай бүх нөхцөл биелсэн гэж үзэж, <span class="math inline">\(t\)</span>-тархалтыг ашиглан түүврийн дундаж, алдааны хязгаар болон түүврийн стандарт хазайлтыг тооц.</li>
+</ol>
+<ol start="17" type="1">
+<li>
+<p><strong>Нью-Йоркчуудын нойрны зуршил.</strong> Нью-Йорк нь “хэзээ ч унтдаггүй хот” гэгддэг. 25 нью-йоркчийн санамсаргүй түүврээс шөнөдөө хэр их унтдаг талаар асуусан. Эдгээр өгөгдлийн статистик хураангуйг доор үзүүлэв. Цэгэн үнэлгээ нь нью-йоркчууд дунджаар шөнөдөө 8 цагаас бага унтдагийг заана. Энэ мэдэгдлийг үл харгалзан нью-йоркчуудын унтах цагийн жинхэнэ дундаж 8 цагаас бага ч, их ч байж болохыг санаж, Нью-Йорк бол хэзээ ч унтдаггүй хот гэсэн мэдэгдлийг үнэл.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">n</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Mean</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">SD</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Min</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Max</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td style="text-align: center; width: 5em;">25</td>
+<td style="text-align: center; width: 5em;">7.73</td>
+<td style="text-align: center; width: 5em;">0.77</td>
+<td style="text-align: center; width: 5em;">6.17</td>
+<td style="text-align: center; width: 5em;">9.78</td>
+</tr></tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Таамаглалуудыг тэмдэгтээр болон үгээр бич.</p></li>
+<li><p>Нөхцөлүүдийг шалгаад, шалгуур статистик <span class="math inline">\(T\)</span> болон түүнд харгалзах чөлөөний зэргийг тооцоол.</p></li>
+<li><p>Энэ контекстэд p-утгыг ол, тайлбарла. Зураг зурах нь тустай байж магадгүй.</p></li>
+<li><p>Таамаглал шалгалтын дүгнэлт юу вэ?</p></li>
+<li><p>Хэрэв та энэ таамаглал шалгалтад харгалзах 90%-ийн итгэх интервал байгуулбал 8 цаг интервалд багтана гэж хүлээх үү?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="18" type="1">
+<li>
+<p><strong>Дундажийг ол.</strong> Танд доор үзүүлсэн таамаглалуудыг өгсөн. Түүврийн стандарт хазайлт 8, түүврийн хэмжээ 20 гэдгийг бид мэднэ. Түүврийн дундаж ямар утгатай байхад p-утга 0.05-тай тэнцүү болох вэ? Дүгнэлт хийхэд шаардлагатай бүх нөхцөл биелсэн гэж үз.</p>
+<p><span class="math display">\[H_0: \mu = 60 \quad \quad H_A: \mu \neq 60\]</span></p>
+</li>
+</ol>
+<ol start="19" type="1">
+<li>
+<strong>Зөв итгэлийн түвшинд <span class="math inline">\(t^\star\)</span>.</strong> Таны харсанчлан <span class="math inline">\(t-\)</span>тархалтын сүүл нь стандарт нормаль тархалтынхаас урт тул өгөгдсөн итгэлийн түвшинд <span class="math inline">\(t^{\star}_{df}\)</span> нь <span class="math inline">\(z^{\star}\)</span>-аас их байдаг. Популяцийн дундажийн итгэх интервалыг олохдоо (зөв <span class="math inline">\(t^{*}_{df}\)</span>-ийн оронд) <span class="math inline">\(z^{\star}\)</span>-г андуурч хэрэглэвэл итгэлийн түвшинд хэрхэн нөлөөлөхийг тайлбарла.</li>
+</ol>
+<ol start="20" type="1">
+<li>
+<p><strong>Боломжит бутстрап түүврүүд.</strong> Дараах ажиглалтуудтай энгийн санамсаргүй түүврийг авч үзье: 47, 4, 92, 47, 12, 8. Дараах зүйлсийн аль нь дээрх ажиглагдсан өгөгдлөөс гарах боломжит бутстрап түүвэр байж болох вэ? Хэрэв утгуудын олонлог бутстрап түүвэр байж болохгүй бол яагаад гэдгийг заа.</p>
+<ol type="a">
+<li><p>47, 47, 47, 47, 47, 47</p></li>
+<li><p>92, 4, 13, 8, 47, 4</p></li>
+<li><p>92, 47, 12</p></li>
+<li><p>8, 47, 12, 12, 8, 4, 92</p></li>
+<li><p>12, 4, 8, 8, 92, 12</p></li>
+</ol>
+</li>
+</ol>
+<ol start="21" type="1">
+<li>
+<p><strong>Төгөлдөр хуур тоглох.</strong> Жоржианна хөгжмийн сургуулиараа алдартай жижиг хотод дундаж хүүхэд 5 жилээс бага хугацаанд төгөлдөр хуурын хичээл авдаг гэж мэдэгдэж байна. Бидэнд тэр хотын 20 хүүхдийн санамсаргүй түүвэр байгаа бөгөөд төгөлдөр хуурын хичээлийн дундаж 4.6 жил, стандарт хазайлт 2.2 жил байна.</p>
+<ol type="a">
+<li><p>Таамаглал шалгалтыг ашиглан Жоржианнагийн мэдэгдлийг (эсвэл эсрэг нь үнэн байж болохыг) үнэл.</p></li>
+<li><p>Энэ хотын сурагчдын төгөлдөр хуурын хичээл авдаг жилийн тоонд 95%-ийн итгэх интервал байгуулж, өгөгдлийн контекстэд тайлбарла.</p></li>
+<li><p>Таамаглал шалгалт болон итгэх интервалаас гарсан таны үр дүн нийцэж байна уу? Үндэслэлээ тайлбарла.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="22" type="1">
+<li>
+<p><strong>Автомашины утаа ба хар тугалганд өртөх нь.</strong> Автомашины утаанаас үүдэлтэй хар тугалганд өртөх асуудлыг сонирхсон судлаачид голдуу хотын орчинд замын хөдөлгөөний хяналтаар ажиллахдаа автомашины яндангийн утааг байнга амьсгалдаг 52 цагдааны цусыг түүвэрлэсэн. Эдгээр цагдаа нарын цусны дээжид хар тугалганы дундаж концентраци 124.32 <span class="math inline">\(\mu\)</span>g/l, СХ 37.74 <span class="math inline">\(\mu\)</span>g/l байсан; ойролцоох захын хорооллын, өртөж байсан түүхгүй хүмүүсийн өмнөх судалгаагаар цусан дахь дундаж концентраци 35 <span class="math inline">\(\mu\)</span>g/l байсан. <span class="citation" data-cites="Mortada:2000">(<a href="references.html#ref-Mortada:2000" role="doc-biblioref">Mortada et al. 2000</a>)</span></p>
+<ol type="a">
+<li><p>Цагдаа нар хар тугалганы өөр концентрацид өртсөн бололтой эсэхийг шалгахад тохирох таамаглалуудыг бич.</p></li>
+<li><p>Эдгээр өгөгдөл дээр дүгнэлт хийхэд шаардлагатай бүх нөхцөлийг тодорхой заж, шалга.</p></li>
+<li><p>Хотын төвийн цагдаа нар өмнөх судалгааны бүлгээс илүү өндөр хар тугалганд өртдөг гэсэн таамаглалыг шалга. Үр дүнг контекстэд нь тайлбарла.</p></li>
+</ol>
+</li>
+</ol>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Hayden:2019" class="csl-entry" role="listitem">
+Hayden, R. W. 2019. <span>«Questionable Claims for Simple Versions of the Bootstrap»</span>. <em>Journal of Statistics Education</em> 27 (3): 208–15. <a href="https://doi.org/10.1080/10691898.2019.1669507">https://doi.org/10.1080/10691898.2019.1669507</a>.
+</div>
+<div id="ref-Heinz:2003" class="csl-entry" role="listitem">
+Heinz, G., L. J. Peterson, R. W. Johnson, and C. J. Kerk. 2003. <span>«Exploring relationships in body dimensions»</span>. <em>Journal of Statistics Education</em> 11 (2). <a href="http://www.openintro.org/redirect.php?go=textbook-body_dim_2003">http://www.openintro.org/redirect.php?go=textbook-body_dim_2003</a>.
+</div>
+<div id="ref-Hesterbeg:2015" class="csl-entry" role="listitem">
+Hesterberg, T. C. 2015. <span>«What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum»</span>. <em>The American Statistician</em> 69 (4): 371–86. <a href="https://doi.org/10.1080/00031305.2015.1089789">https://doi.org/10.1080/00031305.2015.1089789</a>.
+</div>
+<div id="ref-Mortada:2000" class="csl-entry" role="listitem">
+Mortada, WI, MA Sobh, MM El-Defrawy, and SE Farahat. 2000. <span>«Study of lead exposure from automobile exhaust as a risk for nephrotoxicity among traffic policemen»</span>. <em>American journal of nephrology</em> 21 (4): 274–79. <a href="https://doi.org/10.1159/000046261">https://doi.org/10.1159/000046261</a>.
+</div>
+</div>
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>Бутстрэп завсрыг ойлгох, сайжруулах талаар өргөн хүрээтэй бүтээл байдаг; дэлгэрэнгүйг <span class="citation" data-cites="Hesterbeg:2015">Hesterberg (<a href="references.html#ref-Hesterbeg:2015" role="doc-biblioref">2015</a>)</span>-ын <a href="https://www.tandfonline.com/doi/full/10.1080/00031305.2015.1089789">“What Teachers Should Know About the Bootstrap”</a> болон <span class="citation" data-cites="Hayden:2019">Hayden (<a href="references.html#ref-Hayden:2019" role="doc-biblioref">2019</a>)</span>-ийн <a href="https://www.tandfonline.com/doi/full/10.1080/10691898.2019.1669507">“Questionable Claims for Simple Versions of the Bootstrap”</a> бүтээлээс үзнэ үү.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Бутстрэп SE завсрын томъёог ашиглан <span class="math inline">\(\mu\)</span>-ийн 95%-ийн итгэх завсар нь: <span class="math inline">\(17,140 \pm 2 \cdot 2,891.87 \rightarrow\)</span> ($11,356.26, $22,923.74) болохыг олно. Awesome Auto-ын машины жинхэнэ дундаж үнэ $11,356.26-аас $22,923.74-ын хооронд оршиж байна гэдэгт бид 95% итгэлтэй байна.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="#fig-carsbssd" class="quarto-xref">Figure&nbsp;<span>19.6</span></a>-ийн хувийн утгуудад үндэслэвэл бутстрэп стандарт хазайлтуудын дунд хэсгийн 90% нь 5-р хувь ($3,602.5) ба 95-р хувь ($8,737.2)-аар тодорхойлогдоно. Өөрөөр хэлбэл, машины үнийн жинхэнэ стандарт хазайлт $3,602.5-аас $8,737.2-ын хооронд байна гэдэгт бид 90% итгэлтэй байна. 90%-ийн итгэлийн түвшин нь 95% эсвэл 99% зэрэг өндөр итгэлийн түвшин хэрэггүй байсныг илтгэнэ. Бага итгэлийн түвшин нь алдаа гарах боломж өндөр боловч илүү нарийн завсар гаргадаг.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Илүү нарийн удирдамжууд түүврийн хэмжээ маш том үед <em>онцгой хэт гажуудлын</em> шалгалтыг цаашид сулруулж үзнэ. Гэхдээ бид цаашдын хэлэлцүүлгийг ирээдүйн хичээлд үлдээе.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Бид -1.79-ээс <em>дээших</em> будагдсан талбайг олохыг хүсэж байна (зургийг танд үлдээе). Доод сүүлний талбай 0.0447 байх тул дээд талбай нь <span class="math inline">\(1 - 0.0447 = 0.9553\)</span> болно.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Түүврийн хэмжээ 30-аас бага тул бид илэрхий гажуудал байгаа эсэхийг шалгана: бүх ажиглалт дундажаас 2 стандарт хазайлтын дотор байгаа тул ийм тодорхой гажуудал байхгүй.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><span class="math inline">\(\bar{x} \ \pm\ t^{\star}_{14} \times SE \ \to\  0.287 \ \pm\  1.76 \times 0.0178 \ \to\ (0.256, 0.318).\)</span> Croaker цагаан загасны (Номхон далай) мөнгөн усны дундаж агууламж 0.256-аас 0.318 ppm-ийн хооронд байна гэдэгт бид 90% итгэлтэй байна.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Үгүй, итгэх завсар нь ерөнхий олонлогийн параметрийн, энэ тохиолдолд ерөнхий олонлогийн дундажийн боломжит утгуудын мужийг л өгдөг. Энэ нь ганц ганц ажиглалтуудаас бидний юу ажиглаж болохыг дүрсэлдэггүй.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><span class="math inline">\(H_0:\)</span> 2006 болон 2017 онд 10 мильийн гүйлтийн дундаж хугацаа ижил байсан. <span class="math inline">\(\mu = 93.29\)</span> минут. <span class="math inline">\(H_A:\)</span> 2017 оны 10 мильийн гүйлтийн дундаж хугацаа 2006 оныхоос <em>ялгаатай</em> байсан. <span class="math inline">\(\mu \neq 93.29\)</span> минут.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>100 хэмжээтэй түүврийн хувьд бид зөвхөн онцгой хэт гажуудал байгаа үед санаа зовох ёстой. Өгөгдлийн гистограмм нь санаа зовмоор гажуудал харуулахгүй байна (мөн гажуудал огт байхгүй гэж үзэж болно).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Энэ дасгалд хэрэглэсэн <a href="http://openintrostat.github.io/openintro/reference/bdims.html"><code>bdims</code></a> өгөгдлийг <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Энэ дасгалд хэрэглэсэн <a href="http://openintrostat.github.io/openintro/reference/bdims.html"><code>bdims</code></a> өгөгдлийг <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Энэ дасгалд хэрэглэсэн <a href="http://openintrostat.github.io/openintro/reference/bdims.html"><code>bdims</code></a> өгөгдлийг <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>Энэ дасгалд хэрэглэсэн <a href="http://openintrostat.github.io/openintro/reference/bdims.html"><code>bdims</code></a> өгөгдлийг <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>Энэ дасгалд хэрэглэсэн <a href="http://openintrostat.github.io/openintro/reference/births14.html"><code>births14</code></a> өгөгдлийг <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Энэ дасгалд хэрэглэсэн <a href="http://openintrostat.github.io/openintro/reference/births14.html"><code>births14</code></a> өгөгдлийг <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./inference-tables.html" class="pagination-link" aria-label="Хоёр талт хүснэгтийн статистик дүгнэлт">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./inference-two-means.html" class="pagination-link" aria-label="Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>

@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Mine Çetinkaya-Rundel and Johanna Hardin">
+<title>23&nbsp; Хэрэглээ: Дүгнэлт – Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./inferential-modeling.html" rel="next">
+<link href="./inference-many-means.html" rel="prev">
+<link href="./images/openintro.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-31f71cfee8fb6cb433a9ce015cec3520.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bad277ada0eb1bc553670a36450029fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Үр дүн олдсонгүй",
+    "search-matching-documents-text": "таарах хуудас",
+    "search-copy-link-title": "Холбоос хуулах",
+    "search-hide-matches-text": "Нэмэлт үр дүнг нуух",
+    "search-more-match-text": "нэмэлт үр дүн",
+    "search-more-matches-text": "нэмэлт үр дүн",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="site_libs/kePrint-0.0.1/kePrint.js"></script><link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="site_libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./statistical-inference.html">Статистик дүгнэлт</a></li><li class="breadcrumb-item"><a href="./inference-applications.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IMS2-т тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Зохиогчид</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./introduction-to-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Өгөгдлийн удиртгал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Өгөгдлийн удиртгал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдөлтэй танилцах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдөл</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./exploratory-data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Exploratory data analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Exploratory data analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ангиллын өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-numerical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Тоон өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./regression-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Регрессийн загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Регрессийн загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./foundations-of-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Дүгнэлтийн үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Дүгнэлтийн үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-randomization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Санамсаргүйжүүлэлтээр таамаглал шалгах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-bootstrapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-mathematical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Шийдвэрийн алдаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлтийн үндэс</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./statistical-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Статистик дүгнэлт</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Статистик дүгнэлт">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-prop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-props.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-paired-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Хосолсон дундажуудыг харьцуулах дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-many-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Олон дунджийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-applications.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./inferential-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Дүгнэлт хийх загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Дүгнэлт хийх загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Логистик регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал ба статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exercise-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Дасгалын хариу</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ашигласан материал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Гарчиг</h2>
+   
+  <ul>
+<li>
+<a href="#sec-comp-methods-summary" id="toc-sec-comp-methods-summary" class="nav-link active" data-scroll-target="#sec-comp-methods-summary"><span class="header-section-number">23.1</span> Дүгнэлт: Тооцооллын аргууд</a>
+  <ul class="collapse">
+<li><a href="#%D1%80%D0%B0%D0%BD%D0%B4%D0%BE%D0%BC%D1%87%D0%BB%D0%BE%D0%BB" id="toc-рандомчлол" class="nav-link" data-scroll-target="#%D1%80%D0%B0%D0%BD%D0%B4%D0%BE%D0%BC%D1%87%D0%BB%D0%BE%D0%BB"><span class="header-section-number">23.1.1</span> Рандомчлол</a></li>
+  <li><a href="#%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D0%B0%D0%BF" id="toc-бутстрап" class="nav-link" data-scroll-target="#%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D0%B0%D0%BF"><span class="header-section-number">23.1.2</span> Бутстрап</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-math-models-summary" id="toc-sec-math-models-summary" class="nav-link" data-scroll-target="#sec-math-models-summary"><span class="header-section-number">23.2</span> Дүгнэлт: Математик загварууд</a>
+  <ul class="collapse">
+<li><a href="#z-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D0%B4%D1%83%D1%80%D1%83%D1%83%D0%B4" id="toc-z-процедурууд" class="nav-link" data-scroll-target="#z-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D0%B4%D1%83%D1%80%D1%83%D1%83%D0%B4"><span class="header-section-number">23.2.1</span> z-процедурууд</a></li>
+  <li><a href="#t-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D0%B4%D1%83%D1%80%D1%83%D1%83%D0%B4" id="toc-t-процедурууд" class="nav-link" data-scroll-target="#t-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D0%B4%D1%83%D1%80%D1%83%D1%83%D0%B4"><span class="header-section-number">23.2.2</span> t-процедурууд</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-case-study-redundant-adjectives" id="toc-sec-case-study-redundant-adjectives" class="nav-link" data-scroll-target="#sec-case-study-redundant-adjectives"><span class="header-section-number">23.3</span> Кейс судалгаа: Илүүц тодотгол</a>
+  <ul class="collapse">
+<li><a href="#%D1%8D%D1%80%D1%8D%D0%BB-%D1%85%D0%B0%D0%B9%D0%B3%D1%83%D1%83%D0%BB%D1%8B%D0%BD-%D1%88%D0%B8%D0%BD%D0%B6%D0%B8%D0%BB%D0%B3%D1%8D%D1%8D" id="toc-эрэл-хайгуулын-шинжилгээ" class="nav-link" data-scroll-target="#%D1%8D%D1%80%D1%8D%D0%BB-%D1%85%D0%B0%D0%B9%D0%B3%D1%83%D1%83%D0%BB%D1%8B%D0%BD-%D1%88%D0%B8%D0%BD%D0%B6%D0%B8%D0%BB%D0%B3%D1%8D%D1%8D"><span class="header-section-number">23.3.1</span> Эрэл хайгуулын шинжилгээ</a></li>
+  <li><a href="#%D0%BD%D1%8D%D0%B3-%D0%B4%D1%83%D0%BD%D0%B4%D0%B0%D0%B6%D0%B8%D0%B9%D0%BD-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D0%B0%D0%BB" id="toc-нэг-дундажийн-итгэх-интервал" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D0%B3-%D0%B4%D1%83%D0%BD%D0%B4%D0%B0%D0%B6%D0%B8%D0%B9%D0%BD-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D0%B0%D0%BB"><span class="header-section-number">23.3.2</span> Нэг дундажийн итгэх интервал</a></li>
+  <li><a href="#%D1%85%D0%BE%D1%81%D0%BE%D0%BB%D1%81%D0%BE%D0%BD-%D0%B4%D1%83%D0%BD%D0%B4%D0%B0%D0%B6%D0%B8%D0%B9%D0%BD-%D1%88%D0%B0%D0%BB%D0%B3%D0%B0%D0%BB%D1%82" id="toc-хосолсон-дундажийн-шалгалт" class="nav-link" data-scroll-target="#%D1%85%D0%BE%D1%81%D0%BE%D0%BB%D1%81%D0%BE%D0%BD-%D0%B4%D1%83%D0%BD%D0%B4%D0%B0%D0%B6%D0%B8%D0%B9%D0%BD-%D1%88%D0%B0%D0%BB%D0%B3%D0%B0%D0%BB%D1%82"><span class="header-section-number">23.3.3</span> Хосолсон дундажийн шалгалт</a></li>
+  <li><a href="#%D1%85%D0%BE%D1%91%D1%80-%D0%B1%D0%B8%D0%B5-%D0%B4%D0%B0%D0%B0%D1%81%D0%B0%D0%BD-%D0%B4%D1%83%D0%BD%D0%B4%D0%B0%D0%B6%D0%B8%D0%B9%D0%BD-%D1%88%D0%B0%D0%BB%D0%B3%D0%B0%D0%BB%D1%82" id="toc-хоёр-бие-даасан-дундажийн-шалгалт" class="nav-link" data-scroll-target="#%D1%85%D0%BE%D1%91%D1%80-%D0%B1%D0%B8%D0%B5-%D0%B4%D0%B0%D0%B0%D1%81%D0%B0%D0%BD-%D0%B4%D1%83%D0%BD%D0%B4%D0%B0%D0%B6%D0%B8%D0%B9%D0%BD-%D1%88%D0%B0%D0%BB%D0%B3%D0%B0%D0%BB%D1%82"><span class="header-section-number">23.3.4</span> Хоёр бие даасан дундажийн шалгалт</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-inference-tutorials" id="toc-sec-inference-tutorials" class="nav-link" data-scroll-target="#sec-inference-tutorials"><span class="header-section-number">23.4</span> Интерактив R хичээлүүд</a></li>
+  <li><a href="#sec-inference-labs" id="toc-sec-inference-labs" class="nav-link" data-scroll-target="#sec-inference-labs"><span class="header-section-number">23.5</span> R лабораторийн ажлууд</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./statistical-inference.html">Статистик дүгнэлт</a></li><li class="breadcrumb-item"><a href="./inference-applications.html"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-inference-applications" class="quarto-section-identifier"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><section id="sec-comp-methods-summary" class="level2" data-number="23.1"><h2 data-number="23.1" class="anchored" data-anchor-id="sec-comp-methods-summary">
+<span class="header-section-number">23.1</span> Дүгнэлт: Тооцооллын аргууд</h2>
+<p>Бидний танилцуулсан тооцооллын аргуудыг хоёр тохиолдолд хэрэглэдэг. Нэгдүгээрт, бодит амьдралын олон хэрэглээнд (энд авч үзсэн хэрэглээнүүд шиг) математик загвар болон тооцооллын загвар ижил дүгнэлтэд хүрдэг. Дүгнэлтүүд ялгаагүй үед тооцооллын аргын давуу тал нь статистик дүгнэлт гаргах үйл явцын логикийг шинжээчид сайн ойлгуулдагт оршино. Хоёрдугаарт, дүгнэлтүүд ялгаатай байх үед (энэ нь голдуу энэ номын хүрээнээс гадуурх аргуудад ажиглагддаг) тооцооллын арга нь техникийн нөхцөл бага шаарддаг тул хэрэглэхэд илүү тохиромжтой байдаг.</p>
+<section id="рандомчлол" class="level3" data-number="23.1.1"><h3 data-number="23.1.1" class="anchored" data-anchor-id="рандомчлол">
+<span class="header-section-number">23.1.1</span> Рандомчлол</h3>
+<p>Рандомчлолын шинжилгээний чухал онцлог нь өгөгдлийг тэг таамаглал үнэн байхаар сэлгэдэгт оршино. Рандомчлолын тархалт нь тэг таамаглалын үед сонирхож буй статистикийн тархалтыг өгдөг бөгөөд энэ нь p-утгыг тооцоолоход яг хэрэгтэй мэдээлэл юм — p-утга нь тэг таамаглал үнэн үед ажиглагдсан өгөгдөл эсвэл түүнээс илүү туйлын өгөгдөл гарах магадлал юм. Тэг таамаглал үнэн байх нөхцөлөөс өөр тохиолдолд зориулж рандомчлолыг тохируулах арга байдаг боловч тэдгээрийг энэ номд авч үзээгүй бөгөөд өргөн хэрэглэгддэггүй. Судалгааны асуултад рандомчлолын шинжилгээгээр хандахдаа тэг таамаглал юуг илэрхийлж байгааг, мөн өгөгдлийг сэлгэх нь тэг таамаглалын дор боломжит өгөгдлийн янз бүрийн дүрслэлийг хэрхэн үүсгэж байгааг өөрөөсөө асуугаарай.</p>
+<p><strong>Таамаглал шалгалт.</strong> Рандомчлолын шинжилгээг хэрэглэхдээ дараах дарааллаар явна:</p>
+<ul>
+<li><p>Тохирох таамаглалуудыг бичнэ.</p></li>
+<li><p>Сонирхож буй ажиглагдсан статистикийг тооцоолно.</p></li>
+<li><p>Өгөгдлийг олон удаа сэлгэж, тухай бүрт сонирхож буй статистикийг дахин тооцоолно.</p></li>
+<li><p>Сэлгэсэн статистикууд ажиглагдсан статистиктай адил буюу түүнээс илүү туйлын байсан тохиолдлын хувийг тооцоолно, энэ нь p-утга юм.</p></li>
+<li><p>p-утгад үндэслэн дүгнэлт гаргаж, дүгнэлтийг хэн ч ойлгохоор контекстэд нь, энгийн хэлээр бичнэ.</p></li>
+</ul></section><section id="бутстрап" class="level3" data-number="23.1.2"><h3 data-number="23.1.2" class="anchored" data-anchor-id="бутстрап">
+<span class="header-section-number">23.1.2</span> Бутстрап</h3>
+<p>Бутстрап нь рандомчлолын шинжилгээнээс ялгаатай нь анхны популяцийн төлөөлөх түүвэр юм. Бутстрапаар шинжээч тэг таамаглалыг үнэн (эсвэл худал) байхыг албадахгүй, харин популяциас давтан түүвэр авахад ажиглагддаг өөрчлөлтийг дахин үүсгэдэг. Үндсэн үнэн (эсвэл худал) тэг таамаглал байдаггүй тул бутстрапыг ихэвчлэн сонирхож буй параметрийн итгэх интервал байгуулахад хэрэглэдэг. Бутстрапыг параметрийн тодорхой утгуудыг шалгахад хэрэглэж болох ч (жишээлбэл, сонирхож буй утга итгэх интервалд багтаж байгаа эсэхийг үнэлэх замаар) ерөнхийдөө бутстрапыг шалгалт биш, интервал үнэлгээнд хэрэглэдэг.</p>
+<p><strong>Итгэх интервал.</strong> Бутстрап ашиглан итгэх интервалыг ерөнхийдөө дараах байдлаар тооцоолсон:</p>
+<ul>
+<li><p>Анхны өгөгдлөөс анхны өгөгдөлтэй ижил хэмжээтэйгээр буцаан оруулан давтан түүвэрлэнэ.</p></li>
+<li><p>Давтан түүвэр бүрт сонирхож буй статистикийг тооцоолно.</p></li>
+<li>
+<p>Итгэх интервалыг дараах аргуудын аль нэгээр тооцоолно:</p>
+<ul>
+<li><p>Бутстрапын перцентилийн интервал: Бутстрапын статистикуудын дунд хэсгийг (жишээлбэл, 95%) илэрхийлэх төгсгөлийн цэгүүдийг олно. Эдгээр төгсгөлийн цэгүүд нь итгэх интервал болно.</p></li>
+<li><p>Бутстрапын стандарт алдааны (SE) интервал: Бутстрапын статистикуудын SE-г олно. Итгэх интервал нь анхны ажиглагдсан статистик дээр SE-ийн тодорхой үржвэрийг (жишээлбэл, 2) нэмэх ба хасах замаар гарна.</p></li>
+</ul>
+</li>
+<li><p>Статистикч болон өгөгдлийн эрдэмтэн биш хүмүүс ч үр дүнг ойлгохоор дүгнэлтийг контекстэд нь, энгийн хэлээр бичнэ.</p></li>
+</ul></section></section><section id="sec-math-models-summary" class="level2" data-number="23.2"><h2 data-number="23.2" class="anchored" data-anchor-id="sec-math-models-summary">
+<span class="header-section-number">23.2</span> Дүгнэлт: Математик загварууд</h2>
+<p>Дүгнэлт хийх шинжилгээнд хэрэглэсэн математик загварууд сонирхож буй өөр өөр параметрүүдэд нэг ижил тогтвортой хүрээг баримталдаг. Математик аргыг харьцуулан харуулахын тулд <a href="#tbl-zcompare" class="quarto-xref">Table&nbsp;<span>23.1</span></a> болон <a href="#tbl-tcompare" class="quarto-xref">Table&nbsp;<span>23.2</span></a> дахь дүгнэлтүүдийг толилуулж байна.</p>
+<section id="z-процедурууд" class="level3" data-number="23.2.1"><h3 data-number="23.2.1" class="anchored" data-anchor-id="z-процедурууд">
+<span class="header-section-number">23.2.1</span> z-процедурууд</h3>
+<p>Ерөнхийдөө хариу хувьсагч категори (эсвэл хоёртын) үед дүгнэлтийн статистик нь харьцаа байх ба харьцааг дүрслэх загвар нь стандарт нормаль муруй (мөн <span class="math inline">\(z\)</span>-муруй эсвэл <span class="math inline">\(z\)</span>-тархалт гэж нэрлэдэг) байна. Бид <a href="#tbl-zcompare" class="quarto-xref">Table&nbsp;<span>23.1</span></a>-г нэг талаас <span class="math inline">\(z\)</span>-процедурыг ойлгох хэрэгсэл, нөгөө талаас <span class="math inline">\(z\)</span>-тархалтыг практикт маш түгээмэл хэрэглэдгийг онцлох зорилгоор өгч байна.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-zcompare" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-zcompare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.1: Хоёртын хариу хувьсагчийн нэг түүвэр болон хоёр бие даасан түүврийн шинжилгээнд хэрэглэх z-аргуудын ижил төстэй талууд. <span class="math inline">\(p\)</span> нь популяцийн харьцааг, <span class="math inline">\(\hat{p}\)</span> нь түүврийн харьцааг, <span class="math inline">\(p_0\)</span> нь тэг таамаглалын харьцааг, <span class="math inline">\(\hat{p}_{pool}\)</span> нь нэгтгэсэн харьцааг, <span class="math inline">\(n\)</span> нь түүврийн хэмжээг илэрхийлнэ. 1 ба 2 дэд тэмдэгтүүд нь утгуудыг 1 ба 2-р түүвэрт тусад нь хэмжсэнийг заана.
+</figcaption><div aria-describedby="tbl-zcompare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="gxyqhizvpd" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gxyqhizvpd table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#gxyqhizvpd thead, #gxyqhizvpd tbody, #gxyqhizvpd tfoot, #gxyqhizvpd tr, #gxyqhizvpd td, #gxyqhizvpd th {
+  border-style: none;
+}
+
+#gxyqhizvpd p {
+  margin: 0;
+  padding: 0;
+}
+
+#gxyqhizvpd .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#gxyqhizvpd .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#gxyqhizvpd .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#gxyqhizvpd .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#gxyqhizvpd .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#gxyqhizvpd .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#gxyqhizvpd .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#gxyqhizvpd .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#gxyqhizvpd .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#gxyqhizvpd .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#gxyqhizvpd .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#gxyqhizvpd .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#gxyqhizvpd .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#gxyqhizvpd .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#gxyqhizvpd .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gxyqhizvpd .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#gxyqhizvpd .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#gxyqhizvpd .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#gxyqhizvpd .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gxyqhizvpd .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#gxyqhizvpd .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gxyqhizvpd .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#gxyqhizvpd .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gxyqhizvpd .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#gxyqhizvpd .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#gxyqhizvpd .gt_left {
+  text-align: left;
+}
+
+#gxyqhizvpd .gt_center {
+  text-align: center;
+}
+
+#gxyqhizvpd .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#gxyqhizvpd .gt_font_normal {
+  font-weight: normal;
+}
+
+#gxyqhizvpd .gt_font_bold {
+  font-weight: bold;
+}
+
+#gxyqhizvpd .gt_font_italic {
+  font-style: italic;
+}
+
+#gxyqhizvpd .gt_super {
+  font-size: 65%;
+}
+
+#gxyqhizvpd .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#gxyqhizvpd .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#gxyqhizvpd .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#gxyqhizvpd .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#gxyqhizvpd .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#gxyqhizvpd .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#gxyqhizvpd .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#gxyqhizvpd .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#gxyqhizvpd div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="variable" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"></th>
+<th id="col1" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">One sample</th>
+<th id="col2" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Two independent samples</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">Response variable</td>
+<td class="gt_row gt_left" headers="col1">Binary</td>
+<td class="gt_row gt_left" headers="col2">Binary</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">Parameter of interest</td>
+<td class="gt_row gt_left" headers="col1">Proportion: <span class="math inline">\(p\)</span>
+</td>
+<td class="gt_row gt_left" headers="col2">Difference in proportions: <span class="math inline">\(p_1 - p_2\)</span>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">Statistic of interest</td>
+<td class="gt_row gt_left" headers="col1">Proportion: <span class="math inline">\(\widehat{p}\)</span>
+</td>
+<td class="gt_row gt_left" headers="col2">Difference in proportions: <span class="math inline">\(\widehat{p}_1 - \widehat{p}_2\)</span>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">Standard error: HT</td>
+<td class="gt_row gt_left" headers="col1"><span class="math inline">\(\sqrt{\frac{p_0(1-p_0)}{n}}\)</span></td>
+<td class="gt_row gt_left" headers="col2"><span class="math inline">\(\sqrt{\widehat{p}_{pool}\bigg(1-\widehat{p}_{pool}\bigg)\bigg(\frac{1}{n_1} + \frac{1}{n_2}}\bigg)\)</span></td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">Standard error: CI</td>
+<td class="gt_row gt_left" headers="col1"><span class="math inline">\(\sqrt{\frac{\widehat{p}(1-\widehat{p})}{n}}\)</span></td>
+<td class="gt_row gt_left" headers="col2"><span class="math inline">\(\sqrt{\frac{\widehat{p}_{1}(1-\widehat{p}_{1})}{n_1} + \frac{\widehat{p}_{2}(1-\widehat{p}_{2})}{n_2}}\)</span></td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">Conditions</td>
+<td class="gt_row gt_left" headers="col1">1. Independence, 2. Success-failure</td>
+<td class="gt_row gt_left" headers="col2">1. Independence, 2. Success-failure</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Таамаглал шалгалт.</strong> Таамаглал шалгахад <span class="math inline">\(z\)</span>-тархалтыг хэрэглэхдээ дараах дарааллаар явна:</p>
+<ul>
+<li><p>Тохирох таамаглалуудыг бичнэ.</p></li>
+<li>
+<p><span class="math inline">\(z\)</span>-тархалтыг хэрэглэх нөхцөлүүдийг шалгана.</p>
+<ul>
+<li>Нэг түүвэр: ажиглалтууд (эсвэл зөрүүнүүд) бие даасан байх ёстой. Хамгийн багадаа 10 амжилт ба хамгийн багадаа 10 бүтэлгүйтэлтэй байх амжилт-бүтэлгүйтлийн нөхцөл биелсэн байх ёстой.</li>
+<li>Харьцааны зөрүүний хувьд: түүвэр бүр амжилт-бүтэлгүйтлийн нөхцөлийг тусад нь хангасан байх ёстой бөгөөд бүлгүүдийн өгөгдөл мөн бие даасан байх ёстой.</li>
+</ul>
+</li>
+<li><p>Сонирхож буй цэгэн үнэлгээ болон стандарт алдааг тооцоолно.</p></li>
+<li><p>Z оноо болон p-утгыг тооцоолно.</p></li>
+<li><p>p-утгад үндэслэн дүгнэлт гаргаж, дүгнэлтийг хэн ч ойлгохоор контекстэд нь, энгийн хэлээр бичнэ.</p></li>
+</ul>
+<p><strong>Итгэх интервал.</strong> Үүний нэгэн адил, <span class="math inline">\(z\)</span>-тархалт ашиглан итгэх интервалыг ерөнхийдөө дараах байдлаар тооцоолсон:</p>
+<ul>
+<li>
+<span class="math inline">\(z\)</span>-тархалтыг хэрэглэх нөхцөлүүдийг шалгана. (Дээрхийг үзнэ үү.)</li>
+<li>Сонирхож буй цэгэн үнэлгээ, стандарт алдаа, <span class="math inline">\(z^{\star}\)</span>-г тооцоолно.</li>
+<li>Дараах ерөнхий томьёогоор итгэх интервалыг тооцоолно:<br>
+цэгэн үнэлгээ <span class="math inline">\(\pm\ z^{\star} SE.\)</span>
+</li>
+<li>Статистикч болон өгөгдлийн эрдэмтэн биш хүмүүс ч үр дүнг ойлгохоор дүгнэлтийг контекстэд нь, энгийн хэлээр бичнэ.</li>
+</ul></section><section id="t-процедурууд" class="level3" data-number="23.2.2"><h3 data-number="23.2.2" class="anchored" data-anchor-id="t-процедурууд">
+<span class="header-section-number">23.2.2</span> t-процедурууд</h3>
+<p>Тоон хариу хувьсагчийн хувьд <span class="math inline">\(t\)</span>-тархалтыг гурван өөр тохиолдолд тохиромжтой математик загвар болгон хэрэглэсэн. Эдгээр гурван өгөгдлийн бүтэц өөр боловч тэдгээрийн ижил төстэй болон ялгаатай талуудыг дурдах нь зүйтэй. Бид <a href="#tbl-tcompare" class="quarto-xref">Table&nbsp;<span>23.2</span></a>-г нэг талаас <span class="math inline">\(t\)</span>-процедурыг ойлгох хэрэгсэл, нөгөө талаас <span class="math inline">\(t\)</span>-тархалтыг практикт маш түгээмэл хэрэглэдгийг онцлох зорилгоор өгч байна.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-tcompare" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tcompare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.2: Тоон хариу хувьсагчийн нэг түүвэр, хос түүвэр болон хоёр бие даасан түүврийн шинжилгээнд хэрэглэх <span class="math inline">\(t\)</span>-аргуудын ижил төстэй талууд. <span class="math inline">\(\mu\)</span> нь популяцийн дундажийг, <span class="math inline">\(\bar{x}\)</span> нь түүврийн дундажийг, <span class="math inline">\(s\)</span> нь стандарт хазайлтыг, <span class="math inline">\(n\)</span> нь түүврийн хэмжээг илэрхийлнэ. <span class="math inline">\(diff\)</span> дэд тэмдэгт нь утгуудыг хосолсон зөрүүнүүд дээр хэмжсэнийг заана. <span class="math inline">\(1\)</span> ба <span class="math inline">\(2\)</span> дэд тэмдэгтүүд нь утгуудыг <span class="math inline">\(1\)</span>-р түүвэр болон <span class="math inline">\(2\)</span>-р түүвэрт тусад нь хэмжсэнийг заана.
+</figcaption><div aria-describedby="tbl-tcompare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="ahcilxzkou" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#ahcilxzkou table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#ahcilxzkou thead, #ahcilxzkou tbody, #ahcilxzkou tfoot, #ahcilxzkou tr, #ahcilxzkou td, #ahcilxzkou th {
+  border-style: none;
+}
+
+#ahcilxzkou p {
+  margin: 0;
+  padding: 0;
+}
+
+#ahcilxzkou .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#ahcilxzkou .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#ahcilxzkou .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#ahcilxzkou .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#ahcilxzkou .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#ahcilxzkou .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#ahcilxzkou .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#ahcilxzkou .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#ahcilxzkou .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#ahcilxzkou .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#ahcilxzkou .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#ahcilxzkou .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#ahcilxzkou .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#ahcilxzkou .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#ahcilxzkou .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ahcilxzkou .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#ahcilxzkou .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#ahcilxzkou .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#ahcilxzkou .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ahcilxzkou .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#ahcilxzkou .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ahcilxzkou .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#ahcilxzkou .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ahcilxzkou .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#ahcilxzkou .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#ahcilxzkou .gt_left {
+  text-align: left;
+}
+
+#ahcilxzkou .gt_center {
+  text-align: center;
+}
+
+#ahcilxzkou .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#ahcilxzkou .gt_font_normal {
+  font-weight: normal;
+}
+
+#ahcilxzkou .gt_font_bold {
+  font-weight: bold;
+}
+
+#ahcilxzkou .gt_font_italic {
+  font-style: italic;
+}
+
+#ahcilxzkou .gt_super {
+  font-size: 65%;
+}
+
+#ahcilxzkou .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#ahcilxzkou .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#ahcilxzkou .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#ahcilxzkou .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#ahcilxzkou .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#ahcilxzkou .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#ahcilxzkou .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#ahcilxzkou .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#ahcilxzkou div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead><tr class="gt_col_headings header">
+<th id="variable" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"></th>
+<th id="col1" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">One sample</th>
+<th id="col2" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Paired samples</th>
+<th id="col3" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Two independent samples</th>
+</tr></thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">Response variable</td>
+<td class="gt_row gt_left" headers="col1">Numeric</td>
+<td class="gt_row gt_left" headers="col2">Numeric</td>
+<td class="gt_row gt_left" headers="col3">Numeric</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">Parameter of interest</td>
+<td class="gt_row gt_left" headers="col1">Mean: <span class="math inline">\(\mu\)</span>
+</td>
+<td class="gt_row gt_left" headers="col2">Paired mean: <span class="math inline">\(\mu_{diff}\)</span>
+</td>
+<td class="gt_row gt_left" headers="col3">Difference in means: <span class="math inline">\(\mu_1 - \mu_2\)</span>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">Statistic of interest</td>
+<td class="gt_row gt_left" headers="col1">Mean: <span class="math inline">\(\bar{x}\)</span>
+</td>
+<td class="gt_row gt_left" headers="col2">Paired mean: <span class="math inline">\(\bar{x}_{diff}\)</span>
+</td>
+<td class="gt_row gt_left" headers="col3">Difference in means: <span class="math inline">\(\bar{x}_1 - \bar{x}_2\)</span>
+</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">Standard error</td>
+<td class="gt_row gt_left" headers="col1"><span class="math inline">\(\frac{s}{\sqrt{n}}\)</span></td>
+<td class="gt_row gt_left" headers="col2"><span class="math inline">\(\frac{s_{diff}}{\sqrt{n_{diff}}}\)</span></td>
+<td class="gt_row gt_left" headers="col3"><span class="math inline">\(\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}\)</span></td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="variable">Degrees of freedom</td>
+<td class="gt_row gt_left" headers="col1"><span class="math inline">\(n-1\)</span></td>
+<td class="gt_row gt_left" headers="col2"><span class="math inline">\(n_{diff} -1\)</span></td>
+<td class="gt_row gt_left" headers="col3"><span class="math inline">\(\min(n_1 -1, n_2 - 1)\)</span></td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="variable">Conditions</td>
+<td class="gt_row gt_left" headers="col1">1. Independence, 2. Normality or large samples</td>
+<td class="gt_row gt_left" headers="col2">1. Independence, 2. Normality or large samples</td>
+<td class="gt_row gt_left" headers="col3">1. Independence, 2. Normality or large samples</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Таамаглал шалгалт.</strong> Таамаглал шалгахад <span class="math inline">\(t\)</span>-тархалтыг хэрэглэхдээ дараах дарааллаар явна:</p>
+<ul>
+<li><p>Тохирох таамаглалуудыг бичнэ.</p></li>
+<li>
+<p><span class="math inline">\(t\)</span>-тархалтыг хэрэглэх нөхцөлүүдийг шалгана.</p>
+<ul>
+<li>Нэг түүвэр эсвэл хосолсон өгөгдлийн зөрүүнүүд: ажиглалтууд (эсвэл зөрүүнүүд) бие даасан бөгөөд бараг нормаль байх ёстой. Түүврийн хэмжээ том үед бараг нормаль байх шаардлагыг сулруулж болно, жишээлбэл, түүврийн хэмжээ 15 үед бага зэргийн гүдгэр хазайлт, 30 үед дунд зэргийн хазайлт, 60 үед хүчтэй хазайлт зөвшөөрөгдөнө.</li>
+<li>Хосолсон биш өгөгдлийн дундажуудын зөрүүний хувьд: түүврийн дундаж бүр <span class="math inline">\(t\)</span>-тархалтын нэг түүврийн нөхцөлүүдийг тусад нь хангасан байх ёстой бөгөөд бүлгүүдийн өгөгдөл мөн бие даасан байх ёстой.</li>
+</ul>
+</li>
+<li><p>Сонирхож буй цэгэн үнэлгээ, стандарт алдаа, чөлөөний зэргийг тооцоолно. <span class="math inline">\(df\)</span>-ийн хувьд нэг түүвэрт <span class="math inline">\(n-1\)</span>-ийг, хоёр түүвэрт статистик программ хангамжийг эсвэл <span class="math inline">\(n_1 - 1\)</span> ба <span class="math inline">\(n_2 - 1\)</span>-ийн жижгийг хэрэглэнэ.</p></li>
+<li><p>T оноо болон p-утгыг тооцоолно.</p></li>
+<li><p>p-утгад үндэслэн дүгнэлт гаргаж, дүгнэлтийг хэн ч ойлгохоор контекстэд нь, энгийн хэлээр бичнэ.</p></li>
+</ul>
+<p><strong>Итгэх интервал.</strong> Үүний нэгэн адил, <span class="math inline">\(t\)</span>-тархалт ашиглан итгэх интервалыг ерөнхийдөө дараах байдлаар тооцоолсон:</p>
+<ul>
+<li>
+<span class="math inline">\(t\)</span>-тархалтыг хэрэглэх нөхцөлүүдийг шалгана. (Дээрхийг үзнэ үү.)</li>
+<li>Сонирхож буй цэгэн үнэлгээ, стандарт алдаа, чөлөөний зэрэг, <span class="math inline">\(t^{\star}_{df}\)</span>-г тооцоолно.</li>
+<li>Дараах ерөнхий томьёогоор итгэх интервалыг тооцоолно: <span class="math display">\[\mbox{point estimate } \pm\ t_{df}^{\star} SE.\]</span>
+</li>
+<li>Статистикч болон өгөгдлийн эрдэмтэн биш хүмүүс ч үр дүнг ойлгохоор дүгнэлтийг контекстэд нь, энгийн хэлээр бичнэ.</li>
+</ul></section></section><section id="sec-case-study-redundant-adjectives" class="level2" data-number="23.3"><h2 data-number="23.3" class="anchored" data-anchor-id="sec-case-study-redundant-adjectives">
+<span class="header-section-number">23.3</span> Кейс судалгаа: Илүүц тодотгол</h2>
+<p><a href="#fig-blue-triangle-shapes" class="quarto-xref">Figure&nbsp;<span>23.1</span></a> дахь зургуудыг хараарай. <a href="#fig-blue-triangle-shapes-1" class="quarto-xref">Figure&nbsp;<span>23.1 (a)</span></a> дахь тойруулсан дүрсийг та хэрхэн тайлбарлах вэ? Та үүнийг “гурвалжин” гэж нэрлэх үү? Эсвэл “цэнхэр гурвалжин” гэх үү? <a href="#fig-blue-triangle-shapes-2" class="quarto-xref">Figure&nbsp;<span>23.1 (b)</span></a> дээр яах вэ? Таны хариулт өөрчлөгдөх үү?</p>
+<div class="cell">
+<div id="fig-blue-triangle-shapes" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-blue-triangle-shapes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="fig-blue-triangle-shapes-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Дөрвөн дүрсийг хоёр удаа үзүүлсэн. Эхний багцад дүрс болон өнгө бүгд өөр өөр -- ягаан тойрог, шар дөрвөлжин, улаан ромб, цэнхэр гурвалжин. Хоёр дахь багцад өнгө бүгд өөр боловч гурвалжин дүрс давтагдсан -- ягаан тойрог, шар дөрвөлжин, улаан гурвалжин, цэнхэр гурвалжин. Багц бүрт цэнхэр гурвалжин тойруулагдсан. ">
+<figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-blue-triangle-shapes-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-applications_files/figure-html/fig-blue-triangle-shapes-1.png" class="lightbox" data-gallery="fig-blue-triangle-shapes" title="Figure&nbsp;23.1&nbsp;(a): Тойруулсан гурвалжин нь цорын ганц гурвалжин юм."><img src="inference-applications_files/figure-html/fig-blue-triangle-shapes-1.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-blue-triangle-shapes" alt="Дөрвөн дүрсийг хоёр удаа үзүүлсэн. Эхний багцад дүрс болон өнгө бүгд өөр өөр -- ягаан тойрог, шар дөрвөлжин, улаан ромб, цэнхэр гурвалжин. Хоёр дахь багцад өнгө бүгд өөр боловч гурвалжин дүрс давтагдсан -- ягаан тойрог, шар дөрвөлжин, улаан гурвалжин, цэнхэр гурвалжин. Багц бүрт цэнхэр гурвалжин тойруулагдсан. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-blue-triangle-shapes-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Тойруулсан гурвалжин нь цорын ганц гурвалжин юм.
+</figcaption></figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="fig-blue-triangle-shapes-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Дөрвөн дүрсийг хоёр удаа үзүүлсэн. Эхний багцад дүрс болон өнгө бүгд өөр өөр -- ягаан тойрог, шар дөрвөлжин, улаан ромб, цэнхэр гурвалжин. Хоёр дахь багцад өнгө бүгд өөр боловч гурвалжин дүрс давтагдсан -- ягаан тойрог, шар дөрвөлжин, улаан гурвалжин, цэнхэр гурвалжин. Багц бүрт цэнхэр гурвалжин тойруулагдсан. ">
+<figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-blue-triangle-shapes-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-applications_files/figure-html/fig-blue-triangle-shapes-2.png" class="lightbox" data-gallery="fig-blue-triangle-shapes" title="Figure&nbsp;23.1&nbsp;(b): Тойруулсан гурвалжин нь цорын ганц цэнхэр гурвалжин юм."><img src="inference-applications_files/figure-html/fig-blue-triangle-shapes-2.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-blue-triangle-shapes" alt="Дөрвөн дүрсийг хоёр удаа үзүүлсэн. Эхний багцад дүрс болон өнгө бүгд өөр өөр -- ягаан тойрог, шар дөрвөлжин, улаан ромб, цэнхэр гурвалжин. Хоёр дахь багцад өнгө бүгд өөр боловч гурвалжин дүрс давтагдсан -- ягаан тойрог, шар дөрвөлжин, улаан гурвалжин, цэнхэр гурвалжин. Багц бүрт цэнхэр гурвалжин тойруулагдсан. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-blue-triangle-shapes-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Тойруулсан гурвалжин нь цорын ганц цэнхэр гурвалжин юм.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-blue-triangle-shapes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.1: Дөрвөн дүрсээс бүрдсэн хоёр багц.
+</figcaption></figure>
+</div>
+</div>
+<p><a href="#fig-blue-triangle-shapes-1" class="quarto-xref">Figure&nbsp;<span>23.1 (a)</span></a> дээр тойруулсан дүрс нь цорын ганц гурвалжин боловч доод зураг дээр тойруулсан дүрс нь хоёр гурвалжны нэг юм. <a href="#fig-blue-triangle-shapes-1" class="quarto-xref">Figure&nbsp;<span>23.1 (a)</span></a> дээр тойруулсан дүрсийг “гурвалжин” гэж тайлбарлахад хангалттай боловч бидний олонх нь үүнийг ямар ч тохиолдолд “цэнхэр гурвалжин” гэж нэрлэхээр сонгож магадгүй. <a href="#fig-blue-triangle-shapes-1" class="quarto-xref">Figure&nbsp;<span>23.1 (a)</span></a> дээр хоёр гурвалжин байгаа тул “гурвалжин” гэдэг нь цаашид хангалттай биш болж, тойруулсан дүрсийг тайлбарлахдаа “цэнхэр гурвалжин” гэж өнгөөр нь мөн тодотгох шаардлагатай болно.</p>
+<p>Дээрх асуултуудад таны хариулт англи хэлээс өөр хэлээр хариулж байгаа бол өөр байж магадгүй. Жишээлбэл, испани хэлэнд тэмдэг нэр нь нэр үгийн ард ордог тул (жишээлбэл, “el triángulo azul”) нэмэлт тэмдэг нэрийн нэмэгдэл үнэ цэнэ <a href="#fig-blue-triangle-shapes-1" class="quarto-xref">Figure&nbsp;<span>23.1 (a)</span></a> дээр өөр байж магадгүй.</p>
+<p>Илүүц тэмдэг нэрийн (жишээлбэл, ганц гурвалжинг “цэнхэр гурвалжин” гэж нэрлэх) байнгын хэрэглээ болон хэл боловсруулалтын нэмэгдэлт байдлыг судалж буй судлаачид дараах хоёр зургийг Лондонгийн Их Сургуулийн Коллежийн (University College London) бакалаврын 22 төрөлх англи хэлтэн болон Балеарын Арлуудын Их Сургуулийн (Universidad de las Islas Baleares) бакалаврын 22 төрөлх испани хэлтэнд үзүүлсэн туршилт зохион байгуулжээ. Тэд хоёр хэлэнд үйлчлүүлэгчид илүү үр дүнтэй байх нягт дэлгэцүүдэд илүүц өнгөний тэмдэг нэрийг илүү их хэрэглэсэн болохыг олжээ. <span class="citation" data-cites="rubio-fernandez2021">(<a href="references.html#ref-rubio-fernandez2021" role="doc-biblioref">Rubio-Fernandez et al. 2021</a>)</span> Судалгааны дэлгэцүүдийн нэгийг <a href="#fig-redundant-adjectives-blue-triangle" class="quarto-xref">Figure&nbsp;<span>23.2</span></a>-д үзүүлэв.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-redundant-adjectives-blue-triangle" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Дүрсүүдийн хоёр үзүүлэн. Үзүүлэн бүрт бүх дүрс болон тэдгээрийн өнгө өвөрмөц. Зүүн үзүүлэнд цэнхэр гурвалжин тойруулагдсан бөгөөд дөрвөн дүрсийн нэг юм. Баруун үзүүлэнд цэнхэр гурвалжин тойруулагдсан бөгөөд арван зургаан дүрсийн нэг юм.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-redundant-adjectives-blue-triangle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/redundant-adjectives-blue-triangle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;23.2: Туршилтуудын нэгэнд хэрэглэсэн зургууд, @rubio-fernandez2021-д тайлбарласан."><img src="images/redundant-adjectives-blue-triangle.png" class="img-fluid figure-img" style="width:90.0%" alt="Дүрсүүдийн хоёр үзүүлэн. Үзүүлэн бүрт бүх дүрс болон тэдгээрийн өнгө өвөрмөц. Зүүн үзүүлэнд цэнхэр гурвалжин тойруулагдсан бөгөөд дөрвөн дүрсийн нэг юм. Баруун үзүүлэнд цэнхэр гурвалжин тойруулагдсан бөгөөд арван зургаан дүрсийн нэг юм."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-redundant-adjectives-blue-triangle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.2: Туршилтуудын нэгэнд хэрэглэсэн зургууд, <span class="citation" data-cites="rubio-fernandez2021">Rubio-Fernandez et al. (<a href="references.html#ref-rubio-fernandez2021" role="doc-biblioref">2021</a>)</span>-д тайлбарласан.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Энэ кейс судалгаанд бид судлаачдын Open Science Framework дээр нийтэлсэн илүүц тэмдэг нэрийн судалгааны өгөгдлийг шинжилнэ: <a href="https://osf.io/9hw68/">osf.io/9hw68</a>.</p>
+<p><a href="#tbl-redundant-data" class="quarto-xref">Table&nbsp;<span>23.3</span></a> нь өгөгдлийн эхний зургаан мөрийг харуулж байна. Бүтэн өгөгдөл 88 мөртэй. Судалгаанд нийт 44 субъект (22 англи, 22 испани хэлтэн) оролцсныг санаарай. Өгөгдөлд субъект бүрт хоёр мөр байна: нэг нь тэдэнд 4 зүйлтэй зураг үзүүлсэн үеийн, нөгөө нь 16 зүйлтэй зураг үзүүлсэн үеийн өгөгдлийг илэрхийлнэ. Субъект бүрээс зургийн төрөл тус бүрт 10 асуулт асуусан (асуулт бүрт зүйлсийн байрлал өөр). Бидний сонирхож буй хувьсагч нь <code>redundant_perc</code> бөгөөд энэ нь субъект “цэнхэр гурвалжин”-г тодорхойлоход илүүц тэмдэг нэр хэрэглэсэн асуултуудын хувийг өгдөг. Хувьсагч нь “хувь” бөгөөд бид дундаж хувийг сонирхож байгааг анхаараарай. Тиймээс бид дундажийн аргуудыг хэрэглэнэ. Хэрэв хувьсагч “амжилт эсвэл бүтэлгүйтэл” (жишээлбэл, “илүүц хэрэглэсэн эсвэл хэрэглээгүй”) байсан бол бид харьцааны аргуудыг хэрэглэх байсан.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-redundant-data" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-redundant-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.3: Судалгаанд цуглуулсан өгөгдлийн эхний зургаан мөр.
+</figcaption><div aria-describedby="tbl-redundant-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">language</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">subject</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">items</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">n_questions</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">redundant_perc</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 5em;">English</td>
+<td style="text-align: right; width: 5em;">1</td>
+<td style="text-align: right; width: 5em;">4</td>
+<td style="text-align: right; width: 8em;">10</td>
+<td style="text-align: right; width: 8em;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 5em;">English</td>
+<td style="text-align: right; width: 5em;">1</td>
+<td style="text-align: right; width: 5em;">16</td>
+<td style="text-align: right; width: 8em;">10</td>
+<td style="text-align: right; width: 8em;">100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 5em;">English</td>
+<td style="text-align: right; width: 5em;">2</td>
+<td style="text-align: right; width: 5em;">4</td>
+<td style="text-align: right; width: 8em;">10</td>
+<td style="text-align: right; width: 8em;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 5em;">English</td>
+<td style="text-align: right; width: 5em;">2</td>
+<td style="text-align: right; width: 5em;">16</td>
+<td style="text-align: right; width: 8em;">10</td>
+<td style="text-align: right; width: 8em;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 5em;">English</td>
+<td style="text-align: right; width: 5em;">3</td>
+<td style="text-align: right; width: 5em;">4</td>
+<td style="text-align: right; width: 8em;">10</td>
+<td style="text-align: right; width: 8em;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 5em;">English</td>
+<td style="text-align: right; width: 5em;">3</td>
+<td style="text-align: right; width: 5em;">16</td>
+<td style="text-align: right; width: 8em;">10</td>
+<td style="text-align: right; width: 8em;">100</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<section id="эрэл-хайгуулын-шинжилгээ" class="level3" data-number="23.3.1"><h3 data-number="23.3.1" class="anchored" data-anchor-id="эрэл-хайгуулын-шинжилгээ">
+<span class="header-section-number">23.3.1</span> Эрэл хайгуулын шинжилгээ</h3>
+<p>Субъектуудад үзүүлсэн зургуудын нэгэнд 4 зүйл, нөгөөд нь 16 зүйл байна. Зураг бүрт тойруулсан зүйл нь цорын ганц гурвалжин тул үүнийг “цэнхэр гурвалжин” эсвэл “el triángulo azul” гэж нэрлэх нь илүүц гэж тооцогдоно. Хэрэв субъектийн хариулт “гурвалжин” байсан бол тэд илүүц тэмдэг нэр хэрэглээгүй гэж бүртгэгдсэн. Хэрэв хариулт “цэнхэр гурвалжин” байсан бол тэд илүүц тэмдэг нэр хэрэглэсэн гэж бүртгэгдсэн. <a href="#fig-reduntant-bar" class="quarto-xref">Figure&nbsp;<span>23.3</span></a> туршилтын үр дүнг харуулж байна. Англи хэлтэн испани хэлтнээс илүүц тэмдэг нэрийг илүү их хэрэглэдэг, мөн хоёр хэлэнд зурагт илүү олон зүйл байх үед (өөрөөр хэлбэл, нягт дэлгэцэнд) субъектууд илүүц тэмдэг нэрийг илүү их хэрэглэдгийг бид харж болно.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-reduntant-bar" class="quarto-float quarto-figure quarto-figure-center anchored" alt="@rubio-fernandez2021-ийн илүүц тэмдэг нэр хэрэглээний туршилтын үр дүн. Зурагт байгаа зүйлсийн тооноос үл хамааран англи хэлтэн испани хэлтнээс илүүц тэмдэг нэрийг илүү их хэрэглэдэг. Хоёр зургийн хувьд хариулагчид зурагт илүү олон зүйл байх үед илүүц тэмдэг нэрийг илүү их хэрэглэдэг. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-reduntant-bar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-applications_files/figure-html/fig-reduntant-bar-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;23.3: @rubio-fernandez2021-ийн илүүц тэмдэг нэр хэрэглээний туршилтын үр дүн. Зурагт байгаа зүйлсийн тооноос үл хамааран англи хэлтэн испани хэлтнээс илүүц тэмдэг нэрийг илүү их хэрэглэдэг. Хоёр зургийн хувьд хариулагчид зурагт илүү олон зүйл байх үед илүүц тэмдэг нэрийг илүү их хэрэглэдэг."><img src="inference-applications_files/figure-html/fig-reduntant-bar-1.png" class="img-fluid figure-img" style="width:90.0%" alt="@rubio-fernandez2021-ийн илүүц тэмдэг нэр хэрэглээний туршилтын үр дүн. Зурагт байгаа зүйлсийн тооноос үл хамааран англи хэлтэн испани хэлтнээс илүүц тэмдэг нэрийг илүү их хэрэглэдэг. Хоёр зургийн хувьд хариулагчид зурагт илүү олон зүйл байх үед илүүц тэмдэг нэрийг илүү их хэрэглэдэг. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reduntant-bar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.3: <span class="citation" data-cites="rubio-fernandez2021">Rubio-Fernandez et al. (<a href="references.html#ref-rubio-fernandez2021" role="doc-biblioref">2021</a>)</span>-ийн илүүц тэмдэг нэр хэрэглээний туршилтын үр дүн. Зурагт байгаа зүйлсийн тооноос үл хамааран англи хэлтэн испани хэлтнээс илүүц тэмдэг нэрийг илүү их хэрэглэдэг. Хоёр зургийн хувьд хариулагчид зурагт илүү олон зүйл байх үед илүүц тэмдэг нэрийг илүү их хэрэглэдэг.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="нэг-дундажийн-итгэх-интервал" class="level3" data-number="23.3.2"><h3 data-number="23.3.2" class="anchored" data-anchor-id="нэг-дундажийн-итгэх-интервал">
+<span class="header-section-number">23.3.2</span> Нэг дундажийн итгэх интервал</h3>
+<p>Энэ туршилтад англиар хариулсан, 4 зүйлтэй зураг үзсэн субъектуудын илүүц тэмдэг нэр хэрэглэсэн дундаж хувь 37.27 байна. Гэхдээ түүврийн дундажийг цэгэн үнэлгээ болгон хэрэглэхийн зэрэгцээ, нягт биш зурган дахь зүйлсийг тайлбарлахдаа илүүц өнгөний тэмдэг нэр хэрэглэдэг англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний жинхэнэ дундажийн итгэх интервалыг бид байгуулж болно.</p>
+<p>Тооцооллын аргаар бид интервалыг бутстрапаар байгуулж болно. <a href="#fig-boot-eng-4-viz" class="quarto-xref">Figure&nbsp;<span>23.4</span></a> энэ түүврээс гаргасан 1,000 бутстрап дундажийн тархалтыг харуулж байна. 95%-ийн итгэх интервал (бутстрап тархалтын 2.5 болон 97.5-р перцентилийг авч тооцоолсон) нь 19.1%-иас 56.4% байна. Популяцийн жинхэнэ параметрийн энэ интервал нь англи хэлтнүүдийн түүвэр бүх англи хэлтнүүдийн популяцийг төлөөлж байна гэж үзэж чадах тохиолдолд л хүчинтэй гэдгийг анхаараарай.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot-eng-4-viz" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Зурагт дөрвөн зүйл үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний хувийн 1,000 бутстрап дундажийн тархалт. Тархалт дээр 19.1%-иас 56.4% хүртэл хүрээтэй 95%-ийн бутстрап перцентилийн интервалыг давхарлан харуулав.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot-eng-4-viz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-applications_files/figure-html/fig-boot-eng-4-viz-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;23.4: Зурагт дөрвөн зүйл үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний хувийн 1,000 бутстрап дундажийн тархалт. Тархалт дээр 19.1%-иас 56.4% хүртэл хүрээтэй 95%-ийн бутстрап перцентилийн интервалыг давхарлан харуулав."><img src="inference-applications_files/figure-html/fig-boot-eng-4-viz-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Зурагт дөрвөн зүйл үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний хувийн 1,000 бутстрап дундажийн тархалт. Тархалт дээр 19.1%-иас 56.4% хүртэл хүрээтэй 95%-ийн бутстрап перцентилийн интервалыг давхарлан харуулав."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot-eng-4-viz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.4: Зурагт дөрвөн зүйл үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний хувийн 1,000 бутстрап дундажийн тархалт. Тархалт дээр 19.1%-иас 56.4% хүртэл хүрээтэй 95%-ийн бутстрап перцентилийн интервалыг давхарлан харуулав.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Үүнтэй төстэй аргаар бид нягт (16 зүйлтэй) дэлгэц үзсэн англи хэлтнүүд болон хоёр төрлийн (4 ба 16 зүйлтэй) дэлгэц үзсэн испани хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний жинхэнэ дундаж хувийн итгэх интервалуудыг мөн байгуулж болно. Гэвч “илүүц тэмдэг нэр хэрэглээний жинхэнэ дундаж хувь” гэдгийн утга нэлээд хийсвэр ойлголт тул эдгээр итгэх интервалуудыг бие биетэй харьцуулах нь тийм ч утга учиртай биш. Үүний оронд бид “Англи хэлтнүүдийн дунд болон испани хэлтнүүдийн дунд илүүц тэмдэг нэр хэрэглээ нягт болон сийрэг дэлгэцүүдийн хооронд ялгаатай юу?” эсвэл “Илүүц тэмдэг нэр хэрэглээ англи хэлтэн ба испани хэлтнүүдийн хооронд ялгаатай юу?” гэх мэт харьцуулсан асуултуудыг илүү сонирхож магадгүй. Эдгээр асуултын аль алинд хариулахын тулд бид таамаглал шалгалт хийх шаардлагатай.</p>
+</section><section id="хосолсон-дундажийн-шалгалт" class="level3" data-number="23.3.3"><h3 data-number="23.3.3" class="anchored" data-anchor-id="хосолсон-дундажийн-шалгалт">
+<span class="header-section-number">23.3.3</span> Хосолсон дундажийн шалгалт</h3>
+<p>Дараах асуултаас эхэлье: “Өгөгдөл нь англи хэлтнүүдийн сийрэг (4 зүйлтэй) болон нягт (16 зүйлтэй) дэлгэцүүдийн илүүц тэмдэг нэр хэрэглээний дундаж хувь хоорондоо ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо өгч байна уу?” Англиар ярьдаг оролцогч бүрийг 4 зүйлтэй болон 16 зүйлтэй дэлгэц хоёр дээр аль алинд нь үнэлсэн гэдгийг анхаараарай. Иймд сонирхож буй хувьсагч нь илүүц хувийн зөрүү юм. Сонирхож буй статистик нь зөрүүнүүдийн дундаж бөгөөд энд <span class="math inline">\(\bar{x}_{diff} =\)</span> 43.18.</p>
+<p>Англиар ярьдаг эхний зургаан оролцогчийн өгөгдлийг <a href="#tbl-redundant-data-paired" class="quarto-xref">Table&nbsp;<span>23.4</span></a>-д харуулав. Илүүц хувь 16 зүйлтэй даалгаварт илүү өндөр харагдаж байгаа ч, өгөгдөлд ажиглагдсан зөрүүнүүд байгалийн хувьсах чанараас үүдсэн байж болох эсэхийг таамаглал шалгалт хэлж өгнө.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-redundant-data-paired" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-redundant-data-paired-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.4: Англиар ярьдаг зургаан оролцогч ба илүүцийн зөрүү.
+</figcaption><div aria-describedby="tbl-redundant-data-paired-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">subject</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">redundant_perc_4</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">redundant_perc_16</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">diff_redundant_perc</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 3em;">1</td>
+<td style="text-align: right; width: 12em;">100</td>
+<td style="text-align: right; width: 12em;">100</td>
+<td style="text-align: right; width: 12em;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 3em;">2</td>
+<td style="text-align: right; width: 12em;">0</td>
+<td style="text-align: right; width: 12em;">0</td>
+<td style="text-align: right; width: 12em;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 3em;">3</td>
+<td style="text-align: right; width: 12em;">100</td>
+<td style="text-align: right; width: 12em;">100</td>
+<td style="text-align: right; width: 12em;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 3em;">4</td>
+<td style="text-align: right; width: 12em;">10</td>
+<td style="text-align: right; width: 12em;">80</td>
+<td style="text-align: right; width: 12em;">70</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 3em;">5</td>
+<td style="text-align: right; width: 12em;">0</td>
+<td style="text-align: right; width: 12em;">90</td>
+<td style="text-align: right; width: 12em;">90</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 3em;">6</td>
+<td style="text-align: right; width: 12em;">0</td>
+<td style="text-align: right; width: 12em;">70</td>
+<td style="text-align: right; width: 12em;">70</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Бид судалгааны асуултад дараах таамаглалтай таамаглал шалгалтаар хариулж болно:</p>
+<p><span class="math display">\[H_0: \mu_{diff} = 0\]</span> <span class="math display">\[H_A: \mu_{diff} \ne 0\]</span></p>
+<p>энд <span class="math inline">\(\mu_{diff}\)</span> нь 16 зүйлтэй дэлгэцийг 4 зүйлтэй дэлгэцтэй харьцуулсан үеийн илүүц хувийн жинхэнэ зөрүү юм. Хосолсон зөрүүний жинхэнэ дундажтай холбоотой таамаглалыг үнэлэхэд хэрэглэдэг тооцооллын арга нь ажиглагдсан хувийг хоёр бүлгийн (4 зүйлтэй ба 16 зүйлтэй) хооронд, гэхдээ нэг оролцогчийн <strong>дотор</strong> сэлгэдэг гэдгийг санаарай. Сэлгэх үйл явц нь тэг таамаглал үнэн байх нөхцөлд түүврийн боломжит зөрүүнүүдийг давтан тооцоолох боломжийг олгодог.</p>
+<p><a href="#fig-eng-viz" class="quarto-xref">Figure&nbsp;<span>23.5</span></a> нь хоёр нөхцөлийн хооронд сэлгэсэн илүүц хувиудын 1,000 дундаж зөрүүний тархалтыг харуулж байна. Зүйлсийн дэлгэц бүрт илүүц хувийг санамсаргүй оноох бүтэц нь өгөгдлийг тэнцвэржүүлж, ямар ч зөрүүнүүдийн дундаж тэг болох тул тархалт 0 дээр төвлөрч байгааг анхаараарай.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-eng-viz" class="quarto-float quarto-figure quarto-figure-center anchored" alt="4 ба 16 зүйлтэй зураг үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний хувийн 1,000 дундаж зөрүүний тархалт. Тархалт дээр түүвэр дэх ажиглагдсан дундаж зөрүүг (тасралтгүй шугам), мөн эсрэг чиглэлийн зөрүүг (тасархай шугам) давхарлан харуулав. Эсрэг чиглэлийн зөрүү нь сүүлд маш хол оршиж, p-утгыг ойролцоогоор 0 болгож байна.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-eng-viz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-applications_files/figure-html/fig-eng-viz-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;23.5: 4 ба 16 зүйлтэй зураг үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний хувийн 1,000 дундаж зөрүүний тархалт. Тархалт дээр түүвэр дэх ажиглагдсан дундаж зөрүүг (тасралтгүй шугам), мөн эсрэг чиглэлийн зөрүүг (тасархай шугам) давхарлан харуулав. Эсрэг чиглэлийн зөрүү нь сүүлд маш хол оршиж, p-утгыг ойролцоогоор 0 болгож байна."><img src="inference-applications_files/figure-html/fig-eng-viz-1.png" class="img-fluid figure-img" style="width:90.0%" alt="4 ба 16 зүйлтэй зураг үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний хувийн 1,000 дундаж зөрүүний тархалт. Тархалт дээр түүвэр дэх ажиглагдсан дундаж зөрүүг (тасралтгүй шугам), мөн эсрэг чиглэлийн зөрүүг (тасархай шугам) давхарлан харуулав. Эсрэг чиглэлийн зөрүү нь сүүлд маш хол оршиж, p-утгыг ойролцоогоор 0 болгож байна."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eng-viz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.5: 4 ба 16 зүйлтэй зураг үзсэн англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний хувийн 1,000 дундаж зөрүүний тархалт. Тархалт дээр түүвэр дэх ажиглагдсан дундаж зөрүүг (тасралтгүй шугам), мөн эсрэг чиглэлийн зөрүүг (тасархай шугам) давхарлан харуулав. Эсрэг чиглэлийн зөрүү нь сүүлд маш хол оршиж, p-утгыг ойролцоогоор 0 болгож байна.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>p-утга ийм бага тул бид тэг таамаглалыг няцааж, өгөгдөл нь англи хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний дундаж хувь өөр өөр дэлгэцүүдийн хооронд ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо өгч байна гэж дүгнэнэ.</p>
+</section><section id="хоёр-бие-даасан-дундажийн-шалгалт" class="level3" data-number="23.3.4"><h3 data-number="23.3.4" class="anchored" data-anchor-id="хоёр-бие-даасан-дундажийн-шалгалт">
+<span class="header-section-number">23.3.4</span> Хоёр бие даасан дундажийн шалгалт</h3>
+<p>Эцэст нь “Илүүц тэмдэг нэр хэрэглээ англи хэлтэн ба испани хэлтнүүдийн хооронд хэрхэн ялгаатай вэ?” гэсэн асуултыг авч үзье. Англи хэлтнүүд испани хэлтнүүдээс бие даасан боловч нэг ижил субъектуудад хоёр төрлийн дэлгэцийг үзүүлсэн тул ажиглалтуудын бие даасан байдлыг хадгалах хэрээр хоёр төрлийн дэлгэцийн (4 ба 16 зүйлтэй) өгөгдлийг нэгтгэж болохгүй. Иймд хэлний ялгааны талаарх асуултуудад хариулахын тулд бид хоёр таамаглал шалгалт хийх хэрэгтэй: нэг нь сийрэг дэлгэцэд, нөгөө нь нягт дэлгэцэд. Шалгалт бүрд таамаглалууд дараах байдалтай байна:</p>
+<p><span class="math display">\[H_0: \mu_{English} = \mu_{Spanish}\]</span> <span class="math display">\[H_A: \mu_{English} \ne \mu_{Spanish}\]</span></p>
+<p>Энд рандомчлолын үйл явц хосолсон тохиолдлоос арай өөр байна (учир нь англи болон испани хэлтнүүд хоёр бүлгийн хооронд байгалийн хосолсон байдалгүй). Судалгааны асуултад тооцооллын аргаар хариулахын тулд бид тэг таамаглал үнэн (англи ба испани хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний дундаж хувь хооронд ялгаагүй) гэсэн таамаглалын дор бүх оролцогчдын өгөгдлийг сэлгэдэг рандомчлолын шинжилгээг хэрэглэж болно.</p>
+<p><a href="#fig-compare-lang-viz" class="quarto-xref">Figure&nbsp;<span>23.6</span></a> хоёр таамаглал шалгалт тус бүрийн тэг тархалтыг харуулж байна. 4 зүйлтэй дэлгэцийн харьцуулалтын p-утга маш бага (0.002) харин 16 зүйлтэй дэлгэцийн p-утга хамаагүй том (0.114) байна.</p>
+<div class="cell">
+<div id="fig-compare-lang-viz" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-compare-lang-viz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<div id="fig-compare-lang-viz-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Англи ба испани хэлтнүүдийн хоорондох илүүц тэмдэг нэр хэрэглээний хувийн рандомчлогдсон дундажуудын 1,000 зөрүүний тархалт. График А нь 4 зүйлтэй дэлгэцийн зөрүүнүүдийг, график Б нь 16 зүйлтэй дэлгэцийн зөрүүнүүдийг харуулна. График бүрт түүвэр дэх ажиглагдсан зөрүүнүүд (тасралтгүй шугам) болон эсрэг чиглэлийн зөрүүнүүд (тасархай шугам) давхарлан харуулагдсан. 4 зүйлтэй дэлгэцэд ажиглагдсан утга рандомчлогдсон дундажийн тархалтаас гарч болох ажиглалт гэж харагдахгүй байна. 16 зүйлтэй дэлгэцэд ажиглагдсан утга рандомчлогдсон дундажийн тархалт дээрх боломжит утга боловч тархалтын сүүлд оршсоор байна. ">
+<figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-compare-lang-viz-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-applications_files/figure-html/fig-compare-lang-viz-1.png" class="lightbox" data-gallery="fig-compare-lang-viz" title="Figure&nbsp;23.6&nbsp;(a): 4 зүйлтэй дэлгэцийн зөрүүнүүд."><img src="inference-applications_files/figure-html/fig-compare-lang-viz-1.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-compare-lang-viz" alt="Англи ба испани хэлтнүүдийн хоорондох илүүц тэмдэг нэр хэрэглээний хувийн рандомчлогдсон дундажуудын 1,000 зөрүүний тархалт. График А нь 4 зүйлтэй дэлгэцийн зөрүүнүүдийг, график Б нь 16 зүйлтэй дэлгэцийн зөрүүнүүдийг харуулна. График бүрт түүвэр дэх ажиглагдсан зөрүүнүүд (тасралтгүй шугам) болон эсрэг чиглэлийн зөрүүнүүд (тасархай шугам) давхарлан харуулагдсан. 4 зүйлтэй дэлгэцэд ажиглагдсан утга рандомчлогдсон дундажийн тархалтаас гарч болох ажиглалт гэж харагдахгүй байна. 16 зүйлтэй дэлгэцэд ажиглагдсан утга рандомчлогдсон дундажийн тархалт дээрх боломжит утга боловч тархалтын сүүлд оршсоор байна. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-compare-lang-viz-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) 4 зүйлтэй дэлгэцийн зөрүүнүүд.
+</figcaption></figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div id="fig-compare-lang-viz-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Англи ба испани хэлтнүүдийн хоорондох илүүц тэмдэг нэр хэрэглээний хувийн рандомчлогдсон дундажуудын 1,000 зөрүүний тархалт. График А нь 4 зүйлтэй дэлгэцийн зөрүүнүүдийг, график Б нь 16 зүйлтэй дэлгэцийн зөрүүнүүдийг харуулна. График бүрт түүвэр дэх ажиглагдсан зөрүүнүүд (тасралтгүй шугам) болон эсрэг чиглэлийн зөрүүнүүд (тасархай шугам) давхарлан харуулагдсан. 4 зүйлтэй дэлгэцэд ажиглагдсан утга рандомчлогдсон дундажийн тархалтаас гарч болох ажиглалт гэж харагдахгүй байна. 16 зүйлтэй дэлгэцэд ажиглагдсан утга рандомчлогдсон дундажийн тархалт дээрх боломжит утга боловч тархалтын сүүлд оршсоор байна. ">
+<figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-compare-lang-viz-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-applications_files/figure-html/fig-compare-lang-viz-2.png" class="lightbox" data-gallery="fig-compare-lang-viz" title="Figure&nbsp;23.6&nbsp;(b): 16 зүйлтэй дэлгэцийн зөрүүнүүд."><img src="inference-applications_files/figure-html/fig-compare-lang-viz-2.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-compare-lang-viz" alt="Англи ба испани хэлтнүүдийн хоорондох илүүц тэмдэг нэр хэрэглээний хувийн рандомчлогдсон дундажуудын 1,000 зөрүүний тархалт. График А нь 4 зүйлтэй дэлгэцийн зөрүүнүүдийг, график Б нь 16 зүйлтэй дэлгэцийн зөрүүнүүдийг харуулна. График бүрт түүвэр дэх ажиглагдсан зөрүүнүүд (тасралтгүй шугам) болон эсрэг чиглэлийн зөрүүнүүд (тасархай шугам) давхарлан харуулагдсан. 4 зүйлтэй дэлгэцэд ажиглагдсан утга рандомчлогдсон дундажийн тархалтаас гарч болох ажиглалт гэж харагдахгүй байна. 16 зүйлтэй дэлгэцэд ажиглагдсан утга рандомчлогдсон дундажийн тархалт дээрх боломжит утга боловч тархалтын сүүлд оршсоор байна. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-compare-lang-viz-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) 16 зүйлтэй дэлгэцийн зөрүүнүүд.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-compare-lang-viz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.6: Англи ба испани хэлтнүүдийн хоорондох илүүц тэмдэг нэр хэрэглээний хувийн рандомчлогдсон дундажуудын 1,000 зөрүүний тархалт. График бүрт түүвэр дэх ажиглагдсан зөрүүнүүд (тасралтгүй шугам) болон эсрэг чиглэлийн зөрүүнүүдийг (тасархай шугам) давхарлан харуулав.
+</figcaption></figure>
+</div>
+</div>
+<p>p-утгуудад (тэг мэдэгдлээс хазайлтын хэмжүүр) үндэслэн, өгөгдөл нь 4 зүйлтэй дэлгэцэд (бага p-утга) хэл хоорондын илүүц тэмдэг нэр хэрэглээний дундаж хувь ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо өгч байгаа ч 16 зүйлтэй дэлгэцэд (бага биш p-утга) өгөхгүй байна гэж бид дүгнэж болно. Үр дүн нь англи ба испани хэлтнүүдийн илүүц тэмдэг нэр хэрэглээний хэлний хэв шинж нягт дэлгэцэд сийрэг дэлгэцээс илүү төстэй байж болохыг санал болгож байна.</p>
+</section></section><section id="sec-inference-tutorials" class="level2" data-number="23.4"><h2 data-number="23.4" class="anchored" data-anchor-id="sec-inference-tutorials">
+<span class="header-section-number">23.4</span> Интерактив R хичээлүүд</h2>
+<p>Энэ хэсэгт сурсан ойлголтуудаа дараах өөрийн хурдаар үзэх хичээлүүдээр R дээр судлаарай. Эхлэхэд танд зөвхөн вэб хөтөч хэрэгтэй!</p>
+<div class="alltutorials">
+<p><a href="https://openintrostat.github.io/ims-tutorials/05-infer/">Хичээл 5: Статистик дүгнэлт</a></p>
+</div>
+<div class="singletutorial">
+<p><a href="https://openintro.shinyapps.io/ims-05-infer-01/">Хичээл 5 - Хичээл 1: Нэг харьцааны дүгнэлт</a></p>
+</div>
+<div class="singletutorial">
+<p><a href="https://openintro.shinyapps.io/ims-05-infer-02/">Хичээл 5 - Хичээл 2: Харьцаануудыг харьцуулах таамаглал шалгалт</a></p>
+</div>
+<div class="singletutorial">
+<p><a href="https://openintro.shinyapps.io/ims-05-infer-03/">Хичээл 5 - Хичээл 3: Бие даасан байдлын хи-квадрат шалгалт</a></p>
+</div>
+<div class="singletutorial">
+<p><a href="https://openintro.shinyapps.io/ims-05-infer-04/">Хичээл 5 - Хичээл 4: Хи-квадрат тохироодын шалгалт</a></p>
+</div>
+<div class="singletutorial">
+<p><a href="https://openintro.shinyapps.io/ims-05-infer-05/">Хичээл 5 - Хичээл 5: Параметр үнэлэх бутстрап</a></p>
+</div>
+<div class="singletutorial">
+<p><a href="https://openintro.shinyapps.io/ims-05-infer-06/">Хичээл 5 - Хичээл 6: t-тархалттай танилцах нь</a></p>
+</div>
+<div class="singletutorial">
+<p><a href="https://openintro.shinyapps.io/ims-05-infer-07/">Хичээл 5 - Хичээл 7: Хоёр дундажийн зөрүүний дүгнэлт</a></p>
+</div>
+<div class="singletutorial">
+<p><a href="https://openintro.shinyapps.io/ims-05-infer-08/">Хичээл 5 - Хичээл 8: Олон дундажийг харьцуулах нь</a></p>
+</div>
+<p>Энэ номыг дэмжих хичээлүүдийн бүрэн жагсаалтыг <a href="https://openintrostat.github.io/ims-tutorials">энд</a> мөн үзэх боломжтой.</p>
+</section><section id="sec-inference-labs" class="level2" data-number="23.5"><h2 data-number="23.5" class="anchored" data-anchor-id="sec-inference-labs">
+<span class="header-section-number">23.5</span> R лабораторийн ажлууд</h2>
+<p>Өгөгдлийн шинжилгээний кейс судалгаагаар чиглүүлдэг тооцооллын лабораторийн ажлуудаар энэ хэсэгт сурсан ойлголтуудаа R дээр цаашид хэрэгжүүлээрэй.</p>
+<div class="singlelab">
+<p><a href="https://www.openintro.org/go?id=ims-r-lab-infer-1">Категори хариултуудын дүгнэлт - Жолоо барихдаа мессеж бичих нь</a></p>
+</div>
+<div class="singlelab">
+<p><a href="https://www.openintro.org/go?id=ims-r-lab-infer-2">Тоон хариултуудын дүгнэлт - Залуучуудын эрсдэлтэй зан үйлийн тандан судалгааны систем</a></p>
+</div>
+<p>Энэ номыг дэмжих лабораторийн ажлуудын бүрэн жагсаалтыг <a href="https://www.openintro.org/go?id=ims-r-labs">энд</a> мөн үзэх боломжтой.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-rubio-fernandez2021" class="csl-entry" role="listitem">
+Rubio-Fernandez, P., F. Mollica, and J. Jara-Ettinger. 2021. <span>«Speakers and Listeners Exploit Word Order for Communicative Efficiency: A Cross-Linguistic Investigation.»</span> <em>Journal of Experimental Psychology: General</em> 150 (3): 583–94. <a href="https://doi.org/10.1037/xge0000963">https://doi.org/10.1037/xge0000963</a>.
+</div>
+</div>
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./inference-many-means.html" class="pagination-link" aria-label="Олон дунджийг харьцуулах статистик дүгнэлт">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Олон дунджийг харьцуулах статистик дүгнэлт</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./inferential-modeling.html" class="pagination-link" aria-label="Дүгнэлт хийх загварчлал">
+        <span class="nav-page-text">Дүгнэлт хийх загварчлал</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>

@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Mine Çetinkaya-Rundel and Johanna Hardin">
+<title>16&nbsp; Нэг пропорцийн статистик дүгнэлт – Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./inference-two-props.html" rel="next">
+<link href="./statistical-inference.html" rel="prev">
+<link href="./images/openintro.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-31f71cfee8fb6cb433a9ce015cec3520.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bad277ada0eb1bc553670a36450029fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Үр дүн олдсонгүй",
+    "search-matching-documents-text": "таарах хуудас",
+    "search-copy-link-title": "Холбоос хуулах",
+    "search-hide-matches-text": "Нэмэлт үр дүнг нуух",
+    "search-more-match-text": "нэмэлт үр дүн",
+    "search-more-matches-text": "нэмэлт үр дүн",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="site_libs/kePrint-0.0.1/kePrint.js"></script><link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="site_libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./statistical-inference.html">Статистик дүгнэлт</a></li><li class="breadcrumb-item"><a href="./inference-one-prop.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IMS2-т тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Зохиогчид</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./introduction-to-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Өгөгдлийн удиртгал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Өгөгдлийн удиртгал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдөлтэй танилцах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдөл</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./exploratory-data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Exploratory data analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Exploratory data analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ангиллын өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-numerical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Тоон өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./regression-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Регрессийн загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Регрессийн загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./foundations-of-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Дүгнэлтийн үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Дүгнэлтийн үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-randomization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Санамсаргүйжүүлэлтээр таамаглал шалгах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-bootstrapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-mathematical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Шийдвэрийн алдаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлтийн үндэс</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./statistical-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Статистик дүгнэлт</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Статистик дүгнэлт">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-prop.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-props.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-paired-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Хосолсон дундажуудыг харьцуулах дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-many-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Олон дунджийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./inferential-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Дүгнэлт хийх загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Дүгнэлт хийх загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Логистик регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал ба статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exercise-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Дасгалын хариу</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ашигласан материал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Гарчиг</h2>
+   
+  <ul>
+<li>
+<a href="#sec-one-prop-null-boot" id="toc-sec-one-prop-null-boot" class="nav-link active" data-scroll-target="#sec-one-prop-null-boot"><span class="header-section-number">16.1</span> Пропорцийн бутстрэп шалгалт</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB" id="toc-ажиглагдсан-өгөгдөл" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB"><span class="header-section-number">16.1.1</span> Ажиглагдсан өгөгдөл</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB" id="toc-статистикийн-хэлбэлзэл" class="nav-link" data-scroll-target="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB"><span class="header-section-number">16.1.2</span> Статистикийн хэлбэлзэл</a></li>
+  <li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D0%B1%D0%B0-%D1%82%D1%8D%D0%B3-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D1%83%D1%83%D0%B4" id="toc-ажиглагдсан-статистик-ба-тэг-статистикууд" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D0%B1%D0%B0-%D1%82%D1%8D%D0%B3-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D1%83%D1%83%D0%B4"><span class="header-section-number">16.1.3</span> Ажиглагдсан статистик ба тэг статистикууд</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-one-prop-norm" id="toc-sec-one-prop-norm" class="nav-link" data-scroll-target="#sec-one-prop-norm"><span class="header-section-number">16.2</span> Пропорцийн математик загвар</a>
+  <ul class="collapse">
+<li><a href="#%D0%BD%D3%A9%D1%85%D1%86%D0%BB%D2%AF%D2%AF%D0%B4" id="toc-нөхцлүүд" class="nav-link" data-scroll-target="#%D0%BD%D3%A9%D1%85%D1%86%D0%BB%D2%AF%D2%AF%D0%B4"><span class="header-section-number">16.2.1</span> Нөхцлүүд</a></li>
+  <li><a href="#%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B9%D0%BD-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B7%D0%B0%D0%B2%D1%81%D0%B0%D1%80" id="toc-пропорцийн-итгэх-завсар" class="nav-link" data-scroll-target="#%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B9%D0%BD-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B7%D0%B0%D0%B2%D1%81%D0%B0%D1%80"><span class="header-section-number">16.2.2</span> Пропорцийн итгэх завсар</a></li>
+  <li><a href="#%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB" id="toc-түүврийн-пропорцийн-хэлбэлзэл" class="nav-link" data-scroll-target="#%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB"><span class="header-section-number">16.2.3</span> Түүврийн пропорцийн хэлбэлзэл</a></li>
+  <li><a href="#%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D1%82%D2%AF%D0%B2%D1%88%D0%BD%D0%B8%D0%B9%D0%B3-%D3%A9%D3%A9%D1%80%D1%87%D0%BB%D3%A9%D1%85" id="toc-итгэх-түвшнийг-өөрчлөх" class="nav-link" data-scroll-target="#%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D1%82%D2%AF%D0%B2%D1%88%D0%BD%D0%B8%D0%B9%D0%B3-%D3%A9%D3%A9%D1%80%D1%87%D0%BB%D3%A9%D1%85"><span class="header-section-number">16.2.4</span> Итгэх түвшнийг өөрчлөх</a></li>
+  <li><a href="#%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B9%D0%BD-%D1%82%D0%B0%D0%B0%D0%BC%D0%B0%D0%B3%D0%BB%D0%B0%D0%BB-%D1%88%D0%B0%D0%BB%D0%B3%D0%B0%D0%BB%D1%82" id="toc-пропорцийн-таамаглал-шалгалт" class="nav-link" data-scroll-target="#%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B9%D0%BD-%D1%82%D0%B0%D0%B0%D0%BC%D0%B0%D0%B3%D0%BB%D0%B0%D0%BB-%D1%88%D0%B0%D0%BB%D0%B3%D0%B0%D0%BB%D1%82"><span class="header-section-number">16.2.5</span> Пропорцийн таамаглал шалгалт</a></li>
+  <li><a href="#%D0%BD%D3%A9%D1%85%D1%86%D0%BB%D0%B8%D0%B9%D0%B3-%D0%B7%D3%A9%D1%80%D1%87%D0%B8%D1%85" id="toc-нөхцлийг-зөрчих" class="nav-link" data-scroll-target="#%D0%BD%D3%A9%D1%85%D1%86%D0%BB%D0%B8%D0%B9%D0%B3-%D0%B7%D3%A9%D1%80%D1%87%D0%B8%D1%85"><span class="header-section-number">16.2.6</span> Нөхцлийг зөрчих</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-chp16-review" id="toc-sec-chp16-review" class="nav-link" data-scroll-target="#sec-chp16-review"><span class="header-section-number">16.3</span> Бүлгийн тойм</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9" id="toc-хураангуй" class="nav-link" data-scroll-target="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9"><span class="header-section-number">16.3.1</span> Хураангуй</a></li>
+  <li><a href="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE" id="toc-нэр-томьёо" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE"><span class="header-section-number">16.3.2</span> Нэр томьёо</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-chp16-exercises" id="toc-sec-chp16-exercises" class="nav-link" data-scroll-target="#sec-chp16-exercises"><span class="header-section-number">16.4</span> Дасгалууд</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./statistical-inference.html">Статистик дүгнэлт</a></li><li class="breadcrumb-item"><a href="./inference-one-prop.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-inference-one-prop" class="quarto-section-identifier"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="chapterintro">
+<p>Одоо категорийн өгөгдлийн статистик дүгнэлт рүү шилжиж, <a href="foundations-randomization.html" class="quarto-xref">Бүлэг&nbsp;<span>11</span></a>-д үзсэн таамаглал шалгалтын олон үндсэн ойлголтыг дахин авч үзье.</p>
+<p>Бид гурван өгөгдлийн бүтцийг нарийвчлан авч үзнэ: нэг хоёртын (binary) хувьсагчийг ганц пропорцоор нэгтгэх; хоёр хоёртын хувьсагчийг хоёр пропорцийн зөрүүгээр нэгтгэх; хоёр категорийн хувьсагчийг хоёр талт хүснэгтээр нэгтгэх. Тохирох үед өгөгдлийн бүтэц бүрийг <a href="foundations-randomization.html" class="quarto-xref">Бүлэг&nbsp;<span>11</span></a>, <a href="foundations-bootstrapping.html" class="quarto-xref">Бүлэг&nbsp;<span>12</span></a>, <a href="foundations-mathematical.html" class="quarto-xref">Бүлэг&nbsp;<span>13</span></a>-д үзсэн гурван аргаар, өөрөөр хэлбэл рандомчлолын шалгалт, бутстрэп, математик загвар гэсэн аргуудаар тус тус шинжилнэ.</p>
+<p>Статистик дүгнэлтийн ойлголтууд дээр тулгуурлан хөгжихийн хэрээр статистик дүгнэлтийн шинэ суурь ойлголтуудтай танилцана. Жишээ нь, хэвийн загвар хэзээ тохиромжтой байх нөхцлүүд; таамаглал шалгалтын хоёр төрлийн алдааны түвшин; итгэх завсарт итгэх түвшнийг сонгох зэргийг авч үзнэ.</p>
+</div>
+<p>Бид <a href="foundations-bootstrapping.html" class="quarto-xref">Бүлэг&nbsp;<span>12</span></a>-д нэг пропорцийн дүгнэлтийн аргуудтай танилцаж, цэгэн үнэлгээ болон итгэх завсрыг судалсан. Энэ хэсэгт эдгээр сэдвийг дахин сэргээж, нэг пропорцийн нөхцөлд өгөгдөл цуглуулахдаа түүврийн хэмжээг хэрхэн зөв сонгохыг авч үзнэ.</p>
+<p>Нэг пропорц дээр төвлөрсөн судалгаанд хэмжигдэж буй хувьсагч зөвхөн нэг байдгийг анхаарна уу. Ажиглалтын нэгж бүрийн хувьд тухайн ганц хувьсагчийг амжилт эсвэл бүтэлгүйтэл гэж хэмждэг (жишээ нь, “мэс заслын хүндрэл” ба “мэс заслын хүндрэлгүй”). Судалгааны асуулт зөвхөн нэг хувьсагч дээр төвлөрч байгаа учир тухайн хувьсагчийг өөр (тайлбарлагч) хувьсагчийн дагуу рандомчлох боломжгүй. Иймээс бид нэг пропорц дээр төвлөрөхдөө рандомчлолыг шинжилгээний хэрэгсэл болгон ашиглахгүй. Үүний оронд өгөгдсөн таамаглалыг шалгахад бутстрэп аргуудыг хэрэглэх бөгөөд холбогдох математик загваруудыг дахин авч үзнэ.</p>
+<section id="sec-one-prop-null-boot" class="level2" data-number="16.1"><h2 data-number="16.1" class="anchored" data-anchor-id="sec-one-prop-null-boot">
+<span class="header-section-number">16.1</span> Пропорцийн бутстрэп шалгалт</h2>
+<p><span class="math inline">\(H_0\)</span> үнэн байх үеийн бутстрэп симуляцийн ойлголт нь <a href="foundations-bootstrapping.html" class="quarto-xref">Бүлэг&nbsp;<span>12</span></a>-д үзүүлсэн, <span class="math inline">\(H_0\)</span>-ийн талаар ямар ч таамаглалгүйгээр бутстрэп хийсэн тохиолдлын судалгаануудын санаатай төстэй. Бид <span class="math inline">\(p\)</span>-ийн таамагласан утгыг (<span class="math inline">\(p_0\)</span> гэж нэрлэнэ) шалгах тул таамаглал шалгалтын бутстрэп симуляц нь дурын түүврийн хэмжээнд хэрэглэх боломжтой гэсэн сайн давуутай (жижиг түүвэрт маш том ашигтай, том түүвэрт сайн хувилбар болно).</p>
+<p>Бид <a href="foundations-bootstrapping.html#sec-case-study-med-consult" class="quarto-xref"><span>Section 12.1</span></a> дахь эмнэлгийн зөвлөхийн жишээг өргөтгөнө. Харин хүндрэлийн жинхэнэ хувийн завсрын үнэлгээг олохын оронд тодорхой нэг мэдэгдлийг шалгана.</p>
+<section id="ажиглагдсан-өгөгдөл" class="level3" data-number="16.1.1"><h3 data-number="16.1.1" class="anchored" data-anchor-id="ажиглагдсан-өгөгдөл">
+<span class="header-section-number">16.1.1</span> Ажиглагдсан өгөгдөл</h3>
+<p>Жишээний нөхцлийг эргэн санацгаая: Эрхтэн хандивлагчид заримдаа тусгай “эмнэлгийн зөвлөх”-ийн тусламж хүсдэг. Эдгээр зөвлөхүүд мэс заслын бүх талаар өвчтөнд тусалж, мэс засал болон нөхөн сэргэлтийн үеийн хүндрэлийн магадлалыг бууруулахыг зорьдог. Өвчтөнүүд зөвлөхийг сонгохдоо зарим талаар тухайн зөвлөхийн үйлчлүүлэгчдийн түүхэн хүндрэлийн түвшинг харгалзаж болно. Нэг зөвлөх АНУ-д элэг хандивлагчийн мэс заслын дундаж хүндрэлийн түвшин ойролцоогоор 10% байдаг ч өөрийнх нь зохион байгуулсан элэг хандивлагчийн 62 мэс заслын зөвхөн 3-т нь хүндрэл гарсан гэдгийг дурдан өвчтөн татахыг оролдсон. Тэрээр үүнийг өөрийн ажил хүндрэлийг бууруулахад мэдэгдэхүйц хувь нэмэр оруулдгийн хүчтэй нотолгоо гэж мэдэгддэг (иймээс түүнийг ажилд авах хэрэгтэй гэж үздэг!).</p>
+<div class="workedexample">
+<p>Өгөгдлийг ашиглан түүний хүндрэлийн түвшин 10%-иас бага гэсэн мэдэгдлийг үнэлэх боломжтой юу?</p>
+<hr>
+<p>Үгүй. Мэдэгдэл нь шалтгаант холбоо байна гэсэн үг боловч өгөгдөл нь ажиглалтын шинжтэй. Энэ зөвлөхийг ажилд авсан өвчтөнүүдийн хүндрэлийн түвшин өөр шалтгаанаар бага байж болно.</p>
+<p>Энэ шалтгаант мэдэгдлийг үнэлэх боломжгүй ч эдгээр өгөгдлөөр холбоо байгаа эсэхийг шалгах боломжтой хэвээр байна. Үүний тулд бид дараах асуултыг тавина: хэрэв түүний хүндрэлийн түвшин АНУ-ын стандарт түвшингээс ялгаагүй бол <span class="math inline">\(\hat{p} = 0.0484\)</span> гэсэн бага хүндрэлийн түвшин зүгээр л санамсаргүй тохиолдлоор гарч болох уу?</p>
+</div>
+<div class="guidedpractice">
+<p>Зөвлөхийн ажил болон түүний үйлчлүүлэгчдийн хүндрэлийн жинхэнэ түвшин <span class="math inline">\(p\)</span>-ийн хоорондын холбоог шалгахын тулд таамаглалуудыг энгийн хэлээр болон статистикийн хэлээр бичнэ үү.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+<p>Хэвээр нь хэлэхэд, хэвийн тархалттай ажиллах нөхцлүүд хангагдахгүй байгаа тул (<a href="#sec-one-prop-norm" class="quarto-xref"><span>Section 16.2</span></a>-ийг үзнэ үү) түүврийн пропорцийн тодорхойгүй байдлыг хэвийн тархалтаар загварчилж болохгүй. Ингэвэл түүврийн статистикийн тодорхойгүй байдлыг дутуу үнэлэх болно. Гэсэн хэдий ч бид өмнөх Удирдамжтай дасгалын таамаглалуудыг хэвийн загваргүйгээр үнэлэхийг хүсч байна. Үүний тулд ажиглагдсан утга шиг, тэг утга <span class="math inline">\(p_0 = 0.10\)</span>-аас доош зөрсөн түүврийн утга <span class="math inline">\((\hat{p})\)</span> гарах боломжийг үнэлэх хэрэгтэй. Түүврийн утга нь таамагласан параметрээс хэр зөрж байгааг ихэвчлэн p-утгаар хэмждэг.</p>
+<p>p-утгыг тэг тархалтад үндэслэн тооцдог бөгөөд тэг тархалт гэдэг нь тэг таамаглал үнэн үеийн шалгуур статистикийн тархалт юм. Тэг таамаглал үнэн гэж үзвэл, ажиглагдсан шалгуур статистикийн адил хүчтэй, эсвэл түүнээс ч хүчтэй байдлаар өөр таамаглалыг дэмжих шалгуур статистик ажиглагдах магадлалыг олох замаар p-утгыг тооцоолж болно. Энд бид p-утгыг тооцоолохдоо бутстрэп симуляц ашиглана.</p>
+</section><section id="статистикийн-хэлбэлзэл" class="level3" data-number="16.1.2"><h3 data-number="16.1.2" class="anchored" data-anchor-id="статистикийн-хэлбэлзэл">
+<span class="header-section-number">16.1.2</span> Статистикийн хэлбэлзэл</h3>
+<p>Тэг таамаглал үнэн байсан тохиолдолд шалгуур статистик <span class="math inline">\((\hat{p})\)</span>-ийн түүврийн тархалтыг тодорхойлохыг хүсч байна. Өөрөөр хэлбэл, тэг таамаглал үнэн бол түүврийн пропорцууд хэр хэлбэлзэхийг харахыг хүсч байна. Дараа нь энэ мэдээллийг ашиглан тэг таамаглалыг няцаахад хангалттай нотолгоо байгаа эсэхийг шийднэ.</p>
+<p>Тэг таамаглалын дагуу элэг хандивлагчдын 10% нь мэс засал хийлгэх үед эсвэл дараа нь хүндрэлтэй байдаг. Энэ түвшин зөвлөхийн үйлчлүүлэгчдийн хувьд (өмнө хэмжигдсэн 62 биш, зөвлөхийн <em>бүх</em> үйлчлүүлэгчдийн хувьд) ялгаагүй гэж бодъё. Ийм тохиолдолд бид тэг тархалтаас хүндрэлийн түвшний түүврийн пропорцийг гаргахын тулд 62 үйлчлүүлэгчийг <em>симуляцлах</em> боломжтой. Таамагласан тэг параметрийн утгыг ашиглан ажиглалтуудыг симуляцлахыг ихэвчлэн <strong>параметрийн бутстрэп симуляц</strong> гэдэг боловч бид үүнийг “тэг таамаглалын мэдэгдлийн дагуу симуляцлах” гэж тайлбарлан нэрлэнэ.</p>
+<p><a href="foundations-bootstrapping.html" class="quarto-xref">Бүлэг&nbsp;<span>12</span></a>-д тайлбарласантай адилаар үйлчлүүлэгч бүрийг 10% нь улаан, 90% нь цагаан гантиг чулуутай уутаар симуляцлах боломжтой. Уутнаас (10% улаан гантигтай) гантиг сугалах нь <em>жинхэнэ хүндрэлийн түвшин 10% байвал</em> өвчтөнд хүндрэл гарч байгааг симуляцлах нэг арга юм. Хэрэв бид 62 гантиг сонгоод симуляцид хүндрэлтэй өвчтөнүүдийн пропорцийг <span class="math inline">\(\hat{p}_{sim1}\)</span> гэж тооцвол гарсан түүврийн пропорц нь тэг тархалтаас авсан нэг түүвэр болно.</p>
+<p>Симуляцлагдсан тохиолдлуудаас 5 нь хүндрэлтэй, 57 нь хүндрэлгүй байсан, өөрөөр хэлбэл <span class="math inline">\(\hat{p}_{sim1} = 5/62 = 0.081.\)</span></p>
+<div class="workedexample">
+<p>Тэг таамаглалыг няцаах эсэхээ шийдэхэд энэ нэг симуляц хангалттай юу?</p>
+<hr>
+<p>Үгүй. Таамаглалуудыг үнэлэхийн тулд энэ түүврийн тархалтаас авсан <em>ганц</em> утга биш, <span class="math inline">\(\hat{p}_{sim}\)</span>-ийн олон утгын тархалтыг харах шаардлагатай.</p>
+</div>
+</section><section id="ажиглагдсан-статистик-ба-тэг-статистикууд" class="level3" data-number="16.1.3"><h3 data-number="16.1.3" class="anchored" data-anchor-id="ажиглагдсан-статистик-ба-тэг-статистикууд">
+<span class="header-section-number">16.1.3</span> Ажиглагдсан статистик ба тэг статистикууд</h3>
+<p>Нэг симуляц нь тэг тархалтын талаар ойлголт өгөхөд хүрэлцэхгүй; олон симуляцийн судалгаа хэрэгтэй. Ойролцоогоор 10,000 хангалттай юм шиг санагддаг. Гэхдээ 10,000 судалгааг гараар симуляцлуулахаар хүн хөлслөх нь цаг хугацаа, мөнгийг дэмий үрэх явдал юм. Үүний оронд симуляцийг ихэвчлэн компьютерт програмчилдаг бөгөөд энэ нь хамаагүй үр ашигтай.</p>
+<p><a href="#fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful" class="quarto-xref">Figure&nbsp;<span>16.1</span></a> нь 10,000 симуляцлагдсан судалгааны үр дүнг харуулна. <span class="math inline">\(\hat{p} = 0.0484\)</span>-тэй тэнцүү эсвэл түүнээс бага пропорцуудыг сүүдэрлэсэн. Сүүдэрлэсэн хэсгүүд нь тэг тархалтын доорх, <span class="math inline">\(\hat{p}\)</span>-тэй дор хаяж адил хэмжээгээр өөр таамаглалыг дэмжих нотолгоо болох түүврийн пропорцуудыг илэрхийлнэ. <span class="math inline">\(\hat{p}_{sim} \leq 0.0484\)</span> байсан симуляцлагдсан түүврийн пропорц 1170 байлаа. Эдгээрийг ашиглан тэг тархалтын зүүн сүүлийн талбайг байгуулж, p-утгыг олно:</p>
+<p><span class="math display">\[\text{left tail area} = \frac{\text{Number of observed simulations with }\hat{p}_{sim} \leq \text{ 0.0484}}{10000}\]</span></p>
+<p>Симуляцлагдсан 10,000 <span class="math inline">\(\hat{p}_{sim}\)</span>-ийн 1170 нь <span class="math inline">\(\hat{p}\)</span>-тэй тэнцүү эсвэл түүнээс бага байлаа. Таамаглал шалгалт нэг талт тул p-утгын үнэлгээ энэ сүүлийн талбайтай тэнцүү байна: 0.117.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Жинхэнэ пропорц нь 0.1 байх тэг тархалтаас авсан 10,000 симуляцлагдсан түүврийн пропорцын гистограмм. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-one-prop_files/figure-html/fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;16.1: 10,000 симуляцлагдсан судалгаанаас үүсгэсэн \hat{p}-ийн тэг тархалт. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан."><img src="inference-one-prop_files/figure-html/fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Жинхэнэ пропорц нь 0.1 байх тэг тархалтаас авсан 10,000 симуляцлагдсан түүврийн пропорцын гистограмм. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.1: 10,000 симуляцлагдсан судалгаанаас үүсгэсэн <span class="math inline">\(\hat{p}\)</span>-ийн тэг тархалт. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="guidedpractice">
+<p>Тооцоолсон p-утга нь 0.117 бөгөөд ялгарах түвшин 0.05-аас их тул бид тэг таамаглалыг няцааж чадахгүй. Энэ нь юу гэсэн үг болохыг бодлогын нөхцөлд энгийн хэлээр тайлбарлана уу.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</div>
+<div class="guidedpractice">
+<p>Өмнөх Удирдамжтай дасгал дахь дүгнэлт нь зөвлөх ажлаа сайн хийдэг гэсэн үг үү? Тайлбарла.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+</div>
+<div class="important">
+<p><strong>Бутстрэп симуляцтай <span class="math inline">\(\hat{p}\)</span>-ийн тэг тархалт.</strong></p>
+<p>Статистикийн аргыг аль нь ч байсан p-утгыг үргэлж шалгуур статистикийн тэг тархалтыг шинжлэх замаар гаргадаг. Амжилт-бүтэлгүйтлийн нөхцөл хангагдаагүй үед хэвийн загвар нь <span class="math inline">\(\hat{p}\)</span> (түүврийн пропорц)-ийн тэг тархалтыг муу ойролцоолдог. Үүний оронд симуляцлагдсан түүврийн пропорцуудыг ашиглан тэг тархалтыг үүсгэж, энэ тархалтаар сүүлийн талбайг, өөрөөр хэлбэл p-утгыг тооцож болно.</p>
+</div>
+<p>Өмнөх Удирдамжтай дасгалд p-утгыг <em>үнэлсэн</em>. Симуляцлагдсан тэг тархалт нь түүврийн статистикийн түүврийн тархалтыг ойролцоогоор л тодорхойлдог тул энэ нь яг нарийн биш. Нарийн p-утгыг биномиал тархалтыг ашиглан гаргаж болох ч тэр аргыг энэ номонд авч үзэхгүй.</p>
+</section></section><section id="sec-one-prop-norm" class="level2" data-number="16.2"><h2 data-number="16.2" class="anchored" data-anchor-id="sec-one-prop-norm">
+<span class="header-section-number">16.2</span> Пропорцийн математик загвар</h2>
+<section id="нөхцлүүд" class="level3" data-number="16.2.1"><h3 data-number="16.2.1" class="anchored" data-anchor-id="нөхцлүүд">
+<span class="header-section-number">16.2.1</span> Нөхцлүүд</h3>
+<p><a href="foundations-mathematical.html#sec-normalDist" class="quarto-xref"><span>Section 13.2</span></a>-д бид хэвийн тархалтыг танилцуулж, статистикийн хэлбэлзлийг дүрслэх математик загвар болгон хэрхэн ашиглахыг үзүүлсэн. Түүврийн пропорц <span class="math inline">\(\hat{p}\)</span>-ийг хэвийн тархалтаар сайн загварчилж болох нөхцлүүд байдаг. Ажиглалтууд хараат бус, түүврийн хэмжээ хангалттай том үед хэвийн загвар түүврийн пропорцийн түүврийн тархалтыг нэлээд сайн дүрсэлнэ; харин ажиглалтууд нөхцлийг зөрчсөн үед хэвийн загвар нарийвчлалгүй байж болно. Ялангуяа, энэ нь түүврийн пропорцийн хэлбэлзлийг дутуу үнэлж болно.</p>
+<div class="important">
+<p><strong><span class="math inline">\(\hat{p}\)</span>-ийн түүврийн тархалт.</strong></p>
+<p>Жинхэнэ пропорц нь <span class="math inline">\(p\)</span> байх нийтлэгээс авсан <span class="math inline">\(n\)</span> хэмжээтэй түүвэрт суурилсан <span class="math inline">\(\hat{p}\)</span> (түүврийн пропорц)-ийн түүврийн тархалт дараах үед бараг хэвийн байна:</p>
+<ol type="1">
+<li>Түүврийн ажиглалтууд хараат бус, жишээ нь энгийн санамсаргүй түүвэр байх.</li>
+<li>Түүвэрт дор хаяж 10 амжилт, 10 бүтэлгүйтэл гарна гэж хүлээх, өөрөөр хэлбэл <span class="math inline">\(np\geq10\)</span> ба <span class="math inline">\(n(1-p)\geq10.\)</span> Үүнийг <strong>амжилт-бүтэлгүйтлийн нөхцөл</strong> гэнэ.</li>
+</ol>
+<p>Эдгээр нөхцөл хангагдсан үед <span class="math inline">\(\hat{p}\)</span>-ийн түүврийн тархалт нь дундаж нь <span class="math inline">\(p\)</span>, <span class="math inline">\(\hat{p}\)</span>-ийн стандарт алдаа нь <span class="math inline">\(SE = \sqrt{\frac{\ \hat{p}(1-\hat{p})\ }{n}}\)</span> байх бараг хэвийн тархалттай байна.</p>
+</div>
+<p>Алдааны хязгаар нь стандарт алдаагаар тодорхойлогддогийг санаарай. <span class="math inline">\(\hat{p}\)</span>-ийн алдааны хязгаарыг <span class="math inline">\(SE(\hat{p})\)</span>-аас шууд олж болно.</p>
+<div class="important">
+<p><strong><span class="math inline">\(\hat{p}\)</span>-ийн алдааны хязгаар.</strong></p>
+<p>Алдааны хязгаар нь <span class="math inline">\(z^\star \times \sqrt{\frac{\ \hat{p}(1-\hat{p})\ }{n}}\)</span> бөгөөд энд <span class="math inline">\(z^\star\)</span>-ийг хэвийн тархалтын заасан процентилээс тооцдог.</p>
+</div>
+<p> </p>
+<p>Бид ихэвчлэн жинхэнэ пропорц <span class="math inline">\(p\)</span>-г мэддэггүй тул нөхцлүүдийг шалгах болон стандарт алдааг үнэлэхийн тулд түүний оронд зарим утгыг орлуулна. Итгэх завсрын хувьд амжилт-бүтэлгүйтлийн нөхцлийг шалгах болон стандарт алдааг тооцоход түүврийн пропорц <span class="math inline">\(\hat{p}\)</span>-ийг ашиглана. Таамаглал шалгалтын хувьд ихэвчлэн <span class="math inline">\(p\)</span>-ийн оронд тэг утгыг, өөрөөр хэлбэл тэг таамаглалд мэдэгдсэн пропорцыг ашиглана.</p>
+<p>Хараат бус байх нөхцөл нь арай нарийн шаардлага юм. Энэ нь хангагдаагүй үед яагаад, хэрхэн зөрчигдсөнийг ойлгох нь чухал. Жишээ нь, ээлжийн түүврийн (convenience sample) өгөгдлийн угийн хазайлтыг үнэхээр засах статистикийн арга байдаггүй. Харин бид бөөгнөрлийн түүвэр (<a href="data-design.html#sec-samp-methods" class="quarto-xref"><span>Section 2.1.5</span></a>-ийг үзнэ үү) авсан бол ажиглалтууд хараат бус байхгүй ч өгөгдлийг шинжлэх тохиромжтой статистикийн аргууд байдаг (гэхдээ тэдгээр нь статистикийн ихэнх хоёр, гурав дахь курсийн хүрээнээс ч давсан зүйл).</p>
+<div class="workedexample">
+<p>Том түүврийн онолд суурилсан жишээнүүдэд бид <span class="math inline">\(\hat{p}\)</span>-ийг хэвийн тархалтаар загварчилсан. Эмнэлгийн зөвлөхийн тохиолдлын судалгаанд энэ яагаад тохиромжгүй вэ?</p>
+<hr>
+<p>Мэс засал бүр өөр өөр мэс заслын багаас хийгдсэн бол хараат бус гэсэн таамаглал үндэслэлтэй байж болно. Гэвч амжилт-бүтэлгүйтлийн нөхцөл хангагдаагүй. Тэг таамаглалын дагуу бид <span class="math inline">\(62 \times 0.10 = 6.2\)</span> хүндрэл гарна гэж хүлээх бөгөөд энэ нь хэвийн ойролцоололд шаардлагатай 10-аас бага байна.</p>
+</div>
+<p>Энэ ном нь сайн хязгаарлагдсан статистикийн бодлогод чиглэсэн ч энэ нь маш өргөн хүрээний өгөгдөл, нөхцөлд тохирох статистикийн аргуудын асар том сангийн зөвхөн эхний ном гэдгийг санаарай.</p>
+</section><section id="пропорцийн-итгэх-завсар" class="level3" data-number="16.2.2"><h3 data-number="16.2.2" class="anchored" data-anchor-id="пропорцийн-итгэх-завсар">
+<span class="header-section-number">16.2.2</span> Пропорцийн итгэх завсар</h3>
+<p> </p>
+<p>Итгэх завсар нь <span class="math inline">\(p\)</span> параметрийн боломжит утгуудын мужийг өгдөг бөгөөд <span class="math inline">\(\hat{p}\)</span>-ийг хэвийн тархалтаар загварчилж болох үед <span class="math inline">\(p\)</span>-ийн итгэх завсар <span class="math inline">\(\hat{p} \pm z^{\star} \times SE\)</span> хэлбэртэй байдаг. <span class="math inline">\(\hat{p}\)</span> нь түүврийн пропорц гэдгийг бид харсан. <span class="math inline">\(z^{\star}\)</span> утга нь итгэх түвшнийг тодорхойлох бөгөөд (өмнө нь 1.96 гэж авсан) доорх жишээнүүдэд нарийвчлан авч үзнэ. Стандарт алдаа <span class="math inline">\(SE\)</span>-ийн утга нь түүврийн хэмжээнээс ихээхэн хамаарна.</p>
+<div class="important">
+<p><strong>Нэг пропорц <span class="math inline">\(\hat{p}\)</span>-ийн стандарт алдаа.</strong></p>
+<p><span class="math inline">\(\widehat{p}\)</span> (түүврийн пропорц)-ийн тархалт бараг хэвийн байх нөхцлүүд хангагдсан үед ганц пропорц <span class="math inline">\(\widehat{p}\)</span>-ийн <strong>хэлбэлзлийг</strong> дараах томьёо сайн дүрсэлнэ:</p>
+<p><span class="math display">\[SE(\hat{p}) = \sqrt{\frac{p(1-p)}{n}}\]</span></p>
+<p>Бид <span class="math inline">\(p\)</span> (нийтлэгийн магадлал буюу пропорц)-ийн жинхэнэ утгыг бараг хэзээ ч мэддэггүйг анхаарна уу. Илүү хэрэгтэй томьёо нь:</p>
+<p><span class="math display">\[
+SE(\hat{p}) \approx \sqrt{\frac{(\mbox{best guess of }p)(1 - \mbox{best guess of }p)}{n}}
+\]</span></p>
+<p>Таамаглал шалгахдаа <span class="math inline">\(p\)</span>-ийн хамгийн сайн таамаглал болгон <span class="math inline">\(p_0\)</span>-ийг (тэг таамаглалд заасан пропорц) ашиглана. Итгэх завсрын хувьд <span class="math inline">\(p\)</span>-ийн хамгийн сайн таамаглал болгон <span class="math inline">\(\widehat{p}\)</span>-ийг ашиглана.</p>
+</div>
+<div class="guidedpractice">
+<p>Бүртгэлтэй сонгогчдоос (өөрөөр хэлбэл санамсаргүй түүврээс) хууль ёсны марихуаныг дэмжих эсэхийг асууж, хэмжээ нь 300 байх олон санал асуулга авна гэж бодъё. Бүх сонгогчдын ойролцоогоор 2/3 нь хууль ёсны марихуаныг дэмждэг гэж таамаглаж байна. Түүврийн пропорц <span class="math inline">\((\hat{p})\)</span> түүврээс түүвэрт хэрхэн өөрчлөгдөхийг ойлгохын тулд <span class="math inline">\(\hat{p}\)</span>-ийн стандарт алдааг тооцоол.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+</div>
+</section><section id="түүврийн-пропорцийн-хэлбэлзэл" class="level3" data-number="16.2.3"><h3 data-number="16.2.3" class="anchored" data-anchor-id="түүврийн-пропорцийн-хэлбэлзэл">
+<span class="header-section-number">16.2.3</span> Түүврийн пропорцийн хэлбэлзэл</h3>
+<div class="workedexample">
+<p>Богино хугацаат зээлийн (payday loan) 826 зээлдэгчийн энгийн санамсаргүй түүвэрт тэдний зохицуулалт, зардлын талаарх сонирхлыг илүү сайн ойлгохоор судалгаа явуулсан. Хариулагчдын 70% нь богино хугацаат зээл олгогчдод шинэ зохицуулалт тогтоохыг дэмжсэн.</p>
+<ol type="1">
+<li><p><span class="math inline">\(\hat{p}\)</span>-ийн тархалтыг хэвийн тархалтаар загварчлах нь үндэслэлтэй юу?</p></li>
+<li><p><span class="math inline">\(\hat{p}\)</span>-ийн стандарт алдааг үнэл.</p></li>
+<li><p>Богино хугацаат зээл олгогчдод хатуу зохицуулалт тогтоохыг дэмждэг зээлдэгчдийн пропорц <span class="math inline">\(p\)</span>-ийн 95%-ийн итгэх завсрыг байгуул.</p></li>
+</ol>
+<hr>
+<ol type="1">
+<li>Өгөгдөл нь санамсаргүй түүвэр тул ажиглалтууд хараат бус бөгөөд сонирхож буй нийтлэгийг төлөөлдөг гэж үзэх нь үндэслэлтэй. Мөн итгэх завсар тооцохдоо <span class="math inline">\(p\)</span>-ийн оронд <span class="math inline">\(\hat{p}\)</span>-ийг ашиглан амжилт-бүтэлгүйтлийн нөхцлийг шалгах ёстой. Хоёр утга хоёулаа дор хаяж 10 байгаа тул <span class="math inline">\(\hat{p}\)</span>-ийг загварчлахдаа хэвийн тархалтыг ашиглаж болно.</li>
+</ol>
+<p><span class="math display">\[
+\begin{aligned}
+  \text{Support: }
+      n p &amp;
+          \approx 826 \times 0.70
+      = 578\\
+  \text{Not: }
+      n (1 - p) &amp;
+        \approx 826 \times (1 - 0.70)
+      = 248
+\end{aligned}
+\]</span> 2. <span class="math inline">\(p\)</span> үл мэдэгдэх ба стандарт алдаа нь итгэх завсарт зориулагдсан тул томьёонд <span class="math inline">\(p\)</span>-ийн оронд <span class="math inline">\(\hat{p}\)</span>-ийг ашиглана.</p>
+<p><span class="math display">\[SE = \sqrt{\frac{p(1-p)}{n}} \approx \sqrt{\frac{0.70 (1 - 0.70)} {826}} = 0.016.\]</span></p>
+<ol start="3" type="1">
+<li>
+<span class="math inline">\(\hat{p} = 0.70\)</span>, 95%-ийн итгэх завсарт <span class="math inline">\(z^{\star} = 1.96\)</span>, өмнөх Удирдамжтай дасгалын стандарт алдаа <span class="math inline">\(SE = 0.016\)</span>-ийг ашиглавал итгэх завсар нь</li>
+</ol>
+<p><span class="math display">\[
+\begin{aligned}
+\text{point estimate} \ &amp;\pm \ z^{\star} \times \ SE \\
+0.70 \ &amp;\pm \ 1.96 \ \times \ 0.016 \\
+(0.669 \ &amp;, \ 0.731)
+\end{aligned}
+\]</span> Санал асуулга явуулах үед зохицуулалтыг дэмжиж байсан богино хугацаат зээлдэгчдийн жинхэнэ пропорц 0.669-өөс 0.731-ийн хооронд байна гэдэгт бид 95% итгэлтэй байна.</p>
+</div>
+<div class="important">
+<p><strong>Нэг пропорцийн итгэх завсар байгуулах.</strong></p>
+<p><span class="math inline">\(p\)</span> (нийтлэгийн жинхэнэ пропорц буюу магадлал)-ийн итгэх завсар байгуулахад гурван алхам байна.</p>
+<ol type="1">
+<li>Ажиглалтууд хараат бус гэж үзэх нь үндэслэлтэй эсэхийг шалгаж, <span class="math inline">\(\hat{p}\)</span> (түүврийн пропорц)-ийг ашиглан амжилт-бүтэлгүйтлийн нөхцлийг шалга. Нөхцлүүд хангагдсан бол <span class="math inline">\(\hat{p}\)</span>-ийн түүврийн тархалтыг хэвийн загвараар сайн ойролцоолж болно.</li>
+<li>
+<span class="math inline">\(p\)</span>-ийн оронд <span class="math inline">\(\hat{p}\)</span>-ийг ашиглан стандарт алдааг тооц.</li>
+<li>Итгэх завсрын ерөнхий томьёог хэрэглэ.</li>
+</ol>
+</div>
+<p>Нэг пропорцийн итгэх завсрын нэмэлт жишээнүүдийг <a href="foundations-bootstrapping.html#sec-ConfidenceIntervals" class="quarto-xref"><span>Section 12.3</span></a>-аас үзнэ үү.</p>
+</section><section id="итгэх-түвшнийг-өөрчлөх" class="level3" data-number="16.2.4"><h3 data-number="16.2.4" class="anchored" data-anchor-id="итгэх-түвшнийг-өөрчлөх">
+<span class="header-section-number">16.2.4</span> Итгэх түвшнийг өөрчлөх</h3>
+<p></p>
+<p>Итгэх түвшин 95%-иас арай өндөр, жишээ нь 99% байх итгэх завсруудыг авч үзье. Загас барих зүйрлэлийг санаарай: загасыг барих нь илүү эргэлзээгүй байхыг хүсвэл илүү өргөн тор хэрэглэх хэрэгтэй. 99%-ийн итгэх түвшинд хүрэхийн тулд бид мөн 95%-ийн завсраа өргөсгөх ёстой. Харин итгэх түвшин нь доогуур, жишээ нь 90% байх завсар хүсвэл анхны 95%-ийн завсраа арай нарийсгаж болно.</p>
+<p>95%-ийн итгэх завсрын бүтэц нь шинэ итгэх түвшинтэй завсруудыг хэрхэн байгуулах талаар чиглэл өгдөг. Доор бараг хэвийн тархалтаас гарсан цэгэн үнэлгээний ерөнхий 95%-ийн итгэх завсрыг харуулав:</p>
+<p><span class="math display">\[
+\text{point estimate} \ \pm \ 1.96 \ \times \ SE
+\]</span></p>
+<p>Энэ завсар гурван бүрэлдэхүүнтэй: цэгэн үнэлгээ, “1.96”, болон стандарт алдаа. Үнэлгээ нь жинхэнэ утгаас 1.96 стандарт алдааны дотор ойролцоогоор 95% тохиолдолд байдаг тул <span class="math inline">\(1.96 \times SE\)</span>-ийг өгөгдлийн 95%-ийг хамруулахад үндэслэн сонгосон. 1.96 нь 95%-ийн итгэх түвшинд харгалзана.</p>
+<div class="guidedpractice">
+<p>Хэрэв <span class="math inline">\(X\)</span> нь хэвийн тархалттай санамсаргүй хэмжигдэхүүн бол <span class="math inline">\(X\)</span> нь дундажаасаа 2.58 стандарт хазайлтын дотор хэр олон тохиолдолд байх вэ?<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-choosingZForCI" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Талбайн 99% нь сөрөг z од ба эерэг z одны хооронд байх хэвийн муруй. Сөрөг z од ба эерэг z одны хоорондох талбай $| z од нэмэгдэх тусам өснө. Итгэх түвшин 99 хувь бол хэвийн муруйн 99 хувь нь сөрөг z од ба эерэг z одны хооронд байхаар z одыг сонгоно, энэ нь доод сүүлд 0.5 хувь, дээд сүүлд 0.5 хувь харгалзана.  z одны утга нь 2.58. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-choosingZForCI-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-one-prop_files/figure-html/fig-choosingZForCI-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;16.2: -z^{\star} ба z^{\star}-ийн хоорондох талбай |z^{\star}| нэмэгдэх тусам өснө. Итгэх түвшин 99% бол хэвийн муруйн 99% нь -z^{\star} ба z^{\star}-ийн хооронд байхаар z^{\star}-ийг сонгоно, энэ нь доод сүүлд 0.5%, дээд сүүлд 0.5% харгалзана: z^{\star}=2.58."><img src="inference-one-prop_files/figure-html/fig-choosingZForCI-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Талбайн 99% нь сөрөг z од ба эерэг z одны хооронд байх хэвийн муруй. Сөрөг z од ба эерэг z одны хоорондох талбай $| z од нэмэгдэх тусам өснө. Итгэх түвшин 99 хувь бол хэвийн муруйн 99 хувь нь сөрөг z од ба эерэг z одны хооронд байхаар z одыг сонгоно, энэ нь доод сүүлд 0.5 хувь, дээд сүүлд 0.5 хувь харгалзана.  z одны утга нь 2.58. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-choosingZForCI-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.2: -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хоорондох талбай <span class="math inline">\(|z^{\star}|\)</span> нэмэгдэх тусам өснө. Итгэх түвшин 99% бол хэвийн муруйн 99% нь -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хооронд байхаар <span class="math inline">\(z^{\star}\)</span>-ийг сонгоно, энэ нь доод сүүлд 0.5%, дээд сүүлд 0.5% харгалзана: <span class="math inline">\(z^{\star}=2.58.\)</span>
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p></p>
+<p>99%-ийн итгэх завсар байгуулахын тулд 95%-ийн итгэх завсрын томьёон дахь 1.96-г <span class="math inline">\(2.58\)</span> болгон өөрчилнө. Өмнөх Удирдамжтай дасгал нь хэвийн санамсаргүй хэмжигдэхүүн 99% тохиолдолд дундажаасаа 2.58 стандарт хазайлтын дотор байдгийг онцолсон. Хэвийн загвар дахь Z оноог ашиглан итгэх түвшнийг тооцох энэ арга нь цэгэн үнэлгээ хэвийн тархалттай холбоотой, мөн стандарт алдааг зөв тооцож чадах үед тохиромжтой. Иймд 99%-ийн итгэх завсрын томьёо нь:</p>
+<p><span class="math display">\[
+\text{point estimate} \ \pm \ 2.58 \ \times \ SE
+\]</span></p>
+<p>Хэвийн ойролцоолол нь <span class="math inline">\(z^\star\)</span> итгэх завсрын нарийвчлалд чухал (бутстрэп процентилийн итгэх завсраас ялгаатай нь). Хэвийн загвар сайн тохирохгүй үед бид түүврийн тархалтыг илүү сайн тодорхойлдог өөр тархалтуудыг эсвэл бутстрэп аргуудыг ашиглана.</p>
+<div class="guidedpractice">
+<p><a href="data-hello.html#sec-case-study-stents-strokes" class="quarto-xref"><span>Section 1.1</span></a>-ийн өгөгдлийг ашиглан стент тархинд тавихын харвалтын эрсдэлд үзүүлэх нөлөөний 99%-ийн итгэх завсрыг байгуул. Цэгэн үнэлгээ нь 0.090, стандарт алдаа нь <span class="math inline">\(SE = 0.028.\)</span> Цэгэн үнэлгээг хэвийн тархалтаар үндэслэлтэйгээр загварчилж болохыг чиний өмнөөс шалгасан.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+</div>
+<div class="important">
+<p><strong>Дурын итгэх түвшинд зориулсан математик загварын итгэх завсар.</strong></p>
+<p>Хэрэв цэгэн үнэлгээ нь стандарт алдаа <span class="math inline">\(SE\)</span>-тэй хэвийн загварыг дагадаг бол нийтлэгийн параметрийн итгэх завсар нь</p>
+<p><span class="math display">\[
+\text{point estimate} \ \pm \ z^{\star} \ \times \ SE
+\]</span></p>
+<p>байна, энд <span class="math inline">\(z^{\star}\)</span> нь сонгосон итгэх түвшинд харгалзана.</p>
+</div>
+<p><a href="#fig-choosingZForCI" class="quarto-xref">Figure&nbsp;<span>16.2</span></a> нь итгэх түвшинд үндэслэн <span class="math inline">\(z^{\star}\)</span>-ийг хэрхэн тодорхойлохыг зургаар үзүүлнэ. Хэвийн загварт -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хоорондох талбай нь итгэх түвшинтэй тэнцэхээр <span class="math inline">\(z^{\star}\)</span>-ийг сонгоно.</p>
+<div class="guidedpractice">
+<p>Өмнө нь бид харвах эрсдэлтэй өвчтөний тархинд стент суулгах нь харвах эрсдэлийг <em>нэмэгдүүлсэн</em> болохыг олсон. Судалгаагаар харвасан өвчтөнүүдийн тоо 9%-иар өссөн гэж үнэлсэн бөгөөд энэ үнэлгээний стандарт алдаа ойролцоогоор <span class="math inline">\(SE = 2.8%\)</span> байсан. Нөлөөний 90%-ийн итгэх завсрыг тооцоол.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+</div>
+</section><section id="пропорцийн-таамаглал-шалгалт" class="level3" data-number="16.2.5"><h3 data-number="16.2.5" class="anchored" data-anchor-id="пропорцийн-таамаглал-шалгалт">
+<span class="header-section-number">16.2.5</span> Пропорцийн таамаглал шалгалт</h3>
+<p>Богино хугацаат зээл олгогчдод тавьж болох нэг зохицуулалт нь зээлийн магадлал шалгаж, өрийн төлбөрийг зээлдэгчийн санхүүгийн байдалтай харьцуулан үнэлэх шаардлага тавих явдал юм. Бид зээлдэгчид энэ төрлийн зохицуулалтыг дэмжих эсэхийг мэдэхийг хүсч байна.</p>
+<div class="guidedpractice">
+<p>Зээлдэгчид энэ төрлийн зохицуулалтыг олонхиороо дэмждэг эсэхийг үнэлэх таамаглалуудыг тавь.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+</div>
+<p>Пропорцийн таамаглал шалгалтад хэвийн тархалтын тогтолцоог хэрэглэхийн тулд хараат бус байх болон амжилт-бүтэлгүйтлийн нөхцлүүд хангагдсан байх ёстой. Таамаглал шалгалтад амжилт-бүтэлгүйтлийн нөхцлийг тэг пропорцыг ашиглан шалгана: <span class="math inline">\(np_0\)</span> ба <span class="math inline">\(n(1-p_0)\)</span> нь дор хаяж 10 эсэхийг шалгана, энд <span class="math inline">\(p_0\)</span> нь тэг утга юм.</p>
+<div class="important">
+<p><strong>Нэг пропорцийг үнэлэх шалгуур статистик нь Z байна.</strong></p>
+<p><strong>Z оноо</strong> нь түүврийн пропорц нь таамагласан пропорц <span class="math inline">\((p_0)\)</span>-оос хэр зөрж байгааг <span class="math inline">\(\hat{p}\)</span> (түүврийн пропорц)-ийн утгуудын хүлээгдэж буй хэлбэлзэлтэй харьцуулсан харьцаа юм.</p>
+<p><span class="math display">\[
+Z = \frac{\hat{p} - p_0}{\sqrt{p_0(1 - p_0)/n}}
+\]</span></p>
+<p>Тэг таамаглал үнэн, нөхцлүүд хангагдсан үед Z нь стандарт хэвийн тархалттай байна.</p>
+<p>Нөхцлүүд:</p>
+<ul>
+<li>хараат бус ажиглалтууд<br>
+</li>
+<li>том түүвэр <span class="math inline">\((n p_0 \geq 10\)</span> ба <span class="math inline">\(n (1-p_0) \geq 10)\)</span><br>
+</li>
+</ul>
+</div>
+<div class="guidedpractice">
+<p>Богино хугацаат зээлийн зээлдэгчид зээл олгогчдоос зээлийн тайлангийн мэдээллийг авч, өрийн төлбөрийг үнэлэх шаардлага тавих зохицуулалтыг дэмждэг үү? 826 зээлдэгчийн санамсаргүй түүврээс 51% нь ийм зохицуулалтыг дэмжинэ гэж хариулсан. Энд таамаглал шалгалтад <span class="math inline">\(\hat{p}\)</span>-ийг загварчлахдаа хэвийн тархалтыг ашиглах нь үндэслэлтэй юу?<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+</div>
+<div class="important">
+<p><strong>Пропорцийн математик загварын таамаглал шалгалт.</strong></p>
+<p>Таамаглалуудыг тавьж, <span class="math inline">\(\hat{p}\)</span> (түүврийн пропорц) нь <span class="math inline">\(H_0\)</span>-ийн дор бараг хэвийн гэдгийг баталгаажуулахын тулд тэг утга <span class="math inline">\(p_0\)</span>-ийг ашиглан нөхцлүүдийг шалга. Нөхцлүүд хангагдсан бол дахин <span class="math inline">\(p_0\)</span>-ийг ашиглан стандарт алдааг тооцож, p-утгыг зургаар харуул. Эцэст нь p-утгыг тооцоолж, таамаглалуудыг үнэл.</p>
+</div>
+<p>Нэг пропорцийн таамаглал шалгалтын нэмэлт жишээнүүдийг <a href="foundations-randomization.html#sec-HypothesisTesting" class="quarto-xref"><span>Section 11.3</span></a>-аас үзнэ үү.</p>
+<div class="workedexample">
+<p>Өмнөх Удирдамжтай дасгалуудын таамаглал, өгөгдлийг ашиглан зээлийн зохицуулалтын талаарх санал асуулга нь богино хугацаат зээлдэгчдийн олонх нь зээл олгогчдоос зээлийн тайлан авч, өрийн төлбөрийг үнэлэх шинэ зохицуулалтыг дэмждэг гэсэн үнэмшилтэй нотолгоо өгч байгаа эсэхийг үнэл.</p>
+<hr>
+<p>Таамаглалуудыг аль хэдийн тавьж, нөхцлүүдийг шалгасан тул тооцоолол руу шилжиж болно. Нэг пропорцийн таамаглал шалгалтын стандарт алдааг тэг утга <span class="math inline">\(p_0\)</span>-ийг ашиглан тооцдог:</p>
+<p><span class="math display">\[
+SE = \sqrt{\frac{p_0 (1 - p_0)}{n}} = \sqrt{\frac{0.5 (1 - 0.5)}{826}} = 0.017
+\]</span></p>
+<p>Хэвийн загварын зургийг доор үзүүлэв, p-утгыг сүүдэрлэсэн хэсгээр дүрсэлсэн.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="inference-one-prop_files/figure-html/normTail-51-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="inference-one-prop_files/figure-html/normTail-51-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="0.5 дээр төвтэй, стандарт хазайлт нь 0.017 байх хэвийн муруй. 0.51-ээс баруун талын талбайг сүүдэрлэсэн. "></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Хэвийн загварт үндэслэн шалгуур статистикийг цэгэн үнэлгээний Z оноо болгон тооцож болно:</p>
+<p><span class="math display">\[
+Z = \frac{\text{point estimate} - \text{null value}}{SE} = \frac{0.51 - 0.50}{0.017} = 0.59
+\]</span></p>
+<p>p-утгыг илэрхийлэх нэг сүүлийн талбай нь 0.2776 байна. p-утга 0.05-аас их тул бид <span class="math inline">\(H_0\)</span>-ийг няцаахгүй. Санал асуулга нь богино хугацаат зээлдэгчдийн олонх нь зээлийн магадлал шалгах болон өрийн төлбөрийг үнэлэх зохицуулалтыг дэмждэг гэсэн үнэмшилтэй нотолгоо өгөхгүй байна.</p>
+<p><a href="inference-two-props.html#sec-two-prop-errors" class="quarto-xref"><span>Section 17.1</span></a>-д бид хоёр талт таамаглал шалгалтуудыг авч үздэг бөгөөд богино хугацаат зээлийн жишээг тэдгээрийн хэлбэрээр илүү зөв байгуулж болох байсан. Өөрөөр хэлбэл, бид зээлдэгчид зохицуулалтыг <strong>дэмждэг эсвэл эсэргүүцдэг</strong> эсэхийг (50%-ийн жишиг түвшингээс аль ч чиглэлд хазайсан үзэл бодлыг судлахын тулд) асуух нь зүйтэй байсан. Тэр тохиолдолд p-утга хоёр дахин нэмэгдэж 0.5552 болох байсан (дахин хэлэхэд бид <span class="math inline">\(H_0\)</span>-ийг няцаахгүй). Хоёр талт таамаглалын нөхцөлд, санал асуулга нь богино хугацаат зээлдэгчдийн олонх нь зээлийн магадлал шалгах болон өрийн төлбөрийг үнэлэх зохицуулалтыг дэмждэг эсвэл эсэргүүцдэг гэсэн үнэмшилтэй нотолгоо өгөхгүй байна гэж дүгнэх нь зохистой.</p>
+<p>Нэг талт ч, хоёр талт ч нөхцөлд дүгнэлт нь ямар нэг дүгнэлтгүй тул бага зэрэг сэтгэл ханамжгүй байдаг. Өөрөөр хэлбэл, олон нийтийн санал бодлын талаар аль ч талдаа шийдвэр гарахгүй. Хүмүүсийн яг 50% нь зохицуулалтыг дэмждэг гэж батлах боломжгүй ч аль ч чиглэлд олонх гэж батлах боломжгүй.</p>
+</div>
+</section><section id="нөхцлийг-зөрчих" class="level3" data-number="16.2.6"><h3 data-number="16.2.6" class="anchored" data-anchor-id="нөхцлийг-зөрчих">
+<span class="header-section-number">16.2.6</span> Нөхцлийг зөрчих</h3>
+<p>Бид <span class="math inline">\(\hat{p}\)</span>-ийг хэвийн тархалтаар үндэслэлтэй загварчилж болох нөхцлүүдийн талаар их цаг зарцуулсан. Амжилт-бүтэлгүйтлийн нөхцөл хангагдахгүй бол яах вэ? Хараат бус байх нөхцөл хангагдахгүй бол яах вэ? Аль ч тохиолдолд итгэх завсар болон таамаглал шалгалтын ерөнхий санаанууд хэвээр байх боловч завсар эсвэл p-утгыг гаргахад хэрэглэх стратеги, техник өөрчлөгдөнө.</p>
+<p>Таамаглал шалгалтад амжилт-бүтэлгүйтлийн нөхцөл хангагдаагүй үед <a href="#sec-one-prop-null-boot" class="quarto-xref"><span>Section 16.1</span></a>-д үзсэнчлэн тэг утга <span class="math inline">\(p_0\)</span>-ийг ашиглан <span class="math inline">\(\hat{p}\)</span>-ийн тэг тархалтыг симуляцлах боломжтой. Харамсалтай нь хараат бус биш ажиглалтуудтай (жишээ нь, судалгааны өмнө ба дараа хэмжилт хийдэг, субъектууд дээрх давтан хэмжилтүүд) ажиллах аргууд энэ номын хүрээнээс гадуур юм.</p>
+</section></section><section id="sec-chp16-review" class="level2" data-number="16.3"><h2 data-number="16.3" class="anchored" data-anchor-id="sec-chp16-review">
+<span class="header-section-number">16.3</span> Бүлгийн тойм</h2>
+<section id="хураангуй" class="level3" data-number="16.3.1"><h3 data-number="16.3.1" class="anchored" data-anchor-id="хураангуй">
+<span class="header-section-number">16.3.1</span> Хураангуй</h3>
+<p>Өмнөх хэдэн бүлгийн суурь санаануудад тулгуурлан энэ бүлэг нь нийтлэгийн ганц пропорцийг сонирхож буй параметр болгон онцгойлон авч үзсэн. Зөвхөн нэг хувьсагчтай үед рандомчлолын шалгалт хийх боломжгүй тул тооцооллын таамаглал шалгалтыг хийхдээ бид бутстрэпийн тогтолцоог хэрэглэсэн гэдгийг анхаарна уу. Бутстрэп итгэх завсар, мөн таамаглал шалгалт болон итгэх завсар хоёрын математик тогтолцоо нь бусад өгөгдлийн бүтэц, параметрүүдэд хэрэглэсэнтэй төстэй. Математик загварыг хэрэглэхдээ амжилт-бүтэлгүйтлийн нөхцлүүдийг санаарай. Мөн бутстрэп нь түүврийн хэмжээ том байх тусам үргэлж илүү нарийвчлалтай байдгийг мэдэж аваарай.</p>
+</section><section id="нэр-томьёо" class="level3" data-number="16.3.2"><h3 data-number="16.3.2" class="anchored" data-anchor-id="нэр-томьёо">
+<span class="header-section-number">16.3.2</span> Нэр томьёо</h3>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-16" class="quarto-xref">Table&nbsp;<span>16.1</span></a>-д үзүүлсэн. Эдгээр нэр томьёоны зарим нь юу гэсэн утгатай болох нь тодорхойгүй байвал текст рүү буцаж тодорхойлолтуудыг нь дахин хянахыг зөвлөж байна. Тэдгээрийг <strong>тод бичвэр</strong> хэлбэрээр хялбархан олж харах боломжтой.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-terms-chp-16" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-16-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+04AF&gt;&lt;U+043B&gt;&lt;U+044D&gt;&lt;U+0433&gt;&lt;U+0442&gt; &lt;U+0442&gt;&lt;U+0430&gt;&lt;U+043D&gt;&lt;U+0438&gt;&lt;U+043B&gt;&lt;U+0446&gt;&lt;U+0443&gt;&lt;U+0443&gt;&lt;U+043B&gt;&lt;U+0441&gt;&lt;U+0430&gt;&lt;U+043D&gt; &lt;U+043D&gt;&lt;U+044D&gt;&lt;U+0440&gt; &lt;U+0442&gt;&lt;U+043E&gt;&lt;U+043C&gt;&lt;U+044C&gt;&lt;U+0451&gt;&lt;U+043E&gt;.
+</figcaption><div aria-describedby="tbl-terms-chp-16-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">SE single proportion</td>
+<td style="text-align: left; width: 12em;">parametric bootstrap</td>
+<td style="text-align: left; width: 12em;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">Z score</td>
+<td style="text-align: left; width: 12em;">success-failure condition</td>
+<td style="text-align: left; width: 12em;"></td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section id="sec-chp16-exercises" class="level2" data-number="16.4"><h2 data-number="16.4" class="anchored" data-anchor-id="sec-chp16-exercises">
+<span class="header-section-number">16.4</span> Дасгалууд</h2>
+<p>Сондгой дугаартай дасгалуудын хариултыг <a href="exercise-solutions.html#sec-exercise-solutions-16" class="quarto-xref">Хавсралт&nbsp;<span>A.16</span></a>-аас олж болно.</p>
+<div class="exercises">
+<ol type="1">
+<li>
+<p><strong>Do aliens exist?</strong> In May 2021, YouGov asked 4,839 adult Great Britain residents whether they think aliens exist, and if so, if they have or have not visited Earth. You want to evaluate if more than a quarter (25%) of Great Britain adults think aliens don’t exist. In the survey 22% responded “I think they exist, and have visited Earth”, 28% responded “I think they exist, but have not visited Earth”, 29% responded “I don’t think they exist”, and 22% responded “Don’t know”. A friend of yours offers to help you with setting up the hypothesis test and comes up with the following hypotheses. Indicate any errors you see.</p>
+<p><span class="math inline">\(H_0: \hat{p} = 0.29 \quad \quad H_A: \hat{p} &gt; 0.29\)</span></p>
+</li>
+</ol>
+<ol start="2" type="1">
+<li>
+<p><strong>Married at 25.</strong> A study suggests that the 25% of 25 year-olds have gotten married. You believe that this is incorrect and decide to collect your own sample for a hypothesis test. From a random sample of 776 25 year-olds, you find that 24% of them are married. A friend of yours offers to help you with setting up the hypothesis test and comes up with the following hypotheses. Indicate any errors you see.</p>
+<p><span class="math inline">\(H_0: \hat{p} = 0.24 \quad \quad H_A: \hat{p} \neq 0.24\)</span></p>
+</li>
+</ol>
+<ol start="3" type="1">
+<li>
+<p><strong>Defund the police.</strong> A Survey USA poll conducted in Seattle, WA in May 2021 reports that of the 650 respondents (adults living in this area), 159 support proposals to defund police departments. <span class="citation" data-cites="data:defundpolice">(<a href="references.html#ref-data:defundpolice" role="doc-biblioref">Survey USA 2021</a>)</span></p>
+<ol type="a">
+<li><p>A journalist writing a news story on the poll results wants to use the headline “More than 1 in 5 adults living in Seattle support proposals to defund police departments.” You caution the journalist that they should first conduct a hypothesis test to see if the poll data provide convincing evidence for this claim Write the hypotheses for this test.</p></li>
+<li><p>Calculate the proportion of Seattle adults in the sample who support proposals to defund police departments.</p></li>
+<li><p>Describe a setup for a simulation that would be appropriate in this situation and how the p-value can be calculated using the simulation results.</p></li>
+<li><p>The histogram below shows the distribution of 1,000 <span class="math inline">\(\hat{p}_{sim}\)</span>s under the null hypothesis. Estimate the p-value using the plot and use it to evaluate the hypotheses.</p></li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-prop_files/figure-html/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="inference-one-prop_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<ol start="4" type="1">
+<li>
+<p><strong>Assisted reproduction.</strong> Assisted Reproductive Technology (ART) is a collection of techniques that help facilitate pregnancy (e.g., in vitro fertilization). The 2018 ART Fertility Clinic Success Rates Report published by the Centers for Disease Control and Prevention reports that ART has been successful in leading to a live birth in 48.8% of cases where the patient is under 35 years old. <span class="citation" data-cites="web:art2018">(<a href="references.html#ref-web:art2018" role="doc-biblioref">CDC 2018</a>)</span> A new fertility clinic claims that their success rate is higher than average for this age group. A random sample of 30 of their patients yielded a success rate of 60%. A consumer watchdog group would like to determine if the data provides strong evidence to support the company’s claim.</p>
+<ol type="a">
+<li><p>Write the hypotheses to test if the success rate for ART at this clinic is discernibly higher than the success rate reported by the CDC.</p></li>
+<li><p>Describe a setup for a simulation that would be appropriate in this situation and how the p-value can be calculated using the simulation results.</p></li>
+<li><p>The histogram below shows the distribution of 1,000 <span class="math inline">\(\hat{p}_{sim}\)</span>s under the null hypothesis. Estimate the p-value using the plot and use it to evaluate the hypotheses.</p></li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-prop_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="inference-one-prop_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol start="4" type="a">
+<li>After performing this analysis, the consumer group releases the following news headline: “Infertility clinic falsely advertises better success rates”. Comment on the appropriateness of this statement.</li>
+</ol>
+</li>
+</ol>
+<ol start="5" type="1">
+<li>
+<p><strong>If I fits, I sits, simulated null hypothesis.</strong> A citizen science project on which type of enclosed spaces cats are most likely to sit in compared (among other options) two different spaces taped to the ground. The first was a square, and the second was a shape known as <a href="https://en.wikipedia.org/wiki/Illusory_contours#Kanizsa_figures">Kanizsa square illusion</a>. When comparing the two options given to 7 cats, 5 chose the square, and 2 chose the Kanizsa square illusion. We are interested to know whether these data provide convincing evidence that cats prefer one of the shapes over the other. <span class="citation" data-cites="Smith:2021">(<a href="references.html#ref-Smith:2021" role="doc-biblioref">Smith et al. 2021</a>)</span></p>
+<ol type="a">
+<li><p>What are the null and alternative hypotheses for evaluating whether these data provide convincing evidence that cats have preference for one of the shapes</p></li>
+<li><p>A null hypothesis simulation (with 1,000 draws) was run, and the resulting null distribution is displayed in the histogram below. Find the p-value using this distribution and conclude the hypothesis test in the context of the problem.</p></li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-prop_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="inference-one-prop_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<ol start="6" type="1">
+<li>
+<p><strong>Legalization of marijuana, simulated null hypothesis.</strong> The 2022 General Social Survey asked a random sample of 1,207 US adults: “Do you think the use of marijuana should be made legal, or not?” 65.3% of the respondents said it should be made legal. <span class="citation" data-cites="data:gssgrass">(<a href="references.html#ref-data:gssgrass" role="doc-biblioref">NORC 2022</a>)</span> Consider a scenario where, in order to become legal, 55% (or more) of voters must approve.</p>
+<ol type="a">
+<li><p>What are the null and alternative hypotheses for evaluating whether these data provide convincing evidence that, if voted on, marijuana would be legalized in the US.</p></li>
+<li><p>A null hypothesis simulation (with 1,000 draws) was run, and the resulting null distribution is displayed in the histogram below. Find the p-value using this distribution and conclude the hypothesis test in the context of the problem.</p></li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-prop_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="inference-one-prop_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<ol start="7" type="1">
+<li>
+<p><strong>If I fits, I sits, standard errors.</strong> The results of a study on the type of enclosed spaces cats are most likely to sit in show that 5 out of 7 cats chose a square taped to the ground over a shape known as <a href="https://en.wikipedia.org/wiki/Illusory_contours#Kanizsa_figures">Kanizsa square illusion</a>, which was preferred by the remaining 2 cats. To evaluate whether these data provide convincing evidence that cats prefer one of the shapes over the other, we set <span class="math inline">\(H_0: p = 0.5\)</span>, where <span class="math inline">\(p\)</span> is the population proportion of cats who prefer square over the Kanizsa square illusion and <span class="math inline">\(H_A: p \neq 0.5\)</span>, which suggests some preference, without specifying which shape is more preferred. <span class="citation" data-cites="Smith:2021">(<a href="references.html#ref-Smith:2021" role="doc-biblioref">Smith et al. 2021</a>)</span></p>
+<ol type="a">
+<li><p>Using the mathematical model, calculate the standard error of the sample proportion in repeated samples of size 7.</p></li>
+<li><p>A null hypothesis simulation (with 1,000 draws) was run, and the resulting null distribution is displayed in the histogram below. This distribution shows the variability of the sample proportion in samples of size 7 when 50% of cats prefer the square shape over the Kanizsa square illusion. What is the approximate standard error of the sample proportion based on this distribution?</p></li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-prop_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="inference-one-prop_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol start="3" type="a">
+<li><p>Do the mathematical model and simulated draws yield similar standard errors?</p></li>
+<li><p>In order to approach the problem using the mathematical model, is the success-failure condition met for this study? Explain.</p></li>
+<li><p>What features of the null distribution shown above tells us that the mathematical model should probably not be used?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="8" type="1">
+<li>
+<p><strong>Legalization of marijuana, standard errors.</strong> According to the 2022 General Social Survey, in a random sample of 1,207 US adults, 65.3% think marijuana should be made legal. <span class="citation" data-cites="data:gssgrass">(<a href="references.html#ref-data:gssgrass" role="doc-biblioref">NORC 2022</a>)</span> Consider a scenario where, in order to become legal, 55% (or more) of voters must approve.</p>
+<ol type="a">
+<li><p>Calculate the standard error of the sample proportion using the mathematical model.</p></li>
+<li><p>1,000 sample proportions from samples of size 1,207 were drawn from a null distribution where 55% of voters approve legalizing marijuana. The distribution of these proportions is shown in the histogram below. Approximate the standard error of the sample proportion based on this distribution.</p></li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-prop_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="inference-one-prop_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol start="3" type="a">
+<li><p>Do the mathematical model and simulated draws yield similar standard errors?</p></li>
+<li><p>In this setting (to test whether the true underlying population proportion is greater than 0.55), would there be a strong reason to choose the mathematical model over the simulated null hypothesis (or vice versa)?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="9" type="1">
+<li>
+<p><strong>Statistics and employment, describe the bootstrap.</strong> A large university knows that about 70% of the full-time students are employed at least 5 hours per week. The members of the Statistics Department wonder if the same proportion of their students work at least 5 hours per week. They randomly sample 25 majors and find that 15 of the students work 5 or more hours each week.</p>
+<p>Two sampling distributions are created to describe the variability in the proportion of statistics majors who work at least 5 hours per week. The null hypothesis simulation imposes a true population proportion of <span class="math inline">\(p = 0.7\)</span> while the data bootstrap resamples from the actual data (which has 60% of the observations who work at least 5 hours per week).</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-prop_files/figure-html/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="inference-one-prop_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>The sampling was done under two different settings to generate each of the distributions shown above. Describe the two different settings.</p></li>
+<li><p>Where are each of the two distributions centered? How do their centers compare?</p></li>
+<li><p>Estimate the standard error of the simulated proportions based on each distribution. Are the two standard errors you estimate roughly equal?</p></li>
+<li><p>Describe the shapes of the two distributions. Are they roughly the same?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="10" type="1">
+<li>
+<p><strong>National Health Plan, simulated null hypothesis.</strong> A Kaiser Family Foundation poll for a random sample of US adults in 2019 found that 79% of Democrats, 55% of Independents, and 24% of Republicans supported a generic “National Health Plan”. There were 347 Democrats, 298 Republicans, and 617 Independents surveyed. <span class="citation" data-cites="data:KFF2019nathealthplan">(<a href="references.html#ref-data:KFF2019nathealthplan" role="doc-biblioref">Kaiser Family Foundation 2019</a>)</span></p>
+<p>A political pundit on TV claims that a majority of Independents support a National Health Plan. Do these data provide strong evidence to support this type of statement? One approach to assessing the question of whether a majority of Independents support a National Health Plan is to simulate 1,000 draws from a null hypothesis with <span class="math inline">\(p = 0.5\)</span> as the proportion of Independents in support.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-prop_files/figure-html/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="inference-one-prop_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>The histogram above displays 1000 values of what?</p></li>
+<li><p>Is the observed proportion of Independents consistent with the null hypothesis simulated proportions under the setting where <span class="math inline">\(p=0.5?\)</span></p></li>
+<li><p>In order to test the claim that “a majority of Independents support a National Health Plan” what are the null and alternative hypotheses?</p></li>
+<li><p>Using the simulated null hypothesis distribution, find the p-value and conclude the hypothesis test in the context of the problem.</p></li>
+</ol>
+</li>
+<li>
+<p><strong>Statistics and employment, use the bootstrap.</strong> In a large university where 70% of the full-time students are employed at least 5 hours per week, the members of the Statistics Department wonder if the same proportion of their students work at least 5 hours per week. They randomly sample 25 majors and find that 15 of the students work 5 or more hours each week.</p>
+<p>Two sampling distributions are created to describe the variability in the proportion of statistics majors who work at least 5 hours per week. The null hypothesis distribution imposes a true population proportion of <span class="math inline">\(p=0.7\)</span> while the data bootstrap resamples from the actual data (which has 60% of the observations who work at least 5 hours per week).</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-one-prop_files/figure-html/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="inference-one-prop_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Which distribution should be used to test whether the proportion of all statistics majors who work at least 5 hours per week is 70%? And which distribution should be used to find a confidence interval for the true poportion of statistics majors who work at least 5 hours per week?</p></li>
+<li><p>Using the appropriate histogram, test the claim that 70% of statistics majors, like their peers, work at least 5 hours per week. State the null and alternative hypotheses, find the p-value, and conclude the test in the context of the problem.</p></li>
+<li><p>Using the appropriate histogram, find a 98% bootstrap percentile confidence interval for the true proportion of statistics majors who work at least 5 hours per week. Interpret the confidence interval in the context of the problem.</p></li>
+<li><p>Using the appropriate historgram, find a 98% bootstrap SE confidence interval for the true proportion of statistics majors who work at least 5 hours per week. Interpret the confidence interval in the context of the problem.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="12" type="1">
+<li>
+<strong>CLT for proportions.</strong> Define the term “sampling distribution” of the sample proportion, and describe how the shape, center, and spread of the sampling distribution change as the sample size increases when <span class="math inline">\(p = 0.1\)</span>.</li>
+</ol>
+<ol start="13" type="1">
+<li>
+<p><strong>Vegetarian college students.</strong> Suppose that 8% of college students are vegetarians. Determine if the following statements are true or false, and explain your reasoning.</p>
+<ol type="a">
+<li><p>The distribution of the sample proportions of vegetarians in random samples of size 60 is approximately normal since <span class="math inline">\(n \ge 30\)</span>.</p></li>
+<li><p>The distribution of the sample proportions of vegetarian college students in random samples of size 50 is right skewed.</p></li>
+<li><p>A random sample of 125 college students where 12% are vegetarians would be considered unusual.</p></li>
+<li><p>A random sample of 250 college students where 12% are vegetarians would be considered unusual.</p></li>
+<li><p>The standard error would be reduced by one-half if we increased the sample size from 125 to&nbsp;250.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="14" type="1">
+<li>
+<p><strong>Young Americans, American dream.</strong> About 77% of young adults think they can achieve the American dream. Determine if the following statements are true or false, and explain your reasoning. <span class="citation" data-cites="news:youngAmericans1">(<a href="references.html#ref-news:youngAmericans1" role="doc-biblioref">Vaughn 2011</a>)</span></p>
+<ol type="a">
+<li><p>The distribution of sample proportions of young Americans who think they can achieve the American dream in random samples of size 20 is left skewed.</p></li>
+<li><p>The distribution of sample proportions of young Americans who think they can achieve the American dream in random samples of size 40 is approximately normal since <span class="math inline">\(n \ge 30\)</span>.</p></li>
+<li><p>A random sample of 60 young Americans where 85% think they can achieve the American dream would be considered unusual.</p></li>
+<li><p>A random sample of 120 young Americans where 85% think they can achieve the American dream would be considered unusual.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="15" type="1">
+<li>
+<p><strong>Orange tabbies.</strong> Suppose that 90% of orange tabby cats are male. Determine if the following statements are true or false, and explain your reasoning.</p>
+<ol type="a">
+<li><p>The distribution of sample proportions of random samples of size 30 is left skewed.</p></li>
+<li><p>Using a sample size that is 4 times as large will reduce the standard error of the sample proportion by one-half.</p></li>
+<li><p>The distribution of sample proportions of random samples of size 140 is approximately normal.</p></li>
+<li><p>The distribution of sample proportions of random samples of size 280 is approximately normal.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="16" type="1">
+<li>
+<p><strong>Young Americans, starting a family.</strong> About 25% of young Americans have delayed starting a family due to the continued economic slump. Determine if the following statements are true or false, and explain your reasoning. <span class="citation" data-cites="news:youngAmericans2">(<a href="references.html#ref-news:youngAmericans2" role="doc-biblioref">Demos 2011</a>)</span></p>
+<ol type="a">
+<li><p>The distribution of sample proportions of young Americans who have delayed starting a family due to the continued economic slump in random samples of size 12 is right skewed.</p></li>
+<li><p>In order for the distribution of sample proportions of young Americans who have delayed starting a family due to the continued economic slump to be approximately normal, we need random samples where the sample size is at least 40.</p></li>
+<li><p>A random sample of 50 young Americans where 20% have delayed starting a family due to the continued economic slump would be considered unusual.</p></li>
+<li><p>A random sample of 150 young Americans where 20% have delayed starting a family due to the continued economic slump would be considered unusual.</p></li>
+<li><p>Tripling the sample size will reduce the standard error of the sample proportion by one-third.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="17" type="1">
+<li>
+<p><strong>Sex equality.</strong> The General Social Survey asked a random sample of 1,390 Americans the following question: “On the whole, do you think it should or should not be the government’s responsibility to promote equality between men and women?” 82% of the respondents said it “should be”. At a 95% confidence level, this sample has 2% margin of error. Based on this information, determine if the following statements are true or false, and explain your reasoning. <span class="citation" data-cites="data:gsssexeq">(<a href="references.html#ref-data:gsssexeq" role="doc-biblioref">NORC 2016</a>)</span></p>
+<ol type="a">
+<li><p>We are 95% confident that 80% to 84% of Americans in this sample think it’s the government’s responsibility to promote equality between men and women.</p></li>
+<li><p>We are 95% confident that 80% to 84% of all Americans think it’s the government’s responsibility to promote equality between men and women.</p></li>
+<li><p>If we considered many random samples of 1,390 Americans, and we calculated 95% confidence intervals for each, 95% of these intervals would include the true population proportion of Americans who think it’s the government’s responsibility to promote equality between men and women.</p></li>
+<li><p>In order to decrease the margin of error to 1%, we would need to quadruple (multiply by 4) the sample size.</p></li>
+<li><p>Based on this confidence interval, there is sufficient evidence to conclude that a majority of Americans think it’s the government’s responsibility to promote equality between men and women.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="18" type="1">
+<li>
+<p><strong>Elderly drivers.</strong> A Marist Poll report states that 66% of American adults think licensed drivers should be required to retake their road test once they reach 65 years of age, based on a random sample of 1,018 American adults. They also report a margin of error was 3% at the 95% confidence level. <span class="citation" data-cites="data:elderlyDriving">(<a href="references.html#ref-data:elderlyDriving" role="doc-biblioref">Poll 2011</a>)</span></p>
+<ol type="a">
+<li><p>Verify the margin of error reported by The Marist Poll using a mathematical model.</p></li>
+<li><p>Based on a 95% confidence interval, does the poll provide convincing evidence that <em>more than</em> two thirds of the population think that licensed drivers should be required to retake their road test once they turn 65?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="19" type="1">
+<li>
+<strong>Fireworks on July 4</strong><span class="math inline">\(^{\text{th}}\)</span>. A local news outlet reported that 56% of 600 randomly sampled Kansas residents planned to set off fireworks on July&nbsp;<span class="math inline">\(4^{th}\)</span>. Determine the margin of error for the 56% point estimate using a 95% confidence level using a mathematical model. <span class="citation" data-cites="data:july4">(<a href="references.html#ref-data:july4" role="doc-biblioref">Survey USA 2012</a>)</span>
+</li>
+</ol>
+<ol start="20" type="1">
+<li>
+<p><strong>Proof of COVID-19 vaccination.</strong> In the US, businesses and schools shut down due to the COVID-19 pandemic in March 2020, and a vaccine became publicly available for the first time in April 2021. That month, a Gallup poll surveyed a random sample of 3,731 US adults, asking how they felt about the COVID-19 vaccine requirement for air travel. The poll found that 57% said they would favor it. <span class="citation" data-cites="data:gallupcovidvaccine">(<a href="references.html#ref-data:gallupcovidvaccine" role="doc-biblioref">Gallup 2021</a>)</span></p>
+<ol type="a">
+<li><p>Describe the population parameter of interest. What is the value of the point estimate of this parameter?</p></li>
+<li><p>Check if the conditions required for constructing a confidence interval using a mathematical model based on these data are met.</p></li>
+<li><p>Construct a 95% confidence interval for the proportion of US adults who favor requiring proof of COVID-19 vaccination for travel by airplane.</p></li>
+<li><p>Without doing any calculations, describe what would happen to the confidence interval if we decided to use a higher confidence level.</p></li>
+<li><p>Without doing any calculations, describe what would happen to the confidence interval if we used a larger sample.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="21" type="1">
+<li>
+<p><strong>Study abroad.</strong> A survey on 1,509 high school seniors who took the SAT and who completed an optional web survey shows that 55% of high school seniors are fairly certain that they will participate in a study abroad program in college. <span class="citation" data-cites="data:studyAbroad">(<a href="references.html#ref-data:studyAbroad" role="doc-biblioref">American Council on Education 2008</a>)</span></p>
+<ol type="a">
+<li><p>Is this sample a representative sample from the population of all high school seniors in the US? Explain your reasoning.</p></li>
+<li><p>Suppose the conditions for inference are met, regardless of your answer to part (a). Using a mathematical model, construct a 90% confidence interval for the proportion of high school seniors (of those who took the SAT) who are fairly certain they will participate in a study abroad program in college, and interpret this interval in context.</p></li>
+<li><p>What does “90% confidence” mean?</p></li>
+<li><p>Based on this interval, would it be appropriate to claim that the majority of high school seniors are fairly certain that they will participate in a study abroad program in college?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="22" type="1">
+<li>
+<p><strong>Legalization of marijuana, mathematical interval.</strong> The General Social Survey asked a random sample of 1,563 US adults: “Do you think the use of marijuana should be made legal, or not?” 60% of the respondents said it should be made legal. <span class="citation" data-cites="data:gssgrass">(<a href="references.html#ref-data:gssgrass" role="doc-biblioref">NORC 2022</a>)</span></p>
+<ol type="a">
+<li><p>Is 60% a sample statistic or a population parameter? Explain.</p></li>
+<li><p>Using a mathematical model, construct a 95% confidence interval for the proportion of US adults who think marijuana should be made legal, and interpret it in the context of the data.</p></li>
+<li><p>A critic points out that this 95% confidence interval is only accurate if the statistic follows a normal distribution, or if the normal model is a good approximation. Do the technical conditions hold for these data? Explain.</p></li>
+<li><p>A news piece on this survey’s findings states, “Majority of US adults think marijuana should be legalized.” Based on your confidence interval, is the news piece’s statement justified?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="23" type="1">
+<li>
+<p><strong>National Health Plan, mathematical inference.</strong> A Kaiser Family Foundation poll for a random sample of US adults in 2019 found that 79% of Democrats, 55% of Independents, and 24% of Republicans supported a generic “National Health Plan”. There were 347 Democrats, 298 Republicans, and 617 Independents surveyed. <span class="citation" data-cites="data:KFF2019nathealthplan">(<a href="references.html#ref-data:KFF2019nathealthplan" role="doc-biblioref">Kaiser Family Foundation 2019</a>)</span></p>
+<ol type="a">
+<li><p>A political pundit on TV claims that a majority of Independents support a National Health Plan. Do these data provide strong evidence to support this type of statement? Your response should use a mathematical model.</p></li>
+<li><p>Would you expect a confidence interval for the proportion of Independents who oppose the public option plan to include 0.5? Explain.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="24" type="1">
+<li>
+<p><strong>Is college worth it?</strong> Among a simple random sample of 331 American adults who do not have a four-year college degree and are not currently enrolled in school, 48% said they decided not to go to college because they could not afford school. <span class="citation" data-cites="data:collegeWorthIt">(<a href="references.html#ref-data:collegeWorthIt" role="doc-biblioref">Pew Research Center 2011</a>)</span></p>
+<ol type="a">
+<li><p>A newspaper article states that only a minority of the Americans who decide not to go to college do so because they cannot afford it and uses the point estimate from this survey as evidence. Conduct a hypothesis test to determine if these data provide strong evidence supporting this statement.</p></li>
+<li><p>Would you expect a confidence interval for the proportion of American adults who decide not to go to college because they cannot afford it to include 0.5? Explain.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="25" type="1">
+<li>
+<p><strong>Taste test.</strong> Some people claim that they can tell the difference between a diet soda and a regular soda in the first sip. A researcher wanting to test this claim randomly sampled 80 such people. He then filled 80 plain white cups with soda, half diet and half regular through random assignment, and asked each person to take one sip from their cup and identify the soda as diet or regular. 53 participants correctly identified the soda.</p>
+<ol type="a">
+<li><p>Do these data provide strong evidence that these people are able to detect the difference between diet and regular soda, in other words, are the results discernibly better than just random guessing? Your response should use a mathematical model.</p></li>
+<li><p>Interpret the p-value in this context.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="26" type="1">
+<li>
+<p><strong>Will the coronavirus bring the world closer together?</strong> In early 2020 the COVID-19 pandemic arrived in the US; by December 2020 the first COVID-19 vaccine was available. An April 2021 YouGov poll asked 4,265 UK adults whether they think the coronavirus bring the world closer together or leave us further apart. 12% of the respondents said it will bring the world closer together. 37% said it would leave us further apart, 39% said it won’t make a difference and the remainder didn’t have an opinion on the matter. <span class="citation" data-cites="data:yougovcovid">(<a href="references.html#ref-data:yougovcovid" role="doc-biblioref">YouGov 2021</a>)</span></p>
+<ol type="a">
+<li><p>Calculate, using a mathematical model, a 90% confidence interval for the proportion of UK adults who think the coronavirus will bring the world closer together, and interpret the interval in context.</p></li>
+<li><p>Suppose we wanted the margin of error for the 90% confidence level to be about 0.5%. How large of a sample size would you recommend for the poll?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="27" type="1">
+<li>
+<p><strong>Quality control.</strong> As part of a quality control process for computer chips, an engineer at a factory randomly samples 212 chips during a week of production to test the current rate of chips with severe defects. She finds that 27 of the chips are defective.</p>
+<ol type="a">
+<li><p>What population is under consideration in the dataset?</p></li>
+<li><p>What parameter is being estimated?</p></li>
+<li><p>What is the point estimate for the parameter?</p></li>
+<li><p>What is the name of the statistic that can be used to measure the uncertainty of the point estimate?</p></li>
+<li><p>Compute the value of the statistic from part (d) using a mathematical model.</p></li>
+<li><p>The historical rate of defects is 10%. Should the engineer be surprised by the observed rate of defects during the current week?</p></li>
+<li><p>Suppose the true population value was found to be 10%. If we use this proportion to recompute the value in part&nbsp;(d) using <span class="math inline">\(p = 0.1\)</span> instead of <span class="math inline">\(\hat{p}\)</span>, how much does the resulting value of the statistic change?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="28" type="1">
+<li>
+<strong>Nearsighted children.</strong> Nearsightedness (myopia) is a common vision condition in which you can see near objects clearly, but farther away objects blurry. It is believed that nearsightedness affects about 8% of all children. In a random sample of 194 children, 21 are nearsighted. Using a mathematical model, conduct a hypothesis test for the following question: do these data provide evidence that the 8% value is inaccurate?</li>
+</ol>
+<ol start="29" type="1">
+<li>
+<p><strong>Website registration.</strong> A website is trying to increase registration for first-time visitors, exposing 1% of these visitors to a new site design. Of 752 randomly sampled visitors over a month who saw the new design, 64 registered.</p>
+<ol type="a">
+<li><p>Check the conditions for constructing a confidence interval for the proportion of first-time visitors of the site who would register under the new design using a mathematical model.</p></li>
+<li><p>Compute the standard error which would describe the variability os the point estimate associated with repeated samples of size 752.</p></li>
+<li><p>Construct and interpret a 90% confidence interval for the fraction of first-time visitors of the site who would register under the new design (assuming stable behaviors by new visitors over time).</p></li>
+</ol>
+</li>
+</ol>
+<ol start="30" type="1">
+<li>
+<strong>Coupons driving visits.</strong> A store randomly samples 603 shoppers over the course of a year and finds that 142 of them made their visit because of a coupon they’d received in the mail. Using a mathematical model, construct a 95% confidence interval for the fraction of all shoppers during the year whose visit was because of a coupon they’d received in the mail.</li>
+</ol>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-data:studyAbroad" class="csl-entry" role="listitem">
+American Council on Education. 2008. <em>College-Bound Students’ Interests in Study Abroad and Other International Learning Activities</em>. <a href="http://www.openintro.org/redirect.php?go=textbook-Interests_in_Study_Abroad_2008">http://www.openintro.org/redirect.php?go=textbook-Interests_in_Study_Abroad_2008</a>.
+</div>
+<div id="ref-web:art2018" class="csl-entry" role="listitem">
+CDC. 2018. <em>2018 Assisted Reproductive Technology Fertility Clinic Success Rates Report</em>. <a href="https://www.cdc.gov/art/pdf/2018-report/ART-2018-Clinic-Report-Full.pdf">https://www.cdc.gov/art/pdf/2018-report/ART-2018-Clinic-Report-Full.pdf</a>.
+</div>
+<div id="ref-news:youngAmericans2" class="csl-entry" role="listitem">
+Demos. 2011. <em>The State of Young America: The Poll</em>. <a href="http://www.openintro.org/redirect.php?go=textbook-young_americans_2011_extra">http://www.openintro.org/redirect.php?go=textbook-young_americans_2011_extra</a>.
+</div>
+<div id="ref-data:gallupcovidvaccine" class="csl-entry" role="listitem">
+Gallup. 2021. <em>U.S. Support for Vaccination Proof Varies by Activity, data collected in April 2021</em>. <a href="https://www.openintro.org/go?id=textbook-gallup-2021-vaccine-proof">https://www.openintro.org/go?id=textbook-gallup-2021-vaccine-proof</a>.
+</div>
+<div id="ref-data:KFF2019nathealthplan" class="csl-entry" role="listitem">
+Kaiser Family Foundation. 2019. <a href="https://www.openintro.org/go?id=textbook-kff-2019-expand-aca-coverage">https://www.openintro.org/go?id=textbook-kff-2019-expand-aca-coverage</a>.
+</div>
+<div id="ref-data:gsssexeq" class="csl-entry" role="listitem">
+NORC. 2016. <em>Data Explorer - Government resp to promote gender equality</em>. <a href="https://www.openintro.org/go?id=textbook-gssdataexplorer-marijuana-gender-equality">https://www.openintro.org/go?id=textbook-gssdataexplorer-marijuana-gender-equality</a>.
+</div>
+<div id="ref-data:gssgrass" class="csl-entry" role="listitem">
+NORC. 2022. <em>Data Explorer - Should marijuana be made legal</em>. <a href="https://www.openintro.org/go?id=textbook-gssdataexplorer-marijuana-legal">https://www.openintro.org/go?id=textbook-gssdataexplorer-marijuana-legal</a>.
+</div>
+<div id="ref-data:collegeWorthIt" class="csl-entry" role="listitem">
+Pew Research Center. 2011. <em>Is College Worth It?, data collected March 15-29, 2011</em>. <a href="http://www.openintro.org/redirect.php?go=textbook-college_worth_it_2011">http://www.openintro.org/redirect.php?go=textbook-college_worth_it_2011</a>.
+</div>
+<div id="ref-data:elderlyDriving" class="csl-entry" role="listitem">
+Poll, Marist. 2011. <em>Road Rules: Re-Testing Drivers at Age 65?, March 4, 2011</em>. <a href="http://www.openintro.org/redirect.php?go=textbook-drivers_at_65_2011">http://www.openintro.org/redirect.php?go=textbook-drivers_at_65_2011</a>.
+</div>
+<div id="ref-Smith:2021" class="csl-entry" role="listitem">
+Smith, G. E., P. A. Chouinard, and S. Byosiere. 2021. <span>«If I fits I sits: A citizen science investigation into illusory contour susceptibility in domestic cats (<span><em>Felis silvestris catus</em></span>)»</span>. <em>Applied Animal Behaviour Science</em> 240. <a href="https://doi.org/10.1016/j.applanim.2021.105338">https://doi.org/10.1016/j.applanim.2021.105338</a>.
+</div>
+<div id="ref-data:july4" class="csl-entry" role="listitem">
+Survey USA. 2012. <em>News Poll 19333, data collected on June 27, 2012</em>. <a href="http://www.openintro.org/redirect.php?go=textbook-SurveyUSA_19333">http://www.openintro.org/redirect.php?go=textbook-SurveyUSA_19333</a>.
+</div>
+<div id="ref-data:defundpolice" class="csl-entry" role="listitem">
+Survey USA. 2021. <a href="https://www.openintro.org/go?id=textbook-surveyusa-2021-seattle-defund-police">https://www.openintro.org/go?id=textbook-surveyusa-2021-seattle-defund-police</a>.
+</div>
+<div id="ref-news:youngAmericans1" class="csl-entry" role="listitem">
+Vaughn, A. 2011. <span>«Poll finds young adults optimistic, but not about money»</span>. <em>Los Angeles Times</em>. <a href="http://www.openintro.org/redirect.php?go=textbook-young_americans_2011">http://www.openintro.org/redirect.php?go=textbook-young_americans_2011</a>.
+</div>
+<div id="ref-data:yougovcovid" class="csl-entry" role="listitem">
+YouGov. 2021. <em>Do you think the coronavirus will end up bringing the world closer together, or leave us further apart?</em> <a href="https://www.openintro.org/go?id=textbook-yougov-2021-covid">https://www.openintro.org/go?id=textbook-yougov-2021-covid</a>.
+</div>
+</div>
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p><span class="math inline">\(H_0:\)</span> Зөвлөхийн хувь нэмэр болон үйлчлүүлэгчдийн хүндрэлийн түвшний хооронд ямар ч холбоо байхгүй. Статистикийн хэлээр бол <span class="math inline">\(p = 0.10.\)</span> <span class="math inline">\(H_A:\)</span> Зөвлөхтэй ажилласан өвчтөнүүдийн хүндрэлийн түвшин 10%-иас бага байх хандлагатай, өөрөөр хэлбэл <span class="math inline">\(p &lt; 0.10.\)</span><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Тэг таамаглалыг няцааж, өөр таамаглалыг дэмжихэд хангалттай нотолгоо байхгүй. Зөвлөхийн мэс заслын хүндрэлийн түвшин АНУ-ын стандарт 10%-иас бага гэсэн нотолгоо байна гэж дүгнэх боломжгүй. Гэхдээ мөн зөвлөхийн мэс заслын хүндрэлийн түвшин АНУ-ын стандарт 10%-иас их гэсэн нотолгоо байна гэж дүгнэх боломжгүй. p-утга ялгарах түвшингээс их үед бид судалгааны мэдэгдлийн талаар дүгнэлт хийж чадахгүй.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Заавал биш. Аль ч чиглэлд мэдэгдэл хийх нотолгоо байхгүй тул зөвлөх ажлаа сайн хийдэг эсэхийн талаар ямар ч мэдэгдэл хийж чадахгүй.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><span class="math inline">\(p\)</span> үл мэдэгдэх боловч ойролцоогоор 2/3 байх төлөвтэй тул стандарт алдааны томьёонд <span class="math inline">\(p\)</span>-ийн оронд 2/3-ийг ашиглана. <span class="math inline">\(SE = \sqrt{\frac{p(1-p)}{n}} \approx \sqrt{\frac{2/3 (1 - 2/3)} {300}} = 0.027.\)</span><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Энэ нь <span class="math inline">\(Z\)</span> оноо -2.58-аас их, 2.58-аас бага байх давтамжийг асуухтай адил. (Зургийг <a href="#fig-choosingZForCI" class="quarto-xref">Figure&nbsp;<span>16.2</span></a>-аас үзнэ үү.) Энэ магадлалыг тодорхойлохын тулд хэвийн магадлалын хүснэгтээс -2.58 ба 2.58-ыг хайна (0.0049 ба 0.9951). Иймд үл ажиглагдсан санамсаргүй хэмжигдэхүүн <span class="math inline">\(X\)</span> дундажаасаа 2.58 стандарт хазайлтын дотор байх магадлал <span class="math inline">\(0.9951-0.0049 \approx 0.99\)</span> байна.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Хэвийн загвар хэрэглэх шаардлагатай нөхцлүүдийг бидний өмнөөс аль хэдийн шалгасан тул итгэх завсар байгуулахад шууд орж болно: <span class="math inline">\(\text{point estimate} \pm 2.58 \times SE\)</span> Үүнээс (0.018, 0.162) завсар гарна.$ Харвах эрсдэлтэй өвчтөний тархинд стент суулгах нь 30 хоногийн дотор харвах эрсдэлийг 0.018-аас 0.162 хүртэл хувиар нэмэгдүүлдэг гэдэгт бид 99% итгэлтэй байна (өвчтөнүүд нийтлэгийг төлөөлдөг гэж үзвэл).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Стандарт хэвийн загвар <span class="math inline">\(N(\mu=0, \sigma=1)\)</span>-д тархалтын 90% нь -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хооронд байхаар <span class="math inline">\(z^{\star}\)</span>-ийг олох ёстой. Хэвийн магадлалын хүснэгтээс доод сүүл нь 5% байх -<span class="math inline">\(z^{\star}\)</span>-ийг хайна (үлдсэн 5% нь дээд сүүлд), иймд <span class="math inline">\(z^{\star} = 1.65.\)</span> Дараа нь 90%-ийн итгэх завсрыг <span class="math inline">\(\text{point estimate} \pm 1.65 \times SE \to (4.4\%, 13.6\%)\)</span> гэж тооцож болно. (Тэмдэглэл: хэвийн байх нөхцлүүдийг өмнө нь бидний өмнөөс баталгаажуулсан.) Өөрөөр хэлбэл, харвалтын өвчтөний тархинд стент суулгах нь 30 хоногийн дотор харвах эрсдэлийг 4.4%-иас 13.6% хүртэл нэмэгдүүлсэн гэдэгт бид 90% итгэлтэй байна.<br>
+Бодлогыг 90% гэж өндөр итгэх түвшин (95% эсвэл 99% гэх мэт) шаардлагагүй гэдгийг заахын тулд тавьсныг анхаарна уу. Итгэх түвшин бага байх нь алдааны боломжийг нэмэгдүүлдэг ч завсрыг илүү нарийн болгодог.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><span class="math inline">\(H_0:\)</span> зохицуулалтыг дэмжихгүй; <span class="math inline">\(H_0:\)</span> <span class="math inline">\(p \leq 0.50.\)</span> <span class="math inline">\(H_A:\)</span> зээлдэгчдийн олонх нь зохицуулалтыг дэмждэг; <span class="math inline">\(H_A:\)</span> <span class="math inline">\(p &gt; 0.50.\)</span><a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Санал асуулга санамсаргүй түүвэрт суурилсан тул хараат бус байх нөхцөл хангагдана. Амжилт-бүтэлгүйтлийн нөхцөл мөн хангагдах бөгөөд үүнийг <span class="math inline">\(H_0\)</span>-ийн тэг утга <span class="math inline">\((p_0 = 0.5)\)</span>-оор шалгана: <span class="math inline">\(np_0 = 826 \times 0.5 = 413,\)</span> <span class="math inline">\(n(1 - p_0) = 826 \times 0.5 = 413.\)</span> Энд <span class="math inline">\(p\)</span>-ийн хамгийн сайн таамаглал нь тэг таамаглалаас гарсан <span class="math inline">\(p_0\)</span> болохыг санаарай (учир нь шалгалтын алхмуудыг гүйцэтгэхдээ бид тэг таамаглал үнэн гэж үздэг). <span class="math inline">\(H_0:\)</span> зохицуулалтыг дэмжихгүй; <span class="math inline">\(H_0:\)</span> <span class="math inline">\(p \leq 0.50.\)</span> <span class="math inline">\(H_A:\)</span> зээлдэгчдийн олонх нь зохицуулалтыг дэмждэг; <span class="math inline">\(H_A:\)</span> <span class="math inline">\(p &gt; 0.50.\)</span><a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./statistical-inference.html" class="pagination-link" aria-label="Статистик дүгнэлт">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Статистик дүгнэлт</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./inference-two-props.html" class="pagination-link" aria-label="Хоёр пропорцийг харьцуулах статистик дүгнэлт">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>

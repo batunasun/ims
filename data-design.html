@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Mine Çetinkaya-Rundel and Johanna Hardin">
+<title>2&nbsp; Судалгааны төлөвлөлт – Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./data-applications.html" rel="next">
+<link href="./data-hello.html" rel="prev">
+<link href="./images/openintro.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-31f71cfee8fb6cb433a9ce015cec3520.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bad277ada0eb1bc553670a36450029fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Үр дүн олдсонгүй",
+    "search-matching-documents-text": "таарах хуудас",
+    "search-copy-link-title": "Холбоос хуулах",
+    "search-hide-matches-text": "Нэмэлт үр дүнг нуух",
+    "search-more-match-text": "нэмэлт үр дүн",
+    "search-more-matches-text": "нэмэлт үр дүн",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="site_libs/kePrint-0.0.1/kePrint.js"></script><link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="site_libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./introduction-to-data.html">Өгөгдлийн удиртгал</a></li><li class="breadcrumb-item"><a href="./data-design.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IMS2-т тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Зохиогчид</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./introduction-to-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Өгөгдлийн удиртгал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Өгөгдлийн удиртгал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдөлтэй танилцах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-design.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдөл</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./exploratory-data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Exploratory data analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Exploratory data analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ангиллын өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-numerical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Тоон өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./regression-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Регрессийн загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Регрессийн загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./foundations-of-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Дүгнэлтийн үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Дүгнэлтийн үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-randomization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Санамсаргүйжүүлэлтээр таамаглал шалгах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-bootstrapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-mathematical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Шийдвэрийн алдаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлтийн үндэс</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./statistical-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Статистик дүгнэлт</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Статистик дүгнэлт">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-prop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-props.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-paired-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Хосолсон дундажуудыг харьцуулах дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-many-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Олон дунджийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./inferential-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Дүгнэлт хийх загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Дүгнэлт хийх загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Логистик регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал ба статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exercise-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Дасгалын хариу</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ашигласан материал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Гарчиг</h2>
+   
+  <ul>
+<li>
+<a href="#sec-sampling-principles-strategies" id="toc-sec-sampling-principles-strategies" class="nav-link active" data-scroll-target="#sec-sampling-principles-strategies"><span class="header-section-number">2.1</span> Түүвэрлэлтийн зарчим ба арга</a>
+  <ul class="collapse">
+<li><a href="#%D1%8D%D1%85-%D0%BE%D0%BB%D0%BE%D0%BD%D0%BB%D0%BE%D0%B3-%D0%B1%D0%B0-%D1%82%D2%AF%D2%AF%D0%B2%D1%8D%D1%80" id="toc-эх-олонлог-ба-түүвэр" class="nav-link" data-scroll-target="#%D1%8D%D1%85-%D0%BE%D0%BB%D0%BE%D0%BD%D0%BB%D0%BE%D0%B3-%D0%B1%D0%B0-%D1%82%D2%AF%D2%AF%D0%B2%D1%8D%D1%80"><span class="header-section-number">2.1.1</span> Эх олонлог ба түүвэр</a></li>
+  <li><a href="#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80-%D0%B1%D0%B0-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD" id="toc-параметр-ба-статистик-хэмжигдэхүүн" class="nav-link" data-scroll-target="#%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80-%D0%B1%D0%B0-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD"><span class="header-section-number">2.1.2</span> Параметр ба статистик хэмжигдэхүүн</a></li>
+  <li><a href="#%D1%86%D3%A9%D3%A9%D0%BD-%D1%82%D0%BE%D1%85%D0%B8%D0%BE%D0%BB%D0%B4%D0%BE%D0%BB%D0%B4-%D1%82%D1%83%D0%BB%D0%B3%D1%83%D1%83%D1%80%D0%BB%D0%B0%D1%81%D0%B0%D0%BD-%D0%B1%D0%B0%D1%80%D0%B8%D0%BC%D1%82" id="toc-цөөн-тохиолдолд-тулгуурласан-баримт" class="nav-link" data-scroll-target="#%D1%86%D3%A9%D3%A9%D0%BD-%D1%82%D0%BE%D1%85%D0%B8%D0%BE%D0%BB%D0%B4%D0%BE%D0%BB%D0%B4-%D1%82%D1%83%D0%BB%D0%B3%D1%83%D1%83%D1%80%D0%BB%D0%B0%D1%81%D0%B0%D0%BD-%D0%B1%D0%B0%D1%80%D0%B8%D0%BC%D1%82"><span class="header-section-number">2.1.3</span> Цөөн тохиолдолд тулгуурласан баримт</a></li>
+  <li><a href="#%D1%8D%D1%85-%D0%BE%D0%BB%D0%BE%D0%BD%D0%BB%D0%BE%D0%B3%D0%BE%D0%BE%D1%81-%D1%82%D2%AF%D2%AF%D0%B2%D1%8D%D1%80-%D0%B0%D0%B2%D0%B0%D1%85-%D0%BD%D1%8C" id="toc-эх-олонлогоос-түүвэр-авах-нь" class="nav-link" data-scroll-target="#%D1%8D%D1%85-%D0%BE%D0%BB%D0%BE%D0%BD%D0%BB%D0%BE%D0%B3%D0%BE%D0%BE%D1%81-%D1%82%D2%AF%D2%AF%D0%B2%D1%8D%D1%80-%D0%B0%D0%B2%D0%B0%D1%85-%D0%BD%D1%8C"><span class="header-section-number">2.1.4</span> Эх олонлогоос түүвэр авах нь</a></li>
+  <li><a href="#sec-samp-methods" id="toc-sec-samp-methods" class="nav-link" data-scroll-target="#sec-samp-methods"><span class="header-section-number">2.1.5</span> Түүвэрлэлтийн дөрвөн арга</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-experiments" id="toc-sec-experiments" class="nav-link" data-scroll-target="#sec-experiments"><span class="header-section-number">2.2</span> Туршилт</a>
+  <ul class="collapse">
+<li><a href="#sec-principles-experimental-design" id="toc-sec-principles-experimental-design" class="nav-link" data-scroll-target="#sec-principles-experimental-design"><span class="header-section-number">2.2.1</span> Туршилтын төлөвлөлтийн зарчим</a></li>
+  <li><a href="#sec-reducing-bias-human-experiments" id="toc-sec-reducing-bias-human-experiments" class="nav-link" data-scroll-target="#sec-reducing-bias-human-experiments"><span class="header-section-number">2.2.2</span> Хүн оролцсон туршилтын хазайлтыг багасгах нь</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-observational-studies" id="toc-sec-observational-studies" class="nav-link" data-scroll-target="#sec-observational-studies"><span class="header-section-number">2.3</span> Ажиглалтын судалгаа</a></li>
+  <li>
+<a href="#sec-chp2-review" id="toc-sec-chp2-review" class="nav-link" data-scroll-target="#sec-chp2-review"><span class="header-section-number">2.4</span> Бүлгийн тойм</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9" id="toc-хураангуй" class="nav-link" data-scroll-target="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9"><span class="header-section-number">2.4.1</span> Хураангуй</a></li>
+  <li><a href="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE" id="toc-нэр-томьёо" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE"><span class="header-section-number">2.4.2</span> Нэр томьёо</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-chp2-exercises" id="toc-sec-chp2-exercises" class="nav-link" data-scroll-target="#sec-chp2-exercises"><span class="header-section-number">2.5</span> Дасгал</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./introduction-to-data.html">Өгөгдлийн удиртгал</a></li><li class="breadcrumb-item"><a href="./data-design.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-data-design" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="chapterintro">
+<p>Өгөгдөлтэй хэрхэн ажиллахыг дэлгэрүүлэн үзэхийн өмнө өгөгдөл хэрхэн бий болдгийг бодож үзье. Өргөн хүрээтэй, бүрэн дүгнэлт хийхийн тулд өгөгдөл хэнийг эсвэл юуг төлөөлж байгааг ойлгох нь чухал. Өгөгдлийн гарал үүслийн нэг чухал тал нь түүвэрлэлт юм. Ажиглалтын нэгжүүдийг илүү өргөн олонлогоос хэрхэн сонгосныг мэдвэл санамсаргүй түүврийн дүгнэлтийг түүнийг авсан эх олонлогт ерөнхийлж болно. Мөн судалгааны бүтцийг ойлгосноор шалтгаант холбоог энгийн хамаарлаас ялгаж чадна. Өгөгдөлтэй ажиллаж эхлэхээсээ өмнө “Эдгээр ажиглалтыг хэрхэн цуглуулсан бэ?” гэж өөрөөсөө асуугаарай. Эх сурвалжийг нь ойлгосноор өгөгдлийнхөө талаар ихийг мэдэж авна.</p>
+</div>
+<section id="sec-sampling-principles-strategies" class="level2" data-number="2.1"><h2 data-number="2.1" class="anchored" data-anchor-id="sec-sampling-principles-strategies">
+<span class="header-section-number">2.1</span> Түүвэрлэлтийн зарчим ба арга</h2>
+<p>Судалгаа хийх эхний алхам бол судлах сэдэв, асуултаа тодорхойлох явдал юм. Судалгааны асуултыг тодорхой тавьснаар ямар хүн эсвэл тохиолдлыг судлах, ямар хувьсагч чухал болохыг тогтооход хялбар болно. Найдвартай, судалгааны зорилгод нийцэх өгөгдөл авахын тулд түүнийг <em>хэрхэн</em> цуглуулахаа бодолцох нь бас чухал.</p>
+<section id="эх-олонлог-ба-түүвэр" class="level3" data-number="2.1.1"><h3 data-number="2.1.1" class="anchored" data-anchor-id="эх-олонлог-ба-түүвэр">
+<span class="header-section-number">2.1.1</span> Эх олонлог ба түүвэр</h3>
+<p>Судалгааны дараах гурван асуултыг авч үзье.</p>
+<ol type="1">
+<li>Атлантын далайн сэлэм загасны мөнгөн усны дундаж агууламж хэд вэ?</li>
+<li>Сүүлийн таван жилд Дьюкийн их сургуулийн оюутнууд бакалаврын зэргээ дунджаар хэдий хугацаанд авсан бэ?</li>
+<li>Шинэ эм зүрхний хүнд өвчтэй өвчтөнүүдийн нас баралтын тоог бууруулдаг уу?</li>
+</ol>
+<p>Судалгааны асуулт бүр судлах зорилтот <strong>эх олонлогтой</strong>. Эхний асуултын зорилтот эх олонлог нь Атлантын далайн бүх сэлэм загас бөгөөд загас бүр нэг тохиолдол юм. Эх олонлогийн бүх тохиолдлын өгөгдлийг цуглуулах боломж тэр бүр байдаггүй. Эх олонлогийг бүхэлд нь хамруулан өгөгдөл цуглуулахыг <strong>бүрэн тооллого</strong> гэнэ. Бүх нэгжийн өгөгдлийг цуглуулах нь хэт өндөр зардалтай тул бүрэн тооллого хийхэд хүндрэлтэй. Заримдаа судлах эх олонлогийн бүх нэгжийг тодорхойлоход төвөгтэй, бүр боломжгүй ч байдаг! Тиймээс түүвэр авдаг. <strong>Түүвэр</strong> гэдэг нь таны цуглуулсан өгөгдөл юм. Түүвэр нь эх олонлогийн багахан хэсэг байвал зохимжтой. Жишээлбэл, эх олонлогоос 60 сэлэм загас (эсвэл өөр тооны загас) сонгож, түүврийн өгөгдлөөр эх олонлогийн дунджийг үнэлэн судалгааны асуултад хариулж болно.</p>
+<div class="guidedpractice">
+<p>Дээрх хоёр, гурав дахь асуулт тус бүрийн зорилтот эх олонлог болон нэг тохиолдол юуг төлөөлөхийг тодорхойл.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+</section><section id="параметр-ба-статистик-хэмжигдэхүүн" class="level3" data-number="2.1.2"><h3 data-number="2.1.2" class="anchored" data-anchor-id="параметр-ба-статистик-хэмжигдэхүүн">
+<span class="header-section-number">2.1.2</span> Параметр ба статистик хэмжигдэхүүн</h3>
+<p>Ихэнх статистик шинжилгээнд судалгааны асуултын хариуг олохын тулд тоон хураангуй үзүүлэлтийг ойлгох шаардлагатай. Тэр тоо (эсвэл хэд хэдэн тоо) нь өмнө нь мэддэг хэмжигдэхүүн (жишээлбэл, дундаж) эсвэл энэ номоор шинээр сурах хэмжигдэхүүн (<a href="model-slr.html#sec-least-squares-regression" class="quarto-xref"><span>Section 7.2</span></a> хэсэгт үзэх хамгийн бага квадратын загварын налалт ба огтлолцол гэх мэт) байж болно.</p>
+<p>Тоон хураангуй үзүүлэлтийг түүврийн ажиглалтаар эсвэл эх олонлогийн бүх нэгжээр тооцож болно. Гэвч эх олонлогийн нэгж бүрийг хэмжих нь ихэвчлэн боломжгүй байдаг. Иймээс тоон хураангуй үзүүлэлтийг гол төлөв түүврээс тооцдог. Гэсэн ч Аргентины насанд хүрсэн бүх хүний дундаж орлогыг тооцох тухай ойлголтын түвшинд авч үзэж болно.</p>
+<p>Түүврийн өгөгдлөөр тооцсон тоог <strong>түүврийн статистик хэмжигдэхүүн</strong>, эх олонлогийг бүхэлд нь хамруулан тооцсон буюу тооцохоор авч үзсэн тоог <strong>эх олонлогийн параметр</strong> гэж ялган нэрлэдэг. Статистик хэмжигдэхүүн, параметр гэсэн нэр томьёо нь судалгааны тайлбар болон загварыг ойлгомжтой илэрхийлэхэд тустай. Эх олонлогийн талаар дүгнэлт хийхийг авч үзэх дараагийн бүлгүүдэд эдгээрийг өргөн хэрэглэнэ.</p>
+</section><section id="цөөн-тохиолдолд-тулгуурласан-баримт" class="level3" data-number="2.1.3"><h3 data-number="2.1.3" class="anchored" data-anchor-id="цөөн-тохиолдолд-тулгуурласан-баримт">
+<span class="header-section-number">2.1.3</span> Цөөн тохиолдолд тулгуурласан баримт</h3>
+<p>Судалгааны гурван асуултад өгч болох дараах хариултуудыг авч үзье.</p>
+<ol type="1">
+<li>Сэлэм загас идээд мөнгөн усанд хордсон хүний тухай мэдээгээр гарсан тул сэлэм загасны мөнгөн усны дундаж агууламж аюултай хэмжээнд өндөр байх ёстой.</li>
+<li>Би Дьюкийн их сургуулийг төгсөхдөө долоогоос олон жил зарцуулсан хоёр оюутантай уулзсан. Тиймээс Дьюкийн их сургуулийг төгсөхөд бусад олон сургуулиас илүү их хугацаа ордог байх.</li>
+<li>Найзын маань аав зүрхний өвчний шинэ эм хэрэглэсний дараа зүрхний шигдээсээр нас барсан тул тэр эм үйлчилдэггүй байх ёстой.</li>
+</ol>
+<p>Дүгнэлт бүр өгөгдөлд тулгуурласан. Гэхдээ хоёр асуудал бий. Нэгдүгээрт, өгөгдөл нь ганц хоёрхон тохиолдлыг төлөөлж байна. Хоёрдугаарт, хамгийн чухал нь эдгээр тохиолдол эх олонлогийг үнэхээр төлөөлж байгаа эсэх нь тодорхойгүй. Ийнхүү системгүйгээр цуглуулсан өгөгдлийг <strong>цөөн тохиолдолд тулгуурласан баримт</strong> гэнэ.</p>
+<div class="important">
+<p><strong>Цөөн тохиолдолд тулгуурласан баримт.</strong></p>
+<p>Системгүйгээр цуглуулсан өгөгдлийг болгоомжтой хэрэглээрэй. Ийм баримт үнэн бөгөөд шалгаж болох ч зөвхөн онцгой тохиолдлыг харуулж, эх олонлогийг сайн төлөөлөхгүй байж болно.</p>
+</div>
+<p>Цөөн тохиолдолд тулгуурласан баримт нь ихэвчлэн онцгой шинжээрээ сэтгэлд үлдсэн ер бусын тохиолдлуудаас бүрддэг. Жишээлбэл, дөрвөн жилд сургуулиа төгссөн зургаан хүнээс илүү төгсөхдөө долоон жил зарцуулсан хоёр хүн бидний санаанд үлдэх нь элбэг. Эх олонлогийг илүү сайн төлөөлөхийн тулд онцгой тохиолдлуудаар хязгаарлалгүй олон тохиолдлыг багтаасан түүврийг судлах хэрэгтэй.</p>
+</section><section id="эх-олонлогоос-түүвэр-авах-нь" class="level3" data-number="2.1.4"><h3 data-number="2.1.4" class="anchored" data-anchor-id="эх-олонлогоос-түүвэр-авах-нь">
+<span class="header-section-number">2.1.4</span> Эх олонлогоос түүвэр авах нь</h3>
+<p> </p>
+<p>Дьюкийн их сургуулийг сүүлийн таван жилд төгссөн хүмүүсээс түүвэр авч, бакалаврын хөтөлбөрөө төгсөхөд зарцуулсан хугацааг үнэлж болно. Сүүлийн таван жилд төгссөн бүх хүн <em>эх олонлогийг</em> бүрдүүлнэ. Судлахаар сонгосон төгсөгчдийг нийлүүлээд <em>түүвэр</em> гэнэ. Ерөнхийдөө эх олонлогоос түүврийг <em>санамсаргүйгээр</em> сонгохыг зорьдог. Санамсаргүй сонголтын хамгийн энгийн хэлбэр нь сугалаатай адил. Жишээлбэл, төгсөгч бүрийн нэрийг сугалааны тасалбар дээр бичээд 10 тасалбар сугалж болно. Сугалаагаар гарсан нэрс нь 10 төгсөгчийн санамсаргүй түүврийг бүрдүүлнэ.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-pop-to-sample" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A large circle contains many dots which indicate all the graduates. A smaller circle contains a few of the dots (i.e., graduates) which have been randomly selected from the larger circle. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-pop-to-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="data-design_files/figure-html/fig-pop-to-sample-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;2.1: 10 graduates are randomly selected from the population to be included in the sample."><img src="data-design_files/figure-html/fig-pop-to-sample-1.png" class="img-fluid figure-img" style="width:70.0%" alt="A large circle contains many dots which indicate all the graduates. A smaller circle contains a few of the dots (i.e., graduates) which have been randomly selected from the larger circle. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pop-to-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: 10 graduates are randomly selected from the population to be included in the sample.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="workedexample">
+<p>Хоол тэжээлээр мэргэшиж буй нэг оюутнаас судалгаанд хамруулах хэдэн төгсөгч сонгохыг хүссэн гэж бодъё. Тэр ямар төгсөгчдийг сонгох бол? Түүний сонгосон түүвэр бүх төгсөгчийг төлөөлж чадах уу?</p>
+<hr>
+<p><a href="#fig-pop-to-sub-sample-graduates" class="quarto-xref">Figure&nbsp;<span>2.2</span></a> зурагт үзүүлсэнчлэн тэр эрүүл мэндтэй холбоотой чиглэлээр төгсөгчдийг хэт олноор сонгож магадгүй. Түүврийг өөрсдөө нэг бүрчлэн сонгоход санаандгүйгээр <strong>хазайлттай</strong> түүвэр бүрдүүлэх эрсдэлтэй.</p>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-pop-to-sub-sample-graduates" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A large circle contains many dots which indicate all the graduates, but some of the dots have been greyed out where others are dark dots from which the sample is taken. A smaller circle contains a few of the dots (i.e., graduates) which have been selected from the biased group of dark dots in the large circle. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-pop-to-sub-sample-graduates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="data-design_files/figure-html/fig-pop-to-sub-sample-graduates-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2.2: Asked to pick a sample of graduates, a nutrition major might inadvertently pick a disproportionate number of graduates from health-related majors."><img src="data-design_files/figure-html/fig-pop-to-sub-sample-graduates-1.png" class="img-fluid figure-img" style="width:70.0%" alt="A large circle contains many dots which indicate all the graduates, but some of the dots have been greyed out where others are dark dots from which the sample is taken. A smaller circle contains a few of the dots (i.e., graduates) which have been selected from the biased group of dark dots in the large circle. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pop-to-sub-sample-graduates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: Asked to pick a sample of graduates, a nutrition major might inadvertently pick a disproportionate number of graduates from health-related majors.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Түүвэрт ямар төгсөгчид орохыг нэг хүн өөрөө шийдвэл тухайн хүн зориогүй байсан ч өөрийн сонирхолд нийцэх төгсөгчдийг хэт олноор хамруулж магадгүй. Ингэснээр түүвэрт <strong>хазайлт</strong> үүснэ. Санамсаргүй түүвэрлэлт энэ асуудлыг багасгахад тустай. Санамсаргүй түүврийн хамгийн энгийн хэлбэрийг <strong>энгийн санамсаргүй түүвэр</strong> гэнэ. Энэ нь нэрсийг саванд хийж сугалан тохиолдлуудыг сонгохтой адил. Эх олонлогийн тохиолдол бүр түүвэрт орох ижил магадлалтай бөгөөд түүвэр дэх тохиолдлууд хоорондоо холбоогүй байна.</p>
+<p>Энгийн санамсаргүй түүвэр авах нь хазайлтыг багасгахад тустай. Гэхдээ хазайлт өөр замаар ч үүсэж болно. Жишээлбэл, санал асуулгад хүмүүсийг санамсаргүй сонгосон ч <strong>хариу өгөөгүй оролцогчдын хувь</strong> өндөр байвал үр дүнг болгоомжтой авч үзэх хэрэгтэй. Санал асуулгад санамсаргүйгээр сонгосон хүмүүсийн зөвхөн 30% нь хариулсан бол үр дүн нь эх олонлогийг бүхэлд нь <strong>төлөөлөх</strong> эсэх нь тодорхойгүй. Ийм <strong>хариу өгөөгүйгээс үүсэх хазайлт</strong> үр дүнг гажуудуулж болно.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-survey-sample" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A large circle contains many dots which indicate the population of interest, but some of the dots have been greyed out where others are dark dots from which the sample is taken (where the grey dots are potentially due to non-response bias). A smaller circle contains a few of the dots which have been selected from the group of dark dots in the large circle who were individuals willing to respond to the survey. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-survey-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="data-design_files/figure-html/fig-survey-sample-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2.3: Due to the possibility of non-response, survey studies may only reach a certain group within the population. It is difficult, and oftentimes impossible, to completely fix this problem."><img src="data-design_files/figure-html/fig-survey-sample-1.png" class="img-fluid figure-img" style="width:70.0%" alt="A large circle contains many dots which indicate the population of interest, but some of the dots have been greyed out where others are dark dots from which the sample is taken (where the grey dots are potentially due to non-response bias). A smaller circle contains a few of the dots which have been selected from the group of dark dots in the large circle who were individuals willing to respond to the survey. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-survey-sample-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.3: Due to the possibility of non-response, survey studies may only reach a certain group within the population. It is difficult, and oftentimes impossible, to completely fix this problem.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Өөр нэг түгээмэл алдаа нь хялбархан холбогдох боломжтой хүмүүс түүвэрт орох магадлал өндөр байдаг <strong>тохиромжийн түүвэр</strong> ашиглах явдал юм. Жишээлбэл, Бронксын гудамжаар явж буй хүмүүсийг зогсоон улс төрийн санал асуулга авбал тэд Нью-Йорк хотыг бүхэлд нь төлөөлөхгүй. Тохиромжийн түүвэр эх олонлогийн яг аль хэсгийг төлөөлж байгааг тогтооход ихэвчлэн хэцүү.</p>
+<div class="guidedpractice">
+<p>Бүтээгдэхүүн, худалдагч, компаниудын үнэлгээг цахим хуудаснаас хялбархан харж болно. Эдгээр үнэлгээг зөвхөн зориуд үнэлгээ өгсөн хүмүүсийн хариунд үндэслэн гаргадаг. Нэг бүтээгдэхүүний цахим үнэлгээний 50% нь сөрөг байвал худалдан авагчдын 50% нь бүтээгдэхүүнд сэтгэл дундуур байна гэсэн үг үү? Яагаад?<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</div>
+</section><section id="sec-samp-methods" class="level3" data-number="2.1.5"><h3 data-number="2.1.5" class="anchored" data-anchor-id="sec-samp-methods">
+<span class="header-section-number">2.1.5</span> Түүвэрлэлтийн дөрвөн арга</h3>
+<p>Статистикийн бараг бүх арга санамсаргүй байдалтай гэсэн үндэслэлд тулгуурладаг. Өгөгдлийг эх олонлогоос санамсаргүй зарчмаар цуглуулаагүй бол эдгээр статистик аргаар гаргасан үнэлгээ болон түүнд харгалзах алдаа найдвартай биш. Энд энгийн санамсаргүй, давхаргат, бүлэглэсэн болон олон шатат түүвэрлэлтийн дөрвөн аргыг авч үзнэ. <a href="#fig-simple-stratified" class="quarto-xref">Figure&nbsp;<span>2.4</span></a> болон <a href="#fig-cluster-multistage" class="quarto-xref">Figure&nbsp;<span>2.5</span></a> зурагт эдгээр аргыг дүрсэлжээ.</p>
+<p><strong>Энгийн санамсаргүй түүвэрлэлт</strong> нь санамсаргүй түүвэрлэлтийн ойлгоход хамгийн хялбар хэлбэр байж болох юм. Мэргэжлийн бейсболын дээд лигийн (MLB) тоглогчдын цалинг авч үзье. Тоглогч бүр лигийн 30 багийн аль нэгэнд харьяалагдана. Бейсболын 120 тоглогч болон тэдний цалингийн энгийн санамсаргүй түүвэр авахын тулд тухайн улирлын хэдэн зуун тоглогчийн нэрийг тус тусад нь цаасан дээр бичиж, саванд хийн сайтар хутгаад 120 нэр сугалж болно. Эх олонлогийн тохиолдол бүр эцсийн түүвэрт орох ижил магадлалтай <em>бөгөөд</em> нэг тохиолдол түүвэрт орсныг мэдэх нь өөр ямар тохиолдол орсныг мэдэхэд хэрэгтэй мэдээлэл өгөхгүй бол түүврийг “энгийн санамсаргүй” гэнэ.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-simple-stratified" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The top box shows a population of dots (i.e., individuals) where a handful of the dots have been sampled randomly. The bottom box shows the same population of dots but grouped in such a way that there are six strata. From each stratum three dots (i.e., individuals) are randomly selected.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-simple-stratified-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="data-design_files/figure-html/fig-simple-stratified-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2.4: Examples of simple random and stratified sampling. In the top panel, simple random sampling was used to randomly select the 18 cases (denoted in red). In the bottom panel, stratified sampling was used: cases were first grouped into strata, then simple random sampling was employed to randomly select 3 cases within each stratum.’"><img src="data-design_files/figure-html/fig-simple-stratified-1.png" class="img-fluid figure-img" style="width:80.0%" alt="The top box shows a population of dots (i.e., individuals) where a handful of the dots have been sampled randomly. The bottom box shows the same population of dots but grouped in such a way that there are six strata. From each stratum three dots (i.e., individuals) are randomly selected."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simple-stratified-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.4: Examples of simple random and stratified sampling. In the top panel, simple random sampling was used to randomly select the 18 cases (denoted in red). In the bottom panel, stratified sampling was used: cases were first grouped into strata, then simple random sampling was employed to randomly select 3 cases within each stratum.’
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p><strong>Давхаргат түүвэрлэлт</strong> нь эх олонлогийг хэсэг болгон хувааж түүвэрлэх арга юм. Эх олонлогийг <strong>давхарга</strong> гэж нэрлэх бүлгүүдэд хуваана. Ижил төстэй тохиолдлуудыг нэг давхаргад оруулаад, давхарга бүрийн дотор өөр түүвэрлэлтийн арга, ихэвчлэн энгийн санамсаргүй түүвэрлэлт хэрэглэнэ. Бейсболын цалингийн жишээнд зарим баг бусдаасаа хавьгүй их хөрөнгөтэй (дөрөв дахин их ч байж болно!) тул 30 баг тус бүрийг нэг давхарга гэж үзэж болно. Дараа нь баг бүрээс дөрвөн тоглогчийг санамсаргүй сонгож, 120 тоглогчийн түүвэр бүрдүүлнэ.</p>
+<p>Давхарга бүрийн тохиолдлууд судалж буй үр дүнгийн хувьд тун төстэй байвал <strong>давхаргат түүвэрлэлт</strong> онцгой ач холбогдолтой. Давхаргат түүврийн өгөгдлийг шинжлэх нь энгийн санамсаргүй түүврийн өгөгдлийг шинжлэхээс илүү төвөгтэй. Давхаргат түүвэрлэлтээр цуглуулсан өгөгдлийг шинжлэхийн тулд энэ номд танилцуулсан аргуудыг өргөтгөх шаардлагатай.</p>
+<div class="workedexample">
+<p>Давхарга бүрийн доторх тохиолдлууд хоорондоо тун төстэй байх нь яагаад сайн бэ?</p>
+<hr>
+<p>Тохиолдлууд тун төстэй бол тухайн давхаргын дэд олонлогийн үнэлгээ тогтвортой байж, бүлэг тус бүрийн үнэлгээ илүү нарийвчлалтай гарна. Бүлэг тус бүрийн нарийвчлалтай үнэлгээг нэгтгэхэд нийт эх олонлогийн үнэлгээ ч илүү нарийвчлалтай байх хандлагатай.</p>
+</div>
+<p><strong>Бүлэглэсэн түүвэр</strong> авахдаа эх олонлогийг <strong>бүлэг</strong> гэж нэрлэх олон хэсэгт хуваана. Дараа нь тогтсон тооны бүлгийг түүвэрлэж, сонгосон бүлэг бүрийн бүх ажиглалтыг түүвэрт оруулна. <strong>Олон шатат түүвэр</strong> нь бүлэглэсэн түүвэртэй төстэй. Ялгаа нь сонгосон бүлэг бүрээс бүх ажиглалтыг авахын оронд санамсаргүй түүвэр авдаг.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-cluster-multistage" class="quarto-float quarto-figure quarto-figure-center anchored" alt="In the top figure, dots are grouped into clusters, three clusters are selected, and every dot (i.e., all individuals) from each of the three clusters are sampled. In the bottom figure, dots are again grouped into clusters and three clusters are selected. However, random sampling is applied so that a random sample from each of the three selected clusters is taken.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-cluster-multistage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="data-design_files/figure-html/fig-cluster-multistage-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;2.5: Examples of cluster and multistage sampling. In the top panel, cluster sampling was used: data were binned into nine clusters, three of these clusters were sampled, and all observations within these three clusters were included in the sample. In the bottom panel, multistage sampling was used, which differs from cluster sampling only in that we randomly select a subset of each cluster to be included in the sample rather than measuring every case in each sampled cluster.’"><img src="data-design_files/figure-html/fig-cluster-multistage-1.png" class="img-fluid figure-img" style="width:80.0%" alt="In the top figure, dots are grouped into clusters, three clusters are selected, and every dot (i.e., all individuals) from each of the three clusters are sampled. In the bottom figure, dots are again grouped into clusters and three clusters are selected. However, random sampling is applied so that a random sample from each of the three selected clusters is taken."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cluster-multistage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.5: Examples of cluster and multistage sampling. In the top panel, cluster sampling was used: data were binned into nine clusters, three of these clusters were sampled, and all observations within these three clusters were included in the sample. In the bottom panel, multistage sampling was used, which differs from cluster sampling only in that we randomly select a subset of each cluster to be included in the sample rather than measuring every case in each sampled cluster.’
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Заримдаа бүлэглэсэн эсвэл олон шатат түүвэрлэлт бусад аргуудаас бага зардалтай байж болно. Давхаргат түүвэрлэлтээс ялгаатай нь бүлгийн доторх тохиолдлууд ихээхэн ялгаатай, харин бүлгүүд өөр хоорондоо төстэй үед эдгээр арга хамгийн ашигтай. Жишээлбэл, орон сууцны хорооллууд бүлгийг төлөөлж байвал хороолол бүрийн оршин суугчид олон янз байх үед бүлэглэсэн эсвэл олон шатат түүвэрлэлт илүү үр дүнтэй. Ийм өгөгдлийг шинжлэхэд ихэвчлэн ахисан түвшний арга шаардагддаг ч энэ номын аргуудыг өргөтгөн хэрэглэж болно.</p>
+<div class="workedexample">
+<p>Индонезын шигүү халуун орны ой бүхий хөдөө нутагт хумхаа өвчний тархалтыг үнэлэх гэж байна гэж бодъё. Тэр хэсэгт ерөнхийдөө хоорондоо төстэй 30 тосгон байдаг ч тосгон хоорондын зай хол гэдгийг мэджээ. Бид 150 хүнийг хумхаа өвчний шинжилгээнд хамруулахыг хүсэж байна. Түүвэрлэлтийн ямар арга хэрэглэх вэ?</p>
+<hr>
+<p>Энгийн санамсаргүй түүврээр 30 тосгон бүрээс хүн сонгогдох магадлалтай тул өгөгдөл цуглуулах өртөг өндөр байж болно. Төстэй хүмүүсийг хэрхэн давхаргад хуваах нь тодорхойгүй учраас давхаргат түүвэрлэлт хийхэд хүндрэлтэй. Харин бүлэглэсэн эсвэл олон шатат түүвэрлэлт энэ нөхцөлд тохиромжтой. Олон шатат түүвэрлэлтээр тосгодын талыг санамсаргүй сонгоод, сонгосон тосгон бүрээс арван хүнийг санамсаргүйгээр сонгож болно. Ингэснээр энгийн санамсаргүй түүвэртэй харьцуулахад өгөгдөл цуглуулах зардлыг мэдэгдэхүйц бууруулж, бүлэглэсэн түүврээс найдвартай мэдээлэл авч болно. Шинжилгээнд энэ номд танилцуулснаас илүү ахисан түвшний арга шаардагдаж магадгүй.</p>
+</div>
+</section></section><section id="sec-experiments" class="level2" data-number="2.2"><h2 data-number="2.2" class="anchored" data-anchor-id="sec-experiments">
+<span class="header-section-number">2.2</span> Туршилт</h2>
+<p>Судлаачид тохиолдол бүрд ямар арга хэмжээ авахаа оноодог судалгааг <strong>туршилт</strong> гэнэ. Өвчтөн ямар эмчилгээ авахыг зоос шидэж шийдэх зэрэг санамсаргүй хуваарилалт ашигласан бол <strong>санамсаргүй хуваарилалттай туршилт</strong> гэнэ. Хоёр хувьсагчийн хооронд шалтгаант холбоо байгааг тогтооход санамсаргүй хуваарилалттай туршилт үндсэн ач холбогдолтой.</p>
+<section id="sec-principles-experimental-design" class="level3" data-number="2.2.1"><h3 data-number="2.2.1" class="anchored" data-anchor-id="sec-principles-experimental-design">
+<span class="header-section-number">2.2.1</span> Туршилтын төлөвлөлтийн зарчим</h3>
+<ol type="1">
+<li>
+<strong>Хянах.</strong> Судлаачид аль тохиолдолд ямар эмчилгээ хийхийг оноож, бүлгүүдийн бусад ялгааг аль болох <strong>хянана</strong><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. Жишээлбэл, зарим өвчтөн шахмал эмийг ганц балга усаар даруулж уудаг бол зарим нь бүтэн аяга ус уудаг. Усны хэрэглээний нөлөөг хянахын тулд эмч өвчтөн бүрд эмээ 12 унц усаар даруулж уухыг зааварлаж болно.</li>
+</ol>
+<ol start="2" type="1">
+<li>
+<strong>Санамсаргүй хуваарилах.</strong> Хянах боломжгүй хувьсагчдын нөлөөг харгалзахын тулд судлаачид өвчтөнүүдийг эмчилгээний бүлгүүдэд санамсаргүйгээр хуваарилна. Жишээлбэл, хооллох дадлаас шалтгаалан зарим өвчтөн бусдаас илүү өвчлөмтгий байж болно. Энэ жишээнд хооллох дадал нь тайлбарлагч болон хариу хувьсагчийн аль алинтай нь хамааралтай <strong>хутгалдуулагч хувьсагч</strong><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> юм. Өвчтөнүүдийг эмчилгээний эсвэл хяналтын бүлэгт санамсаргүй хуваарилах нь ийм ялгааг тэнцвэржүүлэхэд тустай.</li>
+</ol>
+<div class="important">
+<p><strong>Хутгалдуулагч хувьсагч.</strong></p>
+<p><strong>Хутгалдуулагч хувьсагч</strong> нь тайлбарлагч болон хариу хувьсагчийн аль алинтай нь хамааралтай хувьсагч юм. Энэ хувьсагч хоёулантай нь холбоотой тул тайлбарлагч хувьсагч хариу хувьсагчийг өөрчилсөн гэж судалгаанаас дүгнэх боломжгүй болдог. Нэг хөгжилтэй жишээ авч үзье. Зайрмагны нийт борлуулалтыг тайлбарлагч, завины ослын тоог хариу хувьсагч гэж үзвэл хоорондоо хүчтэй хамааралтай мэт харагдаж болно. Гадаах агаарын температур хоёр хувьсагчтай хоёулантай нь хамааралтай тул зайрмаг их борлуулсан нь завины осол олшрох шалтгаан гэж дүгнэж болохгүй.</p>
+<p>Судалгааны хүрээнд хутгалдуулагч хувьсагчийг хэмжсэн ч, хэмжээгүй ч байж болно. Аль ч тохиолдолд хутгалдуулагч хувьсагч байж болох учраас ажиглалтын судалгаагаар шалтгаан, үр дагаврын дүгнэлт хийхэд хэцүү.</p>
+</div>
+<ol start="3" type="1">
+<li>
+<strong>Давталт.</strong> Судлаачид олон тохиолдол ажиглах тусам тайлбарлагч хувьсагч хариу хувьсагчид хэрхэн нөлөөлж байгааг илүү нарийвчлалтай үнэлнэ. Нэг судалгааны хүрээнд хангалттай том түүвэр цуглуулж <strong>давталт</strong> хийнэ. Хангалттай том гэж үзэх түүврийн хэмжээ туршилт бүрд өөр боловч эмчилгээний бүлэг бүрд дор хаяж хэд хэдэн оролцогч (туршилтын нэгж) байх ёстой. Давталт хийх өөр нэг арга нь өмнөх үр дүнг баталгаажуулахын тулд судалгааг бүхэлд нь дахин хийх явдал юм. Хэд хэдэн салбарын эрдэм шинжилгээний судалгаанд өмнөх үр дүнг дахин гаргаж чадаагүйгээс үүссэн, одоо ч үргэлжилж буй арга зүйн хямралыг <strong>давтан баталгаажуулалтын хямрал</strong> гэнэ. Өөр өөр арга хэмжээний дор хийсэн ажиглалтууд хоорондоо ихээхэн хамааралтай үед <strong>хуурамч давталт</strong> үүсдэг. Жишээлбэл, туршилтад 50 хүн оролцож, туршилтын явцад хүнийх нь цусны даралтыг арван удаа хэмжинэ гэж бодъё. Туршилт дуусахад 50 <span class="math inline">\(\times\)</span> 10 = 500 хэмжилттэй болно. Нэг хүний цусны даралтын хэмжилтүүд хоорондоо үл хамаарахгүй тул 500 ажиглалт хийсэн гэж мэдээлэхийг хуурамч давталт гэж үзнэ. Давтах нэгжийг буруу сонгож түүврийн хэмжээг хэтрүүлэн мэдээлэхэд хуурамч давталт түгээмэл гардаг.</li>
+</ol>
+<p> </p>
+<ol start="4" type="1">
+<li>
+<strong>Блоклох.</strong> Судлаачид заримдаа эмчилгээнээс өөр хувьсагчид хариу хувьсагчид нөлөөлдгийг мэддэг эсвэл тэгж таамагладаг. Энэ тохиолдолд тухайн хувьсагчаар хүмүүсийг эхлээд <strong>блокуудад</strong> хувааж, дараа нь блок бүрийн дотроос тохиолдлуудыг эмчилгээний бүлгүүдэд санамсаргүй хуваарилж болно. Энэ аргыг <strong>блоклох</strong> гэнэ. Жишээлбэл, эм зүрхний шигдээст хэрхэн нөлөөлөхийг судлахдаа өвчтөнүүдийг бага болон өндөр эрсдэлтэй блокуудад хуваана. Дараа нь <a href="#fig-blocking" class="quarto-xref">Figure&nbsp;<span>2.6</span></a> зурагт харуулснаар блок бүрийн өвчтөний талыг хяналтын бүлэгт, үлдсэн талыг эмчилгээний бүлэгт санамсаргүй хуваарилж болно. Ингэснээр бүлэг бүрд бага эрсдэлтэй өвчтөнүүдийн тоо ижил, өндөр эрсдэлтэй өвчтөнүүдийн тоо ч ижил байна.</li>
+</ol>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-blocking" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Before randomly allocating, the red low risk patients and blue high risk patients are split into two separate groups. Subsequently, half of the red low risk patients are randomly chosen to receive the treatment, and half of the blue high risk patients are randomly chosen to receive the treatment. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-blocking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="data-design_files/figure-html/fig-blocking-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;2.6: Blocking for patient risk. Patients are first divided into low-risk and high-risk blocks, then patients in each block are evenly randomized into the treatment groups. This strategy ensures equal representation of patients in each treatment group from both risk categories."><img src="data-design_files/figure-html/fig-blocking-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Before randomly allocating, the red low risk patients and blue high risk patients are split into two separate groups. Subsequently, half of the red low risk patients are randomly chosen to receive the treatment, and half of the blue high risk patients are randomly chosen to receive the treatment. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-blocking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.6: Blocking for patient risk. Patients are first divided into low-risk and high-risk blocks, then patients in each block are evenly randomized into the treatment groups. This strategy ensures equal representation of patients in each treatment group from both risk categories.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Судалгаа бүрийн төлөвлөлтөд туршилтын эхний гурван зарчмыг тусгах нь чухал. Ийм туршилтын өгөгдлийг шинжлэхэд хэрэглэх аргуудыг энэ номд тайлбарлана. Блоклох нь арай ахисан түвшний арга бөгөөд блоклож цуглуулсан өгөгдлийг шинжлэхийн тулд номын статистик аргуудыг өргөтгөж болно.</p>
+</section><section id="sec-reducing-bias-human-experiments" class="level3" data-number="2.2.2"><h3 data-number="2.2.2" class="anchored" data-anchor-id="sec-reducing-bias-human-experiments">
+<span class="header-section-number">2.2.2</span> Хүн оролцсон туршилтын хазайлтыг багасгах нь</h3>
+<p>Санамсаргүй хуваарилалттай туршилтыг өгөгдөл цуглуулах хамгийн найдвартай жишиг гэж эртнээс үзэж ирсэн ч шалтгаан, үр дагаврын холбоог бүх тохиолдолд хазайлтгүй үнэлэх баталгаа болдоггүй. Хүн оролцсон судалгаа нь хазайлт санаандгүй үүсэж болдгийн тод жишээ юм. Зүрхний шигдээстэй өвчтөнүүдийг шинэ эмээр эмчилсэн судалгааг эргэн авч үзье. Судлаачид тухайн эм өвчтөнүүдийн нас баралтыг бууруулсан эсэхийг мэдэхийг зорьжээ.</p>
+<p>Эмийн үйлчлэлийн талаар шалтгаант дүгнэлт хийхийн тулд судлаачид санамсаргүй хуваарилалттай туршилт төлөвлөжээ. Сайн дураараа оролцогчдыг<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> судалгааны хоёр бүлэгт санамсаргүй хуваарилжээ. Нэг бүлэг буюу <strong>эмчилгээний бүлэг</strong> эмийг хэрэглэсэн. Нөгөө бүлэг буюу <strong>хяналтын бүлэг</strong> ямар ч эм хэрэглээгүй.</p>
+<p>Өөрийгөө судалгааны оролцогчийн оронд тавиад үзээрэй. Эмчилгээний бүлэгт орвол танд тус болно гэж найдаж буй шинэ эмийг өгнө. Нөгөө бүлгийн хүн эм авахгүй бөгөөд судалгаанд оролцсон нь нас барах эрсдэлийг нь нэмэгдүүлэхгүй гэж найдан хүлээнэ. Энд хоёр өөр нөлөө байна. Бидний сонирхож буй нь эмийн үр нөлөө юм. Нөгөө нь эм уусан (эсвэл уугаагүй) гэдгээс үүдэх, тоогоор илэрхийлэхэд хэцүү сэтгэлзүйн нөлөө юм.</p>
+<p>Сэтгэлзүйн нөлөө нь ихэвчлэн судлаачдын сонирхож буй зүйл биш ч судалгаанд хазайлт үүсгэж болно. Үүнээс сэргийлэхийн тулд судлаачид өвчтөнүүдэд аль бүлэгт байгааг нь мэдэгдэхээс зайлсхийдэг. Судлаачид өвчтөнүүдэд ямар эмчилгээ авч байгааг нь мэдээлэхгүй байвал <strong>сохор</strong> туршилт гэнэ. Гэвч ямар ч эмчилгээ аваагүй өвчтөн хяналтын бүлэгт байгаагаа мэднэ. Энэ асуудлыг шийдэх нэг арга нь хяналтын бүлгийн өвчтөнүүдэд дуураймал эмчилгээ хийх явдал юм. Үүнийг <strong>плацебо</strong> гэнэ. Туршилтыг үнэхээр сохор байлгахын тулд плацебо нь жинхэнэ эмчилгээнээс ялгарахгүй байх нь чухал. Плацебогийн сонгодог жишээ нь жинхэнэ эмтэй адил харагдахаар хийсэн чихрийн шахмал юм. Зарим туршилтад ийм дуураймал эмчилгээ хийх нь ёс зүйд нийцэхгүй байж болно. Жишээлбэл, эмнэлзүйн туршилтад хяналтын бүлэгт тухайн үед мөрдөж буй стандарт тусламжийг ихэвчлэн заавал үзүүлдэг. Плацебо хэрэглэснээр өвчтөний биеийн байдал бага зэрэг боловч бодитоор сайжрах нь элбэг. Үүнийг <strong>плацебогийн нөлөө</strong> гэж нэрлэдэг.</p>
+<p></p>
+<p>Өвчтөнүүдээс гадна эмч, судлаачдад ч энэ мэдээллийг өгөхгүй байх нь чухал. Учир нь тэд судалгаанд санаандгүй хазайлт оруулж болно. Эмч өвчтөнөө жинхэнэ эмчилгээ авсныг мэдэж байвал плацебо авсан гэдгийг нь мэддэг өвчтөнөөс илүү анхаарал тавьж, сайн асарч магадгүй. Зарим тохиолдолд хэмжиж болохуйц нөлөө үзүүлдэг ийм хазайлтаас сэргийлж орчин үеийн ихэнх судалгаанд <strong>давхар сохор</strong> загвар хэрэглэдэг. Өвчтөнтэй харилцдаг эмч, судлаачид нь өвчтөнүүдийн адил хэн эмчилгээ авч байгааг, хэн аваагүйг мэдэхгүй.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<div class="guidedpractice">
+<p>Цус харвах эрсдэлтэй өвчтөнүүдэд стент тавих нь цус харвалтыг бууруулдаг эсэхийг шалгасан <a href="data-hello.html#sec-case-study-stents-strokes" class="quarto-xref"><span>Section 1.1</span></a> хэсгийн судалгааг эргэн хар. Энэ нь туршилт мөн үү? Судалгааг сохор аргаар явуулсан уу? Давхар сохор байсан уу?<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+</div>
+<div class="guidedpractice">
+<p><a href="data-hello.html#sec-case-study-stents-strokes" class="quarto-xref"><span>Section 1.1</span></a> хэсгийн судалгаанд судлаачид плацебо хэрэглэж болох байсан уу? Боломжтой байсан бол тэр плацебо ямар байх байсан бэ?<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+</div>
+<p>Плацебо үүсгэх зорилгоор дуураймал мэс засал хийх ёс зүйн талаар олон асуулт гарч ирж магадгүй. Хяналтын бүлгийн хүмүүст тустай байж болох эмчилгээг өгөхгүй байх ердийн туршилтыг бодоход ч ийм асуулт төрж болох юм. Гол ялгаа нь дуураймал мэс засал нэмэлт эрсдэл үүсгэх хандлагатай бол эмчилгээ хийхгүй байх нь тухайн хүний өмнөх эрсдэлийг хэвээр үлдээнэ.</p>
+<p>Туршилт болон плацебогийн талаар олон байр суурь байдаг бөгөөд аль нь ёс зүйн хувьд “зөв” болох нь тэр бүр тодорхой биш. Жишээлбэл, өвчтөнд эрсдэл учруулах дуураймал мэс засал хийх нь ёс зүйд нийцэх үү? Харин дуураймал мэс засал хэрэглэхгүй бол бодит үр нөлөөгүй, өндөр өртөгтэй эмчилгээний хэрэглээг дэмжиж болзошгүй. Ингэвэл үр дүнтэй нь тогтоогдсон бусад эмчилгээнд зарцуулах мөнгө, нөөцийг өөр тийш чиглүүлнэ. Эцсийн дүнд судалгаанд сайн дураараа оролцсон өвчтөнүүд болон ирээдүйд уг эмчилгээнээс үр шим хүртэж (эсвэл хүртэхгүй) болох өвчтөнүүдийг аль алийг нь бүрэн хамгаалах боломжгүй, шийдвэрлэхэд хэцүү нөхцөл юм.</p>
+</section></section><section id="sec-observational-studies" class="level2" data-number="2.3"><h2 data-number="2.3" class="anchored" data-anchor-id="sec-observational-studies">
+<span class="header-section-number">2.3</span> Ажиглалтын судалгаа</h2>
+<p>Судлаачид аливаа эмчилгээ, арга хэмжээг хэнд хийх, хэнд хийхгүйг зориуд оноогоогүй судалгааг <strong>ажиглалтын судалгаа</strong> гэнэ. Жишээлбэл, <a href="data-hello.html#sec-data-basics" class="quarto-xref"><span>Section 1.2</span></a> хэсэгт тайлбарласан зээл болон тойргийн өгөгдлийн судалгаа хоёулаа <strong>ажиглалтын өгөгдөлд</strong> тулгуурладаг учраас ажиглалтын судалгаа юм.</p>
+<p>Туршилтаар тайлбарлагч хувьсагчдыг, өөрөөр хэлбэл хэрэглэх арга хэмжээг санамсаргүйгээр оноож болдог тул шалтгаант дүгнэлт хийх нь ихэвчлэн үндэслэлтэй. Ажиглалтын өгөгдлөөс ийм шалтгаант дүгнэлт хийх нь төөрөгдүүлж болзошгүй тул зөвлөдөггүй. Иймээс ажиглалтын судалгаа нь ерөнхийдөө хамаарлыг харуулах, эсвэл дараа нь туршилтаар шалгаж болох таамаглал дэвшүүлэхэд хангалттай байдаг.</p>
+<p>Ажиглалтын судалгаагаар нарны тосны хэрэглээ болон арьсны хорт хавдрыг судлахад хүн нарны тос их хэрэглэх тусам арьсны хорт хавдартай байх магадлал өндөр байжээ гэж бодъё. Энэ нь нарны тос арьсны хорт хавдар <em>үүсгэдэг</em> гэсэн үг үү?</p>
+<p>Үгүй! Өмнөх зарим судалгаагаар нарны тос хэрэглэх нь арьсны хорт хавдрын эрсдэлийг бууруулдаг болохыг тогтоосон. Иймээс нарны тосны хэрэглээ болон арьсны хорт хавдрын хоорондын энэхүү таамагласан хамаарлыг өөр хувьсагчаар тайлбарлаж болох юм. Үүнийг <a href="#fig-sun-causes-cancer" class="quarto-xref">Figure&nbsp;<span>2.7</span></a> зурагт харуулав. Энд нарны туяанд хэр их өртсөн тухай чухал мэдээлэл дутуу байна. Өдөржингөө наранд байдаг хүн нарны тос хэрэглэх магадлал <em>ч</em>, арьсны хорт хавдраар өвчлөх магадлал ч өндөр. Энэхүү энгийн ажиглалтын судалгаанд нарны туяанд өртөлтийг харгалзаагүй.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-sun-causes-cancer" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Three boxes are shown in a triangle arrangement representing: sun exposure, using sunscreen, and skin cancer. A solid arrow connects sun exposure as a causal mechanism to using sunscreen; a solid arrow also connects sun exposure as a causal mechanism to skin cancer. A questioning arrow indicates that the causal effect of using sunscreen on skin cancer is unknown. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-sun-causes-cancer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="data-design_files/figure-html/fig-sun-causes-cancer-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;2.7: Sun exposure may be the root cause of both sunscreen use and skin cancer."><img src="data-design_files/figure-html/fig-sun-causes-cancer-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="Three boxes are shown in a triangle arrangement representing: sun exposure, using sunscreen, and skin cancer. A solid arrow connects sun exposure as a causal mechanism to using sunscreen; a solid arrow also connects sun exposure as a causal mechanism to skin cancer. A questioning arrow indicates that the causal effect of using sunscreen on skin cancer is unknown. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sun-causes-cancer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.7: Sun exposure may be the root cause of both sunscreen use and skin cancer.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Энэ жишээнд нарны туяанд өртөлт нь хутгалдуулагч хувьсагч юм. Хутгалдуулагч хувьсагч байгаа нь ажиглалтын судалгаанаас шалтгаант дүгнэлт хийхэд саад болдог. Ажиглалтын судалгаанаас шалтгаант дүгнэлт хийхийг үндэслэх нэг арга нь байж болох хутгалдуулагч хувьсагчдыг бүрэн хайж тогтоох боловч бүгдийг нь судлах, хэмжих боломжтой гэх баталгаа байхгүй.</p>
+<div class="guidedpractice">
+<p><a href="data-hello.html#fig-county-multi-unit-homeownership" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> зурагт тойргийн орон сууц өмчлөлийн түвшин болон олон айлын барилгад байрлах сууцны эзлэх хувийн хооронд сөрөг хамаарал байгааг харуулжээ. Гэхдээ хоёр хувьсагчийн хооронд шалтгаант холбоо бий гэж дүгнэх үндэслэлгүй. Энэ сөрөг хамаарлыг тайлбарлаж болох нэг хувьсагч санал болго.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+</div>
+<p>Ажиглалтын судалгаа нь проспектив болон ретроспектив гэсэн хоёр хэлбэртэй. <strong>Проспектив судалгаа</strong> нь оролцогчдыг эхэлж тодорхойлоод, үйл явдал өрнөх явцад мэдээлэл цуглуулдаг. Жишээлбэл, зан үйл хорт хавдрын эрсдэлд хэрхэн нөлөөлж болохыг үнэлэхийн тулд анагаах ухааны судлаачид нэг бүлэг өвчтөнийг сонгон олон жил ажиглаж болно. Ийм судалгааны нэг жишээ нь Сувилагчдын эрүүл мэндийн судалгаа юм. 1976 онд эхэлж, 1989 онд өргөжсөн Сувилагчдын эрүүл мэндийн судалгаа 275,000 гаруй сувилагчаас өгөгдөл цуглуулсан бөгөөд одоо ч оролцогч элсүүлж байна. Энэ проспектив судалгаанд мэргэжлийн бүртгэлтэй сувилагчдыг элсүүлж, дараа нь асуулга ашиглан өгөгдөл цуглуулдаг. <strong>Ретроспектив судалгаа</strong> нь үйл явдал болсны дараа өгөгдөл цуглуулдаг. Жишээлбэл, судлаачид эмнэлгийн бүртгэлээс өмнөх үйл явдлыг нягталж болно. Зарим өгөгдлийн багцад проспектив болон ретроспектив аргаар цуглуулсан хувьсагчид хоёулаа багтдаг. Жишээлбэл, анагаах ухааны судалгаанд оролцогчдын судалгаанд орохоос өмнөх амьдралын талаарх мэдээлэл болон судалгааны турш цуглуулсан өгөгдлийг хамтад нь ашиглаж болно.</p>
+</section><section id="sec-chp2-review" class="level2" data-number="2.4"><h2 data-number="2.4" class="anchored" data-anchor-id="sec-chp2-review">
+<span class="header-section-number">2.4</span> Бүлгийн тойм</h2>
+<section id="хураангуй" class="level3" data-number="2.4.1"><h3 data-number="2.4.1" class="anchored" data-anchor-id="хураангуй">
+<span class="header-section-number">2.4.1</span> Хураангуй</h3>
+<p>Чадварлаг шинжээч ямар төрлийн өгөгдөлтэй ажиллаж байгаагаа таньж, хувьсагчдыг бүрэн ойлгохын тулд өгөгдлийг хэрхэн дүрслэхээ мэддэг. Өгөгдлийн эх сурвалж мөн адил чухал. Энэ бүлэгт санамсаргүй хуваарилалттай туршилт болон эх олонлогоос түүнийг төлөөлөхүйц санамсаргүй түүвэр авах талаар авч үзлээ. <a href="foundations-randomization.html" class="quarto-xref"><span>Chapter 11</span></a> хэсгээс эхлэн авч үзэх дүгнэлтийн аргуудаар ямар дүгнэлт хийж болох нь өгөгдлийг хэрхэн цуглуулснаас шалтгаална. <a href="#fig-randsampValloc" class="quarto-xref">Figure&nbsp;<span>2.8</span></a> зурагт түүвэрлэлт болон хуваарилалтын арга нь дүгнэлтийн хамрах хүрээтэй хэрхэн холбоотойг нэгтгэн харуулав.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> Өгөгдлийн шинжилгээнээс дүгнэлт хийхдээ <a href="#fig-randsampValloc" class="quarto-xref">Figure&nbsp;<span>2.8</span></a> зургийг тогтмол эргэн харах нь чухал.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-randsampValloc" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H" alt="A two by two table describing the scenarios of random sample or not and random allocation or not. Selecting randomly from a population allows for generalization back to the population. Randomly allocating in an experiment allows for establishing causation. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-randsampValloc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/randsampValloc.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;2.8: Analysis conclusions should be made carefully according to how the data were collected. Very few datasets come from the top left box because usually ethics require that random assignment of treatments can only be given to volunteers. Both representative (ideally random) sampling and experiments (random assignment of treatments) are important for how statistical conclusions can be made on populations."><img src="images/randsampValloc.png" class="img-fluid figure-img" style="width:96.0%" data-fig-pos="H" alt="A two by two table describing the scenarios of random sample or not and random allocation or not. Selecting randomly from a population allows for generalization back to the population. Randomly allocating in an experiment allows for establishing causation. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-randsampValloc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.8: Analysis conclusions should be made carefully according to how the data were collected. Very few datasets come from the top left box because usually ethics require that random assignment of treatments can only be given to volunteers. Both representative (ideally random) sampling and experiments (random assignment of treatments) are important for how statistical conclusions can be made on populations.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="нэр-томьёо" class="level3" data-number="2.4.2"><h3 data-number="2.4.2" class="anchored" data-anchor-id="нэр-томьёо">
+<span class="header-section-number">2.4.2</span> Нэр томьёо</h3>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-2" class="quarto-xref">Table&nbsp;<span>2.1</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-terms-chp-2" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.1: Terms introduced in this chapter.
+</figcaption><div aria-describedby="tbl-terms-chp-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">anecdotal evidence</td>
+<td style="text-align: left; width: 12em;">experiment</td>
+<td style="text-align: left; width: 12em;">replication</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">bias</td>
+<td style="text-align: left; width: 12em;">multistage sample</td>
+<td style="text-align: left; width: 12em;">replication crisis</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">blind</td>
+<td style="text-align: left; width: 12em;">non-response bias</td>
+<td style="text-align: left; width: 12em;">representative</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">blocking</td>
+<td style="text-align: left; width: 12em;">non-response rate</td>
+<td style="text-align: left; width: 12em;">retrospective study</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">census</td>
+<td style="text-align: left; width: 12em;">observational study</td>
+<td style="text-align: left; width: 12em;">sample</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">cluster</td>
+<td style="text-align: left; width: 12em;">placebo</td>
+<td style="text-align: left; width: 12em;">sample bias</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">cluster sampling</td>
+<td style="text-align: left; width: 12em;">placebo effect</td>
+<td style="text-align: left; width: 12em;">sample statistic</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">confounding variable</td>
+<td style="text-align: left; width: 12em;">population</td>
+<td style="text-align: left; width: 12em;">simple random sample</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">control</td>
+<td style="text-align: left; width: 12em;">population parameter</td>
+<td style="text-align: left; width: 12em;">simple random sampling</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">control group</td>
+<td style="text-align: left; width: 12em;">prospective study</td>
+<td style="text-align: left; width: 12em;">strata</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">convenience sample</td>
+<td style="text-align: left; width: 12em;">pseudoreplication</td>
+<td style="text-align: left; width: 12em;">stratified sampling</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">double-blind</td>
+<td style="text-align: left; width: 12em;">randomized experiment</td>
+<td style="text-align: left; width: 12em;">treatment group</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section id="sec-chp2-exercises" class="level2" data-number="2.5"><h2 data-number="2.5" class="anchored" data-anchor-id="sec-chp2-exercises">
+<span class="header-section-number">2.5</span> Дасгал</h2>
+<p>Сондгой дугаартай дасгалын хариуг <a href="exercise-solutions.html#sec-exercise-solutions-02" class="quarto-xref">Appendix&nbsp;<span>A.2</span></a>-оос үзнэ үү.</p>
+<div class="exercises">
+<ol type="1">
+<li>
+<p><strong>Parameters and statistics.</strong> Identify which value represents the sample mean and which value represents the claimed population mean.</p>
+<ol type="a">
+<li><p>American households spent an average of about $52 in 2007 on Halloween merchandise such as costumes, decorations and candy. To see if this number had changed, researchers conducted a new survey in 2008 before industry numbers were reported. The survey included 1,500 households and found that average Halloween spending was $58 per household.</p></li>
+<li><p>The average GPA of students in 2001 at a private university was 3.37. A survey on a sample of 203 students from this university yielded an average GPA of 3.59 a decade later.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="2" type="1">
+<li>
+<strong>Sleeping in college.</strong> A recent article in a college newspaper stated that college students get an average of 5.5 hrs of sleep each night. A student who was skeptical about this value decided to conduct a survey by randomly sampling 25 students. On average, the sampled students slept 6.25 hours per night. Identify which value represents the sample mean and which value represents the claimed population mean.</li>
+</ol>
+<ol start="3" type="1">
+<li>
+<p><strong>Air pollution and birth outcomes, scope of inference.</strong> Researchers collected data to examine the relationship between air pollutants and preterm births in Southern California. During the study air pollution levels were measured by air quality monitoring stations. Length of gestation data were collected on 143,196 births between the years 1989 and 1993, and air pollution exposure during gestation was calculated for each birth. <span class="citation" data-cites="Ritz+Yu+Chapa+Fruin:2000">(<a href="references.html#ref-Ritz+Yu+Chapa+Fruin:2000" role="doc-biblioref">Ritz et al. 2000</a>)</span></p>
+<ol type="a">
+<li><p>Identify the population of interest and the sample in this study.</p></li>
+<li><p>Comment on whether the results of the study can be generalized to the population, and if the findings of the study can be used to establish causal relationships.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="4" type="1">
+<li>
+<p><strong>Cheaters, scope of inference.</strong> Researchers studying the relationship between honesty, age and self-control conducted an experiment on 160 children between the ages of 5 and 15. The researchers asked each child to toss a fair coin in private and to record the outcome (white or black) on a paper sheet, and said they would only reward children who report white. Half the students were explicitly told not to cheat and the others were not given any explicit instructions. Differences were observed in the cheating rates in the instruction and no instruction groups, as well as some differences across children’s characteristics within each group. <span class="citation" data-cites="Bucciol:2011">(<a href="references.html#ref-Bucciol:2011" role="doc-biblioref">Bucciol and Piovesan 2011</a>)</span></p>
+<ol type="a">
+<li><p>Identify the population of interest and the sample in this study.</p></li>
+<li><p>Comment on whether the results of the study can be generalized to the population, and if the findings of the study can be used to establish causal relationships.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="5" type="1">
+<li>
+<p><strong>Gamification and statistics, scope of inference.</strong> Researchers investigating the effects of gamification (application of game-design elements and game principles in non-game contexts) on learning statistics randomly assigned 365 college students in a statistics course to one of four groups; one of these groups had no reading exercises and no gamification, one group had reading but no gamification, one group had gamification but no reading, and a final group had gamification and reading. Students in all groups also attended lectures. The study found that gamification had a positive impact on student learning compared to traditional teaching methods involving reading exercises. <span class="citation" data-cites="Legaki:2020">(<a href="references.html#ref-Legaki:2020" role="doc-biblioref">Legaki et al. 2020</a>)</span></p>
+<ol type="a">
+<li><p>Identify the population of interest and the sample in this study.</p></li>
+<li><p>Comment on whether the results of the study can be generalized to the population, and if the findings of the study can be used to establish causal relationships.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="6" type="1">
+<li>
+<p><strong>Stealers, scope of inference.</strong> In a study of the relationship between socio-economic class and unethical behavior, 129 University of California undergraduates at Berkeley were asked to identify themselves as having low or high social-class by comparing themselves to others with the most (least) money, most (least) education, and most (least) respected jobs. They were also presented with a jar of individually wrapped candies and informed that the candies were for children in a nearby laboratory, but that they could take some if they wanted. After completing some unrelated tasks, participants reported the number of candies they had taken. It was found that those who were identified as upper-class took more candy than others. <span class="citation" data-cites="Piff:2012">(<a href="references.html#ref-Piff:2012" role="doc-biblioref">Piff et al. 2012</a>)</span></p>
+<ol type="a">
+<li><p>Identify the population of interest and the sample in this study.</p></li>
+<li><p>Comment on whether the results of the study can be generalized to the population, and if the findings of the study can be used to establish causal relationships.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="7" type="1">
+<li>
+<p><strong>Relaxing after work.</strong> The General Social Survey asked the question, <em>“After an average work day, about how many hours do you have to relax or pursue activities that you enjoy?”</em> to a random sample of 1,155 Americans. The average relaxing time was found to be 1.65 hours. Determine which of the following is an observation, a variable, a sample statistic, or a population parameter.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<ol type="a">
+<li><p>An American in the sample.</p></li>
+<li><p>Number of hours spent relaxing after an average work day.</p></li>
+<li><p>1.65.</p></li>
+<li><p>Average number of hours all Americans spend relaxing after an average work day.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="8" type="1">
+<li>
+<p><strong>Cats on YouTube.</strong> Suppose you want to estimate the percentage of videos on YouTube that are cat videos. It is impossible for you to watch all videos on YouTube so you use a random video picker to select 1000 videos for you. You find that 2% of these videos are cat videos. Determine which of the following is an observation, a variable, a sample statistic, or a population parameter.</p>
+<ol type="a">
+<li><p>Percentage of all videos on YouTube that are cat videos.</p></li>
+<li><p>2%.</p></li>
+<li><p>A video in your sample.</p></li>
+<li><p>whether a video is a cat video.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="9" type="1">
+<li>
+<p><strong>Course satisfaction across sections.</strong> A large college class has 160 students. All 160 students attend the lectures together, but the students are divided into 4 groups, each of 40 students, for lab sections administered by different teaching assistants. The professor wants to conduct a survey about how satisfied the students are with the course, and he believes that the lab section a student is in might affect the student’s overall satisfaction with the course.</p>
+<ol type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>Suggest a sampling strategy for carrying out this study.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="10" type="1">
+<li>
+<p><strong>Housing proposal across dorms.</strong> On a large college campus first-year students and sophomores live in dorms located on the eastern part of the campus and juniors and seniors live in dorms located on the western part of the campus. Suppose you want to collect student opinions on a new housing structure the college administration is proposing and you want to make sure your survey equally represents opinions from students from all years.</p>
+<ol type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>Suggest a sampling strategy for carrying out this study.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="11" type="1">
+<li>
+<p><strong>Internet use and life expectancy.</strong> The following scatterplot was created as part of a study evaluating the relationship between estimated life expectancy at birth (as of 2014) and percentage of internet users (as of 2009) in 208 countries for which such data were available.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="data-design_files/figure-html/unnamed-chunk-22-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="data-design_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Describe the relationship between life expectancy and percentage of internet users.</p></li>
+<li><p>What type of study is this?</p></li>
+<li><p>State a possible confounding variable that might explain this relationship and describe its potential effect.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="12" type="1">
+<li>
+<p><strong>Stressed out.</strong> A study that surveyed a random sample of otherwise healthy high school students found that they are more likely to get muscle cramps when they are stressed. The study also noted that students drink more coffee and sleep less when they are stressed.</p>
+<ol type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>Can this study be used to conclude a causal relationship between increased stress and muscle cramps?</p></li>
+<li><p>State possible confounding variables that might explain the observed relationship between increased stress and muscle cramps.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="13" type="1">
+<li>
+<p><strong>Evaluate sampling methods.</strong> A university wants to determine what fraction of its undergraduate student body support a new $25 annual fee to improve the student union. For each proposed method below, indicate whether the method is reasonable or not.</p>
+<ol type="a">
+<li><p>Survey a simple random sample of 500 students.</p></li>
+<li><p>Stratify students by their field of study, then sample 10% of students from each stratum.</p></li>
+<li><p>Cluster students by their ages (e.g., 18 years old in one cluster, 19 years old in one cluster, etc.), then randomly sample three clusters and survey all students in those clusters.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="14" type="1">
+<li>
+<strong>Random digit dialing.</strong> The Gallup Poll uses a procedure called random digit dialing, which creates phone numbers based on a list of all area codes in America in conjunction with the associated number of residential households in each area code. Give a possible reason the Gallup Poll chooses to use random digit dialing instead of picking phone numbers from the phone book.</li>
+</ol>
+<ol start="15" type="1">
+<li>
+<p><strong>Haters are gonna hate, study confirms.</strong> A study published in the <em>Journal of Personality and Social Psychology</em> asked a group of 200 randomly sampled participants recruited online using Amazon’s Mechanical Turk to evaluate how they felt about various subjects, such as camping, health care, architecture, taxidermy, crossword puzzles, and Japan in order to measure their attitude towards mostly independent stimuli. Then, they presented the participants with information about a new product: a microwave oven. This microwave oven does not exist, but the participants didn’t know this, and were given three positive and three negative fake reviews. People who reacted positively to the subjects on the dispositional attitude measurement also tended to react positively to the microwave oven, and those who reacted negatively tended to react negatively to it. Researchers concluded that <em>“some people tend to like things, whereas others tend to dislike things, and a more thorough understanding of this tendency will lead to a more thorough understanding of the psychology of attitudes.”</em> <span class="citation" data-cites="Hepler:2013">(<a href="references.html#ref-Hepler:2013" role="doc-biblioref">Hepler and Albarracı́n 2013</a>)</span></p>
+<ol type="a">
+<li><p>What are the cases?</p></li>
+<li><p>What is (are) the response variable(s) in this study?</p></li>
+<li><p>What is (are) the explanatory variable(s) in this study?</p></li>
+<li><p>Does the study employ random sampling? Explain your reasoning.</p></li>
+<li><p>Is this an observational study or an experiment? Explain your reasoning.</p></li>
+<li><p>Can we establish a causal link between the explanatory and response variables?</p></li>
+<li><p>Can the results of the study be generalized to the population at large?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="16" type="1">
+<li>
+<p><strong>Reading the paper.</strong> Below are excerpts from two articles published in the <em>NY Times</em>:</p>
+<ol type="a">
+<li>An excerpt from an article titled <em>Risks: Smokers Found More Prone to Dementia</em> is below. Based on this study, can we conclude that smoking causes dementia later in life? Explain your reasoning. <span class="citation" data-cites="news:smokingDementia">(<a href="references.html#ref-news:smokingDementia" role="doc-biblioref">Rabin 2010</a>)</span>
+</li>
+</ol>
+<blockquote class="blockquote">
+<p>“Researchers analyzed data from 23,123 health plan members who participated in a voluntary exam and health behavior survey from 1978 to 1985, when they were 50-60 years old. 23 years later, about 25% of the group had dementia, including 1,136 with Alzheimer’s disease and 416 with vascular dementia. After adjusting for other factors, the researchers concluded that pack-a-day smokers were 37% more likely than nonsmokers to develop dementia, and the risks went up with increased smoking; 44% for one to two packs a day; and twice the risk for more than two packs.”</p>
+</blockquote>
+<ol start="2" type="a">
+<li>An excerpt from an article titled <em>The School Bully Is Sleepy</em> is below. A friend of yours who read the article says, <em>“The study shows that sleep disorders lead to bullying in school children.”</em> Is this statement justified? If not, how best can you describe the conclusion that can be drawn from this study? <span class="citation" data-cites="news:bullySleep">(<a href="references.html#ref-news:bullySleep" role="doc-biblioref">Parker-Pope 2011</a>)</span>
+</li>
+</ol>
+<blockquote class="blockquote">
+<p>“The University of Michigan study, collected survey data from parents on each child’s sleep habits and asked both parents and teachers to assess behavioral concerns. About a third of the students studied were identified by parents or teachers as having problems with disruptive behavior or bullying. The researchers found that children who had behavioral issues and those who were identified as bullies were twice as likely to have shown symptoms of sleep disorders.”</p>
+</blockquote>
+</li>
+</ol>
+<ol start="17" type="1">
+<li>
+<p><strong>Sampling strategies.</strong> A statistics student who is curious about the relationship between the amount of time students spend on social networking sites and their performance at school decides to conduct a survey. Various research strategies for collecting data are described below. In each, name the sampling method proposed and any bias you might expect.</p>
+<ol type="a">
+<li><p>They randomly sample 40 students from the study’s population, give them the survey, ask them to fill it out, and bring it back the next day.</p></li>
+<li><p>They give out the survey only to their friends, making sure each one of them fills it out.</p></li>
+<li><p>They post a link to an online survey on Facebook and ask their friends to fill it out.</p></li>
+<li><p>They randomly sample 5 classes and asks a random sample of students from those classes to fill out the survey.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="18" type="1">
+<li>
+<strong>Family size.</strong> Suppose we want to estimate household size, where a <em>“household”</em> is defined as people living together in the same dwelling, and sharing living accommodations. If we select students at random at an elementary school and ask them what their family size is, will this be a good measure of household size? Or will our average be biased? If so, will it overestimate or underestimate the true value?</li>
+</ol>
+<ol start="19" type="1">
+<li>
+<p><strong>Light and exam performance.</strong> A study is designed to test the effect of light level on exam performance of students. The researcher believes that light levels might have different effects on people who wear glasses and people who don’t, so they want to make sure both groups of people are equally represented in each treatment. The treatments are fluorescent overhead lighting, yellow overhead lighting, no overhead lighting (only desk lamps).</p>
+<ol type="a">
+<li><p>What is the response variable?</p></li>
+<li><p>What is the explanatory variable? What are its levels?</p></li>
+<li><p>What is the blocking variable? What are its levels?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="20" type="1">
+<li>
+<p><strong>Vitamin supplements.</strong> To assess the effectiveness of taking large doses of vitamin C in reducing the duration of the common cold, researchers recruited 400 healthy volunteers from staff and students at a university. A quarter of the patients were assigned a placebo, and the rest were evenly divided between 1g Vitamin C, 3g Vitamin C, or 3g Vitamin C plus additives to be taken at onset of a cold for the following two days. All tablets had identical appearance and packaging. The nurses who handed the prescribed pills to the patients knew which patient received which treatment, but the researchers assessing the patients when they were sick did not. No statistically discernible differences were observed in any measure of cold duration or severity between the four groups, and the placebo group had the shortest duration of symptoms. <span class="citation" data-cites="Audera:2001">(<a href="references.html#ref-Audera:2001" role="doc-biblioref">Audera et al. 2001</a>)</span></p>
+<ol type="a">
+<li><p>Was this an experiment or an observational study? Why?</p></li>
+<li><p>What are the explanatory and response variables in this study?</p></li>
+<li><p>Were the patients blinded to their treatment?</p></li>
+<li><p>Was this study double-blind?</p></li>
+<li><p>Participants are ultimately able to choose whether to use the pills prescribed to them. We might expect that not all of them will adhere and take their pills. Does this introduce a confounding variable to the study? Explain your reasoning.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="21" type="1">
+<li>
+<p><strong>Light, noise, and exam performance.</strong> A study is designed to test the effect of light level and noise level on exam performance of students. The researcher believes that light and noise levels might have different effects on people who wear glasses and people who don’t, so they want to make sure both groups of people are equally represented in each treatment. The light treatments considered are fluorescent overhead lighting, yellow overhead lighting, no overhead lighting (only desk lamps). The noise treatments considered are no noise, construction noise, and human chatter noise.</p>
+<ol type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>How many factors are considered in this study? Identify them, and describe their levels.</p></li>
+<li><p>What is the role of the wearing glasses variable in this study?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="22" type="1">
+<li>
+<strong>Music and learning.</strong> You would like to conduct an experiment in class to see if students learn better if they study without any music, with music that has no lyrics (instrumental), or with music that has lyrics. Briefly outline a design for this study.</li>
+</ol>
+<ol start="23" type="1">
+<li>
+<strong>Soda preference.</strong> You would like to conduct an experiment in class to see if your classmates prefer the taste of regular Coke or Diet Coke. Briefly outline a design for this study.</li>
+</ol>
+<ol start="24" type="1">
+<li>
+<p><strong>Exercise and mental health.</strong> A researcher is interested in the effects of exercise on mental health and they propose the following study: use stratified random sampling to ensure representative proportions of 18-30, 31-40 and 41- 55 year-olds from the population. Next, randomly assign half the subjects from each age group to exercise twice a week, and instruct the rest not to exercise. Conduct a mental health exam at the beginning and at the end of the study, and compare the results.</p>
+<ol type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>What are the treatment and control groups in this study?</p></li>
+<li><p>Does this study make use of blocking? If so, what is the blocking variable?</p></li>
+<li><p>Does this study make use of blinding?</p></li>
+<li><p>Comment on whether the results of the study can be used to establish a causal relationship between exercise and mental health, and indicate whether the conclusions can be generalized to the population at large.</p></li>
+<li><p>Suppose you are given the task of determining if this proposed study should get funding. Would you have any reservations about the study proposal?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="25" type="1">
+<li>
+<p><strong>Chia seeds and weight loss.</strong> Chia Pets – those terra-cotta figurines that sprout fuzzy green hair – made the chia plant a household name. But chia has since gained a reputation as a diet supplement. In one 2009 study, 38 men and 38 women were recruited and and divided each randomly into two groups: treatment or control. One group was given 25 grams of chia seeds twice a day, and the other was given a placebo. The subjects volunteered to be a part of the study. After 12 weeks, the scientists found no statistically discernible difference between the groups in appetite or weight loss. <span class="citation" data-cites="Nieman:2009">(<a href="references.html#ref-Nieman:2009" role="doc-biblioref">Nieman et al. 2009</a>)</span></p>
+<ol type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>What are the experimental and control treatments in this study?</p></li>
+<li><p>Has blocking been used in this study? If so, what is the blocking variable?</p></li>
+<li><p>Has blinding been used in this study?</p></li>
+<li><p>Comment on whether we can make a causal statement, and indicate whether we can generalize the conclusion to the population at large.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="26" type="1">
+<li>
+<p><strong>City council survey.</strong> A city council has requested a household survey be conducted in a suburban area of their city. The area is broken into many distinct and unique neighborhoods, some including large homes, some with only apartments, and others a diverse mixture of housing structures. For each part below, identify the sampling methods described, and describe the statistical pros and cons of the method in the city’s context.</p>
+<ol type="a">
+<li><p>Randomly sample 200 households from the city.</p></li>
+<li><p>Divide the city into 20 neighborhoods, and then sample 10 households from each neighborhood.</p></li>
+<li><p>Divide the city into 20 neighborhoods, randomly sample 3 neighborhoods, and then sample all households from those 3 neighborhoods.</p></li>
+<li><p>Divide the city into 20 neighborhoods, randomly sample 8 neighborhoods, and then randomly sample 50 households from those neighborhoods.</p></li>
+<li><p>Sample the 200 households closest to the city council offices.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="27" type="1">
+<li>
+<p><strong>Flawed reasoning.</strong> Identify the flaw(s) in reasoning in the following scenarios. Explain what the individuals in the study should have done differently if they wanted to make such strong conclusions.</p>
+<ol type="a">
+<li><p>Students at an elementary school are given a questionnaire that they are asked to return after their parents have completed it. One of the questions asked is, <em>“Do you find that your work schedule makes it difficult for you to spend time with your kids after school?”</em> Of the parents who replied, 85% said <em>“no”</em>. Based on these results, the school officials conclude that a great majority of the parents have no difficulty spending time with their kids after school.</p></li>
+<li><p>A survey is conducted on a simple random sample of 1,000 women who recently gave birth, asking them about whether they smoked during pregnancy. A follow-up survey asking if the children have respiratory problems is conducted 3 years later. However, only 567 of these women are reached at the same address. The researcher reports that these 567 women are representative of all mothers.</p></li>
+<li><p>An orthopedist administers a questionnaire to 30 of his patients who do not have any joint problems and finds that 20 of them regularly go running. He concludes that running decreases the risk of joint problems.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="28" type="1">
+<li>
+<p><strong>Income and education in US counties.</strong> The scatterplot below shows the relationship between per capita income (in thousands of dollars) and percent of population with a bachelor’s degree in 3,142 counties in the US in 2019.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="data-design_files/figure-html/unnamed-chunk-23-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="data-design_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>What are the explanatory and response variables?</p></li>
+<li><p>Describe the relationship between the two variables. Make sure to discuss unusual observations, if any.</p></li>
+<li><p>Can we conclude that having a bachelor’s degree increases one’s income?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="29" type="1">
+<li>
+<p><strong>Eat well, feel better.</strong> In a public health study on the effects of consumption of fruits and vegetables on psychological well-being in young adults, participants were randomly assigned to three groups: (1) diet-as-usual, (2) an ecological momentary intervention involving text message reminders to increase their fruits and vegetable consumption plus a voucher to purchase them, or (3) a fruit and vegetable intervention in which participants were given two additional daily servings of fresh fruits and vegetables to consume on top of their normal diet. Participants were asked to take a nightly survey on their smartphones. Participants were student volunteers at the University of Otago, New Zealand. At the end of the 14-day study, only participants in the third group showed improvements to their psychological well-being across the 14-days relative to the other groups. <span class="citation" data-cites="conner2017let">(<a href="references.html#ref-conner2017let" role="doc-biblioref">Conner et al. 2017</a>)</span></p>
+<ol type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>Identify the explanatory and response variables.</p></li>
+<li><p>Comment on whether the results of the study can be generalized to the population.</p></li>
+<li><p>Comment on whether the results of the study can be used to establish causal relationships.</p></li>
+<li><p>A newspaper article reporting on the study states, “The results of this study provide proof that giving young adults fresh fruits and vegetables to eat can have psychological benefits, even over a brief period of time.” How would you suggest revising this statement so that it can be supported by the study?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="30" type="1">
+<li>
+<p><strong>Screens, teens, and psychological well-being.</strong> In a study of three nationally representative large-scale datasets from Ireland, the United States, and the United Kingdom (n = 17,247), teenagers between the ages of 12 to 15 were asked to keep a diary of their screen time and answer questions about how they felt or acted. The answers to these questions were then used to compute a psychological well-being score. Additional data were collected and included in the analysis, such as each child’s sex and age, and on the mother’s education, ethnicity, psychological distress, and employment. The study concluded that there is little clear-cut evidence that screen time decreases adolescent well-being. <span class="citation" data-cites="orben2018screens">(<a href="references.html#ref-orben2018screens" role="doc-biblioref">Orben and Baukney-Przybylski 2018</a>)</span></p>
+<ol type="a">
+<li><p>What type of study is this?</p></li>
+<li><p>Identify the explanatory variables.</p></li>
+<li><p>Identify the response variable.</p></li>
+<li><p>Comment on whether the results of the study can be generalized to the population, and why.</p></li>
+<li><p>Comment on whether the results of the study can be used to establish causal relationships.</p></li>
+</ol>
+</li>
+</ol>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Audera:2001" class="csl-entry" role="listitem">
+Audera, C., R. V. Patulny, Sander B. H, and R. M. Douglas. 2001. <span>«Mega-dose vitamin C in treatment of the common cold: a randomised controlled trial»</span>. <em>Medical journal of Australia</em> 175 (7): 359–62. <a href="http://www.openintro.org/redirect.php?go=textbook-vitamin_C_cold_treatment_2001">http://www.openintro.org/redirect.php?go=textbook-vitamin_C_cold_treatment_2001</a>.
+</div>
+<div id="ref-Bucciol:2011" class="csl-entry" role="listitem">
+Bucciol, Alessandro, and Marco Piovesan. 2011. <span>«Luck or cheating? A field experiment on honesty with children»</span>. <em>Journal of Economic Psychology</em> 32 (1): 73–78. <a href="https://doi.org/10.1016/j.joep.2010.12.001">https://doi.org/10.1016/j.joep.2010.12.001</a>.
+</div>
+<div id="ref-ISCAM" class="csl-entry" role="listitem">
+Chance, B., and A. Rossman. 2018. <em><span>Investigating Statistical Concepts, Applications, and Methods</span></em>. <a href="http://www.rossmanchance.com/iscam3/">http://www.rossmanchance.com/iscam3/</a>.
+</div>
+<div id="ref-conner2017let" class="csl-entry" role="listitem">
+Conner, T. S., K. L. Brookie, A. C. Carr, L. A. Mainvil, and M. CM. Vissers. 2017. <span>«Let them eat fruit! The effect of fruit and vegetable consumption on psychological well-being in young adults: A randomized controlled trial»</span>. <em>PloS one</em> 12 (2). <a href="https://doi.org/10.1371/journal.pone.0171206">https://doi.org/10.1371/journal.pone.0171206</a>.
+</div>
+<div id="ref-Hepler:2013" class="csl-entry" role="listitem">
+Hepler, J., and D. Albarracı́n. 2013. <span>«Attitudes without objects: Evidence for a dispositional attitude, its measurement, and its consequences.»</span> <em>Journal of Personality and Social Psychology</em> 104 (6): 1060. <a href="https://doi.org/10.1037/a0032282">https://doi.org/10.1037/a0032282</a>.
+</div>
+<div id="ref-Legaki:2020" class="csl-entry" role="listitem">
+Legaki, Nikoletta-Zampeta, Nannan Xi, Juho Hamari, Kostas Karpouzis, and Vassilios Assimakopoulos. 2020. <span>«The effect of challenge-based gamification on learning: An experiment in the context of statistics education»</span>. <em>International Journal of Human-Computer Studies</em> 144. <a href="https://doi.org/10.1016/j.ijhcs.2020.102496">https://doi.org/10.1016/j.ijhcs.2020.102496</a>.
+</div>
+<div id="ref-Nieman:2009" class="csl-entry" role="listitem">
+Nieman, D. C., E. J. Cayea, M. D. Austin, D. A. Henson, S. R. McAnulty, and F. Jin. 2009. <span>«Chia seed does not promote weight loss or alter disease risk factors in overweight adults»</span>. <em>Nutrition Research</em> 29 (6): 414–18. <a href="https://doi.org/10.1016/j.nutres.2009.05.011">https://doi.org/10.1016/j.nutres.2009.05.011</a>.
+</div>
+<div id="ref-orben2018screens" class="csl-entry" role="listitem">
+Orben, A., and A. K. Baukney-Przybylski. 2018. <span>«Screens, Teens and Psychological Well-Being: Evidence from three time-use diary studies»</span>. <em>Psychological Science</em>, advance online publication. <a href="https://doi.org/10.1177/0956797619830329">https://doi.org/10.1177/0956797619830329</a>.
+</div>
+<div id="ref-news:bullySleep" class="csl-entry" role="listitem">
+Parker-Pope, T. 2011. <span>«The School Bully Is Sleepy»</span>. <em><span>New York Times</span></em>. <a href="http://www.openintro.org/redirect.php?go=textbook-school_bully_sleepy_2011">http://www.openintro.org/redirect.php?go=textbook-school_bully_sleepy_2011</a>.
+</div>
+<div id="ref-Piff:2012" class="csl-entry" role="listitem">
+Piff, P. K., D. M. Stancato, S. Côté, R. Mendoza-Denton, and D. Keltner. 2012. <span>«Higher social class predicts increased unethical behavior»</span>. <em>Proceedings of the National Academy of Sciences</em>, advance online publication. <a href="https://doi.org/10.1073/pnas.1118373109">https://doi.org/10.1073/pnas.1118373109</a>.
+</div>
+<div id="ref-news:smokingDementia" class="csl-entry" role="listitem">
+Rabin, R. C. 2010. <span>«Risks: Smokers Found More Prone to Dementia»</span>. <em><span>New York Times</span></em>. <a href="http://www.openintro.org/redirect.php?go=textbook-nytimes_smoking_dementia">http://www.openintro.org/redirect.php?go=textbook-nytimes_smoking_dementia</a>.
+</div>
+<div id="ref-sleuth" class="csl-entry" role="listitem">
+Ramsey, F., and D. Schafer. 2012. <em>The Statistical Sleuth</em>. 3rd ed. Cengage Learning.
+</div>
+<div id="ref-Ritz+Yu+Chapa+Fruin:2000" class="csl-entry" role="listitem">
+Ritz, B., F. Yu, G. Chapa, and S. Fruin. 2000. <span>«Effect of air pollution on preterm birth among children born in Southern California between 1989 and 1993»</span>. <em>Epidemiology</em> 11 (5): 502–11. <a href="http://www.jstor.org/stable/3703990">http://www.jstor.org/stable/3703990</a>.
+</div>
+</div>
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p><em>“Сүүлийн таван жилд Дьюкийн их сургуулийн оюутнууд бакалаврын зэргээ дунджаар хэдий хугацаанд авсан бэ?”</em> гэсэн асуулт зөвхөн зэргээ авсан оюутнуудад хамаарна. Сургуулиа төгсөөгүй оюутныг энэ дунджийг тооцоход ашиглах боломжгүй. Иймээс судалж буй эх олонлогт зөвхөн сүүлийн таван жилд Дьюкийн их сургуулийг бакалаврын зэрэгтэй төгссөн оюутнууд орно. Ийм оюутан бүр нэг тохиолдол юм. <em>“Шинэ эм зүрхний хүнд өвчтэй өвчтөнүүдийн нас баралтын тоог бууруулдаг уу?”</em> гэсэн асуултад зүрхний хүнд өвчтэй нэг хүн нэг тохиолдлыг төлөөлнө. Эх олонлогт зүрхний хүнд өвчтэй бүх хүн багтана.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Хариулт янз бүр байж болно. Бидний хувийн туршлагаас харахад хүмүүс хүлээлтэд хүрээгүй бүтээгдэхүүний талаар гомдол гаргах нь хүлээлтийг хангасан бүтээгдэхүүнийг магтахаас түгээмэл байдаг. Ийм шалтгаанаар Amazon зэрэг сайтын бүтээгдэхүүний үнэлгээ сөрөг тал руу хазайдаг байж магадгүй гэж үзэж байна. Гэхдээ бидний хувийн туршлага нийт хүмүүсийг төлөөлөхгүй байж болох тул өөр тайлбаруудыг ч бодолцоно.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Энэ ойлголт нь хоёр дахь зарчим болон <a href="#sec-reducing-bias-human-experiments" class="quarto-xref"><span>Section 2.2.2</span></a> хэсэгт авч үзэх <em>хяналтын бүлэг</em> гэсэн ойлголтоос ялгаатай.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Мөн <strong>далд хувьсагч</strong>, <strong>хутгалдуулагч хүчин зүйл</strong> эсвэл <strong>хутгалдуулагч</strong> гэж нэрлэдэг.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Судалгаанд хамрагдсан хүмүүсийг ихэвчлэн <strong>өвчтөн</strong>, <strong>сайн дурын оролцогч</strong> эсвэл <strong>судалгааны оролцогч</strong> гэж нэрлэдэг.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Аль өвчтөн ямар эмчилгээ авч байгааг мэдэх судлаачид туршилтад үргэлж оролцдог. Гэхдээ тэд судалгаанд хамрагдсан өвчтөнүүдтэй харилцахгүй, мэдээлэл өгөөгүй эмнэлгийн мэргэжилтнүүдэд хэн ямар эмчилгээ авч байгааг хэлэхгүй.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Судлаачид өвчтөнүүдийг эмчилгээний бүлгүүдэд оноосон тул энэ нь туршилт мөн. Стент тавихад мэс ажилбар шаардлагатай тул өвчтөнүүд ямар эмчилгээ авснаа ялгаж мэдэх боломжтой байв. Мэс ажилбартай адилтгах плацебо хэрэглээгүй тул судалгаа сохор байгаагүй. Судалгаа сохор байгаагүй тул давхар сохор байх боломжгүй.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Эцсийн дүнд өвчтөнүүдэд мэс заслаар эмчилгээ хийлгэсэн мэт санагдуулж болох уу? Болно. Зарим туршилтад <strong>дуураймал мэс засал</strong> хийдэг. Дуураймал мэс заслаар өвчтөнд мэс ажилбар хийдэг ч бүрэн эмчилгээ хийдэггүй. Гэсэн ч плацебогийн нөлөө илэрч болно.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Хариулт янз бүр байж болно. Хүн амын нягтрал чухал байж болно. Тойргийн хүн амын нягтрал их бол оршин суугчдын илүү өндөр хувь нь олон айлын барилгад амьдрах шаардлагатай болж болно. Мөн өндөр нягтрал нь үл хөдлөх хөрөнгийн үнийг өсгөж, олон оршин суугчийн хувьд орон сууц өмчлөх боломжгүй болгож болзошгүй.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><span class="citation" data-cites="ISCAM">Chance and Rossman (<a href="references.html#ref-ISCAM" role="doc-biblioref">2018</a>)</span> болон <span class="citation" data-cites="sleuth">Ramsey and Schafer (<a href="references.html#ref-sleuth" role="doc-biblioref">2012</a>)</span> дахь ижил төстэй зургуудыг үндэслэн боловсруулав.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>The data used in this exercise comes from the <a href="https://www.openintro.org/go?id=textbook-gss-data&amp;referrer=ims0_html">General Social Survey, 2018</a>.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>The <a href="http://openintrostat.github.io/openintro/reference/cia_factbook.html"><code>cia_factbook</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>The <a href="http://openintrostat.github.io/openintro/reference/county_complete.html"><code>county_complete</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./data-hello.html" class="pagination-link" aria-label="Өгөгдөлтэй танилцах нь">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдөлтэй танилцах нь</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./data-applications.html" class="pagination-link" aria-label="Хэрэглээ: Өгөгдөл">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдөл</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>

@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Mine Çetinkaya-Rundel and Johanna Hardin">
+<title>8&nbsp; Олон таамаглагчтай шугаман регресс – Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./model-logistic.html" rel="next">
+<link href="./model-slr.html" rel="prev">
+<link href="./images/openintro.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-31f71cfee8fb6cb433a9ce015cec3520.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bad277ada0eb1bc553670a36450029fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Үр дүн олдсонгүй",
+    "search-matching-documents-text": "таарах хуудас",
+    "search-copy-link-title": "Холбоос хуулах",
+    "search-hide-matches-text": "Нэмэлт үр дүнг нуух",
+    "search-more-match-text": "нэмэлт үр дүн",
+    "search-more-matches-text": "нэмэлт үр дүн",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="site_libs/kePrint-0.0.1/kePrint.js"></script><link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="site_libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./regression-modeling.html">Регрессийн загварчлал</a></li><li class="breadcrumb-item"><a href="./model-mlr.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IMS2-т тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Зохиогчид</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./introduction-to-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Өгөгдлийн удиртгал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Өгөгдлийн удиртгал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдөлтэй танилцах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдөл</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./exploratory-data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Exploratory data analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Exploratory data analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ангиллын өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-numerical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Тоон өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./regression-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Регрессийн загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Регрессийн загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-mlr.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./foundations-of-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Дүгнэлтийн үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Дүгнэлтийн үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-randomization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Санамсаргүйжүүлэлтээр таамаглал шалгах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-bootstrapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-mathematical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Шийдвэрийн алдаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлтийн үндэс</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./statistical-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Статистик дүгнэлт</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Статистик дүгнэлт">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-prop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-props.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-paired-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Хосолсон дундажуудыг харьцуулах дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-many-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Олон дунджийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./inferential-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Дүгнэлт хийх загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Дүгнэлт хийх загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Логистик регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал ба статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exercise-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Дасгалын хариу</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ашигласан материал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Гарчиг</h2>
+   
+  <ul>
+<li><a href="#sec-ind-and-cat-predictors" id="toc-sec-ind-and-cat-predictors" class="nav-link active" data-scroll-target="#sec-ind-and-cat-predictors"><span class="header-section-number">8.1</span> Индикатор болон ангиллын таамаглагч</a></li>
+  <li><a href="#%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%D1%82-%D0%BE%D0%BB%D0%BE%D0%BD-%D1%82%D0%B0%D0%B0%D0%BC%D0%B0%D0%B3%D0%BB%D0%B0%D0%B3%D1%87-%D0%BE%D1%80%D1%83%D1%83%D0%BB%D0%B0%D1%85-%D0%BD%D1%8C" id="toc-загварт-олон-таамаглагч-оруулах-нь" class="nav-link" data-scroll-target="#%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80%D1%82-%D0%BE%D0%BB%D0%BE%D0%BD-%D1%82%D0%B0%D0%B0%D0%BC%D0%B0%D0%B3%D0%BB%D0%B0%D0%B3%D1%87-%D0%BE%D1%80%D1%83%D1%83%D0%BB%D0%B0%D1%85-%D0%BD%D1%8C"><span class="header-section-number">8.2</span> Загварт олон таамаглагч оруулах нь</a></li>
+  <li><a href="#%D0%B7%D0%B0%D1%81%D0%B2%D0%B0%D1%80%D0%BB%D0%B0%D1%81%D0%B0%D0%BD-r-%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82" id="toc-засварласан-r-квадрат" class="nav-link" data-scroll-target="#%D0%B7%D0%B0%D1%81%D0%B2%D0%B0%D1%80%D0%BB%D0%B0%D1%81%D0%B0%D0%BD-r-%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82"><span class="header-section-number">8.3</span> Засварласан R-квадрат</a></li>
+  <li>
+<a href="#sec-model-selection" id="toc-sec-model-selection" class="nav-link" data-scroll-target="#sec-model-selection"><span class="header-section-number">8.4</span> Загвар сонгох</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%BB%D1%85%D0%B0%D0%BC%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D1%81%D0%BE%D0%BD%D0%B3%D0%BE%D0%BB%D1%82" id="toc-алхамчилсан-сонголт" class="nav-link" data-scroll-target="#%D0%B0%D0%BB%D1%85%D0%B0%D0%BC%D1%87%D0%B8%D0%BB%D1%81%D0%B0%D0%BD-%D1%81%D0%BE%D0%BD%D0%B3%D0%BE%D0%BB%D1%82"><span class="header-section-number">8.4.1</span> Алхамчилсан сонголт</a></li>
+  <li><a href="#%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80-%D1%81%D0%BE%D0%BD%D0%B3%D0%BE%D1%85-%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D0%B0%D1%80%D0%B3%D0%B0" id="toc-загвар-сонгох-бусад-арга" class="nav-link" data-scroll-target="#%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80-%D1%81%D0%BE%D0%BD%D0%B3%D0%BE%D1%85-%D0%B1%D1%83%D1%81%D0%B0%D0%B4-%D0%B0%D1%80%D0%B3%D0%B0"><span class="header-section-number">8.4.2</span> Загвар сонгох бусад арга</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-chp8-review" id="toc-sec-chp8-review" class="nav-link" data-scroll-target="#sec-chp8-review"><span class="header-section-number">8.5</span> Бүлгийн тойм</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9" id="toc-хураангуй" class="nav-link" data-scroll-target="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9"><span class="header-section-number">8.5.1</span> Хураангуй</a></li>
+  <li><a href="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE" id="toc-нэр-томьёо" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE"><span class="header-section-number">8.5.2</span> Нэр томьёо</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-chp8-exercises" id="toc-sec-chp8-exercises" class="nav-link" data-scroll-target="#sec-chp8-exercises"><span class="header-section-number">8.6</span> Дасгал</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./regression-modeling.html">Регрессийн загварчлал</a></li><li class="breadcrumb-item"><a href="./model-mlr.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-model-mlr" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="chapterintro">
+<p><a href="model-slr.html" class="quarto-xref">Chapter&nbsp;<span>7</span></a>-т үзсэн нэг таамаглагч хувьсагчтай шугаман регрессийн санааг өргөтгөн хоёр буюу түүнээс олон таамаглагч хувьсагчтай шугаман регрессийн загвар тохируулна. Тайлбарлагч хувьсагчдыг хамтад нь авч үзсэнээр таамаглагч хувьсагчид болон хариу хувьсагчийн хоорондын нарийн хамаарлыг илрүүлж болно. Олон хувьсагчтай ажиллахад загварт алийг нь оруулах нь хамгийн чухал болохыг тогтооход заримдаа хэцүү байдаг. Загвар байгуулах нь өргөн сэдэв. Энд засварласан <span class="math inline">\(R^2\)</span> утгыг тодорхойлж, хэрэглэснээр уг сэдэвтэй товч танилцана.</p>
+</div>
+<p>Олон хүчин зүйлийн регресс нь нэг хариу хувьсагчтай хэвээр боловч олон таамаглагчтай (<span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, <span class="math inline">\(x_3\)</span>, … гэж тэмдэглэнэ) тохиолдолд нэг таамаглагчтай регрессийг өргөтгөсөн хэлбэр юм. Олон хувьсагч нэг үр дүнтэй зэрэг холбоотой байж болох нөхцөлд энэ аргыг ашиглана.</p>
+<p><a href="data-hello.html" class="quarto-xref">Chapter&nbsp;<span>1</span></a>-т анх үзсэн, хүмүүс хоорондын зээл зуучлагч Lending Club-ийн зээлийн өгөгдлийг авч үзье. Зээлийн өгөгдөлд зээлийн нөхцөл болон зээлдэгчийн талаарх мэдээлэл багтана. Бидний илүү сайн ойлгохыг зорьж буй үр дүнгийн хувьсагч нь тухайн зээлд тогтоосон хүү юм. Жишээлбэл, бусад шинж ижил үед тухайн хүний одоо байгаа өрийн хэмжээ нөлөөлөх үү? Орлого нь баталгаажсан эсэх нь нөлөөлөх үү? Эдгээр болон бусад асуултад олон хүчин зүйлийн регрессээр хариулж болно.</p>
+<p>Багцад 10000 зээлийн мэдээлэл бий. Бид боломжит хувьсагчдын тодорхой хэсгийг авч үзэх бөгөөд зарим нь өмнөх бүлгүүдэд гараагүй шинэ хувьсагч юм. Багцын эхний six ажиглалтыг <a href="#tbl-loans-data-matrix" class="quarto-xref">Table&nbsp;<span>8.1</span></a> хүснэгтэд, хувьсагч бүрийн тайлбарыг <a href="#tbl-loans-variables" class="quarto-xref">Table&nbsp;<span>8.2</span></a> хүснэгтэд харуулжээ. Өмнө нь дампуурсан эсэхийг илэрхийлэх <code>bankruptcy</code> нь индикатор хувьсагч юм. Зээлдэгчийн бүртгэлд өмнөх дампуурал байвал 1, үгүй бол 0 утга авна. Ангиллын нэрийн оронд индикатор хувьсагч ашиглавал түүнийг регресст шууд оруулж болно. Бусад хувьсагчийн хоёр нь ангиллынх (<code>verified_income</code> болон <code>issue_month</code>) бөгөөд тус бүр хэд хэдэн тоон бус утгын аль нэгийг авна. Загварт тэдгээрийг хэрхэн оруулахыг <a href="#sec-ind-and-cat-predictors" class="quarto-xref"><span>Section 8.1</span></a> хэсэгт үзнэ.</p>
+<div class="data">
+<p><a href="http://openintrostat.github.io/openintro/reference/loans_full_schema.html"><code>loans_full_schema</code></a> өгөгдөл R-ийн <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> багцад бий. Энэ багцын өгөгдлөөс хоёр шинэ хувьсагч гаргасан. <code>credit_util</code> нь ашигласан зээлийн нийт дүнг зээлийн нийт лимитэд хуваасан утга юм. <code>bankruptcy</code> нь дампуурлын тоог индикатор хувьсагч болгон хувиргасан утга (дампууралгүй бол 0, дор хаяж нэг дампууралтай бол 1) юм. Өөрчилсөн өгөгдлийн энэ багцыг <code>loans</code> гэж нэрлэнэ.</p>
+</div>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-loans-data-matrix" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loans-data-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.1: First six rows of the <code>loans</code> dataset.
+</figcaption><div aria-describedby="tbl-loans-data-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">interest_rate</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">verified_income</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">debt_to_income</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">credit_util</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">bankruptcy</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">credit_checks</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">issue_month</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">14.07</td>
+<td style="text-align: left;">Verified</td>
+<td style="text-align: right;">18.01</td>
+<td style="text-align: right;">0.548</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Mar-2018</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12.61</td>
+<td style="text-align: left;">Not Verified</td>
+<td style="text-align: right;">5.04</td>
+<td style="text-align: right;">0.150</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Feb-2018</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">17.09</td>
+<td style="text-align: left;">Source Verified</td>
+<td style="text-align: right;">21.15</td>
+<td style="text-align: right;">0.661</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Feb-2018</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6.72</td>
+<td style="text-align: left;">Not Verified</td>
+<td style="text-align: right;">10.16</td>
+<td style="text-align: right;">0.197</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">Jan-2018</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">14.07</td>
+<td style="text-align: left;">Verified</td>
+<td style="text-align: right;">57.96</td>
+<td style="text-align: right;">0.755</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: left;">Mar-2018</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6.72</td>
+<td style="text-align: left;">Not Verified</td>
+<td style="text-align: right;">6.46</td>
+<td style="text-align: right;">0.093</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Jan-2018</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-loans-variables" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loans-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.2: Variables and their descriptions for the <code>loans</code> dataset.
+</figcaption><div aria-describedby="tbl-loans-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Variable</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; font-family: monospace;">interest_rate</td>
+<td style="text-align: left; width: 30em;">Interest rate on the loan, in an annual percentage.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-family: monospace;">verified_income</td>
+<td style="text-align: left; width: 30em;">Categorical variable describing whether the borrower's income source and amount have been verified, with levels Verified (source and amount verified), Source Verified (source only verified), and Not Verified.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-family: monospace;">debt_to_income</td>
+<td style="text-align: left; width: 30em;">Debt-to-income ratio, which is the percentage of total debt of the borrower divided by their total income.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-family: monospace;">credit_util</td>
+<td style="text-align: left; width: 30em;">Of all the credit available to the borrower, what fraction are they utilizing. For example, the credit utilization on a credit card would be the card's balance divided by the card's credit limit.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-family: monospace;">bankruptcy</td>
+<td style="text-align: left; width: 30em;">An indicator variable for whether the borrower has a past bankruptcy in their record. This variable takes a value of `1` if the answer is *yes* and `0` if the answer is *no*.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-family: monospace;">term</td>
+<td style="text-align: left; width: 30em;">The length of the loan, in months.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-family: monospace;">issue_month</td>
+<td style="text-align: left; width: 30em;">The month and year the loan was issued, which for these loans is always during the first quarter of 2018.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-family: monospace;">credit_checks</td>
+<td style="text-align: left; width: 30em;">Number of credit checks in the last 12 months. For example, when filing an application for a credit card, it is common for the company receiving the application to run a credit check.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<section id="sec-ind-and-cat-predictors" class="level2" data-number="8.1"><h2 data-number="8.1" class="anchored" data-anchor-id="sec-ind-and-cat-predictors">
+<span class="header-section-number">8.1</span> Индикатор болон ангиллын таамаглагч</h2>
+<p>Эхлээд зээлдэгчийн бүртгэлд дампуурал байгаа эсэхийг заах ганц таамаглагчаар зээлийн хүүний шугаман регрессийн загвар тохируулъя.</p>
+<p><span class="math display">\[
+\widehat{\texttt{interest\_rate}} = 12.34 + 0.74 \times \texttt{bankruptcy}
+\]</span></p>
+<p>Загварын үр дүнг <a href="#tbl-int-rate-bankruptcy" class="quarto-xref">Table&nbsp;<span>8.3</span></a> хүснэгтэд үзүүлэв.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-int-rate-bankruptcy" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-int-rate-bankruptcy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.3: Summary of a linear model for predicting <code>interest_rate</code> based on whether the borrower has a bankruptcy in their record. Degrees of freedom for this model is 9998.
+</figcaption><div aria-describedby="tbl-int-rate-bankruptcy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 13em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 4em;">12.34</td>
+<td style="text-align: right; width: 4em;">0.05</td>
+<td style="text-align: right; width: 4em;">231.49</td>
+<td style="text-align: right; width: 4em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 13em; font-family: monospace;">bankruptcy1</td>
+<td style="text-align: right; width: 4em;">0.74</td>
+<td style="text-align: right; width: 4em;">0.15</td>
+<td style="text-align: right; width: 4em;">4.82</td>
+<td style="text-align: right; width: 4em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="workedexample">
+<p>Загвар дахь өмнө дампуурсан эсэх хувьсагчийн коэффициентийг тайлбарла.</p>
+<hr>
+<p>Хувьсагч хоёр утга авна. Зээлдэгч өмнө нь дампуурч байсан бол 1, бусад тохиолдолд 0. 0.74 налалт гэдэг нь өмнө дампуурсан бүртгэлтэй зээлдэгчдийн хүүг загвар 0.74 нэгж хувиар өндөр гэж таамагласныг илэрхийлнэ. (Хоёр түвшинтэй ангиллын таамаглагчийн тайлбарыг <a href="model-slr.html#sec-categorical-predictor-two-levels" class="quarto-xref"><span>Section 7.2.6</span></a> хэсгээс давтан үзээрэй.)</p>
+</div>
+<p><code>verified_income</code> зэрэг гурван түвшинтэй ангиллын хувьсагч ашиглан загвар тохируулсан гэж бодъё. Программын үр дүнг <a href="#tbl-int-rate-ver-income" class="quarto-xref">Table&nbsp;<span>8.4</span></a> хүснэгтэд харуулав. Регрессийн энэ үр дүнд тухайн хувьсагч хэд хэдэн мөртэй байна. Мөр бүр <code>verified_income</code> хувьсагчийн түвшний харьцангуй ялгааг илэрхийлнэ. Гэвч <code>Not Verified</code> түвшин жагсаалтад алга байна. Орхигдсон түвшнийг <strong>суурь түвшин</strong> гэнэ. Бусад түвшнийг түүнтэй харьцуулж хэмжинэ.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-int-rate-ver-income" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-int-rate-ver-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.4: Summary of a linear model for predicting <code>interest_rate</code> from the borrower&lt;U+2019&gt;s income source and amount verification. This predictor has three levels, which results in 2 rows in the regression output.
+</figcaption><div aria-describedby="tbl-int-rate-ver-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">11.10</td>
+<td style="text-align: right; width: 5em;">0.08</td>
+<td style="text-align: right; width: 5em;">137.2</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; font-family: monospace;">verified_incomeSource Verified</td>
+<td style="text-align: right; width: 5em;">1.42</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">12.8</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">verified_incomeVerified</td>
+<td style="text-align: right; width: 5em;">3.25</td>
+<td style="text-align: right; width: 5em;">0.13</td>
+<td style="text-align: right; width: 5em;">25.1</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="workedexample">
+<p>Энэ регрессийн загварын тэгшитгэлийг хэрхэн бичих вэ?</p>
+<hr>
+<p>Регрессийн тэгшитгэлийг хоёр таамаглагчтай загвар болгон бичиж болно.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\widehat{\texttt{interest\_rate}} &amp;= 11.10 \\
+&amp;+ 1.42 \times \texttt{verified\_income}_{\texttt{Source Verified}} \\
+&amp;+ 3.25 \times \texttt{verified\_income}_{\texttt{Verified}}
+\end{aligned}
+\]</span></p>
+<p>Ангиллын хувьсагч тодорхой утга авахыг илэрхийлэх индикатор хувьсагчийг <span class="math inline">\(\texttt{variable}_{\texttt{level}}\)</span> гэж тэмдэглэнэ. Жишээлбэл, зөвхөн орлогын эх үүсвэр нь баталгаажсан зээлдэгчийн хувьд <span class="math inline">\(\texttt{verified\_income}_{\texttt{Source Verified}}\)</span> нь 1, бусад тохиолдолд 0 утга авна. Үүний адил орлого нь бүрэн баталгаажсан бол <span class="math inline">\(\texttt{verified\_income}_{\texttt{Verified}}\)</span> нь 1, өөр ямар нэг утгатай бол 0 байна.</p>
+</div>
+<p><span class="math inline">\(\texttt{variable}_{\texttt{level}}\)</span> тэмдэглэгээ эхэндээ ойлгоход төвөгтэй санагдаж магадгүй. <code>verified_income</code> хувьсагчийн түвшин бүрд тэгшитгэлийг хэрхэн ашиглахыг үзье.</p>
+<div class="workedexample">
+<p>Орлого баталгаажуулсан төрлөөр зээлийн хүүг таамаглах загварыг ашиглан орлогын эх үүсвэр болон хэмжээ хоёулаа <em>баталгаажаагүй</em> зээлдэгчдийн дундаж хүүг тооц.</p>
+<hr>
+<p><code>verified_income</code> нь <code>Not Verified</code> утгатай бол шугаман загварын тэгшитгэл дэх хоёр индикатор хоёулаа 0 байна.</p>
+<p><span class="math display">\[
+\widehat{\texttt{interest\_rate}} = 11.10 + 1.42 \times 0 + 3.25 \times 0 = 11.10
+\]</span></p>
+<p>Эдгээр зээлдэгчийн дундаж хүү 11.1% байна. Энэ түвшин нь өөрийн коэффициентгүй суурь утга тул бусад түвшний индикаторууд тэг болж арилна.</p>
+</div>
+<div class="workedexample">
+<p>Орлого баталгаажуулсан төрлөөр зээлийн хүүг таамаглах загварыг ашиглан <em>зөвхөн орлогын эх үүсвэр нь баталгаажсан</em> зээлдэгчдийн дундаж хүүг тооц.</p>
+<hr>
+<p><code>verified_income</code> нь <code>Source Verified</code> утга авбал харгалзах хувьсагч нь 1, нөгөө нь 0 утга авна.</p>
+<p><span class="math display">\[
+\widehat{\texttt{interest\_rate}} = 11.10 + 1.42 \times 1 + 3.25 \times 0 = 12.52
+\]</span></p>
+<p>Эдгээр зээлдэгчийн дундаж хүү 12.52% байна.</p>
+</div>
+<div class="guidedpractice">
+<p>Орлогын эх үүсвэр, хэмжээ хоёулаа <em>баталгаажсан</em> зээлдэгчдийн дундаж хүүг тооц.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+<div class="important">
+<p><strong>Хэд хэдэн ангилалтай таамаглагч.</strong></p>
+<p><span class="math inline">\(k\)</span> түвшинтэй (<span class="math inline">\(k &gt; 2\)</span>) ангиллын хувьсагчаар регрессийн загвар тохируулахад программ түвшнүүдийн <span class="math inline">\(k - 1\)</span>-д нь коэффициент өгнө. Коэффициентгүй үлдсэн түвшин нь суурь түвшин бөгөөд бусад түвшний коэффициентийг түүнтэй харьцуулж тайлбарлана.</p>
+</div>
+<div class="guidedpractice">
+<p>Дээрх загварын коэффициентүүдийг тайлбарла.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</div>
+<p>Орлогын эх үүсвэр эсвэл хэмжээгээ баталгаажуулсан зээлдэгчдийн хүү өндөр байгаа нь санаанд оромгүй. Зээлдэгчийн орлогыг баталгаажуулсан бол зээл <em>бага</em> эрсдэлтэй мэт санагдаж болно. Гэвч нөхцөл илүү нарийн бөгөөд бидний харгалзаагүй хутгалдуулагч хувьсагчид байж болно. Жишээлбэл, зээлийн түүх муутай хүмүүсээс зээлдүүлэгчид орлогоо баталгаажуулахыг шаарддаг байж болно. Өөрөөр хэлбэл, энэ өгөгдлийн багцад орлогыг баталгаажуулсан нь эргэн төлөлтийг батлахын оронд зээлдэгчийн талаар эргэлзээ байсныг илтгэж болох юм. Ийм учраас зээлдэгчийг өндөр эрсдэлтэй гэж үзэн, илүү өндөр хүү тогтоож болно. (Загвараар илэрсэн энэ санаанд оромгүй хамаарлыг өөр ямар хутгалдуулагч хувьсагч тайлбарлаж болох вэ?)</p>
+<div class="guidedpractice">
+<p>Орлогын эх үүсвэр, хэмжээгээ хоёуланг нь баталгаажуулсан зээлдэгчийн хүү зөвхөн эх үүсвэрээ баталгаажуулсан зээлдэгчийнхээс хэдээр өндөр байх вэ?<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+</div>
+</section><section id="загварт-олон-таамаглагч-оруулах-нь" class="level2" data-number="8.2"><h2 data-number="8.2" class="anchored" data-anchor-id="загварт-олон-таамаглагч-оруулах-нь">
+<span class="header-section-number">8.2</span> Загварт олон таамаглагч оруулах нь</h2>
+<p>Бодит байдал нарийн төвөгтэй тул статистик загварчлалд олон хүчин зүйлийг зэрэг харгалзах нь тустай. Жишээлбэл, зээлдэгчид ямар хүү ногдохыг таамаглахдаа ганц хувьсагчаар хязгаарлалгүй тухайн хүний нөхцөлийг бүхэлд нь авч үзэж болно. Энэ нь <strong>олон хүчин зүйлийн регрессийн</strong> баримталдаг арга юм. Ажиглалтын өгөгдөлд олон хүчин зүйлийн регресс хэрэглээд шалтгаант холбоог тайлбарлахдаа болгоомжтой хэвээр байх хэрэгтэй. Гэхдээ ийм загвар нь нөхцөлийг ойлгох, эсвэл шалтгаант холбооны талаар анхны нотолгоо олох түгээмэл алхам юм.</p>
+<p>Өмнөх дампуурал болон зээлдэгчийн орлогын эх үүсвэр, хэмжээг баталгаажуулсан эсэхээс гадна <code>loans</code> өгөгдлийн багцын <code>verified_income</code>, <code>debt_to_income</code>, <code>credit_util</code>, <code>bankruptcy</code>, <code>term</code>, <code>issue_month</code>, <code>credit_checks</code> гэсэн бүх хувьсагчийг зэрэг харгалзах загвар байгуулъя.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\widehat{\texttt{interest\_rate}} &amp;= b_0 \\
+&amp;+ b_1 \times \texttt{verified\_income}_{\texttt{Source Verified}} + b_2 \times \texttt{verified\_income}_{\texttt{Verified}} \\
+&amp;+ b_3 \times \texttt{debt\_to\_income} + b_4 \times \texttt{credit\_util} \\
+&amp;+ b_5 \times \texttt{bankruptcy} + b_6 \times \texttt{term} \\
+&amp;+ b_7 \times \texttt{credit\_checks} + b_8 \times \texttt{issue\_month}_{\texttt{Jan-2018}} \\
+&amp;+ b_9 \times \texttt{issue\_month}_{\texttt{Mar-2018}}
+\end{aligned}
+\]</span></p>
+<p>Энэ тэгшитгэл бүх хувьсагчийг зэрэг авч үзсэн загвар юм. <code>verified_income</code>, <code>issue_month</code> хоёулаа гурван түвшинтэй ангиллын хувьсагч тул тус бүр хоёр коэффициенттэйг анзаараарай.</p>
+<p><span class="math inline">\(b_0\)</span>, <span class="math inline">\(b_1\)</span>, <span class="math inline">\(b_2\)</span>, <span class="math inline">\(\cdots\)</span>, <span class="math inline">\(b_9\)</span>-ийг нэг таамаглагчтай загварын адил, үлдэгдлийн квадратуудын нийлбэрийг хамгийн бага болгох утгуудаар тооцно.</p>
+<p><span class="math display">\[
+SSE = e_1^2 + e_2^2 + \dots + e_{10000}^2 = \sum_{i=1}^{10000} e_i^2 = \sum_{i=1}^{10000} \left(y_i - \hat{y}_i\right)^2
+\]</span></p>
+<p>Энд <span class="math inline">\(y_i\)</span> болон <span class="math inline">\(\hat{y}_i\)</span> нь ажиглагдсан хүү болон загвараар үнэлсэн харгалзах хүү юм. Ажиглалт бүрд нэг, нийт 10,000 үлдэгдэл тооцно. Эдгээр утга нь түүврийн статистик хэмжигдэхүүн юм. Ажигласан өгөгдөл нь дүгнэхийг зорьж буй эх олонлогоос авсан санамсаргүй түүвэр бол тэдгээр нь эх олонлогийн <span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_1\)</span>, <span class="math inline">\(\beta_2\)</span>, <span class="math inline">\(\cdots\)</span>, <span class="math inline">\(\beta_9\)</span> параметрийн үнэлгээ болно. Шугаман загварт үндэслэн дүгнэлт хийхийг <a href="inf-model-mlr.html" class="quarto-xref">Chapter&nbsp;<span>25</span></a>-т үзнэ. Одоогоор түүврийн статистик хэмжигдэхүүн <span class="math inline">\(b_i\)</span>-г тооцоход анхаарна.</p>
+<p>Квадратуудын нийлбэрийг хамгийн бага болгож, цэгэн үнэлгээг тооцохдоо ихэвчлэн компьютер ашигладаг. Үр дүнгийн жишээг <a href="#tbl-loans-full" class="quarto-xref">Table&nbsp;<span>8.5</span></a> хүснэгтээс үзнэ үү. Энэ үр дүнгээс нэг таамаглагчтай загварын адил <span class="math inline">\(b_i,\)</span>-г олно.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-loans-full" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loans-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.5: Output for the regression model, where interest rate is the outcome and the variables listed are the predictors. Degrees of freedom for this model is 9990.
+</figcaption><div aria-describedby="tbl-loans-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 15em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">1.89</td>
+<td style="text-align: right; width: 5em;">0.21</td>
+<td style="text-align: right; width: 5em;">9.01</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 15em; font-family: monospace;">verified_incomeSource Verified</td>
+<td style="text-align: right; width: 5em;">1.00</td>
+<td style="text-align: right; width: 5em;">0.10</td>
+<td style="text-align: right; width: 5em;">10.06</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 15em; font-family: monospace;">verified_incomeVerified</td>
+<td style="text-align: right; width: 5em;">2.56</td>
+<td style="text-align: right; width: 5em;">0.12</td>
+<td style="text-align: right; width: 5em;">21.87</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 15em; font-family: monospace;">debt_to_income</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">0.00</td>
+<td style="text-align: right; width: 5em;">7.43</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 15em; font-family: monospace;">credit_util</td>
+<td style="text-align: right; width: 5em;">4.90</td>
+<td style="text-align: right; width: 5em;">0.16</td>
+<td style="text-align: right; width: 5em;">30.25</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 15em; font-family: monospace;">bankruptcy1</td>
+<td style="text-align: right; width: 5em;">0.39</td>
+<td style="text-align: right; width: 5em;">0.13</td>
+<td style="text-align: right; width: 5em;">2.96</td>
+<td style="text-align: right; width: 5em;">0.0031</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 15em; font-family: monospace;">term</td>
+<td style="text-align: right; width: 5em;">0.15</td>
+<td style="text-align: right; width: 5em;">0.00</td>
+<td style="text-align: right; width: 5em;">38.89</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 15em; font-family: monospace;">credit_checks</td>
+<td style="text-align: right; width: 5em;">0.23</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">12.52</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 15em; font-family: monospace;">issue_monthJan-2018</td>
+<td style="text-align: right; width: 5em;">0.05</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">0.42</td>
+<td style="text-align: right; width: 5em;">0.6736</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 15em; font-family: monospace;">issue_monthMar-2018</td>
+<td style="text-align: right; width: 5em;">-0.04</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">-0.39</td>
+<td style="text-align: right; width: 5em;">0.696</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="important">
+<p><strong>Олон хүчин зүйлийн регрессийн загвар.</strong></p>
+<p>Олон хүчин зүйлийн регрессийн загвар нь олон таамаглагчтай шугаман загвар юм. Ерөнхийд нь загварыг дараах байдлаар бичнэ.</p>
+<p><span class="math display">\[
+\hat{y} = b_0 + b_1 x_1 + b_2 x_2 + \cdots + b_k x_k
+\]</span></p>
+<p>Энд <span class="math inline">\(k\)</span> нь таамаглагчийн тоо. <span class="math inline">\(b_i\)</span>-г статистикийн программаар тооцно.</p>
+</div>
+<div class="workedexample">
+<p><a href="#tbl-loans-full" class="quarto-xref">Table&nbsp;<span>8.5</span></a> хүснэгт дэх үр дүнг ашиглан регрессийн загварыг бич. Энэ загварт хэдэн таамаглагч байна вэ?</p>
+<hr>
+<p>Зээлийн хүүд тохируулсан загвар дараах байдалтай.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\widehat{\texttt{interest\_rate}} &amp;= 1.89 \\
+&amp;+ 1.00 \times \texttt{verified\_income}_{\texttt{Source Verified}} + 2.56 \times \texttt{verified\_income}_{\texttt{Verified}} \\
+&amp;+ 0.02 \times \texttt{debt\_to\_income} + 4.90 \times \texttt{credit\_util} \\
+&amp;+ 0.39 \times \texttt{bankruptcy} + 0.15 \times \texttt{term} \\
+&amp;+ 0.23 \times \texttt{credit\_checks} + 0.05 \times \texttt{issue\_month}_{\texttt{Jan-2018}} \\
+&amp;- 0.04 \times \texttt{issue\_month}_{\texttt{Mar-2018}}
+\end{aligned}
+\]</span></p>
+<p>Таамаглагчийн коэффициентүүдийг тоолбол загвар дахь <em>бодит</em> таамаглагчийн тоо ес байна. Загварт үзүүлсэн хоёр түвшин тус бүрийг нэгээр тоолох тул тухайн ангиллын таамаглагч хоёрт тооцогддог. Ерөнхийдөө <span class="math inline">\(p\)</span> ялгаатай түвшинтэй ангиллын таамаглагчийг олон хүчин зүйлийн регрессийн загварт <span class="math inline">\(p - 1\)</span> гишүүнээр илэрхийлнэ. Энэ загварыг тохируулахад <code>verified_income</code>, <code>debt_to_income</code>, <code>credit_util</code>, <code>bankruptcy</code>, <code>term</code>, <code>credit_checks</code>, <code>issue_month</code> гэсэн нийт долоон хувьсагчийг таамаглагчаар ашигласан.</p>
+</div>
+<div class="guidedpractice">
+<p><code>credit_checks</code> хувьсагчийн коэффициентийг тайлбарла.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+</div>
+<div class="guidedpractice">
+<p>Бүрэн загварыг ашиглан <a href="#tbl-loans-data-matrix" class="quarto-xref">Table&nbsp;<span>8.1</span></a> хүснэгтийн эхний ажиглалтын үлдэгдлийг тооц.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+</div>
+<div class="workedexample">
+<p><a href="#sec-ind-and-cat-predictors" class="quarto-xref"><span>Section 8.1</span></a> хэсэгт <code>bankruptcy</code>-ийн налалтын коэффициентийг 0.74 гэж тооцсон бол энд 0.39 байна. Нэг болон олон таамаглагчтай загварын коэффициент яагаад өөр байна вэ?</p>
+<hr>
+<p>Өгөгдлийг нягт ажиглавал зарим таамаглагчид корреляцитайг харж болно. Жишээлбэл, <code>interest_rate</code> үр дүн болон <code>bankruptcy</code> таамаглагчийн хамаарлыг шугаман регрессээр загварчлахдаа зээлдэгчийн орлогыг баталгаажуулсан эсэх, өр ба орлогын харьцаа зэрэг бусад хувьсагчийг хянаж чадаагүй. Анхны загвар зээлийн хүүг шийдэхэд харгалздаг бүх нөхцөлийг авч үзээгүй. Бүх хувьсагчийг оруулснаар бусад хувьсагчийг орхисноос үүссэн үл анзаарагдах, санамсаргүй хазайлт багасах эсвэл арилна. Гэхдээ бусад хутгалдуулагч хувьсагчаас үүдсэн хазайлт байж болно.</p>
+</div>
+<p>Өмнөх жишээ олон хүчин зүйлийн регресст түгээмэл тохиолддог асуудал болох таамаглагчдын хоорондын корреляцийг харууллаа. Хоёр таамаглагч хувьсагч корреляцитай бол <strong>коллинеар</strong> (англиар <em>co-linear</em> гэж дуудна) гэнэ. Ийм <strong>олон хувьсагчийн коллинеар байдал</strong> загварын үнэлгээг төвөгтэй болгодог. Ажиглалтын өгөгдөлд коллинеар байдал үүсэхээс сэргийлэх боломжгүй ч туршилтыг ихэвчлэн таамаглагчид коллинеар болохоос сэргийлж төлөвлөдөг.</p>
+<div class="guidedpractice">
+<p>Огтлолцлын үнэлгээ 1.89 байна. Үүнийг бүх хувьсагч тэг утгатай үед загварын таамаглах хүү гэж тайлбарлаж болох мэт санагдана. Энэ үед орлогын эх үүсвэр баталгаажаагүй, зээлдэгч өргүй (өр ба орлогын харьцаа болон зээлийн ашиглалт тэг) гэх мэт байна. Ийм тайлбар үндэслэлтэй юу? Үүнийг ингэж тайлбарлах нь тустай юу?<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+</div>
+</section><section id="засварласан-r-квадрат" class="level2" data-number="8.3"><h2 data-number="8.3" class="anchored" data-anchor-id="засварласан-r-квадрат">
+<span class="header-section-number">8.3</span> Засварласан R-квадрат</h2>
+<p>Загвар хариу хувьсагчийн хэлбэлзлийг хэр зэрэг тайлбарласныг тодорхойлохын тулд <span class="math inline">\(R^2\)</span>-ыг анх <a href="model-slr.html#sec-r-squared" class="quarto-xref"><span>Section 7.2.5</span></a> хэсэгт хэрэглэсэн.</p>
+<p><span class="math display">\[
+R^2 = 1 - \frac{\text{variability in residuals}}{\text{variability in the outcome}}
+    = 1 - \frac{Var(e_i)}{Var(y_i)}
+\]</span></p>
+<p>Энд <span class="math inline">\(e_i\)</span> нь загварын үлдэгдэл, <span class="math inline">\(y_i\)</span> нь үр дүнгийн утгууд юм. Энэ тэгшитгэл олон хүчин зүйлийн регресст ч хүчинтэй. Бага зэрэг засварласнаар загваруудыг харьцуулахад илүү мэдээлэл өгнө.</p>
+<div class="guidedpractice">
+<p>Өмнөх Чиглүүлэгтэй дасгалын загварын үлдэгдлийн дисперс 18.53, бүх дуудлага худалдааны нийт үнийн дисперс 25.01 байна. Энэ загварын <span class="math inline">\(R^2\)</span>-ыг тооц.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+</div>
+<p><span class="math inline">\(R^2\)</span>-ыг үнэлэх энэ арга ганц таамаглагчтай үед тохиромжтой. Харин олон хувьсагчтай үед ач холбогдол нь багасдаг. Нэгээс олон таамаглагчтай загварт энгийн <span class="math inline">\(R^2\)</span> нь загвараар тайлбарласан хэлбэлзлийн хэмжээг хазайлттай үнэлдэг. Илүү сайн үнэлгээ авахын тулд засварласан <span class="math inline">\(R^2\)</span> хэрэглэнэ.</p>
+<div class="important">
+<p><strong>Загвар үнэлэхэд засварласан R-квадратыг ашиглах нь.</strong></p>
+<p><strong>Засварласан R-квадратыг</strong> дараах байдлаар тооцно.</p>
+<p><span class="math display">\[
+\begin{aligned}
+  R_{adj}^{2}
+    &amp;= 1 - \frac{s_{\text{residuals}}^2 / (n-k-1)}
+        {s_{\text{outcome}}^2 / (n-1)} = 1 - \frac{s_{\text{residuals}}^2}{s_{\text{outcome}}^2}
+        \times \frac{n-1}{n-k-1}
+\end{aligned}
+\]</span></p>
+<p>Энд <span class="math inline">\(n\)</span> нь загвар тохируулахад ашигласан ажиглалтын тоо, <span class="math inline">\(k\)</span> нь загвар дахь таамаглагч хувьсагчийн тоо юм. <span class="math inline">\(p\)</span> түвшинтэй ангиллын таамаглагч загварын хувьсагчийн тоонд <span class="math inline">\(p - 1\)</span>-ийг нэмдгийг санаарай.</p>
+</div>
+<p><span class="math inline">\(k\)</span> сөрөг утга авахгүй тул засварласан <span class="math inline">\(R^2\)</span> нь засварлаагүй <span class="math inline">\(R^2\)</span>-аас бага, ихэнхдээ ялимгүй бага байна. Засварласан <span class="math inline">\(R^2\)</span>-ын үндэс нь дисперс бүртэй холбоотой <strong>чөлөөний зэрэг</strong> юм. Олон хүчин зүйлийн регресст энэ нь <span class="math inline">\(n - k - 1\)</span> байна. Одоогийн загвараар <em>шинэ өгөгдлийг</em> таамаглавал засварлаагүй <span class="math inline">\(R^2\)</span> бага зэрэг өөдрөг үнэлгээ өгөх хандлагатай. Засварласан <span class="math inline">\(R^2\)</span>-ын томьёо энэ хазайлтыг багасгадаг.</p>
+<div class="guidedpractice">
+<p>Өгөгдлийн багцад n = 10,000 дуудлага худалдаа, загварт <span class="math inline">\(k=9\)</span> таамаглагч хувьсагч байна. <span class="math inline">\(n\)</span>, <span class="math inline">\(k\)</span> болон өмнөх Чиглүүлэгтэй дасгалын дисперсийг ашиглан зээлийн хүүний загварын засварласан <span class="math inline">\(R^2\)</span>-ыг тооц.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+</div>
+<div class="guidedpractice">
+<p>Загварт өөр нэг таамаглагч нэмсэн ч алдааны дисперс <span class="math inline">\(Var(e_i)\)</span> буураагүй гэж бодъё. <span class="math inline">\(R^2\)</span> хэрхэн өөрчлөгдөх вэ? Засварласан <span class="math inline">\(R^2\)</span> хэрхэн өөрчлөгдөх вэ?<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+</div>
+<p>Засварласан <span class="math inline">\(R^2\)</span>-ыг нэг таамаглагчтай регрессийг танилцуулсан <a href="model-slr.html" class="quarto-xref">Chapter&nbsp;<span>7</span></a>-т ч хэрэглэж болох байв. Зөвхөн <span class="math inline">\(k = 1\)</span> таамаглагчтай үед засварласан <span class="math inline">\(R^2\)</span> нь энгийн <span class="math inline">\(R^2\)</span>-тай тун ойр тул энэ ялгаа ихэвчлэн чухал биш.</p>
+</section><section id="sec-model-selection" class="level2" data-number="8.4"><h2 data-number="8.4" class="anchored" data-anchor-id="sec-model-selection">
+<span class="header-section-number">8.4</span> Загвар сонгох</h2>
+<p>Хамгийн сайн загвар үргэлж хамгийн төвөгтэй нь байдаггүй. Ач холбогдол нь тодорхой бус таамаглагч нэмэхэд таамгийн нарийвчлал буурах тохиолдол бий. Энэ хэсэгт ач холбогдол багатай таамаглагчдыг загвараас хасахад туслах загвар сонгох аргуудыг авч үзнэ. Ийнхүү таамаглагчдын тоог цөөлсөн загварыг статистикт <strong>цөөн хувьсагчтай хэмнэлттэй загвар</strong> гэж түгээмэл нэрлэдэг.</p>
+<p>Практикт боломжит бүх таамаглагчийг багтаасан загварыг <strong>бүрэн загвар</strong> гэнэ. Бүрэн загвар хамгийн сайн нь биш байвал илүү цөөн таамаглагчтай, илүү тохиромжтой загвар олохыг зорино.</p>
+<section id="алхамчилсан-сонголт" class="level3" data-number="8.4.1"><h3 data-number="8.4.1" class="anchored" data-anchor-id="алхамчилсан-сонголт">
+<span class="header-section-number">8.4.1</span> Алхамчилсан сонголт</h3>
+<p>Олон хүчин зүйлийн регрессийн загварт таамаглагч нэмэх эсвэл хасах түгээмэл хоёр арга нь хойш чиглэсэн хасалт болон урагш чиглэсэн сонголт юм. Боломжит таамаглагчдаас нэг удаад нэг хувьсагч нэмэх эсвэл хасах замаар алхам тутамд сонголт хийдэг тул эдгээрийг <strong>алхамчилсан сонголтын</strong> арга гэнэ.</p>
+<p><strong>Хойш чиглэсэн хасалт</strong> нь боломжит бүх таамаглагчийг багтаасан бүрэн загвараас эхэлнэ. Загварыг цааш сайжруулах боломжгүй болтол таамаглагчийг нэг нэгээр хасна.</p>
+<p><strong>Урагш чиглэсэн сонголт</strong> нь хойш чиглэсэн хасалтын урвуу арга юм. Загварыг цааш сайжруулах таамаглагч олдохгүй болтол таамаглагчийг нэг нэгээр нэмнэ.</p>
+<p>Аль ч аргыг хэрэглэхдээ таамаглагчийг хасах эсвэл нэмэх шийдвэрийн шалгуур чухал. Түгээмэл шалгуурын нэг нь засварласан <span class="math inline">\(R^2\)</span> юм. Засварласан <span class="math inline">\(R^2\)</span>-ыг шийдвэрийн шалгуур болговол загвараас хасах эсвэл нэмэхэд засварласан <span class="math inline">\(R^2\)</span>-ыг хамгийн ихээр өсгөх таамаглагчийг сонгоно. Өөр таамаглагч нэмэх, хасахад засварласан <span class="math inline">\(R^2\)</span> цааш өсөхгүй болсон үед зогсоно.</p>
+<p>Засварласан <span class="math inline">\(R^2\)</span> нь загварын тохирлын хүчийг илэрхийлдэг бөгөөд аль таамаглагч загварт нэмэртэйг үнэлэхэд тустай. Энд <em>нэмэртэй</em> гэдэг нь ирээдүйн үр дүнг илүү нарийн таамаглахад дэмжлэг үзүүлэх магадлалтай гэсэн үг.</p>
+<p><a href="#tbl-loans-full-for-model-selection" class="quarto-xref">Table&nbsp;<span>8.6</span></a> болон <a href="#tbl-loans-full-except-issue-month" class="quarto-xref">Table&nbsp;<span>8.7</span></a> хүснэгтэд үзүүлсэн хоёр загварыг авч үзье. Эхний хүснэгт бүх таамаглагчтай бүрэн загварыг хураангуйлсан. Хоёр дахь загварт <code>issue_month</code> хувьсагч ороогүй.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-loans-full-for-model-selection" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loans-full-for-model-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.6: The fit for the full regression model, including the adjusted <span class="math inline">\(R^2\)</span>.
+</figcaption><div aria-describedby="tbl-loans-full-for-model-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">1.89</td>
+<td style="text-align: right; width: 5em;">0.21</td>
+<td style="text-align: right; width: 5em;">9.01</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; font-family: monospace;">verified_incomeSource Verified</td>
+<td style="text-align: right; width: 5em;">1.00</td>
+<td style="text-align: right; width: 5em;">0.10</td>
+<td style="text-align: right; width: 5em;">10.06</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">verified_incomeVerified</td>
+<td style="text-align: right; width: 5em;">2.56</td>
+<td style="text-align: right; width: 5em;">0.12</td>
+<td style="text-align: right; width: 5em;">21.87</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; font-family: monospace;">debt_to_income</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">0.00</td>
+<td style="text-align: right; width: 5em;">7.43</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">credit_util</td>
+<td style="text-align: right; width: 5em;">4.90</td>
+<td style="text-align: right; width: 5em;">0.16</td>
+<td style="text-align: right; width: 5em;">30.25</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; font-family: monospace;">bankruptcy1</td>
+<td style="text-align: right; width: 5em;">0.39</td>
+<td style="text-align: right; width: 5em;">0.13</td>
+<td style="text-align: right; width: 5em;">2.96</td>
+<td style="text-align: right; width: 5em;">0.0031</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">term</td>
+<td style="text-align: right; width: 5em;">0.15</td>
+<td style="text-align: right; width: 5em;">0.00</td>
+<td style="text-align: right; width: 5em;">38.89</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; font-family: monospace;">credit_checks</td>
+<td style="text-align: right; width: 5em;">0.23</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">12.52</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">issue_monthJan-2018</td>
+<td style="text-align: right; width: 5em;">0.05</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">0.42</td>
+<td style="text-align: right; width: 5em;">0.6736</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; font-family: monospace;">issue_monthMar-2018</td>
+<td style="text-align: right; width: 5em;">-0.04</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">-0.39</td>
+<td style="text-align: right; width: 5em;">0.696</td>
+</tr>
+<tr class="odd" data-grouplength="2">
+<td colspan="5" style="text-align: left; border-bottom: 1px solid;"><strong></strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; padding-left: 4em; font-style: italic;" data-indentlevel="2">Adjusted R-sq = 0.2597</td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 17em; padding-left: 4em; font-style: italic;" data-indentlevel="2">df = 9964</td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-loans-full-except-issue-month" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loans-full-except-issue-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.7: The fit for the regression model after dropping issue month, including the adjusted <span class="math inline">\(R^2\)</span>.
+</figcaption><div aria-describedby="tbl-loans-full-except-issue-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">1.90</td>
+<td style="text-align: right; width: 5em;">0.20</td>
+<td style="text-align: right; width: 5em;">9.56</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; font-family: monospace;">verified_incomeSource Verified</td>
+<td style="text-align: right; width: 5em;">1.00</td>
+<td style="text-align: right; width: 5em;">0.10</td>
+<td style="text-align: right; width: 5em;">10.05</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">verified_incomeVerified</td>
+<td style="text-align: right; width: 5em;">2.56</td>
+<td style="text-align: right; width: 5em;">0.12</td>
+<td style="text-align: right; width: 5em;">21.86</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; font-family: monospace;">debt_to_income</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">0.00</td>
+<td style="text-align: right; width: 5em;">7.44</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">credit_util</td>
+<td style="text-align: right; width: 5em;">4.90</td>
+<td style="text-align: right; width: 5em;">0.16</td>
+<td style="text-align: right; width: 5em;">30.25</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; font-family: monospace;">bankruptcy1</td>
+<td style="text-align: right; width: 5em;">0.39</td>
+<td style="text-align: right; width: 5em;">0.13</td>
+<td style="text-align: right; width: 5em;">2.96</td>
+<td style="text-align: right; width: 5em;">0.0031</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 17em; font-family: monospace;">term</td>
+<td style="text-align: right; width: 5em;">0.15</td>
+<td style="text-align: right; width: 5em;">0.00</td>
+<td style="text-align: right; width: 5em;">38.89</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; font-family: monospace;">credit_checks</td>
+<td style="text-align: right; width: 5em;">0.23</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">12.52</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd" data-grouplength="2">
+<td colspan="5" style="text-align: left; border-bottom: 1px solid;"><strong></strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 17em; padding-left: 4em; font-style: italic;" data-indentlevel="2">Adjusted R-sq = 0.2598</td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 17em; padding-left: 4em; font-style: italic;" data-indentlevel="2">df = 9966</td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+<td style="text-align: right; width: 5em; font-style: italic;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="workedexample">
+<p>Хоёр загварын аль нь илүү сайн бэ?</p>
+<hr>
+<p>Аль загварыг сонгохоо шийдэхийн тулд тус бүрийн засварласан <span class="math inline">\(R^2\)</span>-ыг харьцуулна. Хоёр дахь загварын засварласан <span class="math inline">\(R^2\)</span> эхнийхээс өндөр тул хоёр дахь загварыг сонгоно. Үүнийг баттай мэдэх боломжгүй ч засварласан <span class="math inline">\(R^2\)</span>-д үндэслэвэл бидний хамгийн сайн үнэлгээ энэ юм.</p>
+</div>
+<div class="workedexample">
+<p><code>loans</code> өгөгдлийн бүрэн загварын үр дүнг <a href="#tbl-loans-full-for-model-selection" class="quarto-xref">Table&nbsp;<span>8.6</span></a> хүснэгтэд үзүүлэв. Хойш чиглэсэн хасалтын аргаар хэрхэн үргэлжлүүлэх вэ?</p>
+<hr>
+<p>Бүрэн загварын суурь засварласан <span class="math inline">\(R^2\)</span> нь 0.2597 байна. Нэг таамаглагчийг хасвал засварласан <span class="math inline">\(R^2\)</span> өсөх эсэхийг тогтоох хэрэгтэй. Үүнийг шалгахдаа тус бүр өөр нэг таамаглагчийг орхисон загваруудыг тохируулж, засварласан <span class="math inline">\(R^2\)</span>-ыг тэмдэглэнэ.</p>
+<ul>
+<li>
+<code>verified_income</code> хассан: 0.2238</li>
+<li>
+<code>debt_to_income</code> хассан: 0.2557</li>
+<li>
+<code>credit_util</code> хассан: 0.1916</li>
+<li>
+<code>bankruptcy</code> хассан: 0.2589</li>
+<li>
+<code>term</code> хассан: 0.1468</li>
+<li>
+<code>credit_checks</code> хассан: 0.2484</li>
+<li>
+<code>issue_month</code> хассан: 0.2598</li>
+</ul>
+<p><code>issue_month</code>-гүй загварын засварласан <span class="math inline">\(R^2\)</span> нь 0.2598 буюу хамгийн өндөр бөгөөд бүрэн загварын засварласан <span class="math inline">\(R^2\)</span>-аас их тул <code>issue_month</code>-ийг хасна.</p>
+<p>Эхний алхмаар нэг таамаглагч хассан тул өөр таамаглагч хасах нь тустай эсэхийг шалгана. Одоо засварласан <span class="math inline">\(R^2\)</span>-ын суурь утга <span class="math inline">\(R^2_{adj} = 0.2598\)</span> байна. <code>issue_month</code>-оос гадна үлдсэн таамаглагч тус бүрийг хассан шинэ загваруудыг тохируулъя.</p>
+<ul>
+<li>
+<code>issue_month</code> болон <code>verified_income</code> хассан: 0.22395</li>
+<li>
+<code>issue_month</code> болон <code>debt_to_income</code> хассан: 0.25579</li>
+<li>
+<code>issue_month</code> болон <code>credit_util</code> хассан: 0.19174</li>
+<li>
+<code>issue_month</code> болон <code>bankruptcy</code> хассан: 0.25898</li>
+<li>
+<code>issue_month</code> болон <code>term</code> хассан: 0.14692</li>
+<li>
+<code>issue_month</code> болон <code>credit_checks</code> хассан: 0.24801</li>
+</ul>
+<p>Эдгээр загварын аль нь ч засварласан <span class="math inline">\(R^2\)</span>-ыг өсгөхгүй тул үлдсэн таамаглагчаас дахин хасахгүй. Хойш чиглэсэн хасалтын дараа <code>issue_month</code>-оос бусад бүх таамаглагчтай загвар үлдэнэ. Үүнийг <a href="#tbl-loans-full-except-issue-month" class="quarto-xref">Table&nbsp;<span>8.7</span></a> хүснэгтийн коэффициентээр хураангуйлж болно.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\widehat{\texttt{interest\_rate}} &amp;= 1.90 \\
+&amp;+ 1.00 \times \texttt{verified\_income}_\texttt{Source only} + 2.56 \times \texttt{verified\_income}_\texttt{Verified} \\
+&amp;+ 0.02 \times \texttt{debt\_to\_income} + 4.90 \times \texttt{credit\_util} \\
+&amp;+ 0.39 \times \texttt{bankruptcy} + 0.15 \times \texttt{term} \\
+&amp;+ 0.23 \times \texttt{credit\_checks}
+\end{aligned}
+\]</span></p>
+</div>
+<div class="workedexample">
+<p>Урагш чиглэсэн сонголтоор <code>loans</code> өгөгдлөөс <code>interest_rate</code>-ийг таамаглах загвар байгуул.</p>
+<hr>
+<p>Эхлээд ямар ч таамаглагчгүй загвар авна. Дараа нь нэг таамаглагчтай боломжит загвар бүрийг тохируулна. Эдгээр загварын засварласан <span class="math inline">\(R^2\)</span>-ыг тус бүрд нь харна.</p>
+<ul>
+<li>
+<code>verified_income</code> оруулсан: 0.05926</li>
+<li>
+<code>debt_to_income</code> оруулсан: 0.01946</li>
+<li>
+<code>credit_util</code> оруулсан: 0.06452</li>
+<li>
+<code>bankruptcy</code> оруулсан: 0.00222</li>
+<li>
+<code>term</code> оруулсан: 0.12855</li>
+<li>
+<code>credit_checks</code> оруулсан: -0.0001</li>
+<li>
+<code>issue_month</code> оруулсан: 0.01711</li>
+</ul>
+<p>Эхний алхамд загварын засварласан <span class="math inline">\(R^2\)</span>-ыг таамаглагчгүй суурь загвартай харьцуулна. Суурь загварын хувьд үргэлж <span class="math inline">\(R_{adj}^2 = 0\)</span> байна. Нэг таамаглагчтай загваруудаас <code>term</code> таамаглагчтай нь хамгийн өндөр засварласан <span class="math inline">\(R^2\)</span>-тай тул энэ хувьсагчийг загварт нэмнэ.</p>
+<p>Үйл явцыг давтахдаа <code>term</code> нь хоёр таамаглагчийн нэг болсон загваруудыг авч үзнэ. Шинэ суурь утга <span class="math inline">\(R^2_{adj} = 0.12855:\)</span></p>
+<ul>
+<li>
+<code>term</code> болон <code>verified_income</code> оруулсан: 0.16851</li>
+<li>
+<code>term</code> болон <code>debt_to_income</code> оруулсан: 0.14368</li>
+<li>
+<code>term</code> болон <code>credit_util</code> оруулсан: 0.20046</li>
+<li>
+<code>term</code> болон <code>bankruptcy</code> оруулсан: 0.13070</li>
+<li>
+<code>term</code> болон <code>credit_checks</code> оруулсан: 0.12840</li>
+<li>
+<code>term</code> болон <code>issue_month</code> оруулсан: 0.14294</li>
+</ul>
+<p><code>credit_util</code> багтсан загвар засварласан <span class="math inline">\(R^2\)</span>-ыг суурь утгаас (0.12855) хамгийн ихээр (0.20046 хүртэл) өсгөжээ. Иймээс <code>credit_util</code>-ийг ч загварт таамаглагчаар нэмнэ.</p>
+<p>Одоо засварласан <span class="math inline">\(R^2\)</span>-ын шинэ суурь утга 0.20046 байна. Гурав дахь таамаглагч нэмэх нь ашигтай эсэхийг үргэлжлүүлэн шалгаж болно.</p>
+<ul>
+<li>
+<code>term</code>, <code>credit_util</code>, болон <code>verified_income</code> оруулсан: 0.24183</li>
+<li>
+<code>term</code>, <code>credit_util</code>, болон <code>debt_to_income</code> оруулсан: 0.20810</li>
+<li>
+<code>term</code>, <code>credit_util</code>, болон <code>bankruptcy</code> оруулсан: 0.20169</li>
+<li>
+<code>term</code>, <code>credit_util</code>, болон <code>credit_checks</code> оруулсан: 0.20031</li>
+<li>
+<code>term</code>, <code>credit_util</code>, болон <code>issue_month</code> оруулсан: 0.21629</li>
+</ul>
+<p><code>verified_income</code> багтсан загвар засварласан <span class="math inline">\(R^2\)</span>-ыг суурь утгаас (0.20046) хамгийн ихээр (0.24183 хүртэл) өсгөсөн тул <code>verified_income</code>-ийг таамаглагчаар нэмж оруулна.</p>
+<p>Ийнхүү үргэлжлүүлж <code>debt_to_income</code>, дараа нь <code>credit_checks</code>, эцэст нь <code>bankruptcy</code>-ийг нэмнэ. Одоо <code>issue_month</code> хувьсагчийг дахин авч үзье. Үүнийг нэмбэл <span class="math inline">\(R_{adj}^2 = 0.25843\)</span>, харин бусад бүх таамаглагчийг үлдээж <code>issue_month</code>-ийг оруулахгүй бол <span class="math inline">\(R_{adj}^2 = 0.25854\)</span> буюу илүү өндөр утга гарна. Тиймээс <code>issue_month</code>-ийг загварт таамаглагчаар нэмэхгүй. Энэ жишээнд хойш чиглэсэн хасалтаар сонгосон загвартай ижил загвар гарлаа.</p>
+</div>
+<div class="important">
+<p><strong>Алхамчилсан сонголтын аргууд.</strong></p>
+<p>Хойш чиглэсэн хасалт нь хамгийн олон таамаглагчтай загвараас эхэлж, үлдсэн бүх таамаглагч загварт чухал гэж үзэх хүртэл тэдгээрийг нэг нэгээр хасна. Урагш чиглэсэн сонголт нь таамаглагчгүй загвараас эхэлж, ач холбогдолтой өөр таамаглагч олдохгүй болтол таамаглагчдыг ач холбогдлоор нь нэмж оруулна. Аль ч аргаар ялгаа хагас хувиас бага байсан ч (жишээлбэл, 0.2597 ба 0.2598) хамгийн өндөр засварласан <span class="math inline">\(R^2\)</span>-тай загварыг сонгосноо анзаараарай. Хоёр загвар <code>interest_rate</code>-ийн бараг ижил хэмжээний хэлбэлзлийг тайлбарлаж байгаа тул ялгаа нь үл ялиг гэж үзэж болно. Ийм үл ялиг ялгааг загвар сонгохдоо анхаарах хэрэгтэй. Загвар сонгох үйл явцыг <em>эхлэхээсээ өмнө</em> тухайн өгөгдлийн нөхцөлд засварласан <span class="math inline">\(R^2\)</span>-ын ямар ялгааг “ач холбогдолтой” гэж үзэхээ шийдэхийг зөвлөе. Энэ ялгаа 1% эсвэл 5% байж болно. Нэг загвар нөгөөгөөс “илүү сайн” эсэхийг шийдэхдээ энэхүү “босго” утгыг ашиглана. Загвар сонголтод утга бүхий босго хэрэглэхийн тулд засварласан <span class="math inline">\(R^2\)</span>-ын утга чухам юуг илэрхийлж байгааг нухацтай бодох шаардлагатай.</p>
+<p>Хойш чиглэсэн хасалт, урагш чиглэсэн сонголтоор эцэст нь өөр өөр загвар гарч болно. Учир нь нэг таамаглагчийг оруулах эсэх нь загварт аль хэдийн орсон бусад таамаглагчаас хамаарна. Урагш чиглэсэн сонголт таамаглагчгүй загвараас эхэлж, таамаглагчийг нэг нэгээр нэмнэ. Хойш чиглэсэн хасалт боломжит бүх таамаглагчтай загвараас эхэлж, таамаглагчийг нэг нэгээр хасна. Тухайн таамаглагч загвараар тайлбарласан хэлбэлзлийн хувийг хэр их өөрчлөх нь бусад таамаглагчаас хамаарна. Ялангуяа таамаглагч хувьсагчид хоорондоо корреляцитай бол энэ нь чухал.</p>
+</div>
+<p>Бүх нөхцөлд тохирох ганц арга байдаггүй тул загвар сонгох олон арга бий. Энэ хэсгээс алхамчилсан сонголтыг хэрхэн хийх, регрессийн загварт хэрэглэхдээ юуг бодолцохыг ойлгосон гэж найдаж байна.</p>
+</section><section id="загвар-сонгох-бусад-арга" class="level3" data-number="8.4.2"><h3 data-number="8.4.2" class="anchored" data-anchor-id="загвар-сонгох-бусад-арга">
+<span class="header-section-number">8.4.2</span> Загвар сонгох бусад арга</h3>
+<p>Засварласан <span class="math inline">\(R^2\)</span>-ыг шийдвэрийн шалгуур болгосон алхамчилсан сонголт нь загвар сонгох түгээмэл олон аргын нэг юм. Алхамчилсан сонголтыг засварласан <span class="math inline">\(R^2\)</span>-аас өөр шалгуураар ч хийж болно. Жишээлбэл, <a href="inf-model-slr.html" class="quarto-xref"><span>Chapter 24</span></a> хэсгээс эхлэн үзэх p-утга, эсвэл ахисан шатны хичээлээр үзэж болох AIC (Акайкэгийн мэдээллийн шалгуур), BIC (Байесын мэдээллийн шалгуур) зэргийг хэрэглэж болно.</p>
+<p>Мөн шинжээчийн дүгнэлт эсвэл судалгааны зорилгод тулгуурлан загварт таамаглагч оруулах, эсвэл хасах шийдвэр гаргаж болно. Олон статистикч загвар сонгохдоо <em>дан ганц</em> алхамчилсан регресс хэрэглэхээс зайлсхийж, судалгааны зорилго болон өгөгдлийн шинжийг нягтлан тооцсон арга барилыг дэмждэг.</p>
+</section></section><section id="sec-chp8-review" class="level2" data-number="8.5"><h2 data-number="8.5" class="anchored" data-anchor-id="sec-chp8-review">
+<span class="header-section-number">8.5</span> Бүлгийн тойм</h2>
+<section id="хураангуй" class="level3" data-number="8.5.1"><h3 data-number="8.5.1" class="anchored" data-anchor-id="хураангуй">
+<span class="header-section-number">8.5.1</span> Хураангуй</h3>
+<p>Бодит өгөгдөлд хэд хэдэн хувьсагчийг хамтад нь хэрхэн загварчилж болохыг тодорхойлох шаардлага байнга гардаг. Энэ бүлэгт олон таамаглагчтай шугаман регресс ашиглах нэг аргыг танилцууллаа. Коэффициент бүр загвар дахь бусад таамаглагч хувьсагчийг <em>тогтмол байлгахад</em> тухайн таамаглагч нэг нэгжээр нэмэгдэхэд үр дүн хэрхэн өөрчлөгдөхийг илэрхийлнэ. Олон хувьсагчтай загвартай ажиллах, үр дүнг тайлбарлах нь ялангуяа таамаглагчид коллинеар үед төвөгтэй байж болно. Төгс эсвэл цорын ганц “зөв” загвар тэр бүр байдаггүй. Эцсийн регрессийн загварт чухал таамаглагчдыг тогтоох нэг арга нь засварласан <span class="math inline">\(R^2\)</span> ашиглах юм. Дараагийн бүлгүүдэд олон таамаглагчтай шугаман регрессийн загварыг өгөгдлийг түүвэрлэсэн илүү өргөн эх олонлогт ерөнхийлөн хэрэглэнэ.</p>
+</section><section id="нэр-томьёо" class="level3" data-number="8.5.2"><h3 data-number="8.5.2" class="anchored" data-anchor-id="нэр-томьёо">
+<span class="header-section-number">8.5.2</span> Нэр томьёо</h3>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-08" class="quarto-xref">Table&nbsp;<span>8.8</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-terms-chp-08" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-08-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.8: Terms introduced in this chapter.
+</figcaption><div aria-describedby="tbl-terms-chp-08-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">adjusted R-squared</td>
+<td style="text-align: left; width: 12em;">forward selection</td>
+<td style="text-align: left; width: 12em;">parsimonious</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">backward elimination</td>
+<td style="text-align: left; width: 12em;">full model</td>
+<td style="text-align: left; width: 12em;">reference level</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">collinear</td>
+<td style="text-align: left; width: 12em;">multicollinearity</td>
+<td style="text-align: left; width: 12em;">stepwise selection</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">degrees of freedom</td>
+<td style="text-align: left; width: 12em;">multiple regression</td>
+<td style="text-align: left; width: 12em;"></td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section id="sec-chp8-exercises" class="level2" data-number="8.6"><h2 data-number="8.6" class="anchored" data-anchor-id="sec-chp8-exercises">
+<span class="header-section-number">8.6</span> Дасгал</h2>
+<p>Сондгой дугаартай дасгалын хариуг <a href="exercise-solutions.html#sec-exercise-solutions-08" class="quarto-xref">Appendix&nbsp;<span>A.8</span></a>-аас үзнэ үү.</p>
+<div class="exercises">
+<ol type="1">
+<li><p><strong>High correlation, good or bad?</strong> Two friends, Frances and Annika, are in disagreement about whether high correlation values are <em>always</em> good in the context of regression. Frances claims that it’s desirable for all variables in the dataset to be highly correlated to each other when building linear models. Annika claims that while it’s desirable for each of the predictors to be highly correlated with the outcome, it is not desirable for the predictors to be highly correlated with each other. Who is right: Frances, Annika, both, or neither? Explain your reasoning using appropriate terminology.</p></li>
+<li><p><strong>Dealing with categorical predictors.</strong> Two friends, Elliott and Adrian, want to build a model predicting typing speed (average number of words typed per minute) from whether the person wears glasses or not. Before building the model they want to conduct some exploratory analysis to evaluate the strength of the association between these two variables, but they’re in disagreement about how to evaluate how strongly a categorical predictor is associated with a numerical outcome. Elliott claims that it is not possible to calculate a correlation coefficient to summarize the relationship between a categorical predictor and a numerical outcome, however they’re not sure what a better alternative is. Adrian claims that you can recode a binary predictor as a 0/1 variable (assign one level to be 0 and the other to be 1), thus converting it to a numerical variable. According to Adrian, you can then calculate the correlation coefficient between the predictor and the outcome. Who is right: Elliott or Adrian? If you pick Elliott, can you suggest a better alternative for evaluating the association between the categorical predictor and the numerical outcome?</p></li>
+<li>
+<p><strong>Meat consumption and life expectancy.</strong> In data collected for <span class="citation" data-cites="You:2022">You et al. (<a href="references.html#ref-You:2022" role="doc-biblioref">2022</a>)</span>, total meat intake is associated with life expectancy (at birth) in 175 countries. Meat intake is measured in kg per capita per year (averaged over 2011 to 2013). The scatterplot on the top left displays the relationship between life expectancy at birth vs.&nbsp;per capita meat consumption. The scatterplot on the top right displays the same relationship colored by income status of the country. The set of scatterplots across the bottom display the same relationship by income status of the country.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="model-mlr_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="model-mlr_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Describe the relationship between meat consumption and life expectancy.</p></li>
+<li><p>Why do you think the variables are positively associated?</p></li>
+<li><p>Is the relationship between meat consumption and life expectancy stronger, similar, or weaker when broken down by income bracket in the separate plots along the bottom (as compared with the relationship when combined in the top left figure)?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="4" type="1">
+<li>
+<p><strong>Arrival delays.</strong> Consider all of the flights out of New York City in 2013 that flew into Puerto Rico (BQN) or San Francisco (SFO) on the following two airlines: JetBlue (B6) or United Airlines (UA). We consider the relationship between day of the year and arrival delay (in minutes). Note that a negative arrival delay means that the flight arrived early. The figures display a least squares regression line for arrival delay versus time (day of the year).<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="model-mlr_files/figure-html/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="model-mlr_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Does it seem like there are differences in arrival delays across time when looking at BQN and SFO airports combined (left figure)? Explain.</p></li>
+<li><p>Does it seem like there are difference in arrival delays across time when looking at BQN and SFO airports separately (right figure)? Explain.</p></li>
+<li><p>Would it be more appropriate to display the combined plot or the plots which display the airports separately? Explain.</p></li>
+</ol>
+</li>
+<li>
+<p><strong>Training for a 5K.</strong> Nico signs up for a 5K (a 5,000 metre running race) 30 days prior to the race. They decide to run a 5K every day to train for it, and each day they record the following information: <code>days_since_start</code> (number of days since starting training), <code>days_till_race</code> (number of days left until the race), <code>mood</code> (poor, good, awesome), <code>tiredness</code> (1-not tired to 10-very tired), and <code>time</code> (time it takes to run 5K, recorded as mm:ss). Top few rows of the data they collect is shown below. Using these data Nico wants to build a model predicting <code>time</code> from the other variables. Should they include all variables shown above in their model? Why or why not?</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">days_since_start</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">days_till_race</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">mood</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">tiredness</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">time</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: left;">good</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">25:45</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: left;">poor</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">27:13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: left;">awesome</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">24:13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: left;">...</td>
+<td style="text-align: right;">...</td>
+<td style="text-align: right;">...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Multiple regression fact checking.</strong> Determine which of the following statements are true and false. For each statement that is false, explain why it is false.</p>
+<ol type="a">
+<li><p>If predictors are collinear, then removing one variable will have no influence on the point estimate of another variable’s coefficient.</p></li>
+<li><p>Suppose a numerical variable <span class="math inline">\(x\)</span> has a coefficient of <span class="math inline">\(b_1 = 2.5\)</span> in the multiple regression model. Suppose also that the first observation has <span class="math inline">\(x_1 = 7.2\)</span>, the second observation has a value of <span class="math inline">\(x_1 = 8.2\)</span>, and these two observations have the same values for all other predictors. Then the predicted value of the second observation will be 2.5 higher than the prediction of the first observation based on the multiple regression model.</p></li>
+<li><p>If a regression model’s first variable has a coefficient of <span class="math inline">\(b_1 = 5.7\)</span>, then if we are able to influence the data so that an observation will have its <span class="math inline">\(x_1\)</span> be 1 larger than it would otherwise, the value <span class="math inline">\(y_1\)</span> for this observation would increase by 5.7.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="7" type="1">
+<li>
+<p><strong>Baby weights and smoking.</strong> US Department of Health and Human Services, Centers for Disease Control and Prevention collect information on births recorded in the country. The data used here are a random sample of 1,000 births from 2014. Here, we study the relationship between smoking and weight of the baby. The variable <code>smoke</code> is coded 1 if the mother is a smoker, and 0 if not. The summary table below shows the results of a linear regression model for predicting the average birth weight of babies, measured in pounds, based on the smoking status of the mother.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">7.270</td>
+<td style="text-align: right; width: 5em;">0.0435</td>
+<td style="text-align: right; width: 5em;">167.22</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">habitsmoker</td>
+<td style="text-align: right; width: 5em;">-0.593</td>
+<td style="text-align: right; width: 5em;">0.1275</td>
+<td style="text-align: right; width: 5em;">-4.65</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Write the equation of the regression model.</p></li>
+<li><p>Interpret the slope in this context, and calculate the predicted birth weight of babies born to smoker and non-smoker mothers.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="8" type="1">
+<li>
+<p><strong>Baby weights and mature moms.</strong> The following is a model for predicting baby weight from whether the mom is classified as a <code>mature</code> mom (35 years or older at the time of pregnancy). <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">7.354</td>
+<td style="text-align: right; width: 5em;">0.103</td>
+<td style="text-align: right; width: 5em;">71.02</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">matureyounger mom</td>
+<td style="text-align: right; width: 5em;">-0.185</td>
+<td style="text-align: right; width: 5em;">0.113</td>
+<td style="text-align: right; width: 5em;">-1.64</td>
+<td style="text-align: right; width: 5em;">0.102</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Write the equation of the regression model.</p></li>
+<li><p>Interpret the slope in this context, and calculate the predicted birth weight of babies born to mature and younger mothers.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="9" type="1">
+<li>
+<p><strong>Movie returns, prediction.</strong> A model was fit to predict return-on-investment (ROI) on movies based on release year and genre (Adventure, Action, Drama, Horror, and Comedy). The model output is shown below. <span class="citation" data-cites="webpage:horrormovies">(<a href="references.html#ref-webpage:horrormovies" role="doc-biblioref">FiveThirtyEight 2015</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-156.04</td>
+<td style="text-align: right; width: 5em;">169.15</td>
+<td style="text-align: right; width: 5em;">-0.92</td>
+<td style="text-align: right; width: 5em;">0.3565</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">release_year</td>
+<td style="text-align: right; width: 5em;">0.08</td>
+<td style="text-align: right; width: 5em;">0.08</td>
+<td style="text-align: right; width: 5em;">0.94</td>
+<td style="text-align: right; width: 5em;">0.348</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">genreAdventure</td>
+<td style="text-align: right; width: 5em;">0.30</td>
+<td style="text-align: right; width: 5em;">0.74</td>
+<td style="text-align: right; width: 5em;">0.40</td>
+<td style="text-align: right; width: 5em;">0.6914</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">genreComedy</td>
+<td style="text-align: right; width: 5em;">0.57</td>
+<td style="text-align: right; width: 5em;">0.69</td>
+<td style="text-align: right; width: 5em;">0.83</td>
+<td style="text-align: right; width: 5em;">0.4091</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">genreDrama</td>
+<td style="text-align: right; width: 5em;">0.37</td>
+<td style="text-align: right; width: 5em;">0.62</td>
+<td style="text-align: right; width: 5em;">0.61</td>
+<td style="text-align: right; width: 5em;">0.5438</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">genreHorror</td>
+<td style="text-align: right; width: 5em;">8.61</td>
+<td style="text-align: right; width: 5em;">0.86</td>
+<td style="text-align: right; width: 5em;">9.97</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>For a given release year, which genre of movies are predicted, on average, to have the highest predicted return on investment?</p></li>
+<li><p>The adjusted <span class="math inline">\(R^2\)</span> of this model is 10.71%. Adding the production budget of the movie to the model increases the adjusted <span class="math inline">\(R^2\)</span> to 10.84%. Should production budget be added to the model?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="10" type="1">
+<li>
+<p><strong>Movie returns by genre.</strong> A model was fit to predict return-on-investment (ROI) on movies based on release year and genre (Adventure, Action, Drama, Horror, and Comedy). The plots below show the predicted ROI vs.&nbsp;actual ROI for each of the genres separately. Do these figures support the comment in the FiveThirtyEight.com article that states, “The return-on-investment potential for horror movies is absurd.” Note that the x-axis range varies for each plot. <span class="citation" data-cites="webpage:horrormovies">(<a href="references.html#ref-webpage:horrormovies" role="doc-biblioref">FiveThirtyEight 2015</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="model-mlr_files/figure-html/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="model-mlr_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<ol start="11" type="1">
+<li>
+<p><strong>Predicting baby weights.</strong> A more realistic approach to modeling baby weights is to consider all possibly related variables at once. Other variables of interest include length of pregnancy in weeks (<code>weeks</code>), mother’s age in years (<code>mage</code>), the sex of the baby (<code>sex</code>), smoking status of the mother (<code>habit</code>), and the number of hospital (<code>visits</code>) visits during pregnancy. Below are three observations from this dataset.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: center;" data-quarto-table-cell-role="th">weight</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">weeks</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">mage</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">sex</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">visits</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">habit</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center; width: 5em;">6.96</td>
+<td style="text-align: center; width: 5em;">37</td>
+<td style="text-align: center; width: 5em;">34</td>
+<td style="text-align: center; width: 5em;">male</td>
+<td style="text-align: center; width: 5em;">14</td>
+<td style="text-align: center;">nonsmoker</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; width: 5em;">8.86</td>
+<td style="text-align: center; width: 5em;">41</td>
+<td style="text-align: center; width: 5em;">31</td>
+<td style="text-align: center; width: 5em;">female</td>
+<td style="text-align: center; width: 5em;">12</td>
+<td style="text-align: center;">nonsmoker</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center; width: 5em;">7.51</td>
+<td style="text-align: center; width: 5em;">37</td>
+<td style="text-align: center; width: 5em;">36</td>
+<td style="text-align: center; width: 5em;">female</td>
+<td style="text-align: center; width: 5em;">10</td>
+<td style="text-align: center;">nonsmoker</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The summary table below shows the results of a regression model for predicting the average birth weight of babies based on all of the variables presented above.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-3.82</td>
+<td style="text-align: right; width: 5em;">0.57</td>
+<td style="text-align: right; width: 5em;">-6.73</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">weeks</td>
+<td style="text-align: right; width: 5em;">0.26</td>
+<td style="text-align: right; width: 5em;">0.01</td>
+<td style="text-align: right; width: 5em;">18.93</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">mage</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">0.01</td>
+<td style="text-align: right; width: 5em;">2.53</td>
+<td style="text-align: right; width: 5em;">0.0115</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">sexmale</td>
+<td style="text-align: right; width: 5em;">0.37</td>
+<td style="text-align: right; width: 5em;">0.07</td>
+<td style="text-align: right; width: 5em;">5.30</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">visits</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">0.01</td>
+<td style="text-align: right; width: 5em;">2.09</td>
+<td style="text-align: right; width: 5em;">0.0373</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">habitsmoker</td>
+<td style="text-align: right; width: 5em;">-0.43</td>
+<td style="text-align: right; width: 5em;">0.13</td>
+<td style="text-align: right; width: 5em;">-3.41</td>
+<td style="text-align: right; width: 5em;">7e-04</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Write the equation of the regression model that includes all of the variables.</p></li>
+<li><p>Interpret the slopes of <code>weeks</code> and <code>habit</code> in this context.</p></li>
+<li><p>If we fit a model predicting baby weight from only <code>habit</code> (whether the mom smokes), we observe a difference in the slope coefficient for <code>habit</code> in this small model and the slope coefficient for <code>habit</code> in the larger model. Why might there be a difference?</p></li>
+<li><p>Calculate the residual for the first observation in the dataset.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="12" type="1">
+<li>
+<p><strong>Palmer penguins, predicting body mass.</strong> Researchers studying a community of Antarctic penguins collected body measurement (bill length, bill depth, and flipper length measured in millimeters and body mass, measured in grams), species (<em>Adelie</em>, <em>Chinstrap</em>, or <em>Gentoo</em>), and sex (female or male) data on 344 penguins living on three islands (Torgersen, Biscoe, and Dream) in the Palmer Archipelago, Antarctica.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> The summary table below shows the results of a linear regression model for predicting body mass (which is more difficult to measure) from the other variables in the dataset. <span class="citation" data-cites="palmerpenguins">(<a href="references.html#ref-palmerpenguins" role="doc-biblioref">Gorman et al. 2014</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-1461.0</td>
+<td style="text-align: right; width: 5em;">571.3</td>
+<td style="text-align: right; width: 5em;">-2.6</td>
+<td style="text-align: right; width: 5em;">0.011</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">bill_length_mm</td>
+<td style="text-align: right; width: 5em;">18.2</td>
+<td style="text-align: right; width: 5em;">7.1</td>
+<td style="text-align: right; width: 5em;">2.6</td>
+<td style="text-align: right; width: 5em;">0.0109</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">bill_depth_mm</td>
+<td style="text-align: right; width: 5em;">67.2</td>
+<td style="text-align: right; width: 5em;">19.7</td>
+<td style="text-align: right; width: 5em;">3.4</td>
+<td style="text-align: right; width: 5em;">7e-04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">flipper_length_mm</td>
+<td style="text-align: right; width: 5em;">16.0</td>
+<td style="text-align: right; width: 5em;">2.9</td>
+<td style="text-align: right; width: 5em;">5.5</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">sexmale</td>
+<td style="text-align: right; width: 5em;">389.9</td>
+<td style="text-align: right; width: 5em;">47.8</td>
+<td style="text-align: right; width: 5em;">8.1</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">speciesChinstrap</td>
+<td style="text-align: right; width: 5em;">-251.5</td>
+<td style="text-align: right; width: 5em;">81.1</td>
+<td style="text-align: right; width: 5em;">-3.1</td>
+<td style="text-align: right; width: 5em;">0.0021</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">speciesGentoo</td>
+<td style="text-align: right; width: 5em;">1014.6</td>
+<td style="text-align: right; width: 5em;">129.6</td>
+<td style="text-align: right; width: 5em;">7.8</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Write the equation of the regression model.</p></li>
+<li><p>Interpret each one of the slopes in this context.</p></li>
+<li>
+<p>Calculate the residual for a male Adelie penguin that weighs 3,750 grams with the following body measurements:</p>
+<ul>
+<li>
+<code>bill_length_mm</code> = 39.1</li>
+<li>
+<code>bill_depth_mm</code> = 18.7</li>
+<li>
+<code>flipper_length_mm</code> = 181</li>
+</ul>
+<p>Does the model overpredict or underpredict this penguin’s weight?</p>
+</li>
+<li><p>The <span class="math inline">\(R^2\)</span> of this model is 87.5%. Interpret this value in context of the data and the model.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="13" type="1">
+<li>
+<p><strong>Baby weights, backwards elimination.</strong> Let’s consider a model that predicts <code>weight</code> of newborns using several predictors: whether the mother is considered <code>mature</code>, number of <code>weeks</code> of gestation, number of hospital <code>visits</code> during pregnancy, weight <code>gained</code> by the mother during pregnancy, <code>sex</code> of the baby, and whether the mother smoke cigarettes during pregnancy (<code>habit</code>). <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
+<p>The adjusted <span class="math inline">\(R^2\)</span> of the full model is 0.326. We remove each variable one by one, refit the model, and record the adjusted <span class="math inline">\(R^2\)</span>. Which, if any, variable should be removed from the model?</p>
+<ul>
+<li>Drop <code>mature</code>: 0.321</li>
+<li>Drop <code>weeks</code>: 0.061</li>
+<li>Drop <code>visits</code>: 0.326</li>
+<li>Drop <code>gained</code>: 0.327</li>
+<li>Drop <code>sex</code>: 0.301</li>
+</ul>
+</li>
+</ol>
+<ol start="14" type="1">
+<li>
+<p><strong>Palmer penguins, backwards elimination.</strong> The following full model is built to predict the weights of three species (<em>Adelie</em>, <em>Chinstrap</em>, or <em>Gentoo</em>) of penguins living in the Palmer Archipelago, Antarctica. <span class="citation" data-cites="palmerpenguins">(<a href="references.html#ref-palmerpenguins" role="doc-biblioref">Gorman et al. 2014</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-1461.0</td>
+<td style="text-align: right; width: 5em;">571.3</td>
+<td style="text-align: right; width: 5em;">-2.6</td>
+<td style="text-align: right; width: 5em;">0.011</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">bill_length_mm</td>
+<td style="text-align: right; width: 5em;">18.2</td>
+<td style="text-align: right; width: 5em;">7.1</td>
+<td style="text-align: right; width: 5em;">2.6</td>
+<td style="text-align: right; width: 5em;">0.0109</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">bill_depth_mm</td>
+<td style="text-align: right; width: 5em;">67.2</td>
+<td style="text-align: right; width: 5em;">19.7</td>
+<td style="text-align: right; width: 5em;">3.4</td>
+<td style="text-align: right; width: 5em;">7e-04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">flipper_length_mm</td>
+<td style="text-align: right; width: 5em;">16.0</td>
+<td style="text-align: right; width: 5em;">2.9</td>
+<td style="text-align: right; width: 5em;">5.5</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">sexmale</td>
+<td style="text-align: right; width: 5em;">389.9</td>
+<td style="text-align: right; width: 5em;">47.8</td>
+<td style="text-align: right; width: 5em;">8.1</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">speciesChinstrap</td>
+<td style="text-align: right; width: 5em;">-251.5</td>
+<td style="text-align: right; width: 5em;">81.1</td>
+<td style="text-align: right; width: 5em;">-3.1</td>
+<td style="text-align: right; width: 5em;">0.0021</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">speciesGentoo</td>
+<td style="text-align: right; width: 5em;">1014.6</td>
+<td style="text-align: right; width: 5em;">129.6</td>
+<td style="text-align: right; width: 5em;">7.8</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The adjusted <span class="math inline">\(R^2\)</span> of the full model is 0.9. In order to evaluate whether any of the predictors can be dropped from the model without losing predictive performance of the model, the researchers dropped one variable at a time, refit the model, and recorded the adjusted <span class="math inline">\(R^2\)</span> of the smaller model. These values are given below.</p>
+<ul>
+<li>Drop <code>bill_length_mm</code>: 0.87</li>
+<li>Drop <code>bill_depth_mm</code>: 0.869</li>
+<li>Drop <code>flipper_length_mm</code>: 0.861</li>
+<li>Drop <code>sex</code>: 0.845</li>
+<li>Drop <code>species</code>: 0.821</li>
+</ul>
+<p>Which, if any, variable should be removed from the model first?</p>
+</li>
+</ol>
+<ol start="15" type="1">
+<li>
+<p><strong>Baby weights, forward selection.</strong> Using information on the mother and the sex of the baby (which can be determined prior to birth), we want to build a model that predicts the birth weight of babies. In order to do so, we will evaluate six candidate predictors: whether the mother is considered <code>mature</code>, number of <code>weeks</code> of gestation, number of hospital <code>visits</code> during pregnancy, weight <code>gained</code> by the mother during pregnancy, <code>sex</code> of the baby, and whether the mother smoke cigarettes during pregnancy (<code>habit</code>). And we will make a decision about including them in the model using forward selection and adjusted <span class="math inline">\(R^2\)</span>. Below are the six models we evaluate and their adjusted <span class="math inline">\(R^2\)</span> values. <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
+<ul>
+<li>Predict <code>weight</code> from <code>mature</code>: 0.002</li>
+<li>Predict <code>weight</code> from <code>weeks</code>: 0.3</li>
+<li>Predict <code>weight</code> from <code>visits</code>: 0.034</li>
+<li>Predict <code>weight</code> from <code>gained</code>: 0.021</li>
+<li>Predict <code>weight</code> from <code>sex</code>: 0.018</li>
+<li>Predict <code>weight</code> from <code>habit</code>: 0.021</li>
+</ul>
+<p>Which variable should be added to the model first?</p>
+</li>
+</ol>
+<ol start="16" type="1">
+<li>
+<p><strong>Palmer penguins, forward selection.</strong> Using body measurement and other relevant data on three species (<em>Adelie</em>, <em>Chinstrap</em>, or <em>Gentoo</em>) of penguins living in the Palmer Archipelago, Antarctica, we want to predict their body mass. In order to do so, we will evaluate five candidate predictors and make a decision about including them in the model using forward selection and adjusted <span class="math inline">\(R^2\)</span>. Below are the five models we evaluate and their adjusted <span class="math inline">\(R^2\)</span> values:</p>
+<ul>
+<li>Predict body mass from <code>bill_length_mm</code>: 0.352</li>
+<li>Predict body mass from <code>bill_depth_mm</code>: 0.22</li>
+<li>Predict body mass from <code>flipper_length_mm</code>: 0.758</li>
+<li>Predict body mass from <code>sex</code>: 0.178</li>
+<li>Predict body mass from <code>species</code>: 0.668</li>
+</ul>
+<p>Which variable should be added to the model first?</p>
+</li>
+</ol>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-webpage:horrormovies" class="csl-entry" role="listitem">
+FiveThirtyEight. 2015. <a href="http://www.openintro.org/redirect.php?go=textbook-fivethirtyeight-scary-movies">http://www.openintro.org/redirect.php?go=textbook-fivethirtyeight-scary-movies</a>.
+</div>
+<div id="ref-palmerpenguins" class="csl-entry" role="listitem">
+Gorman, K. B., T. D. Williams, and W. R. Fraser. 2014. <span>«Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins (Genus Pygoscelis)»</span>. <em>PLoS ONE</em> 9(3) (e90081): –13. <a href="https://doi.org/10.1371/journal.pone.0090081">https://doi.org/10.1371/journal.pone.0090081</a>.
+</div>
+<div id="ref-data:births14" class="csl-entry" role="listitem">
+ICPSR. 2014. <em>United States Department of Health and Human Services. Centers for Disease Control and Prevention. National Center for Health Statistics. Natality Detail File, 2014 United States. Inter-university Consortium for Political and Social Research, 2016-10-07</em>. <a href="https://doi.org/10.3886/ICPSR36461.v1">https://doi.org/10.3886/ICPSR36461.v1</a>.
+</div>
+<div id="ref-You:2022" class="csl-entry" role="listitem">
+You, W., R. Henneberg, A. Saniotis, Y. Ge, and M. Henneberg. 2022. <span>«Total Meat Intake is Associated with Life Expectancy: A Cross-Sectional Data Analysis of 175 Contemporary Populations»</span>. <em>International Journal of General Medicine</em> 15: 1833–51.
+</div>
+</div>
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p><code>verified_income</code> нь <code>Verified</code> утга авбал харгалзах хувьсагч нь 1, нөгөө нь 0 байна. <span class="math inline">\(11.10 + 1.42 \times 0 + 3.25 \times 1 = 14.35.\)</span> Ийм зээлдэгчдийн дундаж хүү 14.35% байна.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Коэффициент бүр тухайн түвшний зээлийн хүү суурь түвшин болох <code>Not Verified</code>-ээс хэдээр илүүг харуулна. Жишээлбэл, орлогын эх үүсвэр, хэмжээ хоёулаа баталгаажсан зээлдэгчийн хүүг аль аль нь баталгаажаагүй зээлдэгчийнхээс 3.25 нэгж хувиар өндөр гэж загвар таамаглана.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><code>Not Verified</code> ангилалтай харьцуулахад <code>Verified</code> ангиллын хүү 3.25 нэгж хувиар, <code>Source Verified</code> ангиллынх 1.42 нэгж хувиар өндөр байна. Иймээс <code>Verified</code> зээлдэгчийн хүү <code>Source Verified</code> зээлдэгчийнхээс ойролцоогоор <span class="math inline">\(3.25\% - 1.42\% = 1.83\%\)</span> буюу 1.83 нэгж хувиар өндөр байх хандлагатай.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Бусад нөхцөл ижил үед сүүлийн 12 сард хүсэлт гаргагчийн зээлийн мэдээллийг нэг удаа нэмж шалгасан тутам зээлийн хүү дунджаар 0.23 нэгж хувиар өндөр байна гэж таамаглана.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Үлдэгдлийг тооцохдоо эхлээд өмнөх тэгшитгэлд өгөгдлийн утгуудыг орлуулан таамагласан утгыг олно. Жишээлбэл, <span class="math inline">\(\texttt{verified\_income}_{\texttt{Source Verified}}\)</span> нь 0, <span class="math inline">\(\texttt{verified\_income}_{\texttt{Verified}}\)</span> нь 1 (зээлдэгчийн орлогын эх үүсвэр, хэмжээ хоёулаа баталгаажсан учраас), <span class="math inline">\(\texttt{debt\_to\_income}\)</span> нь 18.01 гэх мэт утга авна. Ингэснээр <span class="math inline">\(\widehat{\texttt{interest\_rate}}_1 = 17.84\)</span> гэж таамаглана. Ажиглагдсан хүү 14.07% байсан тул үлдэгдэл <span class="math inline">\(e_1 = 14.07 - 17.84 = -3.77\)</span> байна.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Олон хувьсагч дор хаяж нэг ажиглалтад 0 утга авдаг тул эдгээр хувьсагчийн хувьд тайлбар үндэслэлтэй. Гэвч зээлийн хугацааг сараар илэрхийлдэг <code>term</code> хувьсагч тэг утга хэзээ ч авдаггүй. <code>term</code> тэг бол зээлдэгч мөнгөө авсан даруйдаа буцааж төлөх ёстой. Ийм нөхцөлд мөнгө бодитоор зээлээгүй гэсэн үг. Иймээс энэ нөхцөлд огтлолцлыг тайлбарлах нь төдийлөн мэдээлэл өгөхгүй.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><span class="math inline">\(R^2 = 1 - \frac{18.53}{25.01} = 0.2591\)</span>.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><span class="math inline">\(R_{adj}^2 = 1 - \frac{18.53}{25.01}\times \frac{10000-1}{10000-9-1} = 0.2584\)</span>. Ялгаа маш бага боловч дараагийн хэсэгт загварыг нарийвчлан тохируулахад чухал болно.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Засварлаагүй <span class="math inline">\(R^2\)</span> хэвээр үлдэж, засварласан <span class="math inline">\(R^2\)</span> буурна.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>The <code>flights</code> data used in this exercise can be found in the <a href="https://github.com/tidyverse/nycflights13"><strong>nycflights13</strong></a> R package.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>The <a href="http://openintrostat.github.io/openintro/reference/births14.html"><code>births14</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>The <a href="https://allisonhorst.github.io/palmerpenguins/reference/penguins.html"><code>penguins</code></a> data used in this exercise can be found in the <a href="https://allisonhorst.github.io/palmerpenguins/"><strong>palmerpenguins</strong></a> R package.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./model-slr.html" class="pagination-link" aria-label="Нэг таамаглагчтай шугаман регресс">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регресс</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./model-logistic.html" class="pagination-link" aria-label="Логистик регресс">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>

@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Mine Çetinkaya-Rundel and Johanna Hardin">
+<title>17&nbsp; Хоёр пропорцийг харьцуулах статистик дүгнэлт – Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./inference-tables.html" rel="next">
+<link href="./inference-one-prop.html" rel="prev">
+<link href="./images/openintro.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-31f71cfee8fb6cb433a9ce015cec3520.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bad277ada0eb1bc553670a36450029fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Үр дүн олдсонгүй",
+    "search-matching-documents-text": "таарах хуудас",
+    "search-copy-link-title": "Холбоос хуулах",
+    "search-hide-matches-text": "Нэмэлт үр дүнг нуух",
+    "search-more-match-text": "нэмэлт үр дүн",
+    "search-more-matches-text": "нэмэлт үр дүн",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="site_libs/kePrint-0.0.1/kePrint.js"></script><link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="site_libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./statistical-inference.html">Статистик дүгнэлт</a></li><li class="breadcrumb-item"><a href="./inference-two-props.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IMS2-т тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Зохиогчид</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./introduction-to-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Өгөгдлийн удиртгал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Өгөгдлийн удиртгал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдөлтэй танилцах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдөл</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./exploratory-data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Exploratory data analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Exploratory data analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ангиллын өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-numerical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Тоон өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./regression-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Регрессийн загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Регрессийн загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./foundations-of-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Дүгнэлтийн үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Дүгнэлтийн үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-randomization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Санамсаргүйжүүлэлтээр таамаглал шалгах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-bootstrapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-mathematical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Шийдвэрийн алдаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлтийн үндэс</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./statistical-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Статистик дүгнэлт</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Статистик дүгнэлт">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-prop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-props.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-paired-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Хосолсон дундажуудыг харьцуулах дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-many-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Олон дунджийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./inferential-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Дүгнэлт хийх загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Дүгнэлт хийх загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Логистик регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал ба статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exercise-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Дасгалын хариу</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ашигласан материал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Гарчиг</h2>
+   
+  <ul>
+<li>
+<a href="#sec-two-prop-errors" id="toc-sec-two-prop-errors" class="nav-link active" data-scroll-target="#sec-two-prop-errors"><span class="header-section-number">17.1</span> Пропорцийн зөрүүний рандомчлолын шалгалт</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB" id="toc-ажиглагдсан-өгөгдөл" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB"><span class="header-section-number">17.1.1</span> Ажиглагдсан өгөгдөл</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB" id="toc-статистикийн-хэлбэлзэл" class="nav-link" data-scroll-target="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB"><span class="header-section-number">17.1.2</span> Статистикийн хэлбэлзэл</a></li>
+  <li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D0%B1%D0%B0-%D1%82%D1%8D%D0%B3-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D1%83%D1%83%D0%B4" id="toc-ажиглагдсан-статистик-ба-тэг-статистикууд" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D0%B1%D0%B0-%D1%82%D1%8D%D0%B3-%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D1%83%D1%83%D0%B4"><span class="header-section-number">17.1.3</span> Ажиглагдсан статистик ба тэг статистикууд</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-two-prop-boot-ci" id="toc-sec-two-prop-boot-ci" class="nav-link" data-scroll-target="#sec-two-prop-boot-ci"><span class="header-section-number">17.2</span> Пропорцийн зөрүүний бутстрэп итгэх завсар</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-1" id="toc-ажиглагдсан-өгөгдөл-1" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-1"><span class="header-section-number">17.2.1</span> Ажиглагдсан өгөгдөл</a></li>
+  <li><a href="#%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D1%83%D1%83%D0%B4%D1%8B%D0%BD-%D0%B7%D3%A9%D1%80%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB" id="toc-түүврийн-пропорцуудын-зөрүүний-хэлбэлзэл" class="nav-link" data-scroll-target="#%D1%82%D2%AF%D2%AF%D0%B2%D1%80%D0%B8%D0%B9%D0%BD-%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D1%83%D1%83%D0%B4%D1%8B%D0%BD-%D0%B7%D3%A9%D1%80%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB"><span class="header-section-number">17.2.2</span> Түүврийн пропорцуудын зөрүүний хэлбэлзэл</a></li>
+  <li><a href="#%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D1%8D%D0%BF-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D0%BD%D1%82%D0%B8%D0%BB%D0%B8%D0%B9%D0%BD-%D0%B1%D0%B0-se-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B7%D0%B0%D0%B2%D1%81%D1%80%D1%83%D1%83%D0%B4" id="toc-бутстрэп-процентилийн-ба-se-итгэх-завсрууд" class="nav-link" data-scroll-target="#%D0%B1%D1%83%D1%82%D1%81%D1%82%D1%80%D1%8D%D0%BF-%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D0%BD%D1%82%D0%B8%D0%BB%D0%B8%D0%B9%D0%BD-%D0%B1%D0%B0-se-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B7%D0%B0%D0%B2%D1%81%D1%80%D1%83%D1%83%D0%B4"><span class="header-section-number">17.2.3</span> Бутстрэп процентилийн ба SE итгэх завсрууд</a></li>
+  <li><a href="#%D0%B3%D1%8D%D0%B4%D1%8D%D0%B3-%D1%8E%D1%83-%D0%B3%D1%8D%D1%81%D1%8D%D0%BD-%D2%AF%D0%B3-%D0%B2%D1%8D" id="toc-гэдэг-юу-гэсэн-үг-вэ" class="nav-link" data-scroll-target="#%D0%B3%D1%8D%D0%B4%D1%8D%D0%B3-%D1%8E%D1%83-%D0%B3%D1%8D%D1%81%D1%8D%D0%BD-%D2%AF%D0%B3-%D0%B2%D1%8D"><span class="header-section-number">17.2.4</span> 95% гэдэг юу гэсэн үг вэ?</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-math-2prop" id="toc-sec-math-2prop" class="nav-link" data-scroll-target="#sec-math-2prop"><span class="header-section-number">17.3</span> Пропорцийн зөрүүний математик загвар</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D0%BE%D1%91%D1%80-%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B9%D0%BD-%D0%B7%D3%A9%D1%80%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB" id="toc-хоёр-пропорцийн-зөрүүний-хэлбэлзэл" class="nav-link" data-scroll-target="#%D1%85%D0%BE%D1%91%D1%80-%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B9%D0%BD-%D0%B7%D3%A9%D1%80%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB"><span class="header-section-number">17.3.1</span> Хоёр пропорцийн зөрүүний хэлбэлзэл</a></li>
+  <li><a href="#%D1%85%D0%BE%D1%91%D1%80-%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B9%D0%BD-%D0%B7%D3%A9%D1%80%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B7%D0%B0%D0%B2%D1%81%D0%B0%D1%80" id="toc-хоёр-пропорцийн-зөрүүний-итгэх-завсар" class="nav-link" data-scroll-target="#%D1%85%D0%BE%D1%91%D1%80-%D0%BF%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D0%B9%D0%BD-%D0%B7%D3%A9%D1%80%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D0%B8%D1%82%D0%B3%D1%8D%D1%85-%D0%B7%D0%B0%D0%B2%D1%81%D0%B0%D1%80"><span class="header-section-number">17.3.2</span> Хоёр пропорцийн зөрүүний итгэх завсар</a></li>
+  <li><a href="#sec-test-prop-pool" id="toc-sec-test-prop-pool" class="nav-link" data-scroll-target="#sec-test-prop-pool"><span class="header-section-number">17.3.3</span> Хоёр пропорцийн зөрүүний таамаглал шалгалт</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-chp17-review" id="toc-sec-chp17-review" class="nav-link" data-scroll-target="#sec-chp17-review"><span class="header-section-number">17.4</span> Бүлгийн тойм</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9" id="toc-хураангуй" class="nav-link" data-scroll-target="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9"><span class="header-section-number">17.4.1</span> Хураангуй</a></li>
+  <li><a href="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE" id="toc-нэр-томьёо" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE"><span class="header-section-number">17.4.2</span> Нэр томьёо</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-chp17-exercises" id="toc-sec-chp17-exercises" class="nav-link" data-scroll-target="#sec-chp17-exercises"><span class="header-section-number">17.5</span> Дасгалууд</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./statistical-inference.html">Статистик дүгнэлт</a></li><li class="breadcrumb-item"><a href="./inference-two-props.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-inference-two-props" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="chapterintro">
+<p>Одоо <a href="inference-one-prop.html" class="quarto-xref">Бүлэг&nbsp;<span>16</span></a>-ийн аргуудыг өргөтгөж, 1-р бүлэг ба 2-р бүлэг гэсэн хоёр бүлгээс гарсан нийтлэгийн пропорцуудын зөрүү <span class="math inline">\(p_1 - p_2\)</span>-д итгэх завсар болон таамаглал шалгалтыг хэрэглэнэ.</p>
+<p>Судалгааны явцад бид түүвэрт үндэслэн <span class="math inline">\(p_1 - p_2\)</span>-ийн боломжит цэгэн үнэлгээг тодорхойлох бөгөөд та түүний хэлбэрийг аль хэдийн таамагласан байж болох юм: <span class="math inline">\(\hat{p}_1 - \hat{p}_2.\)</span> Дараа нь бид статистик дүгнэлтийн шинжилгээг гурван янзаар авч үзнэ: рандомчлолын шалгалт ашиглах, завсрын үнэлгээнд бутстрэп хэрэглэх, мөн цэгэн үнэлгээг хэвийн тархалтаар загварчилж болохыг баталгаажуулсан бол үнэлгээний стандарт алдааг тооцоолж математик тогтолцоог хэрэглэх.</p>
+</div>
+<section id="sec-two-prop-errors" class="level2" data-number="17.1"><h2 data-number="17.1" class="anchored" data-anchor-id="sec-two-prop-errors">
+<span class="header-section-number">17.1</span> Пропорцийн зөрүүний рандомчлолын шалгалт</h2>
+<section id="ажиглагдсан-өгөгдөл" class="level3" data-number="17.1.1"><h3 data-number="17.1.1" class="anchored" data-anchor-id="ажиглагдсан-өгөгдөл">
+<span class="header-section-number">17.1.1</span> Ажиглагдсан өгөгдөл</h3>
+<p><a href="foundations-errors.html#sec-two-sided-hypotheses" class="quarto-xref"><span>Section 14.2</span></a>-д танилцуулсан зүрх уушгины сэхээн амьдруулалтын (CPR) судалгааг дахин нэг харцгаая. Туршилт нь зүрхний шигдээсийн улмаас CPR хийлгэж, дараа нь эмнэлэгт хэвтсэн өвчтөнүүдэд хоёр эмчилгээ хийхээс бүрдсэн. Өвчтөн бүрийг санамсаргүйгээр цус шингэрүүлэгч авах (эмчилгээний бүлэг) эсвэл цус шингэрүүлэгч авахгүй (хяналтын бүлэг) гэж хуваасан. Сонирхсон гарааны хувьсагч нь өвчтөн дор хаяж 24 цагийн турш амьд үлдсэн эсэх байв. <span class="citation" data-cites="Bottiger:2001">(<a href="references.html#ref-Bottiger:2001" role="doc-biblioref">Böttiger et al. 2001</a>)</span></p>
+<div class="data">
+<p><a href="http://openintrostat.github.io/openintro/reference/cpr.html"><code>cpr</code></a> өгөгдлийг <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.</p>
+</div>
+<p>Үр дүнг <a href="#tbl-cpr-summary-again" class="quarto-xref">Table&nbsp;<span>17.1</span></a>-д нэгтгэсэн (энэ нь <a href="foundations-errors.html#tbl-cpr-summary" class="quarto-xref">Table&nbsp;<span>14.2</span></a>-ийн хуулбар). Хяналтын бүлгийн 50 өвчтөний 11, эмчилгээний бүлгийн 40 өвчтөний 14 нь амьд үлдсэн.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-cpr-summary-again" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cpr-summary-again-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17.1: CPR &lt;U+0441&gt;&lt;U+0443&gt;&lt;U+0434&gt;&lt;U+0430&gt;&lt;U+043B&gt;&lt;U+0433&gt;&lt;U+0430&gt;&lt;U+0430&gt;&lt;U+043D&gt;&lt;U+044B&gt; &lt;U+04AF&gt;&lt;U+0440&gt; &lt;U+0434&gt;&lt;U+04AF&gt;&lt;U+043D&gt;. &lt;U+042D&gt;&lt;U+043C&gt;&lt;U+0447&gt;&lt;U+0438&gt;&lt;U+043B&gt;&lt;U+0433&gt;&lt;U+044D&gt;&lt;U+044D&gt;&lt;U+043D&gt;&lt;U+0438&gt;&lt;U+0439&gt; &lt;U+0431&gt;&lt;U+04AF&gt;&lt;U+043B&gt;&lt;U+0433&gt;&lt;U+0438&gt;&lt;U+0439&gt;&lt;U+043D&gt; &lt;U+04E9&gt;&lt;U+0432&gt;&lt;U+0447&gt;&lt;U+0442&gt;&lt;U+04E9&gt;&lt;U+043D&gt;&lt;U+04AF&gt;&lt;U+04AF&gt;&lt;U+0434&gt;&lt;U+044D&gt;&lt;U+0434&gt; &lt;U+0446&gt;&lt;U+0443&gt;&lt;U+0441&gt; &lt;U+0448&gt;&lt;U+0438&gt;&lt;U+043D&gt;&lt;U+0433&gt;&lt;U+044D&gt;&lt;U+0440&gt;&lt;U+04AF&gt;&lt;U+04AF&gt;&lt;U+043B&gt;&lt;U+044D&gt;&lt;U+0433&gt;&lt;U+0447&gt; &lt;U+04E9&gt;&lt;U+0433&gt;&lt;U+0441&gt;&lt;U+04E9&gt;&lt;U+043D&gt; &lt;U+0431&gt;&lt;U+04E9&gt;&lt;U+0433&gt;&lt;U+04E9&gt;&lt;U+04E9&gt;&lt;U+0434&gt; &lt;U+0445&gt;&lt;U+044F&gt;&lt;U+043D&gt;&lt;U+0430&gt;&lt;U+043B&gt;&lt;U+0442&gt;&lt;U+044B&gt;&lt;U+043D&gt; &lt;U+0431&gt;&lt;U+04AF&gt;&lt;U+043B&gt;&lt;U+0433&gt;&lt;U+0438&gt;&lt;U+0439&gt;&lt;U+043D&gt; &lt;U+04E9&gt;&lt;U+0432&gt;&lt;U+0447&gt;&lt;U+0442&gt;&lt;U+04E9&gt;&lt;U+043D&gt;&lt;U+04AF&gt;&lt;U+04AF&gt;&lt;U+0434&gt;&lt;U+044D&gt;&lt;U+0434&gt; &lt;U+04E9&gt;&lt;U+0433&gt;&lt;U+04E9&gt;&lt;U+04E9&gt;&lt;U+0433&gt;&lt;U+04AF&gt;&lt;U+0439&gt;.
+</figcaption><div aria-describedby="tbl-cpr-summary-again-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Group</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Died</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Survived</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Total</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 7em;">Control</td>
+<td style="text-align: center; width: 7em;">39</td>
+<td style="text-align: center; width: 7em;">11</td>
+<td style="text-align: center; width: 7em;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 7em;">Treatment</td>
+<td style="text-align: center; width: 7em;">26</td>
+<td style="text-align: center; width: 7em;">14</td>
+<td style="text-align: center; width: 7em;">40</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 7em;">Total</td>
+<td style="text-align: center; width: 7em;">65</td>
+<td style="text-align: center; width: 7em;">25</td>
+<td style="text-align: center; width: 7em;">90</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="guidedpractice">
+<p>Энэ нь ажиглалтын судалгаа уу, эсвэл туршилт уу? Судалгааны төрөл нь үр дүнгээс юу дүгнэж болохад ямар нөлөөтэй вэ?<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+<p>Энэ судалгаанд CPR-ийн дараа цус шингэрүүлэгч авсан өвчтөнүүдийн амьд үлдсэн хувь, <span class="math inline">\(\hat{p}_T = \frac{14}{40} = 0.35,\)</span> нь цус шингэрүүлэгч аваагүй өвчтөнүүдийнхээс, <span class="math inline">\(\hat{p}_C = \frac{11}{50} = 0.22,\)</span> их байсан. Гэвч зөвхөн эдгээр ажиглагдсан пропорцууд дээр үндэслэн зөрүү (<span class="math inline">\(\hat{p}_T - \hat{p}_C = 0.35 - 0.22 = 0.13\)</span>) нь CPR-ийн дараах цус шингэрүүлэгчийн хэрэглээ үр дүнтэй гэдгийн <em>үнэмшилтэй нотолгоо</em> болж байгаа эсэхийг тодорхойлж чадахгүй.</p>
+<p><a href="foundations-randomization.html" class="quarto-xref">Бүлэг&nbsp;<span>11</span></a>-д үзсэнчлэн тэг таамаглал үнэн гэж үзээд хариултуудыг (<code>survived</code> эсвэл <code>died</code>) эмчилгээний нөхцлүүдэд дахин рандомчилж, пропорцуудын боломжит зөрүүг тооцоолж болно. Ажиглалтуудыг хоёр бүлэгт рандомчилдог үйл явцыг <a href="foundations-randomization.html#fig-fullrand" class="quarto-xref">Figure&nbsp;<span>11.8</span></a>)-д нэгтгэн дүрсэлсэн.</p>
+</section><section id="статистикийн-хэлбэлзэл" class="level3" data-number="17.1.2"><h3 data-number="17.1.2" class="anchored" data-anchor-id="статистикийн-хэлбэлзэл">
+<span class="header-section-number">17.1.2</span> Статистикийн хэлбэлзэл</h3>
+<p><a href="#fig-cpr-rand-dot-plot" class="quarto-xref">Figure&nbsp;<span>17.1</span></a> нь рандомчлолын 100 симуляциас (өөрөөр хэлбэл <a href="foundations-randomization.html#fig-fullrand" class="quarto-xref">Figure&nbsp;<span>11.8</span></a>-д тайлбарласан давтагдсан давталтууд) олдсон зөрүүнүүдийн овоолсон цэгэн графикийг харуулна, цэг бүр нь халдварын түвшний симуляцлагдсан зөрүүг (хяналтын түвшин хасах эмчилгээний түвшин) төлөөлнө.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-cpr-rand-dot-plot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Хараат бус байдлын загвар $H_0$-ийн дор гаргасан 100 симуляцийн зөрүүнүүдийн овоолсон цэгэн график, эдгээр симуляцад амьд үлдэлт эмчилгээнд нөлөөлөгддөггүй. 100 симуляцийн арав хоёр нь судалгаанд ажигласан зөрүү болох дор хаяж 13%-ийн зөрүүтэй байсан. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-cpr-rand-dot-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-two-props_files/figure-html/fig-cpr-rand-dot-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;17.1: Хараат бус байдлын загвар H_0-ийн дор гаргасан 100 симуляцийн зөрүүнүүдийн овоолсон цэгэн график, эдгээр симуляцад амьд үлдэлт эмчилгээнд нөлөөлөгддөггүй. 100 симуляцийн арав хоёр нь судалгаанд ажигласан зөрүү болох дор хаяж 13%-ийн зөрүүтэй байсан."><img src="inference-two-props_files/figure-html/fig-cpr-rand-dot-plot-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Хараат бус байдлын загвар $H_0$-ийн дор гаргасан 100 симуляцийн зөрүүнүүдийн овоолсон цэгэн график, эдгээр симуляцад амьд үлдэлт эмчилгээнд нөлөөлөгддөггүй. 100 симуляцийн арав хоёр нь судалгаанд ажигласан зөрүү болох дор хаяж 13%-ийн зөрүүтэй байсан. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cpr-rand-dot-plot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.1: Хараат бус байдлын загвар <span class="math inline">\(H_0\)</span>-ийн дор гаргасан 100 симуляцийн зөрүүнүүдийн овоолсон цэгэн график, эдгээр симуляцад амьд үлдэлт эмчилгээнд нөлөөлөгддөггүй. 100 симуляцийн арав хоёр нь судалгаанд ажигласан зөрүү болох дор хаяж 13%-ийн зөрүүтэй байсан.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="ажиглагдсан-статистик-ба-тэг-статистикууд" class="level3" data-number="17.1.3"><h3 data-number="17.1.3" class="anchored" data-anchor-id="ажиглагдсан-статистик-ба-тэг-статистикууд">
+<span class="header-section-number">17.1.3</span> Ажиглагдсан статистик ба тэг статистикууд</h3>
+<p>Эдгээр симуляцлагдсан зөрүүнүүдийн тархалт 0-ийн орчимд төвлөрч байгааг анхаарна уу. Бид хараат бус байдлын загвар үнэн, өөрөөр хэлбэл CPR-ийн дараах цус шингэрүүлэгч амьд үлдэлтэд нөлөөгүй гэж үзээд зөрүүнүүдийг симуляцласан. Тэг таамаглалын дор бид зөрүү санамсаргүй хэлбэлзэлтэйгээр тэгт ойр байна гэж хүлээнэ, энэ судалгаанд түүврийн хэмжээ маш бага тул <em>ойр</em> гэдэг нь нэлээд өргөн утгатай юм.</p>
+<div class="workedexample">
+<p><a href="#fig-cpr-rand-dot-plot" class="quarto-xref">Figure&nbsp;<span>17.1</span></a>-ийн дагуу дор хаяж 13% (0.13)-ийн зөрүү хэр олон удаа ажиглагдах вэ? Энэ нь ховор үзэгдэл мөн үү?</p>
+<hr>
+<p><a href="#fig-cpr-rand-dot-plot" class="quarto-xref">Figure&nbsp;<span>17.1</span></a>-ийн дагуу тэг таамаглал үнэн бол зөвхөн санамсаргүй тохиолдлоор дор хаяж 13%-ийн зөрүү ойролцоогоор 12% тохиолдолд гарах бололтой. Энэ нь тийм ч ховор үзэгдэл биш.</p>
+</div>
+<p>13%-ийн зөрүү ховор үзэгдэл биш байгаа нь судалгааны үр дүнгийн хоёр боломжит тайлбарыг санал болгож байна:</p>
+<ul>
+<li>
+<span class="math inline">\(H_0\)</span> Хараат бус байдлын загвар. CPR-ийн дараах цус шингэрүүлэгч амьд үлдэлтэд нөлөөгүй бөгөөд бид зөвхөн ховор тохиолдолд л гарах зөрүүг санамсаргүйгээр ажигласан.</li>
+<li>
+<span class="math inline">\(H_A\)</span> Өөр загвар. CPR-ийн дараах цус шингэрүүлэгч амьд үлдэх магадлалыг нэмэгдүүлдэг бөгөөд бидний ажигласан зөрүү нь CPR-ийн дараах цус шингэрүүлэгч амьд үлдэх магадлалыг нэмэгдүүлэхэд үр дүнтэй байсантай үнэхээр холбоотой, энэ нь 13%-ийн зөрүүг тайлбарлаж байна.</li>
+</ul>
+<p>Үр дүн нь тийм ч ховор биш (CPR-ийн дараах цус шингэрүүлэгч амьд үлдэлтэд нөлөөгүй гэсэн таамаглалын дор 13% ба түүнээс дээш зөрүү ажиглагдах магадлал 12%) гэж тодорхойлсон тул бид <span class="math inline">\(H_0\)</span>-ийг няцаахгүй бөгөөд судалгааны үр дүн нь хараат бус байдлын загвартай зөрчилдөх хүчтэй нотолгоо өгөхгүй гэж дүгнэнэ. Энэ нь цус шингэрүүлэгч үр дүнгүй гэдгийг бид нотолсон гэсэн үг биш, зөвхөн энэ судалгаа тэдгээр нь энэ нөхцөлд үр дүнтэй гэсэн үнэмшилтэй нотолгоо өгөхгүй гэсэн үг юм.</p>
+<p>Статистик дүгнэлт нь тэг таамаглал үнэхээр үнэн бол ийм зөрүүнүүд санамсаргүй тохиолдлоор хэр их гарах магадлалтайг үнэлэхэд суурилдаг. Статистик дүгнэлтэд өгөгдлийн эрдэмтэд өгөгдөлд тулгуурлан аль загвар хамгийн үндэслэлтэй болохыг үнэлдэг. Ховор үзэгдлүүдийн нэгэн адил алдаа гардаг бөгөөд бид буруу загварыг сонгож болно. Бид үргэлж зөв сонгодоггүй ч статистик дүгнэлт нь эдгээр алдаа хэр олон гарахыг хянах, үнэлэх хэрэгслүүдийг бидэнд өгдөг.</p>
+</section></section><section id="sec-two-prop-boot-ci" class="level2" data-number="17.2"><h2 data-number="17.2" class="anchored" data-anchor-id="sec-two-prop-boot-ci">
+<span class="header-section-number">17.2</span> Пропорцийн зөрүүний бутстрэп итгэх завсар</h2>
+<p><a href="#sec-two-prop-errors" class="quarto-xref"><span>Section 17.1</span></a>-д бид тэг таамаглал <span class="math inline">\(H_0: p_1 - p_2 = 0\)</span> үнэн үед <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span>-ийн тархалтыг ойлгохын тулд рандомчлолын тархалттай ажилласан. Одоо бутстрэпээр тэг таамаглал үнэн гэж үзэлгүйгээр <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span>-ийн хэлбэлзлийг судална.</p>
+<section id="ажиглагдсан-өгөгдөл-1" class="level3" data-number="17.2.1"><h3 data-number="17.2.1" class="anchored" data-anchor-id="ажиглагдсан-өгөгдөл-1">
+<span class="header-section-number">17.2.1</span> Ажиглагдсан өгөгдөл</h3>
+<p><a href="foundations-errors.html#tbl-cpr-summary" class="quarto-xref">Table&nbsp;<span>14.2</span></a>-д өгсөн <a href="#sec-two-prop-errors" class="quarto-xref"><span>Section 17.1</span></a>-ийн CPR өгөгдлийг дахин авч үзье. Дахин хэлэхэд бид сонирхсон ажиглагдсан статистик болгон түүврийн пропорцуудын зөрүүг ашиглана. Энд статистикийн утга нь: <span class="math inline">\(\hat{p}_T - \hat{p}_C = 0.35 - 0.22 = 0.13.\)</span></p>
+</section><section id="түүврийн-пропорцуудын-зөрүүний-хэлбэлзэл" class="level3" data-number="17.2.2"><h3 data-number="17.2.2" class="anchored" data-anchor-id="түүврийн-пропорцуудын-зөрүүний-хэлбэлзэл">
+<span class="header-section-number">17.2.2</span> Түүврийн пропорцуудын зөрүүний хэлбэлзэл</h3>
+<p>Хоёр түүвэрт хэрэглэх бутстрэп арга нь <a href="foundations-bootstrapping.html" class="quarto-xref">Бүлэг&nbsp;<span>12</span></a>-д тайлбарласан аргын өргөтгөл юм. Одоо бидэнд хоёр түүвэр байгаа тул түүвэр бүр өөрийн гарсан нийтлэгийг үнэлнэ. CPR-ийн нөхцөлд <code>treatment</code> түүвэр нь эмчилгээ авсан (эсвэл авах) бүх хүмүүсийн нийтлэгийг, <code>control</code> түүвэр нь эмчилгээ аваагүй, хяналтын бүлгийн бүх хүмүүсийн нийтлэгийг үнэлнэ. <a href="#fig-boot2proppops" class="quarto-xref">Figure&nbsp;<span>17.2</span></a> нь <a href="foundations-bootstrapping.html#fig-boot1" class="quarto-xref">Figure&nbsp;<span>12.1</span></a>-ийг өргөтгөж, хоёр түүврээс нэгэн зэрэг бутстрэп хийх үйл явцыг харуулна.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot2proppops" class="quarto-float quarto-figure quarto-figure-center anchored" alt="1-р түүврийг 1-р нийтлэгээс (7 гантигийн 3 нь өнгөтэй), 2-р түүврийг 2-р нийтлэгээс (9 гантигийн 5 нь өнгөтэй) авсан. Хоёр түүвэр тус бүрийг хязгааргүй том, төлөөлөгч нийтлэгүүдийг тусад нь үүсгэхэд ашигласан. 1-р төлөөлөгч нийтлэг 3/7 өнгөт гантигтай; 2-р төлөөлөгч нийтлэг 4/9 өнгөт гантигтай.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot2proppops-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot2proppops.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;17.2: Бутстрэп түүвэр бүрийг авах хоёр нийтлэгийг үүсгэх нь."><img src="images/boot2proppops.png" class="img-fluid figure-img" style="width:100.0%" alt="1-р түүврийг 1-р нийтлэгээс (7 гантигийн 3 нь өнгөтэй), 2-р түүврийг 2-р нийтлэгээс (9 гантигийн 5 нь өнгөтэй) авсан. Хоёр түүвэр тус бүрийг хязгааргүй том, төлөөлөгч нийтлэгүүдийг тусад нь үүсгэхэд ашигласан. 1-р төлөөлөгч нийтлэг 3/7 өнгөт гантигтай; 2-р төлөөлөгч нийтлэг 4/9 өнгөт гантигтай."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot2proppops-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.2: Бутстрэп түүвэр бүрийг авах хоёр нийтлэгийг үүсгэх нь.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Өмнөхийн адил нийтлэгийг үнэлсний дараа <a href="#fig-boot2propresamps" class="quarto-xref">Figure&nbsp;<span>17.3</span></a>-д харуулсанчлан ажиглалтуудыг санамсаргүй дахин түүвэрлэж бутстрэп түүвэр үүсгэж болно.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot2propresamps" class="quarto-float quarto-figure quarto-figure-center anchored" alt="1-р түүврийг 1-р нийтлэгээс (7 гантигийн 3 нь өнгөтэй); 2-р түүврийг 2-р нийтлэгээс (9 гантигийн 5 нь өнгөтэй) авсан. Хоёр түүвэр тус бүрийг хязгааргүй том төлөөлөгч нийтлэгүүдийг тусад нь үүсгэхэд ашигласан. 1-р төлөөлөгч нийтлэг 3/7 өнгөт гантигтай; 2-р төлөөлөгч нийтлэг 4/9 өнгөт гантигтай. Төлөөлөгч нийтлэг тус бүрээс дахин түүвэр авсан. 1-р төлөөлөгч нийтлэгээс авсан гурван дахин түүвэр тус тус 2/7, 4/7, 5/7 өнгөт гантигтай. 2-р төлөөлөгч нийтлэгээс авсан гурван дахин түүвэр тус тус 5/9, 4/9, 7/9 өнгөт гантигтай.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot2propresamps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot2propresamps.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;17.3: Бутстрэп түүвэр бүрийг үнэлсэн нийтлэгээс авах нь."><img src="images/boot2propresamps.png" class="img-fluid figure-img" style="width:100.0%" alt="1-р түүврийг 1-р нийтлэгээс (7 гантигийн 3 нь өнгөтэй); 2-р түүврийг 2-р нийтлэгээс (9 гантигийн 5 нь өнгөтэй) авсан. Хоёр түүвэр тус бүрийг хязгааргүй том төлөөлөгч нийтлэгүүдийг тусад нь үүсгэхэд ашигласан. 1-р төлөөлөгч нийтлэг 3/7 өнгөт гантигтай; 2-р төлөөлөгч нийтлэг 4/9 өнгөт гантигтай. Төлөөлөгч нийтлэг тус бүрээс дахин түүвэр авсан. 1-р төлөөлөгч нийтлэгээс авсан гурван дахин түүвэр тус тус 2/7, 4/7, 5/7 өнгөт гантигтай. 2-р төлөөлөгч нийтлэгээс авсан гурван дахин түүвэр тус тус 5/9, 4/9, 7/9 өнгөт гантигтай."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot2propresamps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.3: Бутстрэп түүвэр бүрийг үнэлсэн нийтлэгээс авах нь.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Статистикийн (түүврийн пропорцуудын зөрүү) хэлбэлзлийг 1-р түүврээс нэг бутстрэп дахин түүвэр, 2-р түүврээс нэг бутстрэп дахин түүвэр авч, бутстрэп пропорцуудын зөрүүг тооцоолох замаар тооцоолж болно.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot2samp2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Хоёр төлөөлөгч нийтлэг тус бүрээс авсан эхний дахин түүврүүдийг харьцуулсан. 1-р төлөөлөгч нийтлэгийн 1-р дахин түүвэр 2/7 өнгөт гантигтай; 2-р төлөөлөгч нийтлэгийн 1-р дахин түүвэр 5/9 өнгөт гантигтай. Бутстрэп пропорцуудын зөрүүг 2/7 хасах 5/9 гэж авсан.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot2samp2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot2prop3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;17.4: Жишээлбэл, 1-р түүвэр ба 2-р түүврээс хийсэн эхний бутстрэп дахин түүврүүд тус тус 2/7 ба 5/9 гэсэн дахин түүврийн пропорцуудыг өгнө."><img src="images/boot2prop3.png" class="img-fluid figure-img" style="width:60.0%" alt="Хоёр төлөөлөгч нийтлэг тус бүрээс авсан эхний дахин түүврүүдийг харьцуулсан. 1-р төлөөлөгч нийтлэгийн 1-р дахин түүвэр 2/7 өнгөт гантигтай; 2-р төлөөлөгч нийтлэгийн 1-р дахин түүвэр 5/9 өнгөт гантигтай. Бутстрэп пропорцуудын зөрүүг 2/7 хасах 5/9 гэж авсан."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot2samp2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.4: Жишээлбэл, 1-р түүвэр ба 2-р түүврээс хийсэн эхний бутстрэп дахин түүврүүд тус тус 2/7 ба 5/9 гэсэн дахин түүврийн пропорцуудыг өгнө.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Үргэлжид адил пропорцуудын зөрүүний хэлбэлзлийг зөвхөн давтагдсан симуляциар, энэ тохиолдолд давтагдсан бутстрэп дахин түүвэрлэлтээр үнэлж болно. <a href="#fig-boot2samp2" class="quarto-xref">Figure&nbsp;<span>17.4</span></a> нь давтагдсан бутстрэп түүвэр бүрийн хувьд тооцоолсон олон бутстрэп зөрүүг харуулна.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot2samp3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Хоёр хязгааргүй том төлөөлөгч нийтлэгийг (1-р түүвэр болон 2-р түүврээс үүсгэсэн) харуулсан. Төлөөлөгч нийтлэг бүрээс гурван дахин түүврийг үзүүлсэн. Дахин түүврийн хос бүрийн хувьд бутстрэп пропорцуудын зөрүүг авсан. Дахин түүврийн эхний хос нь бутстрэп пропорцуудын зөрүү 2/7 хасах 5/9; хоёр дахь хос нь бутстрэп пропорцуудын зөрүү 4/7 хасах 4/9; сүүлийн хос нь бутстрэп пропорцуудын зөрүү 5/7 хасах 7/9 гэж өгнө. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot2samp3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot2prop2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;17.5: Бутстрэп түүврийн хос бүрийн хувьд бид түүврийн пропорцуудын зөрүүг тооцоолно."><img src="images/boot2prop2.png" class="img-fluid figure-img" style="width:100.0%" alt="Хоёр хязгааргүй том төлөөлөгч нийтлэгийг (1-р түүвэр болон 2-р түүврээс үүсгэсэн) харуулсан. Төлөөлөгч нийтлэг бүрээс гурван дахин түүврийг үзүүлсэн. Дахин түүврийн хос бүрийн хувьд бутстрэп пропорцуудын зөрүүг авсан. Дахин түүврийн эхний хос нь бутстрэп пропорцуудын зөрүү 2/7 хасах 5/9; хоёр дахь хос нь бутстрэп пропорцуудын зөрүү 4/7 хасах 4/9; сүүлийн хос нь бутстрэп пропорцуудын зөрүү 5/7 хасах 7/9 гэж өгнө. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot2samp3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.5: Бутстрэп түүврийн хос бүрийн хувьд бид түүврийн пропорцуудын зөрүүг тооцоолно.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Давтагдсан бутстрэп симуляцууд нь сонирхсон статистик, энд түүврийн пропорцуудын зөрүүний бутстрэп түүврийн тархалтад хүргэнэ. <a href="#fig-boot2samp1" class="quarto-xref">Figure&nbsp;<span>17.6</span></a> нь үйл явцыг дүрсэлж, <a href="#fig-bootCPR1000" class="quarto-xref">Figure&nbsp;<span>17.7</span></a> нь CPR өгөгдлийн пропорцуудын 1,000 бутстрэп зөрүүг харуулна. CPR өгөгдөлд тус тус 40 ба 50 хүн байгаа бол дүрслэн үзүүлсэн жишээнд хоёр бүлэгт 7 ба 9 хүн байгааг анхаарна уу. Иймээс дүрслэн үзүүлсэн жишээнд түүврийн пропорцуудын тархалтын хэлбэлзэл илүү өндөр байна. <a href="#sec-math-2prop" class="quarto-xref"><span>Section 17.3</span></a>-д авч үзэх математик загваруудаас харахад том түүврийн хэмжээ нь пропорцуудын зөрүүний стандарт алдааг жижиг болгодог.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-boot2samp1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Хоёр хязгааргүй том төлөөлөгч нийтлэгийг (1-р түүвэр болон 2-р түүврээс үүсгэсэн) харуулсан. Төлөөлөгч нийтлэг бүрээс гурван дахин түүврийг үзүүлсэн. Дахин түүврийн хос бүрийн хувьд бутстрэп пропорцуудын зөрүүг авсан. Цэгэн график бутстрэп пропорцуудын олон зөрүүг харуулна. Зөрүүнүүд ойролцоогоор -0.6-аас +0.3 хүртэл хэлбэлзэнэ. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot2samp1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/boot2prop1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;17.6: Бутстрэп хос пропорц бүрийн зөрүүг нэгтгэж пропорцуудын зөрүүний түүврийн тархалтыг үүсгэнэ."><img src="images/boot2prop1.png" class="img-fluid figure-img" style="width:100.0%" alt="Хоёр хязгааргүй том төлөөлөгч нийтлэгийг (1-р түүвэр болон 2-р түүврээс үүсгэсэн) харуулсан. Төлөөлөгч нийтлэг бүрээс гурван дахин түүврийг үзүүлсэн. Дахин түүврийн хос бүрийн хувьд бутстрэп пропорцуудын зөрүүг авсан. Цэгэн график бутстрэп пропорцуудын олон зөрүүг харуулна. Зөрүүнүүд ойролцоогоор -0.6-аас +0.3 хүртэл хэлбэлзэнэ. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot2samp1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.6: Бутстрэп хос пропорц бүрийн зөрүүг нэгтгэж пропорцуудын зөрүүний түүврийн тархалтыг үүсгэнэ.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-bootCPR1000" class="quarto-float quarto-figure quarto-figure-center anchored" alt="CPR өгөгдлийн 1000 бутстрэп симуляциас гарсан пропорцуудын зөрүүний гистограмм. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bootCPR1000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-two-props_files/figure-html/fig-bootCPR1000-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;17.7: CPR өгөгдлийн 1,000 бутстрэп симуляциас гарсан пропорцуудын зөрүүний гистограмм. CPR өгөгдлийн түүврийн хэмжээ дүрслэн үзүүлсэн жишээнийхээс том тул CPR гистограммд пропорцуудын зөрүүний хэлбэлзэл хамаагүй бага байгааг анхаарна уу."><img src="inference-two-props_files/figure-html/fig-bootCPR1000-1.png" class="img-fluid figure-img" style="width:90.0%" alt="CPR өгөгдлийн 1000 бутстрэп симуляциас гарсан пропорцуудын зөрүүний гистограмм. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bootCPR1000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.7: CPR өгөгдлийн 1,000 бутстрэп симуляциас гарсан пропорцуудын зөрүүний гистограмм. CPR өгөгдлийн түүврийн хэмжээ дүрслэн үзүүлсэн жишээнийхээс том тул CPR гистограммд пропорцуудын зөрүүний хэлбэлзэл хамаагүй бага байгааг анхаарна уу.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="бутстрэп-процентилийн-ба-se-итгэх-завсрууд" class="level3" data-number="17.2.3"><h3 data-number="17.2.3" class="anchored" data-anchor-id="бутстрэп-процентилийн-ба-se-итгэх-завсрууд">
+<span class="header-section-number">17.2.3</span> Бутстрэп процентилийн ба SE итгэх завсрууд</h3>
+<p><a href="#fig-bootCPR1000" class="quarto-xref">Figure&nbsp;<span>17.7</span></a> нь амьд үлдсэн пропорцуудын зөрүүний түүвэрээс түүвэрт хэлбэлзлийн үнэлгээг өгнө. Гистограммын утгуудыг сонирхсон параметр <span class="math inline">\(p_1 - p_2\)</span>-ийн итгэх завсрыг үүсгэхэд хоёр өөр аргаар ашиглаж болно.</p>
+<p><a href="foundations-bootstrapping.html" class="quarto-xref">Бүлэг&nbsp;<span>12</span></a>-д үзсэнчлэн бутстрэп итгэх завсрыг <a href="#fig-bootCPR1000" class="quarto-xref">Figure&nbsp;<span>17.7</span></a> дахь бутстрэп зөрүүнүүдээс шууд тооцоолж болно. Тархалтын процентилуудаас үүсгэсэн завсрыг <strong>процентилийн завсар</strong> гэнэ. Энд бид бутстрэп зөрүүнүүдээс <span class="math inline">\(5^{th}\)</span> ба <span class="math inline">\(95^{th}\)</span> процентилийн утгуудыг олж 90%-ийн итгэх завсрыг тооцоолсныг анхаарна уу. Бутстрэп 5-р процентилийн пропорц нь -0.032, 95-р процентил нь 0.284 байна. Үр дүн нь: нийтлэгт CPR-ийн дараа цус шингэрүүлэгч авсан хүмүүсийн амьд үлдэх магадлалын жинхэнэ зөрүү нь цус шингэрүүлэгч аваагүй хүмүүсийнхээс -0.032 бага байхаас 0.284 их байх хүртэл завсарт оршино гэдэгт бид 90% итгэлтэй байна. Завсар нь цус шингэрүүлэгчийн нөлөөний талаар аль нэг чиглэлд тодорхой нотолгоо бидэнд бага байгааг харуулж байна.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-bootCPR1000CI" class="quarto-float quarto-figure quarto-figure-center anchored" alt="CPR өгөгдлийн 1000 бутстрэп симуляциас гарсан пропорцуудын зөрүүний гистограмм. 5 ба 95-р процентилуудыг босоо шугамаар харуулсан.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bootCPR1000CI-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-two-props_files/figure-html/fig-bootCPR1000CI-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;17.8: CPR өгөгдлийг 1,000 удаа бутстрэп хийсэн. Симуляци бүр эх өгөгдлөөс түүвэр үүсгэх бөгөөд эмчилгээний бүлэгт амьд үлдэх магадлал \hat{p}_{T}  = 14/40, хяналтын бүлэгт амьд үлдэх магадлал \hat{p}_{C} = 11/50."><img src="inference-two-props_files/figure-html/fig-bootCPR1000CI-1.png" class="img-fluid figure-img" style="width:90.0%" alt="CPR өгөгдлийн 1000 бутстрэп симуляциас гарсан пропорцуудын зөрүүний гистограмм. 5 ба 95-р процентилуудыг босоо шугамаар харуулсан."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bootCPR1000CI-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.8: CPR өгөгдлийг 1,000 удаа бутстрэп хийсэн. Симуляци бүр эх өгөгдлөөс түүвэр үүсгэх бөгөөд эмчилгээний бүлэгт амьд үлдэх магадлал <span class="math inline">\(\hat{p}_{T}  = 14/40\)</span>, хяналтын бүлэгт амьд үлдэх магадлал <span class="math inline">\(\hat{p}_{C} = 11/50.\)</span>
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Өөр нэг арга бол бутстрэп зөрүүнүүдийн хэлбэлзлийг ашиглан зөрүүний стандарт алдааг тооцоолох явдал юм. Гарсан завсрыг <strong>SE завсар</strong> гэнэ. <a href="#sec-math-2prop" class="quarto-xref"><span>Section 17.3</span></a> нь түүврийн пропорцуудын зөрүүний стандарт алдааны математик загварыг нарийвчлан авч үздэг боловч бутстрэп тархалт нь ихэвчлэн түүврийн статистикийн түүврийн тархалтын хэлбэлзлийг маш сайн үнэлдэг.</p>
+<p><span class="math display">\[
+SE(\hat{p}_T - \hat{p}_C) \approx SE(\hat{p}_{T, boot} - \hat{p}_{C, boot}) = 0.098
+\]</span></p>
+<p>Пропорцуудын зөрүүний хэлбэлзлийг R-д <code><a href="https://rdrr.io/r/stats/sd.html">sd()</a></code> функцээр тооцоолсон ч ямар ч статистикийн программ зөрүүнүүдийн стандарт хазайлтыг, энд бидний ойролцоолохыг хүсч буй яг тэр хэмжигдэхүүнийг тооцоолно.</p>
+<p>Бид <span class="math inline">\(\hat{p}_T - \hat{p}_C\)</span>-ийн жинхэнэ тархалтыг мэдэхгүй тул <span class="math inline">\(p_T - p_C\)</span>-ийн итгэх завсрыг олохдоо ойролцоо үнэлгээ ашиглана. Бутстрэп гистограммуудаас харахад тархалтын хэлбэр ойролцоогоор тэгш хэмтэй, хонх хэлбэртэй байна. Иймд ойролцоо үнэлгээ болгон 67-95-99.7 дүрмийг хэрэглэнэ, энэ нь ажиглагдсан зөрүүнүүдийн 95% нь жинхэнэ параметрээс (пропорцуудын зөрүү) ойролцоогоор 2 SE-ээс хэтрэхгүй байх ёстойг заана. <span class="math inline">\(p_T - p_C\)</span>-ийн 95%-ийн итгэх завсар нь:</p>
+<p><span class="math display">\[
+\hat{p}_T - \hat{p}_C \pm 2 \cdot SE \rightarrow \ \ \ 14/40 - 11/50 \pm 2 \cdot 0.098 \ \ \  \rightarrow \ \ \  (-0.067, 0.327)
+\]</span></p>
+<p><span class="math inline">\(p_T - p_C\)</span>-ийн жинхэнэ утга -0.067-аас 0.327-ийн хооронд байна гэдэгт бид 95% итгэлтэй байна. Дахин хэлэхэд тэгийг агуулсан өргөн итгэх завсар нь судалгаа цус шингэрүүлэгчийн үр дүнтэй байдлын талаар маш бага нотолгоо өгч байгааг илтгэнэ. Бусад хувь, жишээ нь 90%-ийн бутстрэп SE итгэх завсрын хувьд бид <a href="foundations-mathematical.html#sec-normalDist" class="quarto-xref"><span>Section 13.2</span></a> болон <a href="foundations-mathematical.html#fig-er6895997" class="quarto-xref">Figure&nbsp;<span>13.8</span></a>-д үзсэнчлэн стандарт хэвийн тархалтын квантилуудыг ашиглана.</p>
+</section><section id="гэдэг-юу-гэсэн-үг-вэ" class="level3" data-number="17.2.4"><h3 data-number="17.2.4" class="anchored" data-anchor-id="гэдэг-юу-гэсэн-үг-вэ">
+<span class="header-section-number">17.2.4</span> 95% гэдэг юу гэсэн үг вэ?</h3>
+<p>Итгэх завсрын зорилго нь сонирхсон <em>параметр</em>-ийн боломжит утгуудын мужийг олох явдал гэдгийг санаарай. Үнэлсэн статистик нь сонирхсон утга биш боловч ихэвчлэн үл мэдэгдэх параметрийн хамгийн сайн таамаглал байдаг. Итгэх түвшин (ихэвчлэн 95%) нь дасахад хэсэг хугацаа шаардагддаг тоо юм. Гайхмаар нь, энэ хувь нь гарт байгаа өгөгдлийн багцыг биш, олон боломжит өгөгдлийн багцыг дүрсэлдэг. Итгэх завсрыг ойлгох нэг арга бол эрдэмтний хувьд өнөөг хүртэл эсвэл хожим байгуулах бүх итгэх завсруудаа бодох бөгөөд итгэх түвшин <strong>тэдгээр</strong> завсруудыг дүрсэлдэг.</p>
+<p><a href="#fig-ci25ints" class="quarto-xref">Figure&nbsp;<span>17.9</span></a> нь яг ижил нийтлэг дээр 25 өөр судалгаа хийсэн (жинхэнэ параметрийн утга <span class="math inline">\(p_1 - p_2 = 0.47\)</span>-ийг үнэлэх ижил зорилготой) таамаглалын нөхцөлийг харуулна. Гарт байгаа судалгаа нь нэг цэгэн үнэлгээг (цэг) болон түүнд харгалзах завсрыг төлөөлнө. Гарт байгаа завсар үл мэдэгдэх жинхэнэ параметрийн утгаас (хар шугам) баруун талд эсвэл зүүн талд байгааг мэдэх боломжгүй. Мөн завсар жинхэнэ параметрийг агуулж байгаа (цэнхэр) эсэх, эсвэл агуулахгүй (улаан) эсэхийг мэдэх боломжгүй. Хэрэв бид 95%-ийн завсрууд байгуулж байгаа бол насан туршдаа үүсгэсэн завсруудын ойролцоогоор 5% нь сонирхсон параметрийг агуулахгүй (жишээ нь <a href="#fig-ci25ints" class="quarto-xref">Figure&nbsp;<span>17.9</span></a>-д шиг улаан байна). Бидний мэдэх зүйл бол эрдэмтний хувьд насан туршдаа үүсгэж, мэдээлсэн завсруудын ойролцоогоор 95% нь сонирхсон параметрийн утгыг агуулна: иймээс “95% итгэлтэй” гэсэн хэллэг гарсан.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ci25ints" class="quarto-float quarto-figure quarto-figure-center anchored" alt="25 өөр судалгаа тус бүрийг (судалгаа нь 1-р нийтлэг ба 2-р нийтлэг тус бүрээс авсан нэг нэг түүвэр) төлөөлсөн 25 хэвтээ шугам зурсан. Шугам бүр тухайн түүврээс үүсгэсэн итгэх завсрын доод хязгаарын утгаас эхэлж, дээд хязгаарын утгаар төгсөнө. Шугамын голд 1-р түүвэр хасах 2-р түүврийн амжилтын ажиглагдсан пропорцийн зөрүүнд тод цэг байна. Тасархай босоо шугам хэвтээ шугамуудыг p = 0.47 дээр (энэ нь нийтлэгийн пропорцуудын зөрүүний жинхэнэ утга) огтолно. 25 хэвтээ шугамын 24 нь 0.47 дээрх босоо шугамыг огтолдог боловч нэг хэвтээ шугам 0.47-оос бүхэлдээ дээш байна. 0.47-г огтлохгүй шугамыг улаанаар будсан, учир нь тэр түүврээс гарсан итгэх завсар нийтлэгийн пропорцуудын жинхэнэ зөрүүг агуулаагүй байх байсан. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-ci25ints-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="inference-two-props_files/figure-html/fig-ci25ints-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;17.9: Нэг таамаглалын нийтлэг, параметрийн утга: p_1 - p_2 = 0.47. Хорин тав өөр судалгаа бүгд өөр цэгэн үнэлгээ, SE, итгэх завсарт хүргэсэн. Гарт байгаа судалгаа нь хэвтээ шугамуудын нэг (цэнхэр шугам байгаасай!).’"><img src="inference-two-props_files/figure-html/fig-ci25ints-1.png" class="img-fluid figure-img" style="width:85.0%" alt="25 өөр судалгаа тус бүрийг (судалгаа нь 1-р нийтлэг ба 2-р нийтлэг тус бүрээс авсан нэг нэг түүвэр) төлөөлсөн 25 хэвтээ шугам зурсан. Шугам бүр тухайн түүврээс үүсгэсэн итгэх завсрын доод хязгаарын утгаас эхэлж, дээд хязгаарын утгаар төгсөнө. Шугамын голд 1-р түүвэр хасах 2-р түүврийн амжилтын ажиглагдсан пропорцийн зөрүүнд тод цэг байна. Тасархай босоо шугам хэвтээ шугамуудыг p = 0.47 дээр (энэ нь нийтлэгийн пропорцуудын зөрүүний жинхэнэ утга) огтолно. 25 хэвтээ шугамын 24 нь 0.47 дээрх босоо шугамыг огтолдог боловч нэг хэвтээ шугам 0.47-оос бүхэлдээ дээш байна. 0.47-г огтлохгүй шугамыг улаанаар будсан, учир нь тэр түүврээс гарсан итгэх завсар нийтлэгийн пропорцуудын жинхэнэ зөрүүг агуулаагүй байх байсан. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ci25ints-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.9: Нэг таамаглалын нийтлэг, параметрийн утга: <span class="math inline">\(p_1 - p_2 = 0.47.\)</span> Хорин тав өөр судалгаа бүгд өөр цэгэн үнэлгээ, SE, итгэх завсарт хүргэсэн. Гарт байгаа судалгаа нь хэвтээ шугамуудын нэг (цэнхэр шугам байгаасай!).’
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Итгэх түвшинг 95%, 90% эсвэл бүр 99% гэж сонгох нь үнэндээ тодорхой хэмжээгээр дур зоргын шинжтэй; гэхдээ энэ нь p-утгыг 0.05-аас (эсвэл тус тус 0.10, 0.01-ээс) бага бол “ялгарч байна” гэж тооцохдоо ашигласан логиктой холбоотой. Үнэхээр, ижил өгөгдөл, ижил математик хэрэгслээр шинжилгээ хийвэл 95%-ийн итгэх завсар болон 0.05 хязгаартай хоёр талт таамаглал шалгалт ижил дүгнэлт өгөхийг математикаар харуулж болно. Итгэх завсар болон таамаглал шалгалтын хоорондын тодорхой холбоог бүрэн гаргах нь энэ номын хүрээнээс гадуур юм.</p>
+</section></section><section id="sec-math-2prop" class="level2" data-number="17.3"><h2 data-number="17.3" class="anchored" data-anchor-id="sec-math-2prop">
+<span class="header-section-number">17.3</span> Пропорцийн зөрүүний математик загвар</h2>
+<section id="хоёр-пропорцийн-зөрүүний-хэлбэлзэл" class="level3" data-number="17.3.1"><h3 data-number="17.3.1" class="anchored" data-anchor-id="хоёр-пропорцийн-зөрүүний-хэлбэлзэл">
+<span class="header-section-number">17.3.1</span> Хоёр пропорцийн зөрүүний хэлбэлзэл</h3>
+<p><span class="math inline">\(\hat{p}\)</span>-ийн нэгэн адил зарим нөхцөл хангагдсан үед хоёр түүврийн пропорцуудын зөрүү <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span>-ийг хэвийн тархалтаар загварчилж болно. Нэгдүгээрт, илүү өргөн хараат бус байх нөхцөл шаардлагатай, хоёрдугаарт амжилт-бүтэлгүйтлийн нөхцөл хоёр бүлэгт хоёуланд нь хангагдсан байх ёстой.</p>
+<div class="important">
+<p><strong><span class="math inline">\(\hat{p}_1 -\hat{p}_2\)</span>-ийн түүврийн тархалт хэвийн байх нөхцлүүд.</strong></p>
+<p>Зөрүү <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span>-ийг дараах үед хэвийн тархалтаар загварчилж болно</p>
+<ol type="1">
+<li>
+<em>Хараат бус байдал</em> (өргөтгөсөн). Өгөгдөл нь хоёр бүлгийн дотор болон хооронд хараат бус. Ерөнхийдөө өгөгдөл хоёр хараат бус санамсаргүй түүврээс гарсан эсвэл рандомчилсон туршилтаас гарсан бол энэ хангагдана.</li>
+<li>
+<em>Амжилт-бүтэлгүйтлийн нөхцөл.</em> Амжилт-бүтэлгүйтлийн нөхцөл хоёр бүлэгт хоёуланд нь хангагдах бөгөөд бид бүлэг бүрт амжилт ба бүтэлгүйтлийг тусад нь шалгана. Өөрөөр хэлбэл, хоёр бүлэг тус бүрт дор хаяж 10 амжилт, 10 бүтэлгүйтэлтэй байх ёстой.</li>
+</ol>
+<p>Эдгээр нөхцөл хангагдсан үед <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span>-ийн стандарт алдаа нь:</p>
+<p><span class="math display">\[SE(\hat{p}_1 - \hat{p}_2) = \sqrt{\frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}}\]</span></p>
+<p>энд <span class="math inline">\(p_1\)</span> ба <span class="math inline">\(p_2\)</span> нь нийтлэгийн пропорцуудыг, <span class="math inline">\(n_1\)</span> ба <span class="math inline">\(n_2\)</span> нь түүврийн хэмжээг илэрхийлнэ.</p>
+<p>Ихэнх тохиолдолд стандарт алдааг ажиглагдсан өгөгдлөөр ойролцоолдгийг анхаарна уу:</p>
+<p><span class="math display">\[SE(\hat{p}_1 - \hat{p}_2) = \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}\]</span></p>
+<p>энд <span class="math inline">\(\hat{p}_1\)</span> ба <span class="math inline">\(\hat{p}_2\)</span> нь ажиглагдсан түүврийн пропорцуудыг, <span class="math inline">\(n_1\)</span> ба <span class="math inline">\(n_2\)</span> нь түүврийн хэмжээг илэрхийлнэ.</p>
+</div>
+<p>Алдааны хязгаар нь стандарт алдаагаар тодорхойлогддогийг санаарай. <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span>-ийн алдааны хязгаарыг <span class="math inline">\(SE(\hat{p}_1 - \hat{p}_2)\)</span>-аас шууд олж болно.</p>
+<div class="important">
+<p><strong><span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span>-ийн алдааны хязгаар.</strong></p>
+<p>Алдааны хязгаар нь <span class="math inline">\(z^\star \times \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}\)</span> бөгөөд энд <span class="math inline">\(z^\star\)</span>-ийг хэвийн тархалтын заасан процентилээс тооцдог.</p>
+</div>
+<p> </p>
+</section><section id="хоёр-пропорцийн-зөрүүний-итгэх-завсар" class="level3" data-number="17.3.2"><h3 data-number="17.3.2" class="anchored" data-anchor-id="хоёр-пропорцийн-зөрүүний-итгэх-завсар">
+<span class="header-section-number">17.3.2</span> Хоёр пропорцийн зөрүүний итгэх завсар</h3>
+<p> Хоёр пропорцийн зөрүүнд итгэх завсрын ерөнхий томьёог хэрэглэж болох бөгөөд бид цэгэн үнэлгээ болгон <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span>-ийг ашиглаж, <span class="math inline">\(SE\)</span>-ийн томьёог орлуулна:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{point estimate} \ &amp;\pm \  z^{\star} \ \times \ SE \\
+(\hat{p}_1 - \hat{p}_2) \ &amp;\pm \ z^{\star} \times \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}
+\end{aligned}
+\]</span></p>
+<div class="important">
+<p><strong>Хоёр пропорцийн зөрүү <span class="math inline">\(\hat{p}_1 -\hat{p}_2\)</span>-ийн стандарт алдаа.</strong></p>
+<p>Хэвийн загварын нөхцлүүд хангагдсан үед пропорцуудын зөрүү <span class="math inline">\(\hat{p}_1 -\hat{p}_2\)</span>-ийн <strong>хэлбэлзлийг</strong> дараах томьёо сайн дүрсэлнэ:</p>
+<p><span class="math display">\[SE(\hat{p}_1 -\hat{p}_2) = \sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}\]</span></p>
+</div>
+<div class="workedexample">
+<p>Зүрхний шигдээсийн улмаас зүрх уушгины сэхээн амьдруулалт (CPR) хийлгэж, дараа нь эмнэлэгт хэвтсэн өвчтөнүүдийн туршилтыг дахин авч үзье. Эдгээр өвчтөнүүдийг цус шингэрүүлэгч авсан эмчилгээний бүлэг, цус шингэрүүлэгч аваагүй хяналтын бүлэг гэж санамсаргүй хуваасан. Сонирхсон гарааны хувьсагч нь өвчтөнүүд дор хаяж 24 цагийн турш амьд үлдсэн эсэх байв. Үр дүнг <a href="foundations-errors.html#tbl-cpr-summary" class="quarto-xref">Table&nbsp;<span>14.2</span></a>-д харуулав. Түүврийн пропорцуудын зөрүүг хэвийн тархалтаар загварчилж болох эсэхийг шалга.</p>
+<hr>
+<p>Эхлээд хараат бус байдлыг шалгана: энэ нь рандомчилсон туршилт тул ажиглалтууд хараат бус гэж үзэх нь үндэслэлтэй. Дараа нь бүлэг бүрийн амжилт-бүтэлгүйтлийн нөхцлийг шалгана. Туршилтын бүлэг бүрт дор хаяж 10 амжилт, 10 бүтэлгүйтэл бий (11, 14, 39, 26), иймд энэ нөхцөл мөн хангагдана. Хоёр нөхцөл хоёулаа хангагдсан тул эдгээр өгөгдлийн хувьд түүврийн пропорцуудын зөрүүг хэвийн тархалтаар үндэслэлтэйгээр загварчилж болно.</p>
+</div>
+<div class="workedexample">
+<p>CPR судалгааны амьд үлдэлтийн түвшний зөрүүний 90%-ийн итгэх завсрыг байгуулж, тайлбарла.</p>
+<hr>
+<p>Эмчилгээний бүлгийн амьд үлдэлтийн түвшинд <span class="math inline">\(p_T\)</span>, хяналтын бүлгийнхэд <span class="math inline">\(p_C\)</span>-ийг ашиглана:</p>
+<p><span class="math display">\[\hat{p}_{T} - \hat{p}_{C} = \frac{14}{40} - \frac{11}{50}  = 0.35 - 0.22 = 0.13\]</span></p>
+<p>Өмнө өгсөн стандарт алдааны томьёог ашиглана. Нэг түүврийн пропорцийн тохиолдлын адил итгэх завсрын нөхцөлд томьёонд пропорц бүрийн түүврийн үнэлгээг ашиглана:</p>
+<p><span class="math display">\[SE \approx \sqrt{\frac{0.35 (1 - 0.35)}{40} + \frac{0.22 (1 - 0.22)}{50}}  = 0.095\]</span></p>
+<p>90%-ийн итгэх завсарт <span class="math inline">\(z^{\star} = 1.65\)</span>-г ашиглана:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{point estimate} \ &amp;\pm \ z^{\star} \ \times \ SE \\
+0.13 \ &amp;\pm \ 1.65 \ \times \ 0.095 \\
+(-0.027 \ &amp;, \ 0.287)
+\end{aligned}
+\]</span></p>
+<p>Цус шингэрүүлэгч авсан хүмүүсийн амьд үлдэх боломж хяналтын бүлгийнхээс 2.7%-иар бага байхаас 28.7%-иар их байх хүртэл завсарт оршино гэдэгт бид 90% итгэлтэй байна. Завсарт 0% агуулагдаж байгаа тул CPR хийлгэсний дараа эмнэлэгт хэвтсэн зүрхний шигдээстэй өвчтөнүүдэд цус шингэрүүлэгч тус болох уу, хор болох уу гэдгийг хэлэх хангалттай мэдээлэл бидэнд алга.</p>
+<p>Бодлогыг 90% гэж өндөр итгэх түвшин (95% эсвэл 99% гэх мэт) шаардлагагүй гэдгийг заахын тулд тавьсныг анхаарна уу. Итгэх түвшин бага байх нь алдааны боломжийг нэмэгдүүлдэг ч завсрыг илүү нарийн болгодог.</p>
+</div>
+<div class="guidedpractice">
+<p>Зүрх судасны үйл явдлыг бууруулахад загасны тосны үр дүнг үнэлэх 5 жилийн туршилт явуулсан бөгөөд субъект бүрийг хоёр эмчилгээний бүлгийн аль нэгэнд санамсаргүй хуваарилсан <span class="citation" data-cites="Manson:2019">(<a href="references.html#ref-Manson:2019" role="doc-biblioref"><span class="nocase">Manson et al.</span> 2019</a>)</span>. Бид <a href="#tbl-fish-oil-data" class="quarto-xref">Table&nbsp;<span>17.2</span></a>-д жагсаасан өвчтөнүүдийн зүрхний шигдээсийн гарааг авч үзнэ.</p>
+<p>Судалгааны өвчтөнүүдээр сайн төлөөлөгдөх өвчтөнүүдийн хувьд загасны тосны зүрхний шигдээсэд үзүүлэх нөлөөний 95%-ийн итгэх завсрыг байгуул. Мөн завсрыг судалгааны нөхцөлд тайлбарла.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+</div>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-fish-oil-data" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fish-oil-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17.2: n-3 &lt;U+0442&gt;&lt;U+043E&gt;&lt;U+0441&gt;&lt;U+043D&gt;&lt;U+044B&gt; &lt;U+0445&gt;&lt;U+04AF&gt;&lt;U+0447&gt;&lt;U+043B&gt;&lt;U+0438&gt;&lt;U+0439&gt;&lt;U+043D&gt; &lt;U+043D&gt;&lt;U+044D&gt;&lt;U+043C&gt;&lt;U+044D&gt;&lt;U+043B&gt;&lt;U+0442&gt; &lt;U+0431&gt;&lt;U+043E&gt;&lt;U+043B&gt;&lt;U+043E&gt;&lt;U+043D&gt; &lt;U+0445&gt;&lt;U+043E&gt;&lt;U+043B&gt;&lt;U+0431&gt;&lt;U+043E&gt;&lt;U+0433&gt;&lt;U+0434&gt;&lt;U+043E&gt;&lt;U+0445&gt; &lt;U+044D&gt;&lt;U+0440&gt;&lt;U+04AF&gt;&lt;U+04AF&gt;&lt;U+043B&gt; &lt;U+043C&gt;&lt;U+044D&gt;&lt;U+043D&gt;&lt;U+0434&gt;&lt;U+0438&gt;&lt;U+0439&gt;&lt;U+043D&gt; &lt;U+0430&gt;&lt;U+0448&gt;&lt;U+0433&gt;&lt;U+0438&gt;&lt;U+0439&gt;&lt;U+043D&gt; &lt;U+0441&gt;&lt;U+0443&gt;&lt;U+0434&gt;&lt;U+0430&gt;&lt;U+043B&gt;&lt;U+0433&gt;&lt;U+0430&gt;&lt;U+0430&gt;&lt;U+043D&gt;&lt;U+044B&gt; &lt;U+04AF&gt;&lt;U+0440&gt; &lt;U+0434&gt;&lt;U+04AF&gt;&lt;U+043D&gt;.
+</figcaption><div aria-describedby="tbl-fish-oil-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th"></th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">heart attack</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">no event</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Total</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 7em;">fish oil</td>
+<td style="text-align: right; width: 7em;">145</td>
+<td style="text-align: right; width: 7em;">12788</td>
+<td style="text-align: right; width: 7em;">12933</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 7em;">placebo</td>
+<td style="text-align: right; width: 7em;">200</td>
+<td style="text-align: right; width: 7em;">12738</td>
+<td style="text-align: right; width: 7em;">12938</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="data">
+<p><a href="http://openintrostat.github.io/openintro/reference/fish_oil.html"><code>fish_oil_18</code></a> өгөгдлийг <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.</p>
+</div>
+</section><section id="sec-test-prop-pool" class="level3" data-number="17.3.3"><h3 data-number="17.3.3" class="anchored" data-anchor-id="sec-test-prop-pool">
+<span class="header-section-number">17.3.3</span> Хоёр пропорцийн зөрүүний таамаглал шалгалт</h3>
+<p>SE тооцоолох болон техникийн нөхцлүүдийг шалгах дэлгэрэнгүй нь итгэх завсрынхтай маш төстэй. Гэвч тэг таамаглал <span class="math inline">\(p_1 - p_2 = 0\)</span> байх үед бид SE-г үнэлэх болон амжилт-бүтэлгүйтлийн нөхцлийг шалгахад <strong>нэгтгэсэн пропорц</strong> хэмээх тусгай пропорцыг ашиглана.</p>
+<div class="important">
+<p><strong><span class="math inline">\(H_0\)</span> нь <span class="math inline">\(p_1 - p_2 = 0\)</span> үед нэгтгэсэн пропорцыг ашигла.</strong></p>
+<p>Тэг таамаглал нь пропорцууд тэнцүү гэсэн үед амжилт-бүтэлгүйтлийн нөхцлийг шалгах болон стандарт алдааг үнэлэхэд амжилтын нэгтгэсэн пропорц <span class="math inline">\((\hat{p}_{\textit{pool}})\)</span>-ийг ашигла:</p>
+<p><span class="math display">\[\hat{p}_{\textit{pool}} = \frac{\text{number of successes}}{\text{number of cases}} = \frac{\hat{p}_1 n_1 + \hat{p}_2 n_2}{n_1 + n_2}\]</span></p>
+<p>Энд <span class="math inline">\(\hat{p}_1 n_1\)</span> нь 1-р түүвэрт байгаа амжилтын тоог илэрхийлнэ, учир нь <span class="math inline">\(\hat{p}_1 = \frac{\text{number of successes in sample 1}}{n_1}.\)</span></p>
+<p>Үүнтэй адил <span class="math inline">\(\hat{p}_2 n_2\)</span> нь 2-р түүвэрт байгаа амжилтын тоог илэрхийлнэ.</p>
+</div>
+<div class="important">
+<p><strong>Хоёр пропорцийг үнэлэх шалгуур статистик нь Z байна.</strong></p>
+<p>Z оноо нь хоёр түүврийн пропорц хэр зөрж байгааг пропорцуудын зөрүүний хүлээгдэж буй хэлбэлзэлтэй харьцуулсан харьцаа юм.</p>
+<p><span class="math display">\[Z = \frac{(\hat{p}_1 - \hat{p}_2) - 0}{\sqrt{\hat{p}_{pool}(1-\hat{p}_{pool}) \bigg(\frac{1}{n_1} + \frac{1}{n_2} \bigg)}}\]</span></p>
+<p>Тэг таамаглал үнэн, нөхцлүүд хангагдсан үед Z нь стандарт хэвийн тархалттай байна. Амжилтын нэгтгэсэн пропорцийн тооцоог доорх хүрээнээс үзнэ үү.</p>
+<p>Нөхцлүүд:</p>
+<ul>
+<li>Хараат бус ажиглалтууд</li>
+<li>Том түүвэр: <span class="math inline">\((n_1 p_1 \geq 10\)</span> ба <span class="math inline">\(n_1 (1-p_1) \geq 10\)</span> ба <span class="math inline">\(n_2 p_2 \geq 10\)</span> ба <span class="math inline">\(n_2 (1-p_2) \geq 10)\)</span>
+</li>
+<li>Нөхцлүүдийг дараахыг ашиглан шалга: <span class="math inline">\((n_1 \hat{p}_{\textit{pool}} \geq 10\)</span> ба <span class="math inline">\(n_1 (1-\hat{p}_{\textit{pool}}) \geq 10\)</span> ба <span class="math inline">\(n_2 \hat{p}_{\textit{pool}}\geq 10\)</span> ба <span class="math inline">\(n_2 (1-\hat{p}_{\textit{pool}}) \geq 10)\)</span>
+</li>
+</ul>
+</div>
+<p>Маммограмм нь хөхний хорт хавдрыг шалгахад хэрэглэдэг рентген процедур юм. Маммограммыг ашиглах ёстой эсэх нь маргаантай хэлэлцүүлгийн нэг хэсэг бөгөөд энэ нь <span class="math inline">\(H_0\)</span> нь <span class="math inline">\(p_1 - p_2 = 0\)</span> (эсвэл адилхан хэлбэл <span class="math inline">\(p_1 = p_2)\)</span> үед 2 пропорцийн таамаглал шалгалтын талаар суралцах бидний дараагийн жишээний сэдэв юм.</p>
+<p>Эмэгтэй гэж тодорхойлсон бараг 90,000 оролцогчтой 30 жилийн судалгаа явуулсан. 5 жилийн шинжилгээний хугацаанд оролцогч бүрийг хоёр бүлгийн аль нэгэнд санамсаргүй хуваарилсан: эхний бүлгийн оролцогчид хөхний хорт хавдрыг илрүүлэх тогтмол маммограмм хийлгэсэн бол хоёр дахь бүлгийн оролцогчид маммограмм биш, хөхний хорт хавдрын тогтмол үзлэгт хамрагдсан. Судалгааны дараагийн 25 жилд ямар ч оролцоо хийгээгүй бөгөөд бид 30 жилийн бүх хугацаанд хөхний хорт хавдраас үүдэлтэй нас баралтыг авч үзнэ. Судалгааны үр дүнг <a href="#tbl-mammogramStudySummaryTable" class="quarto-xref">Table&nbsp;<span>17.3</span></a>-д нэгтгэв.</p>
+<div class="data">
+<p><a href="http://openintrostat.github.io/openintro/reference/mammogram.html"><code>mammogram</code></a> өгөгдлийг <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.</p>
+</div>
+<p>Хэрэв маммограмм нь маммограмм биш хөхний хорт хавдрын үзлэгээс хамаагүй үр дүнтэй бол хяналтын бүлэгт хөхний хорт хавдраас нэмэлт нас баралт гарна гэж бид хүлээнэ. Нөгөө талаас, маммограмм нь тогтмол хөхний хорт хавдрын үзлэгээс бага үр дүнтэй бол маммограммын бүлэгт хөхний хорт хавдрын нас баралт нэмэгдэнэ гэж бид хүлээнэ.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-mammogramStudySummaryTable" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mammogramStudySummaryTable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17.3: &lt;U+0425&gt;&lt;U+04E9&gt;&lt;U+0445&gt;&lt;U+043D&gt;&lt;U+0438&gt;&lt;U+0439&gt; &lt;U+0445&gt;&lt;U+043E&gt;&lt;U+0440&gt;&lt;U+0442&gt; &lt;U+0445&gt;&lt;U+0430&gt;&lt;U+0432&gt;&lt;U+0434&gt;&lt;U+0440&gt;&lt;U+044B&gt;&lt;U+043D&gt; &lt;U+0441&gt;&lt;U+0443&gt;&lt;U+0434&gt;&lt;U+0430&gt;&lt;U+043B&gt;&lt;U+0433&gt;&lt;U+0430&gt;&lt;U+0430&gt;&lt;U+043D&gt;&lt;U+044B&gt; &lt;U+0445&gt;&lt;U+0443&gt;&lt;U+0440&gt;&lt;U+0430&gt;&lt;U+0430&gt;&lt;U+043D&gt;&lt;U+0433&gt;&lt;U+0443&gt;&lt;U+0439&gt; &lt;U+04AF&gt;&lt;U+0440&gt; &lt;U+0434&gt;&lt;U+04AF&gt;&lt;U+043D&gt;.
+</figcaption><div aria-describedby="tbl-mammogramStudySummaryTable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+Death from breast cancer?
+</div></th>
+</tr>
+<tr class="even">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Treatment</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Yes</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">No</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">control</td>
+<td style="text-align: right;">505</td>
+<td style="text-align: right;">44,405</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mammogram</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">44,425</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="guidedpractice">
+<p>Энэ судалгаа нь туршилт уу, эсвэл ажиглалтын судалгаа юу?<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+</div>
+<div class="guidedpractice">
+<p>Маммограммын болон хяналтын бүлгүүдийн хөхний хорт хавдрын нас баралтад зөрүү байсан эсэхийг шалгах таамаглалуудыг тавь.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+</div>
+<p>Маммограммыг дүрсэлсэн судалгааны асуулт нь тодорхой таамаглалуудыг шийдвэрлэхээр (параметрийн итгэх завсраас ялгаатай нь) бүтээгдсэн. Таамаглал шалгалтын бүтцийг бүрэн ашиглахын тулд бид (таамаглал шалгалтад үргэлж хийдэг шиг) тэг таамаглал үнэн гэсэн нөхцөлд санамсаргүй байдлыг үнэлнэ. <a href="#tbl-mammogramStudySummaryTable" class="quarto-xref">Table&nbsp;<span>17.3</span></a>-ийн өгөгдлийг ашиглан таамаглал шалгалтаар судалгааны үр дүнг шинжлэхэд хэвийн тархалтыг ашиглах нөхцлүүдийг шалгана.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat{p}_{\textit{pool}}
+    &amp;= \frac
+        {\text{number of patients who died from breast cancer in the entire study}}
+        {\text{number of patients in the entire study}} \\
+    &amp;= \frac{500 + 505}{500 + \text{44,425} + 505 + \text{44,405}} \\
+    &amp;= 0.0112
+\end{aligned}
+\]</span></p>
+<p>Энэ пропорц нь судалгаа бүхэлдээ хөхний хорт хавдрын нас баралтын түвшний үнэлгээ бөгөөд <em><span class="math inline">\(p_{MGM} = p_{C}\)</span> гэсэн тэг таамаглал үнэн бол</em> <span class="math inline">\(p_{MGM}\)</span> ба <span class="math inline">\(p_{C}\)</span> пропорцуудын бидний хамгийн сайн үнэлгээ юм. Бид мөн стандарт алдааг тооцоход энэхүү нэгтгэсэн пропорцыг ашиглана.</p>
+<div class="workedexample">
+<p>Энэ судалгаанд пропорцуудын зөрүүг хэвийн тархалтаар загварчлах нь үндэслэлтэй юу?</p>
+<hr>
+<p>Өвчтөнүүдийг рандомчилсан тул ажиглалтууд бүлэг бүрийн дотор болон эмчилгээний бүлгүүдийн хооронд хараат бус гэж үзэж болно. Мөн бүлэг бүрийн амжилт-бүтэлгүйтлийн нөхцлийг шалгах ёстой. Тэг таамаглалын дор <span class="math inline">\(p_{MGM}\)</span> ба <span class="math inline">\(p_{C}\)</span> пропорцууд тэнцүү тул бид амжилт-бүтэлгүйтлийн нөхцлийг <span class="math inline">\(H_0\)</span>-ийн дор эдгээр утгуудын хамгийн сайн үнэлгээгээр, өөрөөр хэлбэл хоёр түүврийн нэгтгэсэн пропорц <span class="math inline">\(\hat{p}_{\textit{pool}} = 0.0112\)</span>-аар шалгана:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat{p}_{\textit{pool}} \times n_{MGM}
+      &amp;= 0.0112 \times \text{44,925} = 503\\
+(1 - \hat{p}_{\textit{pool}}) \times n_{MGM}
+      &amp;= 0.9888 \times \text{44,925} = \text{44,422} \\
+  \hat{p}_{\textit{pool}} \times n_{C}
+      &amp;= 0.0112 \times \text{44,910} = 503\\
+  (1 - \hat{p}_{\textit{pool}}) \times n_{C}
+      &amp;= 0.9888 \times \text{44,910} = \text{44,407}
+\end{aligned}
+\]</span></p>
+<p>Бүх утга дор хаяж 10 тул амжилт-бүтэлгүйтлийн нөхцөл хангагдана. Хоёр нөхцөл хоёулаа хангагдсан тул бид пропорцуудын зөрүүг хэвийн тархалтаар найдвартай загварчилж болно.</p>
+</div>
+<p>Өмнөх жишээнд нэгтгэсэн пропорцыг амжилт-бүтэлгүйтлийн нөхцлийг шалгахад ашигласан<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. Дараагийн жишээнд нэгтгэсэн пропорц ашиглагддаг өөр нэг газрыг, өөрөөр хэлбэл стандарт алдааны тооцоог харна.</p>
+<div class="workedexample">
+<p>Хоёр бүлгийн хөхний хорт хавдрын нас баралтын түвшний зөрүүний цэгэн үнэлгээг тооцоолж, стандарт алдааг тооцоолохдоо нэгтгэсэн пропорц <span class="math inline">\(\hat{p}_{\textit{pool}} = 0.0112\)</span>-ийг ашигла.</p>
+<hr>
+<p>Хөхний хорт хавдрын нас баралтын түвшний зөрүүний цэгэн үнэлгээ нь</p>
+<p><span class="math display">\[
+\hat{p}_{MGM} - \hat{p}_{C} = \frac{500}{500 + 44,425} - \frac{505}{505 + 44,405} = 0.01113 - 0.01125 = -0.00012
+\]</span></p>
+<p>Маммограммын бүлгийн хөхний хорт хавдрын нас баралтын түвшин хяналтын бүлгийнхээс 0.012%-иар бага байв. Дараа нь стандарт алдааг <em>нэгтгэсэн пропорц</em> <span class="math inline">\(\hat{p}_{\textit{pool}}\)</span><em>-ийг ашиглан</em> тооцно:</p>
+<p><span class="math display">\[SE = \sqrt{\frac{\hat{p}_{\textit{pool}}(1-\hat{p}_{\textit{pool}})}{n_{MGM}} + \frac{\hat{p}_{\textit{pool}}(1-\hat{p}_{\textit{pool}})}{n_{C}}}= 0.00070\]</span></p>
+</div>
+<div class="workedexample">
+<p>Цэгэн үнэлгээ <span class="math inline">\(\hat{p}_{MGM} - \hat{p}_{C} = -0.00012\)</span> ба стандарт алдаа <span class="math inline">\(SE = 0.00070\)</span>-ийг ашиглан таамаглал шалгалтын p-утгыг тооцоолж, дүгнэлт бич.</p>
+<hr>
+<p>Эхлээд шалгуур статистикийг тооцоолж, зураг зурна:</p>
+<p><span class="math display">\[Z = \frac{\text{point estimate} - \text{null value}}{SE} = \frac{-0.00012 - 0}{0.00070} = -0.17\]</span></p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="inference-two-props_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="inference-two-props_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Доод сүүлийн талбай нь 0.4325 бөгөөд p-утгыг олохын тулд үүнийг хоёр дахин нэмэгдүүлж 0.8650 гэж авна. Энэ p-утга 0.05-аас их тул бид тэг таамаглалыг няцаахгүй. Өөрөөр хэлбэл, тэг таамаглал үнэн бол хөхний хорт хавдрын нас баралтын түвшний зөрүү зүгээр л санамсаргүй тохиолдлоор гарсан байх магадлалтай. Иймд бид маммограмм нь тогтмол хөхний үзлэгтэй харьцуулахад ашиг тус эсвэл хор хохирол үзүүлж байгааг ажиглахгүй байна.</p>
+</div>
+<p>Маммограмм нь ашиг тус, хор хохиролгүй гэж дүгнэж болох уу? Маммограммын судалгааг мөн бусад эмнэлгийн судалгааг хянахад санаж байх хэдэн зүйл энд байна:</p>
+<ul>
+<li>Бид тэг таамаглалыг няцаахгүй, энэ нь маммограмм хөхний хорт хавдрын нас баралтыг бууруулдаг эсвэл нэмэгдүүлдэг гэж дүгнэх хангалттай нотолгоо бидэнд байхгүй гэсэн үг.</li>
+<li>Хэрэв маммограмм тус болдог эсвэл хор болдог бол өгөгдөл нөлөө нь тийм ч том биш гэдгийг харуулж байна.</li>
+<li>Маммограмм нь маммограмм биш хөхний үзлэгээс илүү эсвэл бага үнэтэй юу? Хэрэв нэг сонголт нөгөөгөөсөө хамаагүй үнэтэй бөгөөд тодорхой ашиг өгөхгүй бол бид хямд сонголт руу хазайх ёстой.</li>
+<li>Судалгааны зохиогчид мөн маммограмм нь хөхний хорт хавдрыг хэт оношлоход хүргэдгийг олсон, энэ нь зарим хөхний хорт хавдар олдсон (эсвэл олдсон гэж үзсэн) боловч эдгээр хавдар өвчтөнүүдийн амьдралын туршид шинж тэмдэг үүсгэхгүй байсан гэсэн үг. Өөрөөр хэлбэл, хөхний хорт хавдрын шинж тэмдэг илрэхээс өмнө өөр зүйл өвчтөнийг үхүүлэх байсан. Энэ нь зарим өвчтөнүүд хөхний хорт хавдрын эмчилгээг шаардлагагүйгээр авсан байж болохыг, мөн энэ эмчилгээ нь харгалзах ёстой өөр нэг зардал гэсэн үг. Хэт оношлолт нь өвчтөнүүдэд шаардлагагүй бие махбодийн эсвэл сэтгэл санааны хор хохирол учруулж болохыг мөн хүлээн зөвшөөрөх нь чухал.</li>
+</ul>
+<p>Эдгээр анхаарууштай зүйлс нь эмнэлгийн тусламж болон эмчилгээний зөвлөмжийн нарийн төвөгтэй байдлыг онцолж байна. Эмнэлгийн эмчилгээг судалдаг мэргэжилтнүүд болон эмнэлгийн зөвлөлүүд дээрх зэрэг анхаарууштай зүйлсийг ашиглан одоогийн нотолгоонд суурилсан хамгийн сайн зөвлөмжөө гаргадаг.</p>
+</section></section><section id="sec-chp17-review" class="level2" data-number="17.4"><h2 data-number="17.4" class="anchored" data-anchor-id="sec-chp17-review">
+<span class="header-section-number">17.4</span> Бүлгийн тойм</h2>
+<section id="хураангуй" class="level3" data-number="17.4.1"><h3 data-number="17.4.1" class="anchored" data-anchor-id="хураангуй">
+<span class="header-section-number">17.4.1</span> Хураангуй</h3>
+<p>Сонирхож буй параметр нь хоёр бүлгийн нийтлэгийн пропорцуудын зөрүү байх үед рандомчлолын шалгалт, бутстрэп, математик загварчлалыг хэрэглэж болно. Итгэх завсрын хувьд бүлэг бүрээс тусад нь бутстрэп хийх нь түүврийн пропорцуудын зөрүүний түүврийн тархалтыг өгнө; түүврийн хэмжээ амжилт-бүтэлгүйтлийн нөхцлүүдийг хангахуйц, мөн өгөгдөл бүх нийтлэгийг төлөөлөхүйц том байвал математик загвар ижил төстэй тархалтын хэлбэрийг харуулна. Зарим өгөгдлийн багц жинхэнэ параметрийг агуулаагүй итгэх завсар гаргах нь хэлбэлзлийн мөн чанар гэдгийг санаарай! Насан туршдаа байгуулсан итгэх завсруудын ойролцоогоор 95% нь сонирхсон параметрийг агуулах бөгөөд ойролцоогоор 5% нь агуулахгүй. Таамаглал шалгалтын хувьд тайлбарлагч хувьсагчийг давтан рандомчилсноор тэг таамаглалын дор гарч болох түүврийн пропорцуудын зөрүүний тэг тархалтыг үүсгэнэ. Түүврийн хэмжээ амжилт-бүтэлгүйтлийн нөхцлүүдийг хангахуйц том бол рандомчлол болон математик загвар ижил төстэй тэг тархалттай байна.</p>
+</section><section id="нэр-томьёо" class="level3" data-number="17.4.2"><h3 data-number="17.4.2" class="anchored" data-anchor-id="нэр-томьёо">
+<span class="header-section-number">17.4.2</span> Нэр томьёо</h3>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-17" class="quarto-xref">Table&nbsp;<span>17.4</span></a>-д үзүүлсэн. Эдгээр нэр томьёоны зарим нь юу гэсэн утгатай болох нь тодорхойгүй байвал текст рүү буцаж тодорхойлолтуудыг нь дахин хянахыг зөвлөж байна. Тэдгээрийг <strong>тод бичвэр</strong> хэлбэрээр хялбархан олж харах боломжтой.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-terms-chp-17" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-17-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17.4: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+04AF&gt;&lt;U+043B&gt;&lt;U+044D&gt;&lt;U+0433&gt;&lt;U+0442&gt; &lt;U+0442&gt;&lt;U+0430&gt;&lt;U+043D&gt;&lt;U+0438&gt;&lt;U+043B&gt;&lt;U+0446&gt;&lt;U+0443&gt;&lt;U+0443&gt;&lt;U+043B&gt;&lt;U+0441&gt;&lt;U+0430&gt;&lt;U+043D&gt; &lt;U+043D&gt;&lt;U+044D&gt;&lt;U+0440&gt; &lt;U+0442&gt;&lt;U+043E&gt;&lt;U+043C&gt;&lt;U+044C&gt;&lt;U+0451&gt;&lt;U+043E&gt;.
+</figcaption><div aria-describedby="tbl-terms-chp-17-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">SE difference in proportions</td>
+<td style="text-align: left; width: 12em;">Z score two proportions</td>
+<td style="text-align: left; width: 12em;">point estimate</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">SE interval</td>
+<td style="text-align: left; width: 12em;">percentile interval</td>
+<td style="text-align: left; width: 12em;">pooled proportion</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section id="sec-chp17-exercises" class="level2" data-number="17.5"><h2 data-number="17.5" class="anchored" data-anchor-id="sec-chp17-exercises">
+<span class="header-section-number">17.5</span> Дасгалууд</h2>
+<p>Сондгой дугаартай дасгалуудын хариултыг <a href="exercise-solutions.html#sec-exercise-solutions-17" class="quarto-xref">Хавсралт&nbsp;<span>A.17</span></a>-аас олж болно.</p>
+<div class="exercises">
+<ol type="1">
+<li>
+<p><strong>Disaggregating Asian American tobacco use, hypothesis testing.</strong> Understanding cultural differences in tobacco use across different demographic groups can lead to improved health care education and treatment. A recent study disaggregated tobacco use across Asian American ethnic groups including Asian-Indian (n = 4,373), Chinese (n = 4,736), and Filipino (n = 4,912), in comparison to non-Hispanic Whites (n = 275,025). The number of current smokers in each group was reported as Asian-Indian (n = 223), Chinese (n = 279), Filipino (n = 609), and non-Hispanic Whites (n = 50,880). <span class="citation" data-cites="Rao:2021">(<a href="references.html#ref-Rao:2021" role="doc-biblioref">Rao et al. 2021</a>)</span></p>
+<p>To determine whether the proportion of Asian-Indian Americans who are current smokers is different from the proportion of Chinese Americans who are smokers, a randomization simulation was performed.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-two-props_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="inference-two-props_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>In both words and symbols provide the parameter and statistic of interest for this study. Do you know the numerical value of either the parameter or statistic of interest? If so, provide the numerical value.</p></li>
+<li><p>The histogram above provides the sampling distribution (under randomization) for <span class="math inline">\(\hat{p}_{Asian-Indian} - \hat{p}_{Chinese}\)</span> under repeated null randomizations (<span class="math inline">\(\hat{p}\)</span> is the proportion in the sample who are current smokers). Estimate the standard error of <span class="math inline">\(\hat{p}_{Asian-Indian} - \hat{p}_{Chinese}\)</span> based on the randomization histogram.</p></li>
+<li><p>Consider the hypothesis test to determine if there is a difference in proportion of Asian-Indian Americans as compared to Chinese Americans who are current smokers. Write out the null and alternative hypotheses, estimate a p-value using the randomization histogram, and conclude the test in the context of the problem.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="2" type="1">
+<li>
+<p><strong>Malaria vaccine effectiveness, hypothesis test.</strong> With no currently licensed vaccines to inhibit malaria, good news was welcomed with a recent study reporting long-awaited vaccine success for children in Burkina Faso. With 450 children randomized to either one of two different doses of the malaria vaccine or a control vaccine, 89 of 292 malaria vaccine and 106 out of 147 control vaccine children contracted malaria within 12 months after the treatment. <span class="citation" data-cites="Datoo:2021">(<a href="references.html#ref-Datoo:2021" role="doc-biblioref"><span class="nocase">Datoo et al.</span> 2021</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-two-props_files/figure-html/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="inference-two-props_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>In both words and symbols provide the parameter and statistic of interest for this study. Do you know the numerical value of either the parameter or statisic of interest? If so, provide the numerical value.</p></li>
+<li><p>The histogram above provides the sampling distribution (under randomization) for <span class="math inline">\(\hat{p}_{malaria} - \hat{p}_{control}\)</span> under repeated null randomizations (<span class="math inline">\(\hat{p}\)</span> is the proportion of children in the sample who contracted malaria). Estimate the standard error of <span class="math inline">\(\hat{p}_{malaria} - \hat{p}_{control}\)</span> based on the randomization histogram.</p></li>
+<li><p>Consider the hypothesis test constructed to show a lower proportion of children contracting malaria on the malaria vaccine as compared to the control vaccine. Write out the null and alternative hypotheses, estimate a p-value using the randomization histogram, and conclude the test in the context of the problem.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="3" type="1">
+<li>
+<p><strong>Disaggregating Asian American tobacco use, confidence interval.</strong> Based on a study on the degree to which smoking practices differ across ethnic groups. a confidence interval for the difference in current smoking status for Filipino versus Chinese Americans is desired. <span class="citation" data-cites="Rao:2021">(<a href="references.html#ref-Rao:2021" role="doc-biblioref">Rao et al. 2021</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-two-props_files/figure-html/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="inference-two-props_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Consider the bootstrap distribution of difference in sample proportions of current smokers (Filipino Americans minus Chinese Americans) in 1,000 bootstrap repetitions as above. Estimate the standard error of the difference in sample proportions, as seen in the histogram.</p></li>
+<li><p>Using the standard error from the bootstrap distribution, find a 95% bootstrap SE confidence interval for the true difference in proportion of current smokers (Filipino Americans minus Chinese Americans) in the population. Interpret the interval in the context of the problem.</p></li>
+<li><p>Using the entire bootstrap distribution, find a 95% bootstrap percentile confidence interval for the true difference in proportion of current smokers (Filipino Americans minus Chinese Americans) in the population. Interpret the interval in the context of the problem.</p></li>
+</ol>
+</li>
+<li>
+<p><strong>Malaria vaccine effectiveness, confidence interval.</strong> With no currently licensed vaccines to inhibit malaria, good news was welcomed with a recent study reporting long-awaited vaccine success for children in Burkina Faso. With 450 children randomized to either one of two different doses of the malaria vaccine or a control vaccine, 89 of 292 malaria vaccine and 106 out of 147 control vaccine children contracted malaria within 12 months after the treatment. <span class="citation" data-cites="Datoo:2021">(<a href="references.html#ref-Datoo:2021" role="doc-biblioref"><span class="nocase">Datoo et al.</span> 2021</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-two-props_files/figure-html/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="inference-two-props_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Consider the bootstrap distribution of difference in sample proportions of children who contracted malaria (malaria vaccine minus control vaccine) in 1000 bootstrap repetitions as above. Estimate the standard error of the difference in sample proportions, as seen in the histogram.</p></li>
+<li><p>Using the standard error from the bootstrap distribution, find a 95% bootstrap SE confidence interval for the true difference in proportion of children who contract malaria (malaria vaccine minus control vaccine) in the population. Interpret the interval in the context of the problem.</p></li>
+<li><p>Using the entire bootstrap distribution, find a 95% bootstrap percentile confidence interval for the true difference in proportion of children who contract malaria (malaria vaccine minus control vaccine) in the population. Interpret the interval in the context of the problem.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="5" type="1">
+<li>
+<p><strong>COVID-19 and degree completion.</strong> A 2021 Gallup poll surveyed 3,941 students pursuing a bachelor’s degree and 2,064 students pursuing an associate degree (students were not randomly selected but were weighted so as to represent a random selection of currently enrolled US college students). The poll found that 51% of the bachelor’s degree students and 44% of associate degree students said that the COVID-19 pandemic will negatively impact their ability to complete the degree. <span class="citation" data-cites="data:gallupcollegeimpact">(<a href="references.html#ref-data:gallupcollegeimpact" role="doc-biblioref">Gallup 2021</a>)</span></p>
+<p>Below are two histograms generated with different computational approaches (both use 1,000 repetitions) to research questions which could be asked of these data. One of the histograms can be used to do a randomization test on whether the proportions of bachelor’s and associate students who think the COVID-19 pandemic will negatively impact their ability to complete the degree. The other histogram is a bootstrap distribution used to quantify the difference in the proportions of bachelor’s and associate’s students who feel this way.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-two-props_files/figure-html/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="inference-two-props_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Are the center and standard error of the two graphs approximately the same? Explain.</p></li>
+<li><p>Write a research question that can be addressed using the histogram generated with computational method A.</p></li>
+<li><p>Write a research question that can addressed using the histogram generated with computational method B.</p></li>
+</ol>
+</li>
+<li>
+<p><strong>Renewable energy.</strong> A 2021 Gallup poll surveyed 5,447 randomly sampled US adults who are Republican (or Republican leaning) and 7,962 who are Democrats (or Democrat leaning). 31% of Republicans and 81% of Democrats said “government regulations are necessary to encourage businesses and consumers to rely more on renewable energy sources”. <span class="citation" data-cites="data:gallupcollegeimpact">(<a href="references.html#ref-data:gallupcollegeimpact" role="doc-biblioref">Gallup 2021</a>)</span></p>
+<p>Below are two histograms generated with different computational approaches (both use 1,000 repetitions) to research questions which could be asked of these data. One of the histograms can be used to do a randomization test on whether the proportions of Republicans and Democrats who think government regulations are necessary to encourage businesses and consumers to rely more on renewable energy sources are different. The other histogram is a bootstrap distribution used to quantify the difference in the proportions of Republicans and Democrats who agree with this statement.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-two-props_files/figure-html/unnamed-chunk-16-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="inference-two-props_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li><p>Are the center and standard error of the two graphs approximately the same? Explain.</p></li>
+<li><p>Write a research question that can addressed using the histogram generated with computational method A.</p></li>
+<li><p>Write a research question that can addressed using the histogram generated with computational method B.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="7" type="1">
+<li>
+<p><strong>HIV in sub-Saharan Africa.</strong> In July 2008 the US National Institutes of Health announced that it was stopping a clinical study early because of unexpected results. The study population consisted of HIV-infected women in sub-Saharan Africa who had been given single dose Nevaripine (a treatment for HIV) while giving birth, to prevent transmission of HIV to the infant. The study was a randomized comparison of continued treatment of a woman (after successful childbirth) with Nevaripine vs Lopinavir, a second drug used to treat HIV. 240 women participated in the study; 120 were randomized to each of the two treatments. Twenty-four weeks after starting the study treatment, each woman was tested to determine if the HIV infection was becoming worse (an outcome called <em>virologic failure</em>). Twenty-six of the 120 women treated with Nevaripine experienced virologic failure, while 10 of the 120 women treated with the other drug experienced virologic failure. <span class="citation" data-cites="Lockman:2007">(<a href="references.html#ref-Lockman:2007" role="doc-biblioref"><span class="nocase">Lockman et al.</span> 2007</a>)</span></p>
+<ol type="a">
+<li><p>Create a two-way table presenting the results of this study.</p></li>
+<li><p>State appropriate hypotheses to test for difference in virologic failure rates between treatment groups.</p></li>
+<li><p>Complete the hypothesis test and state an appropriate conclusion. (Reminder: Verify any necessary conditions for the test.)</p></li>
+</ol>
+</li>
+</ol>
+<ol start="8" type="1">
+<li>
+<p><strong>Supercommuters.</strong> The fraction of workers who are considered “supercommuters”, because they commute more than 90 minutes to get to work, varies by state. Suppose the 1% of Nebraska residents and 6% of New York residents are supercommuters. Now suppose that we plan a study to survey 1000 people from each state, and we will compute the sample proportions <span class="math inline">\(\hat{p}_{NE}\)</span> for Nebraska and <span class="math inline">\(\hat{p}_{NY}\)</span> for New York.</p>
+<ol type="a">
+<li><p>What is the associated mean and standard deviation of <span class="math inline">\(\hat{p}_{NE}\)</span> in repeated samples of size 1000?</p></li>
+<li><p>What is the associated mean and standard deviation of <span class="math inline">\(\hat{p}_{NY}\)</span> in repeated samples of size 1000?</p></li>
+<li><p>Calculate and interpret the mean and standard deviation associated with the difference in sample proportions for the two groups, <span class="math inline">\(\hat{p}_{NY} - \hat{p}_{NE}\)</span> in repeated samples of 1000 in each group.</p></li>
+<li><p>How are the standard deviations from parts&nbsp;(a), (b), and&nbsp;(c) related?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="9" type="1">
+<li>
+<p><strong>National Health Plan.</strong> A Kaiser Family Foundation poll for US adults in 2019 found that 79% of Democrats, 55% of Independents, and 24% of Republicans supported a generic “National Health Plan”. There were 347 Democrats, 298 Republicans, and 617 Independents surveyed. 79% of 347 Democrats and 55% of 617 Independents support a National Health Plan. <span class="citation" data-cites="data:KFF2019nathealthplan">(<a href="references.html#ref-data:KFF2019nathealthplan" role="doc-biblioref">Kaiser Family Foundation 2019</a>)</span></p>
+<ol type="a">
+<li><p>Calculate a 95% confidence interval for the difference between the proportion of Democrats and Independents who support a National Health Plan <span class="math inline">\((p_{D} - p_{I})\)</span>, and interpret it in this context. We have already checked conditions for you.</p></li>
+<li><p>True or false: If we had picked a random Democrat and a random Independent at the time of this poll, it is more likely that the Democrat would support the National Health Plan than the Independent.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="10" type="1">
+<li>
+<strong>Sleep deprivation, CA vs.&nbsp;OR, confidence interval.</strong> According to a report on sleep deprivation by the Centers for Disease Control and Prevention, the proportion of California residents who reported insufficient rest or sleep during each of the preceding 30 days is 8.0%, while this proportion is 8.8% for Oregon residents. These data are based on simple random samples of 11,545 California and 4,691 Oregon residents. Calculate a 95% confidence interval for the difference between the proportions of Californians and Oregonians who are sleep deprived and interpret it in context of the data. <span class="citation" data-cites="data:sleepCAandOR">(<a href="references.html#ref-data:sleepCAandOR" role="doc-biblioref">CDC 2008</a>)</span>
+</li>
+</ol>
+<ol start="11" type="1">
+<li>
+<p><strong>Gender pay gap in medicine.</strong> A study examined the average pay for men and women entering the workforce as doctors for 21 different positions. <span class="citation" data-cites="LoSassoMedicineGenderPayGap">(<a href="references.html#ref-LoSassoMedicineGenderPayGap" role="doc-biblioref">Lo Sasso et al. 2011</a>)</span></p>
+<ol type="a">
+<li><p>If each gender was equally paid, then we would expect about half of those positions to have men paid more than women and women would be paid more than men in the other half of positions. Write appropriate hypotheses to test this scenario.</p></li>
+<li><p>Men were, on average, paid more in 19 of those 21 positions. Complete a hypothesis test using your hypotheses from part&nbsp;(a).</p></li>
+</ol>
+</li>
+</ol>
+<ol start="12" type="1">
+<li>
+<p><strong>Sleep deprivation, CA vs.&nbsp;OR, hypothesis test.</strong> A CDC report on sleep deprivation rates shows that the proportion of California residents who reported insufficient rest or sleep during each of the preceding 30 days is 8.0%, while this proportion is 8.8% for Oregon residents. These data are based on simple random samples of 11,545 California and 4,691 Oregon residents.</p>
+<ol type="a">
+<li><p>Conduct a hypothesis test to determine if these data provide strong evidence that the rate of sleep deprivation is different for the two states. (Reminder: Check conditions)</p></li>
+<li><p>It is possible the conclusion of the test in part (a) is incorrect. If this is the case, what type of error was made?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="13" type="1">
+<li>
+<p><strong>Is yawning contagious?</strong> An experiment conducted by the MythBusters, a science entertainment TV program on the Discovery Channel, tested if a person can be subconsciously influenced into yawning if another person near them yawns. 50 people were randomly assigned to two groups: 34 to a group where a person near them yawned (treatment) and 16 to a group where there wasn’t a person yawning near them (control). The visualization below displays how many participants yawned in each group.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-two-props_files/figure-html/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="inference-two-props_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Suppose we are interested in estimating the difference in yawning rates between the control and treatment groups using a confidence interval. Explain why we cannot construct such an interval using the normal approximation. What might go wrong if we constructed the confidence interval despite this problem?</p>
+</li>
+</ol>
+<ol start="14" type="1">
+<li>
+<p><strong>Heart transplant success.</strong> The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan. Each patient entering the program was officially designated a heart transplant candidate, meaning that he was gravely ill and might benefit from a new heart. Patients were randomly assigned into treatment and control groups. Patients in the treatment group received a transplant, and those in the control group did not. The visualization below displays how many patients survived and died in each group.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> <span class="citation" data-cites="Turnbull+Brown+Hu:1974">(<a href="references.html#ref-Turnbull+Brown+Hu:1974" role="doc-biblioref">Turnbull et al. 1974</a>)</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="inference-two-props_files/figure-html/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="inference-two-props_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Suppose we are interested in estimating the difference in survival rate between the control and treatment groups using a confidence interval. Explain why we cannot construct such an interval using the normal approximation. What might go wrong if we constructed the confidence interval despite this problem?</p>
+</li>
+</ol>
+<ol start="15" type="1">
+<li>
+<p><strong>Government shutdown.</strong> The United States federal government shutdown of 2018–2019 occurred from December 22, 2018 until January 25, 2019, a span of 35 days. A&nbsp;Survey USA poll of 614 randomly sampled Americans during this time period reported that 48% of those who make less than $40,000 per year and 55% of those who make $40,000 or more per year said the government shutdown has not at all affected them personally. A&nbsp;95% confidence interval for <span class="math inline">\((p_\text{$&lt;$40K} - p_\text{$\ge$40K})\)</span>, where <span class="math inline">\(p\)</span> is the proportion of those who said the government shutdown has not at all affected them personally, is (-0.16, 0.02). Based on this information, determine if the following statements are true or false, and explain your reasoning if you identify the statement as false. <span class="citation" data-cites="data:govtshuthown">(<a href="references.html#ref-data:govtshuthown" role="doc-biblioref">Survey USA 2019</a>)</span></p>
+<ol type="a">
+<li><p>At the 5% discernibility level, the data provide convincing evidence of a real difference in the proportion who are not affected personally between Americans who make less than $40,000 annually and Americans who make $40,000 annually.</p></li>
+<li><p>We are 95% confident that 16% more to 2% fewer Americans who make less than $40,000 per year are not at all personally affected by the government shutdown compared to those who make $40,000 or more per year.</p></li>
+<li><p>A 90% confidence interval for <span class="math inline">\((p_\text{$&lt;$40K} - p_\text{$\ge$40K})\)</span> would be wider than the <span class="math inline">\((-0.16, 0.02)\)</span> interval.</p></li>
+<li><p>A 95% confidence interval for <span class="math inline">\((p_\text{$\ge$40K} - p_\text{$&lt;$40K})\)</span> is (-0.02, 0.16).</p></li>
+</ol>
+</li>
+</ol>
+<ol start="16" type="1">
+<li>
+<p><strong>Online harassment.</strong> A Pew Research poll asked US adults aged 18-29 and 30-49 whether they have personally experienced harassment online. A 95% confidence interval for the difference between the proportions of 18-29 year-olds and 30-49 year-olds who have personally experienced harassment online <span class="math inline">\((p_{18-29} - p_{30-49})\)</span> was calculated to be (0.115, 0.185). Based on this information, determine if the following statements are true or false, and explain your reasoning for each statement you identify as false. <span class="citation" data-cites="onlineharassment2021">(<a href="references.html#ref-onlineharassment2021" role="doc-biblioref">Pew Research Center 2021</a>)</span></p>
+<ol type="a">
+<li><p>We are 95% confident that the true proportion of 18-29 year-olds who have personally experienced harassment online is 11.5% to 18.5% lower than the true proportion of 30-49 year-olds who have personally experienced harassment online.</p></li>
+<li><p>We are 95% confident that the true proportion of 18-29 year-olds who have personally experienced harassment online is 11.5% to 18.5% higher than the true proportion of 30-49 year-olds who have personally experienced harassment online.</p></li>
+<li><p>95% of random samples will produce 95% confidence intervals that include the true difference between the population proportions of 18-29 year-olds and 30-49 year-olds who have personally experienced harassment online.</p></li>
+<li><p>We can conclude that there is a discernible difference between the proportions of 18-29 year-olds and 30-49 year-olds who have personally experienced harassment online is too large to plausibly be due to chance, if in fact there is no difference between the two proportions.</p></li>
+<li><p>The 90% confidence interval for <span class="math inline">\((p_{18-29} - p_{30-49})\)</span> cannot be calculated with only the information given in this exercise.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="17" type="1">
+<li>
+<p><strong>Decision errors and comparing proportions I.</strong> In the following research studies, conclusions were made based on the data provided. It is always possible that the analysis conclusion could be wrong, although we will almost never actually know if an error has been made or not. For each study conclusion, specify which of a Type I or Type II error could have been made, and state the error in the context of the problem.</p>
+<ol type="a">
+<li><p>The malaria vaccine was seen to be effective at lowering the rate of contracting malaria (when compared to the control vaccine).</p></li>
+<li><p>In the US population, Asian-Indian Americans and Chinese Americans are not observed to have different proportions of current smokers.</p></li>
+<li><p>There is no evidence to claim a difference in the proportion of Americans who are not affected personally by a government shutdown when comparing Americans who make less than $40,000 annually and Americans who make $40,000 annually.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="18" type="1">
+<li>
+<p><strong>Decision errors and comparing proportions II.</strong> In the following research studies, conclusions were made based on the data provided. It is always possible that the analysis conclusion could be wrong, although we will almost never actually know if an error has been made or not. For each study conclusion, specify which of a Type I or Type II error could have been made, and state the error in the context of the problem.</p>
+<ol type="a">
+<li><p>Of registered voters in California, the proportion who report not knowing enough to voice an opinion on whether they support off shore drilling is different across those who have a college degree and those who do not.</p></li>
+<li><p>In comparing Californians and Oregonians, there is no evidence to support a difference in the proportion of each who are sleep deprived.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="19" type="1">
+<li>
+<strong>Active learning.</strong> A teacher wanting to increase the active learning component of her course is concerned about student reactions to changes she is planning to make. She conducts a survey in her class, asking students whether they believe more active learning in the classroom (hands on exercises) instead of traditional lecture will helps improve their learning. She does this at the beginning and end of the semester and wants to evaluate whether students’ opinions have changed over the semester. Can she used the methods we learned in this chapter for this analysis? Explain your reasoning.</li>
+</ol>
+<ol start="20" type="1">
+<li>
+<strong>An apple a day keeps the doctor away.</strong> A physical education teacher at a high school wanting to increase awareness on issues of nutrition and health asked her students at the beginning of the semester whether they believed the expression “an apple a day keeps the doctor away”. 40% of the students responded yes. Throughout the semester she started each class with a discussion of a study highlighting positive effects of eating more fruits and vegetables. She conducted the same apple-a-day survey at the end of the semester, and this time 60% of the students responded yes. Can she used a two-proportion method from this section for this analysis? Explain your reasoning.</li>
+</ol>
+<ol start="21" type="1">
+<li>
+<p><strong>Malaria vaccine effectiveness, effect size.</strong> A randomized controlled trial on malaria vaccine effectiveness randomly assigned 450 children intro either one of two different doses of the malaria vaccine or a control vaccine. 89 of 292 malaria vaccine and 106 out of 147 control vaccine children contracted malaria within 12 months after the treatment. <span class="citation" data-cites="Datoo:2021">(<a href="references.html#ref-Datoo:2021" role="doc-biblioref"><span class="nocase">Datoo et al.</span> 2021</a>)</span></p>
+<p>Recall that in order to reject the null hypothesis that the two vaccines (malaria and control) are equivalent, we’d need the sample proportion to be about 2 standard errors below the hypothesized value of zero.</p>
+<p>Say that the true difference (in the population) is given as <span class="math inline">\(\delta,\)</span> the sample sizes are the same in both groups <span class="math inline">\((n_{malaria} = n_{control}),\)</span> and the true proportion who contract malaria on the control vaccine is <span class="math inline">\(p_{control} = 0.7.\)</span> If you ran your own study (in the future), how likely is it that you would get a difference in sample proportions that was sufficiently far from zero that you could reject under each of the conditions below. (<em>Hint:</em> Use the mathematical model.)</p>
+<ol type="a">
+<li><p><span class="math inline">\(\delta = -0.1\)</span> and <span class="math inline">\(n_{malaria} = n_{control} = 20\)</span></p></li>
+<li><p><span class="math inline">\(\delta = -0.4\)</span> and <span class="math inline">\(n_{malaria} = n_{control} = 20\)</span></p></li>
+<li><p><span class="math inline">\(\delta = -0.1\)</span> and <span class="math inline">\(n_{malaria} = n_{control} = 100\)</span></p></li>
+<li><p><span class="math inline">\(\delta = -0.4\)</span> and <span class="math inline">\(n_{malaria} = n_{control} = 100\)</span></p></li>
+<li><p>What can you conclude about values of <span class="math inline">\(\delta\)</span> and the sample size?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="22" type="1">
+<li>
+<p><strong>Diabetes and unemployment.</strong> A Gallup poll surveyed Americans about their employment status and whether they have diabetes. The survey results indicate that 1.5% of the 47,774 employed (full or part time) and 2.5% of the 5,855 unemployed 18-29 year-olds have diabetes. <span class="citation" data-cites="data:employmentDiabetes">(<a href="references.html#ref-data:employmentDiabetes" role="doc-biblioref">Gallup 2012</a>)</span></p>
+<ol type="a">
+<li><p>Create a two-way table presenting the results of this study.</p></li>
+<li><p>State appropriate hypotheses to test for difference in proportions of diabetes between employed and unemployed Americans.</p></li>
+<li><p>The sample difference is about 1%. If we completed the hypothesis test, we would find that the p-value is very small (about 0), meaning the difference is statistically discernible. Use this result to explain the difference between statistically discernible and practically important findings.</p></li>
+</ol>
+</li>
+</ol>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Bottiger:2001" class="csl-entry" role="listitem">
+Böttiger, B. W., C. Bode, S. Kern, et al. 2001. <span>«Efficacy and safety of thrombolytic therapy after initially unsuccessful cardiopulmonary resuscitation: a prospective clinical trial»</span>. <em>The Lancet</em> 357 (9268): 1583–85.
+</div>
+<div id="ref-data:sleepCAandOR" class="csl-entry" role="listitem">
+CDC. 2008. <em>Perceived Insufficient Rest or Sleep Among Adults – United States, 2008</em>. <a href="http://www.openintro.org/redirect.php?go=textbook-Perceived_Insufficient_Rest_or_Sleep_Among_Adults">http://www.openintro.org/redirect.php?go=textbook-Perceived_Insufficient_Rest_or_Sleep_Among_Adults</a>.
+</div>
+<div id="ref-Datoo:2021" class="csl-entry" role="listitem">
+<span class="nocase">Datoo, M. S., M. H. Natama, A. Somé, et al.</span> 2021. <span>«High Efficacy of a Low Dose Candidate Malaria Vaccine, R21 in 1 Adjuvant Matrix-M<span class="math inline">\(^{TM}\)</span>, with Seasonal Administration to Children in Burkina Faso»</span>. <em>The Lancet</em>, advance online publication. <a href="https://doi.org/10.1016/S0140-6736(21)00943-0">https://doi.org/10.1016/S0140-6736(21)00943-0</a>.
+</div>
+<div id="ref-data:employmentDiabetes" class="csl-entry" role="listitem">
+Gallup. 2012. <a href="http://www.openintro.org/redirect.php?go=textbook-employed_americans_in_better_health_2012">http://www.openintro.org/redirect.php?go=textbook-employed_americans_in_better_health_2012</a>.
+</div>
+<div id="ref-data:gallupcollegeimpact" class="csl-entry" role="listitem">
+Gallup. 2021. <em>Half of College Students Say COVID-19 May Impact Completion</em>. <a href="https://www.openintro.org/go?id=textbook-gallup-2021-covid-college-impact">https://www.openintro.org/go?id=textbook-gallup-2021-covid-college-impact</a>.
+</div>
+<div id="ref-data:KFF2019nathealthplan" class="csl-entry" role="listitem">
+Kaiser Family Foundation. 2019. <a href="https://www.openintro.org/go?id=textbook-kff-2019-expand-aca-coverage">https://www.openintro.org/go?id=textbook-kff-2019-expand-aca-coverage</a>.
+</div>
+<div id="ref-LoSassoMedicineGenderPayGap" class="csl-entry" role="listitem">
+Lo Sasso, A. T., M. R. Richards, C. F. Chou, and S. E. Gerber. 2011. <span>«The $16,819 Pay Gap For Newly Trained Physicians: The Unexplained Trend Of Men Earning More Than Women»</span>. <em>Health Affairs</em> 30 (2). <a href="https://doi.org/10.1377/hlthaff.2010.0597">https://doi.org/10.1377/hlthaff.2010.0597</a>.
+</div>
+<div id="ref-Lockman:2007" class="csl-entry" role="listitem">
+<span class="nocase">Lockman, S., R. L. Shapiro, L. M. Smeaton, et al.</span> 2007. <span>«Response to antiretroviral therapy after a single, peripartum dose of nevirapine»</span>. <em>New England Journal of Medicine</em> 356 (2): 135–47. <a href="https://doi.org/10.1056/NEJMoa062876">https://doi.org/10.1056/NEJMoa062876</a>.
+</div>
+<div id="ref-Manson:2019" class="csl-entry" role="listitem">
+<span class="nocase">Manson, J. E., N. R. Cook, I-M. Lee, et al.</span> 2019. <span>«Marine n-3 fatty acids and prevention of cardiovascular disease and cancer»</span>. <em>New England Journal of Medicine</em> 380 (1): 23–32. <a href="https://doi.org/10.1056/NEJMoa1811403">https://doi.org/10.1056/NEJMoa1811403</a>.
+</div>
+<div id="ref-onlineharassment2021" class="csl-entry" role="listitem">
+Pew Research Center. 2021. <em>The State of Online Harassment, data collected September 8 - 13, 2020</em>. <a href="https://www.openintro.org/go?id=textbook-pew-2021-online-harassment">https://www.openintro.org/go?id=textbook-pew-2021-online-harassment</a>.
+</div>
+<div id="ref-Rao:2021" class="csl-entry" role="listitem">
+Rao, M., L. Bar, Y. Yu, et al. 2021. <span>«Disaggregating Asian American Cigarette and Alternative Tobacco Product Use: Results from the National Health Interview Survey (NHIS) 2006–2018»</span>. <em>Journal of Racial and Ethnic Health Disparities</em>, advance online publication. <a href="https://doi.org/10.1007/s40615-021-01024-5">https://doi.org/10.1007/s40615-021-01024-5</a>.
+</div>
+<div id="ref-data:govtshuthown" class="csl-entry" role="listitem">
+Survey USA. 2019. <a href="http://www.openintro.org/redirect.php?go=textbook-SurveyUSA_24568">http://www.openintro.org/redirect.php?go=textbook-SurveyUSA_24568</a>.
+</div>
+<div id="ref-Turnbull+Brown+Hu:1974" class="csl-entry" role="listitem">
+Turnbull, B., B. Brown, and M. Hu. 1974. <span>«Survivorship of Heart Transplant Data»</span>. <em>Journal of the American Statistical Association</em> 69: 74–80. <a href="https://doi.org/10.1080/01621459.1974.10480130">https://doi.org/10.1080/01621459.1974.10480130</a>.
+</div>
+</div>
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>Өвчтөнүүдийг туршилтын бүлэгт санамсаргүй хуваарилсан тул энэ нь туршилт мөн. Энэ нь туршилт тул үр дүнг CPR-ийн дараах цус шингэрүүлэгчийн хэрэглээ болон өвчтөнүүд амьд үлдсэн эсэх хоорондын шалтгаант холбоог үнэлэхэд ашиглаж болно.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Өвчтөнүүдийг рандомчилсан тул субъектууд хоёр бүлгийн дотор болон хооронд хараат бус. Бүх тоо дор хаяж 10 тул амжилт-бүтэлгүйтлийн нөхцөл мөн хоёр бүлэгт хангагдана. Энэ нь пропорцуудын зөрүүг хэвийн тархалтаар загварчлахад шаардлагатай нөхцлүүдийг хангана. Түүврийн пропорцуудыг <span class="math inline">\((\hat{p}_{\text{fish oil}} = 0.0112,\)</span> <span class="math inline">\(\hat{p}_{\text{placebo}} = 0.0155),\)</span> зөрүүний цэгэн үнэлгээг <span class="math inline">\((0.0112 - 0.0155 = -0.0043),\)</span> мөн стандарт алдаа <span class="math inline">\(SE = \sqrt{\frac{0.0112 \times 0.9888}{12933} + \frac{0.0155 \times 0.9845}{12938}},\)</span> <span class="math inline">\(SE = 0.00145\)</span>-ийг тооцоол. Дараа нь утгуудыг итгэх завсрын ерөнхий томьёонд орлуулна, энд 95%-ийн итгэх түвшин, <span class="math inline">\(z^{\star} = 1.96\)</span>-г ашиглана: <span class="math inline">\(-0.0043 \pm 1.96 \times 0.00145 = (-0.0071, -0.0015).\)</span> Судалгааны өвчтөнүүдтэй төстэй субъектуудын хувьд 5 жилийн хугацаанд загасны тос зүрхний шигдээсийг (ойролцоогоор 1.55%-ийн суурь түвшнээс) 0.15-аас 0.71 хувийн пунктээр бууруулдаг гэдэгт бид 95% итгэлтэй байна. Завсар бүхэлдээ 0-ээс доош, эмчилгээг санамсаргүй хуваарилсан тул өгөгдөл нь загасны тосны нэмэлт судалгааны өвчтөнүүдтэй төстэй өвчтөнүүдийн зүрхний шигдээсийг бууруулдаг гэсэн хүчтэй нотолгоо өгч байна.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Энэ нь туршилт. Өвчтөнүүдийг маммограмм эсвэл хөхний хорт хавдрын стандарт үзлэгт хамрагдахаар санамсаргүй хуваарилсан. Бид энэ судалгаанд үндэслэн шалтгаант дүгнэлт хийх боломжтой.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><span class="math inline">\(H_0:\)</span> маммограммаар шинжлүүлсэн өвчтөнүүдийн хөхний хорт хавдрын нас баралтын түвшин хяналтын бүлгийн өвчтөнүүдийнхтэй ижил, <span class="math inline">\(p_{MGM} - p_{C} = 0.\)</span> <span class="math inline">\(H_A:\)</span> маммограммаар шинжлүүлсэн өвчтөнүүдийн хөхний хорт хавдрын нас баралтын түвшин хяналтын бүлгийн өвчтөнүүдийнхээс өөр, <span class="math inline">\(p_{MGM} - p_{C} \neq 0.\)</span><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Амжилт-бүтэлгүйтлийн нөхцөл хангагдахыг шаарддаггүй хоёр пропорцийн таамаглал шалгалтын жишээг <a href="#sec-two-prop-errors" class="quarto-xref"><span>Section 17.1</span></a>-аас үзнэ үү.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>The <a href="http://openintrostat.github.io/openintro/reference/yawn.html"><code>yawn</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>The <a href="http://openintrostat.github.io/openintro/reference/heart_transplant.html"><code>heart_transplant</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./inference-one-prop.html" class="pagination-link" aria-label="Нэг пропорцийн статистик дүгнэлт">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./inference-tables.html" class="pagination-link" aria-label="Хоёр талт хүснэгтийн статистик дүгнэлт">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>

@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Mine Çetinkaya-Rundel and Johanna Hardin">
+<title>13&nbsp; Математик загвараар дүгнэлт хийх нь – Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./foundations-errors.html" rel="next">
+<link href="./foundations-bootstrapping.html" rel="prev">
+<link href="./images/openintro.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-31f71cfee8fb6cb433a9ce015cec3520.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bad277ada0eb1bc553670a36450029fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Үр дүн олдсонгүй",
+    "search-matching-documents-text": "таарах хуудас",
+    "search-copy-link-title": "Холбоос хуулах",
+    "search-hide-matches-text": "Нэмэлт үр дүнг нуух",
+    "search-more-match-text": "нэмэлт үр дүн",
+    "search-more-matches-text": "нэмэлт үр дүн",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="site_libs/kePrint-0.0.1/kePrint.js"></script><link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="site_libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./foundations-of-inference.html">Дүгнэлтийн үндэс</a></li><li class="breadcrumb-item"><a href="./foundations-mathematical.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IMS2-т тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Зохиогчид</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./introduction-to-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Өгөгдлийн удиртгал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Өгөгдлийн удиртгал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдөлтэй танилцах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдөл</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./exploratory-data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Exploratory data analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Exploratory data analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ангиллын өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-numerical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Тоон өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./regression-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Регрессийн загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Регрессийн загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./foundations-of-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Дүгнэлтийн үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Дүгнэлтийн үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-randomization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Санамсаргүйжүүлэлтээр таамаглал шалгах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-bootstrapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-mathematical.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Шийдвэрийн алдаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлтийн үндэс</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./statistical-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Статистик дүгнэлт</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Статистик дүгнэлт">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-prop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-props.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-paired-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Хосолсон дундажуудыг харьцуулах дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-many-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Олон дунджийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./inferential-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Дүгнэлт хийх загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Дүгнэлт хийх загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Логистик регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал ба статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exercise-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Дасгалын хариу</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ашигласан материал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Гарчиг</h2>
+   
+  <ul>
+<li><a href="#sec-CLTsection" id="toc-sec-CLTsection" class="nav-link active" data-scroll-target="#sec-CLTsection"><span class="header-section-number">13.1</span> Төвийн хязгаарын теорем</a></li>
+  <li>
+<a href="#sec-normalDist" id="toc-sec-normalDist" class="nav-link" data-scroll-target="#sec-normalDist"><span class="header-section-number">13.2</span> Хэвийн тархалт</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D1%8D%D0%B2%D0%B8%D0%B9%D0%BD-%D1%82%D0%B0%D1%80%D1%85%D0%B0%D0%BB%D1%82%D1%8B%D0%BD-%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80" id="toc-хэвийн-тархалтын-загвар" class="nav-link" data-scroll-target="#%D1%85%D1%8D%D0%B2%D0%B8%D0%B9%D0%BD-%D1%82%D0%B0%D1%80%D1%85%D0%B0%D0%BB%D1%82%D1%8B%D0%BD-%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80"><span class="header-section-number">13.2.1</span> Хэвийн тархалтын загвар</a></li>
+  <li><a href="#z-%D0%BE%D0%BD%D0%BE%D0%BE%D0%B3%D0%BE%D0%BE%D1%80-%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D1%87%D0%B8%D0%BB%D0%B0%D1%85-%D0%BD%D1%8C" id="toc-z-оноогоор-стандартчилах-нь" class="nav-link" data-scroll-target="#z-%D0%BE%D0%BD%D0%BE%D0%BE%D0%B3%D0%BE%D0%BE%D1%80-%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D1%87%D0%B8%D0%BB%D0%B0%D1%85-%D0%BD%D1%8C"><span class="header-section-number">13.2.2</span> Z оноогоор стандартчилах нь</a></li>
+  <li><a href="#%D1%85%D1%8D%D0%B2%D0%B8%D0%B9%D0%BD-%D1%82%D0%B0%D1%80%D1%85%D0%B0%D0%BB%D1%82%D1%8B%D0%BD-%D0%BC%D0%B0%D0%B3%D0%B0%D0%B4%D0%BB%D0%B0%D0%BB%D1%8B%D0%B3-%D1%82%D0%BE%D0%BE%D1%86%D0%BE%D1%85-%D0%BD%D1%8C" id="toc-хэвийн-тархалтын-магадлалыг-тооцох-нь" class="nav-link" data-scroll-target="#%D1%85%D1%8D%D0%B2%D0%B8%D0%B9%D0%BD-%D1%82%D0%B0%D1%80%D1%85%D0%B0%D0%BB%D1%82%D1%8B%D0%BD-%D0%BC%D0%B0%D0%B3%D0%B0%D0%B4%D0%BB%D0%B0%D0%BB%D1%8B%D0%B3-%D1%82%D0%BE%D0%BE%D1%86%D0%BE%D1%85-%D0%BD%D1%8C"><span class="header-section-number">13.2.3</span> Хэвийн тархалтын магадлалыг тооцох нь</a></li>
+  <li><a href="#%D1%85%D1%8D%D0%B2%D0%B8%D0%B9%D0%BD-%D0%BC%D0%B0%D0%B3%D0%B0%D0%B4%D0%BB%D0%B0%D0%BB%D1%8B%D0%BD-%D0%B6%D0%B8%D1%88%D1%8D%D1%8D" id="toc-хэвийн-магадлалын-жишээ" class="nav-link" data-scroll-target="#%D1%85%D1%8D%D0%B2%D0%B8%D0%B9%D0%BD-%D0%BC%D0%B0%D0%B3%D0%B0%D0%B4%D0%BB%D0%B0%D0%BB%D1%8B%D0%BD-%D0%B6%D0%B8%D1%88%D1%8D%D1%8D"><span class="header-section-number">13.2.4</span> Хэвийн магадлалын жишээ</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D0%BB%D0%B8%D0%B9%D0%B3-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D1%85-%D0%BD%D1%8C" id="toc-статистик-хэмжигдэхүүний-хэлбэлзлийг-хэмжих-нь" class="nav-link" data-scroll-target="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D0%BB%D0%B8%D0%B9%D0%B3-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D1%85-%D0%BD%D1%8C"><span class="header-section-number">13.3</span> Статистик хэмжигдэхүүний хэлбэлзлийг хэмжих нь</a>
+  <ul class="collapse">
+<li><a href="#%D0%B4%D2%AF%D1%80%D1%8D%D0%BC" id="toc-дүрэм" class="nav-link" data-scroll-target="#%D0%B4%D2%AF%D1%80%D1%8D%D0%BC"><span class="header-section-number">13.3.1</span> 68-95-99.7 дүрэм</a></li>
+  <li><a href="#sec-se" id="toc-sec-se" class="nav-link" data-scroll-target="#sec-se"><span class="header-section-number">13.3.2</span> Стандарт алдаа</a></li>
+  <li><a href="#sec-moe" id="toc-sec-moe" class="nav-link" data-scroll-target="#sec-moe"><span class="header-section-number">13.3.3</span> Алдааны хязгаар</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-caseopp" id="toc-sec-caseopp" class="nav-link" data-scroll-target="#sec-caseopp"><span class="header-section-number">13.4</span> Тохиолдлын судалгаа (шалгалт): Алдагдсан боломжийн өртөг</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB" id="toc-ажиглагдсан-өгөгдөл" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB"><span class="header-section-number">13.4.1</span> Ажиглагдсан өгөгдөл</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB" id="toc-статистик-хэмжигдэхүүний-хэлбэлзэл" class="nav-link" data-scroll-target="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB"><span class="header-section-number">13.4.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</a></li>
+  <li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD-%D0%B1%D0%B0-%D1%82%D1%8D%D0%B3-%D1%82%D0%B0%D0%B0%D0%BC%D0%B0%D0%B3%D0%BB%D0%B0%D0%BB%D1%8B%D0%BD-%D2%AF%D0%B5%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D2%AF%D2%AF%D0%B4" id="toc-ажиглагдсан-хэмжигдэхүүн-ба-тэг-таамаглалын-үеийн-хэмжигдэхүүнүүд" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD-%D0%B1%D0%B0-%D1%82%D1%8D%D0%B3-%D1%82%D0%B0%D0%B0%D0%BC%D0%B0%D0%B3%D0%BB%D0%B0%D0%BB%D1%8B%D0%BD-%D2%AF%D0%B5%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D2%AF%D2%AF%D0%B4"><span class="header-section-number">13.4.3</span> Ажиглагдсан хэмжигдэхүүн ба тэг таамаглалын үеийн хэмжигдэхүүнүүд</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-casemed" id="toc-sec-casemed" class="nav-link" data-scroll-target="#sec-casemed"><span class="header-section-number">13.5</span> Тохиолдлын судалгаа (шалгалт): Эмнэлгийн зөвлөх</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-1" id="toc-ажиглагдсан-өгөгдөл-1" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-1"><span class="header-section-number">13.5.1</span> Ажиглагдсан өгөгдөл</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB-1" id="toc-статистик-хэмжигдэхүүний-хэлбэлзэл-1" class="nav-link" data-scroll-target="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB-1"><span class="header-section-number">13.5.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</a></li>
+  <li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD-%D0%B1%D0%B0-%D1%82%D1%8D%D0%B3-%D1%82%D0%B0%D0%B0%D0%BC%D0%B0%D0%B3%D0%BB%D0%B0%D0%BB%D1%8B%D0%BD-%D2%AF%D0%B5%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D2%AF%D2%AF%D0%B4-1" id="toc-ажиглагдсан-хэмжигдэхүүн-ба-тэг-таамаглалын-үеийн-хэмжигдэхүүнүүд-1" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD-%D0%B1%D0%B0-%D1%82%D1%8D%D0%B3-%D1%82%D0%B0%D0%B0%D0%BC%D0%B0%D0%B3%D0%BB%D0%B0%D0%BB%D1%8B%D0%BD-%D2%AF%D0%B5%D0%B8%D0%B9%D0%BD-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D2%AF%D2%AF%D0%B4-1"><span class="header-section-number">13.5.3</span> Ажиглагдсан хэмжигдэхүүн ба тэг таамаглалын үеийн хэмжигдэхүүнүүд</a></li>
+  <li><a href="#%D1%85%D1%8D%D0%B2%D0%B8%D0%B9%D0%BD-%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80-%D1%85%D1%8D%D1%80%D1%8D%D0%B3%D0%BB%D1%8D%D1%85-%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB" id="toc-хэвийн-загвар-хэрэглэх-нөхцөл" class="nav-link" data-scroll-target="#%D1%85%D1%8D%D0%B2%D0%B8%D0%B9%D0%BD-%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80-%D1%85%D1%8D%D1%80%D1%8D%D0%B3%D0%BB%D1%8D%D1%85-%D0%BD%D3%A9%D1%85%D1%86%D3%A9%D0%BB"><span class="header-section-number">13.5.4</span> Хэвийн загвар хэрэглэх нөхцөл</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-casestent" id="toc-sec-casestent" class="nav-link" data-scroll-target="#sec-casestent"><span class="header-section-number">13.6</span> Тохиолдлын судалгаа (интервал): Стент</a>
+  <ul class="collapse">
+<li><a href="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-2" id="toc-ажиглагдсан-өгөгдөл-2" class="nav-link" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%B3%D0%BB%D0%B0%D0%B3%D0%B4%D1%81%D0%B0%D0%BD-%D3%A9%D0%B3%D3%A9%D0%B3%D0%B4%D3%A9%D0%BB-2"><span class="header-section-number">13.6.1</span> Ажиглагдсан өгөгдөл</a></li>
+  <li><a href="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB-2" id="toc-статистик-хэмжигдэхүүний-хэлбэлзэл-2" class="nav-link" data-scroll-target="#%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D1%85%D1%8D%D0%BC%D0%B6%D0%B8%D0%B3%D0%B4%D1%8D%D1%85%D2%AF%D2%AF%D0%BD%D0%B8%D0%B9-%D1%85%D1%8D%D0%BB%D0%B1%D1%8D%D0%BB%D0%B7%D1%8D%D0%BB-2"><span class="header-section-number">13.6.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</a></li>
+  <li><a href="#%D0%B8%D1%82%D0%B3%D1%8D%D0%BB%D1%86%D2%AF%D2%AF%D1%80-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D0%B0%D0%BB%D1%8B%D0%B3-%D1%82%D0%B0%D0%B9%D0%BB%D0%B1%D0%B0%D1%80%D0%BB%D0%B0%D1%85-%D0%BD%D1%8C" id="toc-итгэлцүүр-интервалыг-тайлбарлах-нь" class="nav-link" data-scroll-target="#%D0%B8%D1%82%D0%B3%D1%8D%D0%BB%D1%86%D2%AF%D2%AF%D1%80-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B2%D0%B0%D0%BB%D1%8B%D0%B3-%D1%82%D0%B0%D0%B9%D0%BB%D0%B1%D0%B0%D1%80%D0%BB%D0%B0%D1%85-%D0%BD%D1%8C"><span class="header-section-number">13.6.3</span> Итгэлцүүр интервалыг тайлбарлах нь</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#sec-chp13-review" id="toc-sec-chp13-review" class="nav-link" data-scroll-target="#sec-chp13-review"><span class="header-section-number">13.7</span> Бүлгийн тойм</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9" id="toc-хураангуй" class="nav-link" data-scroll-target="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9"><span class="header-section-number">13.7.1</span> Хураангуй</a></li>
+  <li><a href="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE" id="toc-нэр-томьёо" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE"><span class="header-section-number">13.7.2</span> Нэр томьёо</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-chp13-exercises" id="toc-sec-chp13-exercises" class="nav-link" data-scroll-target="#sec-chp13-exercises"><span class="header-section-number">13.8</span> Дасгал</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./foundations-of-inference.html">Дүгнэлтийн үндэс</a></li><li class="breadcrumb-item"><a href="./foundations-mathematical.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-foundations-mathematical" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="chapterintro">
+<p><a href="foundations-randomization.html" class="quarto-xref">Chapter&nbsp;<span>11</span></a> болон <a href="foundations-bootstrapping.html" class="quarto-xref">Chapter&nbsp;<span>12</span></a>-т эх олонлогийн параметрийн тухай асуултад тооцооллын аргаар хариулсан. Санамсаргүйжүүлэлтийн шалгалтад тэг таамаглалыг үнэн гэж үзэн өгөгдлийг сэлгэсэн. Бутстрэп аргаар хэлбэлзлийг хэмжихийн тулд өгөгдлөөс дахин түүвэрлэсэн. Олон тохиолдолд, тухайлбал түүврийн эзлэх хувийн хувьд, статистик хэмжигдэхүүний хэлбэлзлийг өмнөх бүлгүүдийн адил тооцооллын аргаар эсвэл энэ бүлгийн адил математик томьёогоор дүрсэлж болно.</p>
+<p>Давтан авсан түүвэр эсвэл давтан хийсэн туршилтаас тооцсон түүврийн эзлэх хувийн хэлбэлзлийг тайлбарлахын тулд хэвийн тархалтыг танилцуулна. Хэвийн тархалт нь олон өөр статистик хэмжигдэхүүний хэлбэлзлийг дүрсэлдэг тул өргөн хэрэглээтэй. Номын үлдсэн бүлгүүдэд энэ тархалт олонтоо таарна.</p>
+<p>Одоогоор тооцооллын арга болон математик загварын аль алинаар өгөгдлөөс судалгааны асуултад хэрхэн хариулж болохыг зэрэгцүүлэн авч үзнэ.</p>
+</div>
+<section id="sec-CLTsection" class="level2" data-number="13.1"><h2 data-number="13.1" class="anchored" data-anchor-id="sec-CLTsection">
+<span class="header-section-number">13.1</span> Төвийн хязгаарын теорем</h2>
+<p>Өмнөх бүлгүүдэд дөрвөн тохиолдлын судалгаа үзсэн. Тэдгээрийн нөхцөл, үр дүн, шинжилгээний арга өөр боловч нийтлэг нэг шинж бий. Статистик хэмжигдэхүүний тархалтын ерөнхий хэлбэр буюу <strong>түүвэрлэлтийн тархалт</strong> төстэй байв. Тархалтууд тэгш хэмтэй, хонх хэлбэртэй байсныг анзаарсан байж магадгүй.</p>
+<div class="important">
+<p><strong>Түүвэрлэлтийн тархалт.</strong></p>
+<p>Түүвэрлэлтийн тархалт гэдэг нь өгөгдсөн эх олонлогоос тогтсон хэмжээтэй түүвэр авахад <em>түүврийн статистик хэмжигдэхүүний</em> авч болох бүх утгын тархалт юм. Түүвэрлэлтийн тархалт нь түүврийн статистик хэмжигдэхүүнүүд (жишээлбэл, түүврийн эзлэх хувь <span class="math inline">\(\hat{p}\)</span>, түүврийн дундаж <span class="math inline">\(\bar{x}\)</span>) судалгаа хооронд хэрхэн хэлбэлзэхийг илэрхийлдэг гэж ойлгож болно. Харин өгөгдлийн тархалт нь <em>ажиглагдсан</em> өгөгдлийн утгуудын хэлбэлзлийг харуулна. Өгөгдлийн тархалтыг ажиглалтуудаас шууд дүрсэлж болно. Түүвэрлэлтийн тархалт нь олон судалгаанаас тооцсон статистик хэмжигдэхүүнүүдийг дүрсэлдэг тул ганц өгөгдлийн багцаас шууд харах боломжгүй. Иймээс тооцооллын эсвэл математик аргаар түүвэрлэлтийн тархалтыг үнэлж, судалгааг давтахад түүврийн статистик хэмжигдэхүүн хэр хэлбэлзэхийг тодорхойлно.</p>
+</div>
+<p><a href="#fig-FourCaseStudies" class="quarto-xref">Figure&nbsp;<span>13.1</span></a> зурагт 10,000 симуляци хийсэн дөрвөн тохиолдлын судалгааны тэг тархалтыг харуулав. <strong>Тэг тархалт</strong> нь тэг таамаглал үнэн нөхцөлд үүсгэсэн статистик хэмжигдэхүүний түүвэрлэлтийн тархалт юм. Тиймээс тэг тархалт үргэлж тэг таамаглалд заасан параметрийн утгын орчимд төвлөрнө. Алдагдсан боломжийн өртгийн судалгаанд анх 1,000 симуляци хийсэн бөгөөд энд нэмж 9,000 симуляци оруулсан.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-FourCaseStudies" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four null hypothesis histograms for examples in the book including  opportunity cost, sex discrimination, medical consultant, and tappers  and listeners. Each histogram is centered at the null value of the  proportion which is 0, 0, 0.1, and 0.5, respectively. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-FourCaseStudies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-FourCaseStudies-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;13.1: The null distribution for each of the four case studies presented previously. Note that the center of each distribution is given by the value of the parameter set in the null hypothesis."><img src="foundations-mathematical_files/figure-html/fig-FourCaseStudies-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Four null hypothesis histograms for examples in the book including  opportunity cost, sex discrimination, medical consultant, and tappers  and listeners. Each histogram is centered at the null value of the  proportion which is 0, 0, 0.1, and 0.5, respectively. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-FourCaseStudies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.1: The null distribution for each of the four case studies presented previously. Note that the center of each distribution is given by the value of the parameter set in the null hypothesis.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="guidedpractice">
+<p>Тархалтуудын хэлбэрийг тайлбарлаж, сонирхол татсан зүйлээ тэмдэглэ.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+<p>Эмнэлгийн зөвлөхийн тохиолдлын судалгааны тархалт л илэрхий хазайлттай. <a href="data-hello.html" class="quarto-xref">Chapter&nbsp;<span>1</span></a>-т үзсэнээр тархалт хазайлттай эсвэл онцгой утгатай байх нь түгээмэл. Гэхдээ бидний одоогоор үзсэн тэг тархалтууд ерөнхийдөө төстэй, ихэнхдээ тэгш хэмтэй байсан. Бүгд хонх хэлбэрийн муруйтай төстэй. Хонх хэлбэртэй байгаа нь тохиолдлын хэрэг биш. Үүнийг математик онол баталгаажуулдаг.</p>
+<div class="important">
+<p><strong>Эзлэх хувийн төвийн хязгаарын теорем.</strong></p>
+<p>Эзлэх хувь (эсвэл эзлэх хувийн ялгаа) авч үзэхэд тодорхой нөхцөл хангагдвал түүврийн эзлэх хувь (эсвэл ялгаа) нь <em>хэвийн тархалт</em> хэмээх хонх хэлбэрийн муруйг ойролцоогоор дагана.</p>
+</div>
+<p>Төгс хэвийн тархалтын жишээг <a href="#fig-simpleNormal" class="quarto-xref">Figure&nbsp;<span>13.2</span></a> зурагт үзүүлэв. <a href="#fig-FourCaseStudies" class="quarto-xref">Figure&nbsp;<span>13.1</span></a> зурагт байгаа дөрвөн тэг тархалт бүр дээр хэвийн муруй давхар зурлаа гэж төсөөл. График бүрийн дундаж (төв) ба стандарт хазайлт (өргөн буюу сарнилт) өөр байж болох ч ерөнхий хэлбэр нь бараг хэвээр.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-simpleNormal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A normal curve centered at 0 with a standard deviation of one.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-simpleNormal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-simpleNormal-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;13.2: A normal curve."><img src="foundations-mathematical_files/figure-html/fig-simpleNormal-1.png" class="img-fluid figure-img" style="width:60.0%" alt="A normal curve centered at 0 with a standard deviation of one."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-simpleNormal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.2: A normal curve.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Тодорхой нөхцөл хангагдвал давтан авсан түүврийн эзлэх хувь эсвэл түүврийн хувиудын ялгаа хэвийн тархалттай төстэй тархалт дагахыг математик онол баталгаажуулдаг. (Ихэвчлэн <strong>ганц</strong> түүвэр авдаг ч түүврийг давтан <em>авсан бол</em> юу хүлээж болохыг математик загвар харуулна.) Эдгээр нөхцөл нь ажиглалтуудын үл хамаарах байдал болон түүврийн хэмжээ хангалттай байх гэсэн хоёр ерөнхий ангилалтай.</p>
+<ol type="1">
+<li><p>Түүврийн ажиглалтууд <strong>үл хамаарна</strong>. Эх олонлогоос санамсаргүй түүвэр авахад үл хамаарах байдал хангагдана. Хүмүүсийг туршилтын болон хяналтын бүлэгт санамсаргүй хуваахад ч үл хамаарах байдлыг хангаж болно.</p></li>
+<li><p>Түүвэр <strong>хангалттай том</strong> байна. Түүврийн хэмжээ хэт бага байж болохгүй. Ямар хэмжээг “бага” гэж үзэх нь нөхцөл бүрд өөр. Эзлэх хувьд тохирох удирдамжийг <a href="inference-one-prop.html" class="quarto-xref">Chapter&nbsp;<span>16</span></a>-т өгнө.</p></li>
+</ol>
+<p>Одоогоор хэвийн тархалт хэрэг болоогүй. Симуляцийн аргаар асуултуудад харьцангуй хялбар хариулж чадсан. Гэхдээ удахгүй нөхцөл өөрчлөгдөнө. Өгөгдлийг симуляцлах нь заримдаа төвөгтэй. Жишээлбэл, олон таамаглагчтай регрессийн загвар танилцуулсан <a href="model-mlr.html" class="quarto-xref">Chapter&nbsp;<span>8</span></a>-ийн зарим нөхцөлд статистик дүгнэлт хийхийн тулд нарийн симуляци шаардагдана. Харин хэвийн тархалт болон түүнтэй төстэй тархалтууд нь маш олон нөхцөлд хэрэглэж болох статистик дүгнэлтийн ерөнхий хүрээг өгдөг.</p>
+<div class="important">
+<p><strong>Техникийн нөхцөл.</strong></p>
+<p>Хэвийн ойролцооллоор түүврийн эзлэх хувийн түүвэр хоорондын хэлбэлзлийг дүрслэхийн тулд хоёр нөхцөл хангагдана. Эдгээр нөхцөл хангагдаагүй бол дүгнэлт хийх шинжилгээнд хэвийн тархалт болон түүнтэй холбоотой Z оноо, хэвийн муруйгаас олох магадлал зэргийг хэрэглэх нь зохимжгүй.</p>
+<ol type="1">
+<li><strong>Үл хамаарах ажиглалтууд.</strong></li>
+<li>
+<strong>Хангалттай том түүвэр:</strong> Эзлэх хувийн хувьд түүвэрт дор хаяж 10 амжилт, 10 амжилтгүй тохиолдол хүлээгдэж байна.</li>
+</ol>
+</div>
+</section><section id="sec-normalDist" class="level2" data-number="13.2"><h2 data-number="13.2" class="anchored" data-anchor-id="sec-normalDist">
+<span class="header-section-number">13.2</span> Хэвийн тархалт</h2>
+<p>Статистикт үздэг бүх тархалтаас нэг нь бусдаасаа хавьгүй түгээмэл. Тэгш хэмтэй, нэг моодтой, хонх хэлбэрийн муруй статистикт өргөн тохиолдоно. Үүнийг <strong>хэвийн муруй</strong>, <strong>хэвийн загвар</strong>, эсвэл <strong>хэвийн тархалт</strong> гэх зэрэг олон нэрээр мэддэг.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Тодорхой нөхцөлд түүврийн эзлэх хувь, түүврийн дундаж болон түүврийн ялгааг хэвийн тархалтаар загварчилж болно. Мөн SAT шалгалтын оноо, АНУ-ын насанд хүрсэн эрэгтэйчүүдийн өндөр зэрэг зарим хувьсагч хэвийн тархалтыг ойролцоогоор дагана.</p>
+<div class="important">
+<p><strong>Хэвийн тархалтын тухай.</strong></p>
+<p>Олон хувьсагчийн тархалт хэвийн тархалттай ойролцоо боловч яг тэнцдэггүй. Хэвийн тархалт аливаа нэг бодлогод төгс тохирохгүй ч олон янзын бодлогод тустай.</p>
+</div>
+<p>Энэ хэсэгт хэвийн тархалтын аргуудтай танилцахын тулд бодит өгөгдлийн жишээг авч үзнэ. Дараагийн хэсгүүдэд таамаглал шалгах болон итгэлцүүр интервал байгуулахад ашиглах цэгэн үнэлгээг хэвийн болон холбогдох бусад тархалтаар загварчилна.</p>
+<section id="хэвийн-тархалтын-загвар" class="level3" data-number="13.2.1"><h3 data-number="13.2.1" class="anchored" data-anchor-id="хэвийн-тархалтын-загвар">
+<span class="header-section-number">13.2.1</span> Хэвийн тархалтын загвар</h3>
+<p>Хэвийн тархалт нь үргэлж тэгш хэмтэй, нэг моодтой, хонх хэлбэрийн муруйгаар дүрслэгдэнэ. Гэхдээ загварын параметрээс шалтгаалан хэвийн муруйнууд өөр өөр харагдаж болно. Хэвийн загварыг дундаж, стандарт хазайлт гэсэн хоёр параметрээр өөрчилж болно. Дунджийг өөрчлөхөд хонх хэлбэрийн муруй зүүн эсвэл баруун тийш шилжинэ. Стандарт хазайлтыг өөрчлөхөд муруй өргөснө эсвэл нарийсна. <a href="#fig-twoSampleNormals-1" class="quarto-xref">Figure&nbsp;<span>13.3 (a)</span></a> зурагт дундаж <span class="math inline">\(0\)</span>, стандарт хазайлт <span class="math inline">\(1\)</span> бүхий хэвийн тархалтыг харуулжээ. Үүнийг <strong>стандарт хэвийн тархалт</strong> гэнэ. Баруун талд дундаж <span class="math inline">\(19\)</span>, стандарт хазайлт <span class="math inline">\(4\)</span> бүхий хэвийн тархалт байна. <a href="#fig-twoSampleNormalsStacked" class="quarto-xref">Figure&nbsp;<span>13.4</span></a> зурагт ижил хоёр хэвийн тархалтыг нэг тэнхлэгт үзүүлжээ.</p>
+<div id="fig-twoSampleNormals" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-twoSampleNormals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-twoSampleNormals" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-twoSampleNormals-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two normal curves. The first one has a mean at zero with a standard deviation of one and is called the standard normal distribution. The  second one has a mean at 19 with a standard deviation of four. ">
+<figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-twoSampleNormals-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-twoSampleNormals-1.png" class="lightbox" data-gallery="fig-twoSampleNormals" title="Figure&nbsp;13.3&nbsp;(a): Mean = 0, SD = 1"><img src="foundations-mathematical_files/figure-html/fig-twoSampleNormals-1.png" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-twoSampleNormals" alt="Two normal curves. The first one has a mean at zero with a standard deviation of one and is called the standard normal distribution. The  second one has a mean at 19 with a standard deviation of four. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-twoSampleNormals-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Mean = 0, SD = 1
+</figcaption></figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-twoSampleNormals" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-twoSampleNormals-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two normal curves. The first one has a mean at zero with a standard deviation of one and is called the standard normal distribution. The  second one has a mean at 19 with a standard deviation of four. ">
+<figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-twoSampleNormals-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-twoSampleNormals-2.png" class="lightbox" data-gallery="fig-twoSampleNormals" title="Figure&nbsp;13.3&nbsp;(b): Mean = 19, SD = 4"><img src="foundations-mathematical_files/figure-html/fig-twoSampleNormals-2.png" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-twoSampleNormals" alt="Two normal curves. The first one has a mean at zero with a standard deviation of one and is called the standard normal distribution. The  second one has a mean at 19 with a standard deviation of four. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-twoSampleNormals-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Mean = 19, SD = 4
+</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-twoSampleNormals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.3: Two normal distributions with different centers and spreads.
+</figcaption></figure>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-twoSampleNormalsStacked" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two normal curves plotted on the same axis. One is a standard normal curve with a mean at zero and a standard deviation of one. The other has a mean of 19 with a standard deviation of four. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-twoSampleNormalsStacked-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-twoSampleNormalsStacked-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;13.4: The two normal models shown in Figure&nbsp;fig-twoSampleNormals but plotted together on the same scale."><img src="foundations-mathematical_files/figure-html/fig-twoSampleNormalsStacked-1.png" class="img-fluid figure-img" style="width:100.0%" alt="Two normal curves plotted on the same axis. One is a standard normal curve with a mean at zero and a standard deviation of one. The other has a mean of 19 with a standard deviation of four. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-twoSampleNormalsStacked-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.4: The two normal models shown in <a href="#fig-twoSampleNormals" class="quarto-xref">Figure&nbsp;<span>13.3</span></a> but plotted together on the same scale.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Хэвийн тархалтын дундаж <span class="math inline">\(\mu\)</span>, стандарт хазайлт <span class="math inline">\(\sigma,\)</span> бол тархалтыг <span class="math inline">\(N(\mu, \sigma).\)</span> гэж бичиж болно. <a href="#fig-twoSampleNormalsStacked" class="quarto-xref">Figure&nbsp;<span>13.4</span></a> зураг дахь тархалтуудыг дараах байдлаар тэмдэглэнэ.</p>
+<p><span class="math display">\[ N(\mu = 0, \sigma = 1)\quad\text{and}\quad N(\mu = 19, \sigma = 4) \]</span></p>
+<p>Дундаж болон стандарт хазайлт хэвийн тархалтыг бүрэн тодорхойлдог тул тэдгээрийг тархалтын <strong>параметрүүд</strong> гэнэ.</p>
+<div class="workedexample">
+<p>Дараах параметртэй хэвийн тархалт бүрийг товч тэмдэглэгээгээр бич.</p>
+<ol type="a">
+<li>дундаж 5, стандарт хазайлт 3</li>
+<li>дундаж -100, стандарт хазайлт 10</li>
+<li>дундаж 2, стандарт хазайлт 9</li>
+</ol>
+<hr>
+<ol type="a">
+<li><span class="math inline">\(N(\mu = 5,\sigma = 3)\)</span></li>
+<li><span class="math inline">\(N(\mu = -100, \sigma = 10)\)</span></li>
+<li><span class="math inline">\(N(\mu = 2, \sigma = 9)\)</span></li>
+</ol>
+</div>
+</section><section id="z-оноогоор-стандартчилах-нь" class="level3" data-number="13.2.2"><h3 data-number="13.2.2" class="anchored" data-anchor-id="z-оноогоор-стандартчилах-нь">
+<span class="header-section-number">13.2.2</span> Z оноогоор стандартчилах нь</h3>
+<div class="guidedpractice">
+<p>SAT шалгалтын оноо 1500 онооны дундаж, 300 онооны стандарт хазайлттай, хэвийнд ойролцоо тархалт дагана. ACT шалгалтын оноо ч 21 онооны дундаж, 5 онооны стандарт хазайлттай, хэвийнд ойролцоо тархалт дагана. Нэл SAT шалгалтад 1800, Шиан ACT шалгалтад 24 оноо авсан гэж бодъё. Хэн нь илүү сайн үзүүлэлттэй вэ?<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-satActNormals" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Nel's SAT score is plotted on a normal curve with a mean of 1500 and a standard deviation of 300. Sian's ACT score is plotted on a normal curve with a mean of 21 and a standard deviation of 5. Nel's score is relatively higher than Sian's score. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-satActNormals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-satActNormals-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;13.5: Nel’s and Sian’s scores shown with the distributions of SAT and ACT scores."><img src="foundations-mathematical_files/figure-html/fig-satActNormals-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Nel's SAT score is plotted on a normal curve with a mean of 1500 and a standard deviation of 300. Sian's ACT score is plotted on a normal curve with a mean of 21 and a standard deviation of 5. Nel's score is relatively higher than Sian's score. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-satActNormals-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.5: Nel’s and Sian’s scores shown with the distributions of SAT and ACT scores.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Өмнөх жишээний бодолт Z оноо хэмээх стандартчилах аргад тулгуурласан. Үүнийг хэвийнд ойролцоо ажиглалтад хамгийн түгээмэл хэрэглэдэг ч ямар ч тархалтад ашиглаж болно. Ажиглалтын <strong>Z оноо</strong> гэдэг нь тухайн ажиглалт дунджаас дээш эсвэл доош хэдэн стандарт хазайлтаар зөрж байгааг илэрхийлнэ. Ажиглалт дунджаас нэг стандарт хазайлтаар өндөр бол Z оноо нь 1. Дунджаас 1.5 стандарт хазайлтаар <em>доогуур</em> бол Z оноо нь -1.5. <span class="math inline">\(x\)</span> нь <span class="math inline">\(N(\mu, \sigma),\)</span> тархалтын ажиглалт бол Z оноог математикийн хувьд дараах байдлаар тодорхойлно.</p>
+<p><span class="math display">\[ Z = \frac{x-\mu}{\sigma} \]</span></p>
+<p><span class="math inline">\(\mu_{SAT}=1500,\)</span> <span class="math inline">\(\sigma_{SAT}=300,\)</span> болон <span class="math inline">\(x_{Nel}=1800,\)</span> утгаар Нэлийн Z оноог олно.</p>
+<p><span class="math display">\[ Z_{Nel} = \frac{x_{Nel} - \mu_{SAT}}{\sigma_{SAT}} = \frac{1800-1500}{300} = 1 \]</span></p>
+<div class="important">
+<p><strong>Z оноо.</strong></p>
+<p>Ажиглалтын Z оноо нь тухайн ажиглалт дунджаас дээш эсвэл доош хэдэн стандарт хазайлтаар зөрж байгааг заана. Дундаж <span class="math inline">\(\mu\)</span>, стандарт хазайлт <span class="math inline">\(\sigma\)</span> бүхий тархалтыг дагах <span class="math inline">\(x\)</span> ажиглалтын Z оноог дараах томьёогоор бодно.</p>
+<p><span class="math display">\[Z = \frac{x-\mu}{\sigma}\]</span></p>
+<p><span class="math inline">\(x\)</span> ажиглалт дундаж <span class="math inline">\(\mu\)</span>, стандарт хазайлт <span class="math inline">\(\sigma\)</span> бүхий <em>хэвийн</em> тархалтаас авсан бол Z оноо нь 0 төвтэй, 1 стандарт хазайлттай <em>хэвийн</em> тархалт дагана. Өөрөөр хэлбэл, <span class="math inline">\(x\)</span>-ээс <span class="math inline">\(Z\)</span> рүү шилжихэд төв, сарнилт өөрчлөгдөх боловч тархалт хэвийн хэвээр байна.</p>
+</div>
+<div class="guidedpractice">
+<p>Шианы ACT-ийн 24 оноо, шалгалтын дундаж, стандарт хазайлтыг ашиглан Z оноог нь тооц.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+</div>
+<p>Дунджаас дээших ажиглалтын Z оноо үргэлж эерэг, дооших ажиглалтынх үргэлж сөрөг байна. Ажиглалт дундажтай тэнцүү бол (жишээлбэл, SAT-ийн 1500 оноо) Z оноо <span class="math inline">\(0.\)</span> байна.</p>
+<div class="workedexample">
+<p><span class="math inline">\(X\)</span> нь <span class="math inline">\(N(\mu=3, \sigma=2),\)</span> тархалттай санамсаргүй хувьсагч бөгөөд <span class="math inline">\(x=5.19.\)</span> ажиглагдсан гэж бодъё. <span class="math inline">\(x.\)</span>-ийн Z оноог ол. Дараа нь <span class="math inline">\(x\)</span> нь дунджаас дээш эсвэл доош хэдэн стандарт хазайлтаар зөрж байгааг тогтоо.</p>
+<hr>
+<p>Z оноо нь <span class="math inline">\(Z = \frac{x-\mu}{\sigma} = \frac{5.19 - 3}{2} = 2.19/2 = 1.095.\)</span> байна. <span class="math inline">\(x\)</span> ажиглалт дунджаас 1.095 стандарт хазайлтаар <em>дээш</em> байна. <span class="math inline">\(Z\)</span> эерэг тул дунджаас дээш байгааг мэднэ.</p>
+</div>
+<div class="guidedpractice">
+<p>Сойзон сүүлт поссумын толгойн урт 92.6 мм дундаж, 3.6 мм стандарт хазайлттай, хэвийнд ойролцоо тархалттай. Толгойн урт нь 95.4 мм болон 85.8 мм поссумын Z оноог тооц.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+</div>
+<p>Аль ажиглалт бусадтай харьцуулахад илүү ер бусын болохыг Z оноогоор баримжаалж болно. <span class="math inline">\(x_1\)</span> ажиглалтын Z онооны абсолют утга <span class="math inline">\(x_2\)</span> ажиглалтынхаас их бол эхнийх нь илүү ер бусын гэж үзнэ: <span class="math inline">\(|Z_1| &gt; |Z_2|.\)</span> Энэ арга тэгш хэмтэй тархалтад онцгой тустай.</p>
+<div class="guidedpractice">
+<p>Өмнөх Чиглүүлэгтэй дасгалд үзсэн сойзон сүүлт хоёр поссумын аль нь илүү <em>ер бусын</em> вэ?<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+</div>
+</section><section id="хэвийн-тархалтын-магадлалыг-тооцох-нь" class="level3" data-number="13.2.3"><h3 data-number="13.2.3" class="anchored" data-anchor-id="хэвийн-тархалтын-магадлалыг-тооцох-нь">
+<span class="header-section-number">13.2.3</span> Хэвийн тархалтын магадлалыг тооцох нь</h3>
+<div class="workedexample">
+<p>SAT-ийн Чиглүүлэгтэй дасгалын Нэл 1800 оноо авсан бөгөөд харгалзах утга нь <span class="math inline">\(Z=1.\)</span> Нэл SAT өгсөн бүх хүний дунд хэддүгээр процентильд байгаагаа мэдэхийг хүсэж байна.</p>
+<hr>
+<p>Нэлийн <strong>процентиль</strong> нь түүнээс бага SAT оноо авсан хүмүүсийн эзлэх хувь юм. Эдгээр хүмүүсийг төлөөлөх талбайг <a href="#fig-satBelow1800" class="quarto-xref">Figure&nbsp;<span>13.6</span></a> зурагт будсан. Хэвийн муруйн доорх нийт талбай үргэлж 1-тэй тэнцүү. SAT-д Нэлээс доогуур оноо авсан хүмүүсийн эзлэх хувь нь <a href="#fig-satBelow1800" class="quarto-xref">Figure&nbsp;<span>13.6</span></a> зурагт будсан <em>талбайтай</em> тэнцүү буюу 0.8413 байна. Өөрөөр хэлбэл, Нэл SAT өгсөн хүмүүсийн дунд <span class="math inline">\(84^{th}\)</span> процентильд байна.</p>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-satBelow1800" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Nel's SAT score of 1800 is plotted on a normal curve with mean of 1500 and standard deviation of 300. The scores lower than Nel's are shaded in blue and represent roughly 84% of the distribution. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-satBelow1800-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-satBelow1800-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;13.6: The normal model for SAT scores, shading the area of those individuals who scored below Nel."><img src="foundations-mathematical_files/figure-html/fig-satBelow1800-1.png" class="img-fluid figure-img" style="width:60.0%" alt="Nel's SAT score of 1800 is plotted on a normal curve with mean of 1500 and standard deviation of 300. The scores lower than Nel's are shaded in blue and represent roughly 84% of the distribution. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-satBelow1800-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.6: The normal model for SAT scores, shading the area of those individuals who scored below Nel.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Хэвийн загвараар процентиль эсвэл магадлалыг олж болно. Z оноо, харгалзах процентилийг жагсаасан <strong>хэвийн тархалтын магадлалын хүснэгтээр</strong> Z онооноос процентилийг (эсвэл эсрэгээр) олно. Статистикийн программ ч ашиглаж болно.</p>
+<p>Хэвийн тархалтын магадлалыг ихэвчлэн статистикийн программаар олдог. Энд R ашиглан үзүүлье. Аливаа Z оноонд харгалзах процентилийг программаар олно. Жишээлбэл, <span class="math inline">\(Z=0.43\)</span>-д харгалзах талбай 0.6664 буюу <span class="math inline">\(66.64^{th}\)</span> процентиль байна. R-д анхнаасаа суусан <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code> функц хэвийн муруйн дурын заагт харгалзах процентилийг өгнө. R-ийн <a href="http://openintrostat.github.io/openintro/"><strong>openintro</strong></a> багцын <code>normTail()</code> функц харгалзах хэвийн тархалтын муруйг зурна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="fl">0.43</span>, mean <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.666</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">openintro</span><span class="fu">::</span><span class="fu"><a href="https://openintrostat.github.io/openintro/reference/normTail.html">normTail</a></span><span class="op">(</span>m <span class="op">=</span> <span class="fl">0</span>, s <span class="op">=</span> <span class="fl">1</span>, L <span class="op">=</span> <span class="fl">0.43</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="foundations-mathematical_files/figure-html/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="foundations-mathematical_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" style="width:60.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Мөн процентильд харгалзах Z оноог олж болно. Жишээлбэл, <span class="math inline">\(80^{th}\)</span> процентильд харгалзах Z-г олохдоо өгөгдсөн хувийн <strong>квантилийг</strong> олдог <code><a href="https://rdrr.io/r/stats/Normal.html">qnorm()</a></code> функцийг ашиглана. Квантиль нь зааг утгыг илэрхийлнэ. (Зааг утга олдог <code><a href="https://rdrr.io/r/stats/Normal.html">qnorm()</a></code>-ийг тогтоохдоо <code><a href="https://rdrr.io/r/stats/Normal.html">qnorm()</a></code> болон англиар зааг гэсэн “cutoff” үг хоёулаа “к” авиагаар эхэлдгийг санаарай. Өгөгдсөн заагийн магадлалыг олдог <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code>-ийг тогтоохдоо <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code> болон англиар магадлал гэсэн “probability” үг хоёулаа “п” авиагаар эхэлдгийг санаарай.) <span class="math inline">\(80^{th}\)</span> процентилийн Z оноог <code><a href="https://rdrr.io/r/stats/Normal.html">qnorm()</a></code>-оор олоход 0.84 гарна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fl">0.80</span>, mean <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.842</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">openintro</span><span class="fu">::</span><span class="fu"><a href="https://openintrostat.github.io/openintro/reference/normTail.html">normTail</a></span><span class="op">(</span>m <span class="op">=</span> <span class="fl">0</span>, s <span class="op">=</span> <span class="fl">1</span>, L <span class="op">=</span> <span class="fl">0.842</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="foundations-mathematical_files/figure-html/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="foundations-mathematical_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" style="width:60.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="guidedpractice">
+<p>SAT-д Нэлээс илүү оноо авсан хүмүүсийн эзлэх хувийг тодорхойл.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+</div>
+</section><section id="хэвийн-магадлалын-жишээ" class="level3" data-number="13.2.4"><h3 data-number="13.2.4" class="anchored" data-anchor-id="хэвийн-магадлалын-жишээ">
+<span class="header-section-number">13.2.4</span> Хэвийн магадлалын жишээ</h3>
+<p>SAT-ийн нийлбэр оноог <span class="math inline">\(N(\mu=1500, \sigma=300).\)</span> хэвийн загвараар сайн ойролцоолж болно.</p>
+<div class="workedexample">
+<p>Шаннон нь SAT өгсөн хүмүүсээс санамсаргүй сонгосон хүн бөгөөд түүний SAT-д хэр бэлтгэлтэйг мэдэхгүй. Шаннон SAT-д дор хаяж 1630 оноо авах магадлал хэд вэ?</p>
+<hr>
+<p>Эхлээд хэвийн тархалтыг зурж, тэмдэглэгээг нь тавина. (Зураг хэрэгтэй байхын тулд яг таг байх албагүй.) 1630-аас өндөр оноо авах магадлалыг сонирхож байгаа тул дээд сүүлийг будна. Доорх хэвийн муруйг үзнэ үү.</p>
+<p><span class="math inline">\(x\)</span> тэнхлэгт дундаж болон түүнээс хоёр стандарт хазайлтаар дээш, доош орших утгуудыг тэмдэглэжээ. Муруйн доорх будсан талбайг олох хамгийн энгийн арга нь зааг утгын Z оноог ашиглах юм. <span class="math inline">\(\mu=1500,\)</span> <span class="math inline">\(\sigma=300,\)</span> болон зааг утга <span class="math inline">\(x=1630,\)</span> бол Z оноог дараах байдлаар тооцно.</p>
+<p><span class="math display">\[ Z = \frac{x - \mu}{\sigma} = \frac{1630 - 1500}{300} = \frac{130}{300} = 0.43 \]</span></p>
+<p>Программаар <span class="math inline">\(Z=0.43,\)</span>-д харгалзах процентилийг олоход 0.6664 гарна. Гэхдээ уг процентиль нь 0.43-аас <em>бага</em> Z оноотой хүмүүсийг илэрхийлнэ. <span class="math inline">\(Z=0.43,\)</span>-аас <em>дээших</em> талбайг олохдоо доор үзүүлснээр нэгээс доод сүүлний талбайг хасна.</p>
+<p>Шаннон SAT-д дор хаяж 1630 оноо авах магадлал 0.3336 байна. Энэ тооцоог <a href="#fig-subtractingArea" class="quarto-xref">Figure&nbsp;<span>13.7</span></a> зурагт дүрсэлжээ.</p>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-subtractingArea" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three normal curves visualizing that probabilities can be calculated using arithmetic on areas. The area above 1630 can be calculated by taking the total area of one and subtracting the area below 1630 (which is 0.6664). The resulting value is 0.3336. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-subtractingArea-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-subtractingArea-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;13.7: Visual calculation of the probability that Shannon scores at least 1630 on the SAT."><img src="foundations-mathematical_files/figure-html/fig-subtractingArea-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Three normal curves visualizing that probabilities can be calculated using arithmetic on areas. The area above 1630 can be calculated by taking the total area of one and subtracting the area below 1630 (which is 0.6664). The resulting value is 0.3336. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-subtractingArea-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.7: Visual calculation of the probability that Shannon scores at least 1630 on the SAT.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="tip">
+<p><strong>Эхлээд зураг зурж, дараа нь Z оноог ол.</strong></p>
+<p>Хэвийн тархалтын магадлалын аливаа бодлогод <em>заавал</em> эхлээд хэвийн муруйг зурж, тэмдэглэгээг нь тавьж, сонирхож буй талбайг будна. Зургаас магадлалыг баримжаалж болно.</p>
+<p>Нөхцөлийг дүрсэлсний дараа сонирхож буй ажиглалтын Z оноог тодорхойл.</p>
+</div>
+<div class="guidedpractice">
+<p>Шаннон дор хаяж 1630 оноо авах магадлал 0.3336 бол 1630-аас бага оноо авах магадлал хэд вэ? Энэ дасгалын хэвийн муруйг зурж, дээд хэсгийн оронд доод хэсгийг буд.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+</div>
+<div class="workedexample">
+<p>Эдвард SAT-д 1400 оноо авчээ. Тэр хэддүгээр процентильд байна вэ?</p>
+<hr>
+<p>Эхлээд зураг зурна. Эдвардын процентиль нь 1400-д хүрээгүй оноо авсан хүмүүсийн эзлэх хувь юм. Доорх зурагт эдгээр нь 1400-ын зүүн талын оноонууд байна.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="foundations-mathematical_files/figure-html/edward-percentile-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="foundations-mathematical_files/figure-html/edward-percentile-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="A normal curve with a mean of 1500 and a standard deviation of 300. Values less than 1400 are shaded blue in the lower part of the curve. The shaded part is roughly 37 percent of the graph. "></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Дундаж <span class="math inline">\(\mu=1500,\)</span> стандарт хазайлт <span class="math inline">\(\sigma=300,\)</span> болон сүүлний талбайн зааг <span class="math inline">\(x=1400\)</span>-ийг ашиглан Z оноог тооцно.</p>
+<p><span class="math display">\[ Z = \frac{x - \mu}{\sigma} = \frac{1400 - 1500}{300} = -0.33\]</span></p>
+<p><span class="math inline">\(N(0,1)\)</span> муруйн <span class="math inline">\(-0.33\)</span>-ын зүүн талын эзлэх хувийг статистикийн программаар олоход 0.3707 гарна. Эдвард <span class="math inline">\(37^{th}\)</span> процентильд байна.</p>
+</div>
+<div class="workedexample">
+<p>Өмнөх жишээний үр дүнг ашиглан Эдвардаас өндөр SAT оноо авсан хүмүүсийн эзлэх хувийг тооц. Мөн шинэ зураг зур.</p>
+<hr>
+<p>Эдвард SAT өгсөн хүмүүсийн 37%-аас илүү оноо авсан бол ойролцоогоор 63% нь түүнээс өндөр оноо авсан байна. Үүнийг доор харуулав.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="foundations-mathematical_files/figure-html/edward-percentile-better-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="foundations-mathematical_files/figure-html/edward-percentile-better-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%" alt="A normal curve with a mean of 1500 and a standard deviation of 300. Values greater than 1400 are shaded blue in the upper part of the curve. The shaded part is roughly 63 percent of the graph."></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="tip">
+<p><strong>Баруун талын талбай.</strong></p>
+<p>Ихэнх статистикийн программ болон сурах бичгийн хэвийн магадлалын хүснэгт зүүн талын талбайг өгдөг. Баруун талын талбай хэрэгтэй бол эхлээд зүүн талын талбайг олоод нэгээс хас.</p>
+</div>
+<div class="guidedpractice">
+<p>Стюарт SAT-д 2100 оноо авчээ. Асуулт бүрд зураг зур. (a) Тэр хэддүгээр процентильд байна вэ? (b) SAT өгсөн хүмүүсийн хэдэн хувь Стюартаас өндөр оноо авсан бэ?<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+</div>
+<p>100 эрэгтэйгээс авсан түүвэрт үндэслэвэл<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> АНУ-ын 20–62 насны, өөрийгөө эрэгтэй гэж тодорхойлсон хүмүүсийн өндөр 70.0 инч дундаж, 3.3 инч стандарт хазайлттай, хэвийнд ойролцоо тархалттай.</p>
+<div class="workedexample">
+<p>Камрон 5 фут 7 инч (67 инч), Адриан 6 фут 4 инч (76 инч) өндөр. (a) Камроны өндөр хэддүгээр процентильд байна вэ? (b) Адрианы өндөр хэддүгээр процентильд байна вэ? Асуулт бүрд нэг зураг зур.</p>
+<hr>
+<p>Статистикийн программаар (жишээлбэл, R-ийн <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code> функцээр) тооцсон хариу: (a) 18.17 дугаар процентиль. (b) 96.55 дугаар процентиль.</p>
+</div>
+<p>Өмнөх хэдэн бодлогод өгөгдсөн ажиглалтад харгалзах магадлал эсвэл процентилийг олсон. Харин өгөгдсөн процентильд харгалзах ажиглалтыг олох бол яах вэ?</p>
+<div class="workedexample">
+<p>Юсефийн өндөр <span class="math inline">\(40^{th}\)</span> процентильд байна. Тэр ямар өндөртэй вэ?</p>
+<hr>
+<p>Урьдын адил эхлээд зураг зур.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="foundations-mathematical_files/figure-html/unnamed-chunk-14-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="foundations-mathematical_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Энэ тохиолдолд доод сүүлний магадлал (0.40) мэдэгдэж байгаа тул харгалзах талбайг зурагт будаж болно. 0.4 магадлалд харгалзах ажиглалтыг олохыг хүсэж байна. Ажиглалтыг дээрх өндрийн муруйгаар эсвэл 0 төвтэй, 1 стандарт хазайлттай стандарт хэвийн муруйн харгалзах Z оноогоор олж болно.</p>
+<p>Хэвийн муруйн дундаж, стандарт хазайлтыг өгөх боломжтой программ (жишээлбэл, доорх кодод ашигласан R) байвал муруй дахь ажиглагдсан утгыг (Юсефийн өндрийг) шууд тооцож болно.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 69.2</code></pre>
+</div>
+</div>
+<p>Юсеф 69.2 инч өндөр. Өөрөөр хэлбэл, Юсеф ойролцоогоор 5’9” (5 фут 9 инч) өндөр.</p>
+<p>Ийм программ ашиглах боломжгүй бол стандарт хэвийн муруйн (0 төвтэй, 1 стандарт хазайлттай хэвийн муруй) мэдээллийг хэрэглэнэ. Эхлээд <span class="math inline">\(40^{th}\)</span> процентильд харгалзах Z оноог ол.</p>
+<p>Процентиль 50%-аас бага тул <span class="math inline">\(Z\)</span> сөрөг байна. Статистикийн программаар олоход <span class="math inline">\(Z\)</span>-ийн утга <span class="math inline">\(-0.25.\)</span> байна.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fl">0.4</span>, mean <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.253</code></pre>
+</div>
+</div>
+<p><span class="math inline">\(Z_{Yousef}=-0.25\)</span> болон эх олонлогийн параметр <span class="math inline">\(\mu=70\)</span>, <span class="math inline">\(\sigma=3.3\)</span> инчийг мэдэж байгаа тул Z онооны томьёогоор Юсефийн үл мэдэгдэх өндөр <span class="math inline">\(x_{Yousef}\)</span>-ийг олно.</p>
+<p><span class="math display">\[ -0.253 = Z_{Yousef} = \frac{x_{Yousef} - \mu}{\sigma} = \frac{x_{Yousef} - 70}{3.3} \]</span></p>
+<p><span class="math inline">\(x_{Yousef}\)</span>-ийг бодоход 69.2 инч өндөр гарна. Юсеф ойролцоогоор 5’9” өндөр гэсэн үг.</p>
+</div>
+<div class="workedexample">
+<p>Насанд хүрсэн эрэгтэйчүүдийн өндрийн <span class="math inline">\(82^{nd}\)</span> процентиль хэд вэ?</p>
+<hr>
+<p>Z оноо хэрэглэх дадлага хийхийн тулд бодлогыг стандарт хэвийн муруй ашиглан бодно.</p>
+<p>Дахин эхлээд зураг зурна.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="foundations-mathematical_files/figure-html/height82Perc-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="foundations-mathematical_files/figure-html/height82Perc-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Дараа нь <span class="math inline">\(82^{nd}\)</span> процентильд харгалзах Z утгыг тооцно.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fl">0.82</span>, mean <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.915</code></pre>
+</div>
+</div>
+<p>Одоо <span class="math inline">\(82^{nd}\)</span> процентилийн Z оноог олно. Процентиль 50%-аас их тул уг оноо эерэг байна. <code><a href="https://rdrr.io/r/stats/Normal.html">qnorm()</a></code> функцээр <span class="math inline">\(82^{nd}\)</span> процентильд <span class="math inline">\(Z=0.92.\)</span> харгалзана. Эцэст нь мэдэгдэж буй дундаж <span class="math inline">\(\mu,\)</span> стандарт хазайлт <span class="math inline">\(\sigma,\)</span> болон <span class="math inline">\(Z=0.92\)</span> оноог Z онооны томьёонд орлуулж <span class="math inline">\(x\)</span> өндрийг олно.</p>
+<p><span class="math display">\[ 0.92 = Z = \frac{x-\mu}{\sigma} = \frac{x - 70}{3.3} \]</span></p>
+<p>Иймээс <span class="math inline">\(82^{nd}\)</span> процентильд харгалзах өндөр 73.04 инч буюу ойролцоогоор 6’1” байна.</p>
+</div>
+<div class="guidedpractice">
+<p>Z оноо ашиглан дараах асуултуудад хариул.</p>
+<ol type="a">
+<li>SAT онооны <span class="math inline">\(95^{th}\)</span> процентиль хэд вэ?<br>
+</li>
+<li>Эрэгтэйчүүдийн өндрийн <span class="math inline">\(97.5^{th}\)</span> процентиль хэд вэ? Хэвийн магадлалын бодлогод урьдын адил эхлээд зураг зур.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a>
+</li>
+</ol>
+</div>
+<div class="guidedpractice">
+<p>Z оноогоор дараах асуултад хариул.</p>
+<ol type="a">
+<li>Санамсаргүй сонгосон насанд хүрсэн эрэгтэй дор хаяж 6’2” (74 инч) өндөр байх магадлал хэд вэ?<br>
+</li>
+<li>Насанд хүрсэн эрэгтэй 5’9”-өөс (69 инч) нам байх магадлал хэд вэ?<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a>
+</li>
+</ol>
+</div>
+<div class="workedexample">
+<p>Санамсаргүй сонгосон насанд хүрсэн эрэгтэй 5’9”–6’2” өндөр байх магадлал хэд вэ?</p>
+<hr>
+<p>Эдгээр өндөр нь 69 болон 74 инчтэй тэнцэнэ. Эхлээд зураг зур. Энэ удаа сонирхож буй талбай дээд эсвэл доод сүүлэнд байрлахгүй.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="foundations-mathematical_files/figure-html/unnamed-chunk-18-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="foundations-mathematical_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Муруйн доорх нийт талбай 1. Будаагүй хоёр сүүлний талбайг олбол (өмнөх Чиглүүлэгтэй дасгалаас <span class="math inline">\(0.3821\)</span> болон <span class="math inline">\(0.1131\)</span>) голын талбайг тооцож болно.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="foundations-mathematical_files/figure-html/unnamed-chunk-19-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="foundations-mathematical_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Иймээс 5’9”–6’2” өндөр байх магадлал 0.5048 байна.</p>
+</div>
+<div class="guidedpractice">
+<p>SAT-д 1500–2000 оноо авсан хүмүүсийн эзлэх хувийг ол.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a></p>
+</div>
+<div class="guidedpractice">
+<p>Насанд хүрсэн эрэгтэйчүүдийн хэдэн хувь нь 5’5”–5’7” өндөртэй вэ?<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></p>
+</div>
+</section></section><section id="статистик-хэмжигдэхүүний-хэлбэлзлийг-хэмжих-нь" class="level2" data-number="13.3"><h2 data-number="13.3" class="anchored" data-anchor-id="статистик-хэмжигдэхүүний-хэлбэлзлийг-хэмжих-нь">
+<span class="header-section-number">13.3</span> Статистик хэмжигдэхүүний хэлбэлзлийг хэмжих нь</h2>
+<p>Дараагийн бүлгүүдэд үзэхээр өгөгдлийг хураангуйлах олон статистик хэмжигдэхүүн (тухайлбал, түүврийн эзлэх хувь, дундаж, хоёр түүврийн хувийн ялгаа, хоёр түүврийн дундажийн ялгаа, шугаман загварын түүврийн налалт) дээр үзсэн хэвийн тархалтыг даган хэлбэлздэг. Математик загварууд хэвийн тархалтын онолоос гардаг. Тооцооллын аргууд болон хоёр аргын цаадах үндсэн санаа ч одоогоор байгуулсан ихэнх тархалтад ажиглагдах хонх хэлбэрийн хэлбэлзэлд тулгуурладаг.</p>
+<section id="дүрэм" class="level3" data-number="13.3.1"><h3 data-number="13.3.1" class="anchored" data-anchor-id="дүрэм">
+<span class="header-section-number">13.3.1</span> 68-95-99.7 дүрэм</h3>
+<p>Энд хэвийн тархалтын утга дунджаас 1, 2, 3 стандарт хазайлтын дотор байх магадлалын ерөнхий дүрмийг танилцуулна. Уг дүрэм олон нөхцөлд, ялангуяа тооны машин эсвэл Z хүснэгтгүйгээр хурдан баримжаалахад тустай.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-er6895997" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A normal curve showing the area within one standard deviation of the mean (which is 0.68), the area within two standard deviations of the mean (which is 0.95), and the are within three standard deviations of the mean (which is 0.997). ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-er6895997-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-er6895997-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Figure&nbsp;13.8: Probabilities for falling within 1, 2, and 3 standard deviations of the mean in a normal distribution."><img src="foundations-mathematical_files/figure-html/fig-er6895997-1.png" class="img-fluid figure-img" style="width:60.0%" alt="A normal curve showing the area within one standard deviation of the mean (which is 0.68), the area within two standard deviations of the mean (which is 0.95), and the are within three standard deviations of the mean (which is 0.997). "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-er6895997-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.8: Probabilities for falling within 1, 2, and 3 standard deviations of the mean in a normal distribution.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="guidedpractice">
+<p><code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code> функц (эсвэл Z хүснэгт) ашиглан хэвийн тархалтын ажиглалтын ойролцоогоор 68%, 95%, 99.7% нь дунджаас харгалзан 1, 2, 3 стандарт хазайлтын дотор байдгийг баталгаажуул. Жишээлбэл, эхлээд <span class="math inline">\(Z=-1\)</span> болон <span class="math inline">\(Z=1,\)</span> хоорондын талбайг ол. Ойролцоогоор 0.68 гарах ёстой. Үүнтэй адил <span class="math inline">\(Z=-2\)</span> болон <span class="math inline">\(Z=2.\)</span> хоорондын талбай ойролцоогоор 0.95 байна.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a></p>
+</div>
+<p>Хэвийн тархалттай санамсаргүй хувьсагч дунджаас 4, 5, бүр түүнээс олон стандарт хазайлтаар зөрж болно. Гэхдээ өгөгдөл хэвийнд ойр бол ийм тохиолдол маш ховор. Дунджаас дөрвөөс олон стандарт хазайлтаар зөрөх магадлал 30,000-д ойролцоогоор нэг. Тав болон зургаан стандарт хазайлтын хувьд магадлал нь ойролцоогоор 3.5 саяд нэг, нэг тэрбумд нэг байна.</p>
+<div class="guidedpractice">
+<p>SAT оноо дундаж <span class="math inline">\(\mu = 1500\)</span>, стандарт хазайлт <span class="math inline">\(\sigma = 300.\)</span> бүхий хэвийн загварыг ойролцоогоор дагана. Шалгалт өгсөн хүмүүсийн ойролцоогоор хэдэн хувь нь 900–2100 оноо авах вэ? Хэдэн хувь нь 1500–2100 оноо авах вэ?<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+</div>
+</section><section id="sec-se" class="level3" data-number="13.3.2"><h3 data-number="13.3.2" class="anchored" data-anchor-id="sec-se">
+<span class="header-section-number">13.3.2</span> Стандарт алдаа</h3>
+<p>Цэгэн үнэлгээ түүвэр хооронд хэлбэлздэг. Энэ хэлбэлзлийг <strong>стандарт алдаа (SE)</strong> хэмээх хэмжигдэхүүнээр хэмжинэ. Стандарт алдаа нь статистик хэмжигдэхүүний түүвэрлэлтийн тархалтын стандарт хазайлттай тэнцүү. Жишээлбэл, цэгэн үнэлгээ нэг түүврээс нөгөөд хэр хэлбэлзэхийг тухайн үнэлгээний стандарт алдаагаар хэмжинэ. Стандарт алдаа нь бараг үргэлж түүврийн өгөгдлөөс тооцсон үнэлгээ байдаг.</p>
+<p>Стандарт алдааг тодорхойлох арга нөхцөл бүрд өөр. Гэхдээ ихэвчлэн төвийн хязгаарын теоремд тулгуурласан томьёогоор олдог.</p>
+</section><section id="sec-moe" class="level3" data-number="13.3.3"><h3 data-number="13.3.3" class="anchored" data-anchor-id="sec-moe">
+<span class="header-section-number">13.3.3</span> Алдааны хязгаар</h3>
+<p><strong>Алдааны хязгаар</strong> нь стандарт алдаатай нягт холбоотой. Алдааны хязгаар нь ажиглалтууд дунджаасаа хэр хол байгааг илэрхийлнэ.<br>
+Жишээлбэл, ажиглалтын ихэнх нь (95%) хаана байгааг дүрслэхдээ алдааны хязгаарыг ойролцоогоор <span class="math inline">\(2 \times SE\)</span> гэж авна. Өөрөөр хэлбэл, ажиглалтын 95% нь дунджаас хоёр алдааны хязгаарын дотор байна.</p>
+<div class="important">
+<p><strong>Түүврийн эзлэх хувийн алдааны хязгаар.</strong></p>
+<p><span class="math inline">\(z^\star \times SE\)</span> зайг <strong>алдааны хязгаар</strong> гэнэ.</p>
+<p><span class="math inline">\(z^\star\)</span> нь хэвийн тархалтаас олсон зааг утга юм. <span class="math inline">\(z^\star\)</span>-ийн хамгийн түгээмэл утга нь 1.96 (ихэвчлэн 2 гэж ойролцоолно). Ийм алдааны хязгаар нь түүврийн статистик хэмжигдэхүүнүүдийн 95%-ийн хэлбэлзлийг дүрсэлнэ.</p>
+</div>
+<p>Ажиглалт тодорхой доод хязгаараас дээд хязгаар хүртэл тархсан бол далайцыг дөрөвт хувааж SE-г баримжаалж болно. Жишээлбэл, түүврийн эзлэх хувиуд 0.1–0.4 хооронд байвал SE-г 0.075 гэж ойролцоолж болно.</p>
+</section></section><section id="sec-caseopp" class="level2" data-number="13.4"><h2 data-number="13.4" class="anchored" data-anchor-id="sec-caseopp">
+<span class="header-section-number">13.4</span> Тохиолдлын судалгаа (шалгалт): Алдагдсан боломжийн өртөг</h2>
+<p>Дүгнэлт хийхдээ хэвийн загварыг хэрэглэх арга нь хэвийнд ойролцоо тархсан тус тусын ажиглалтад хэрэглэхтэй тун төстэй. Өмнө санамсаргүйжүүлэлт, симуляциар олсон тэг тархалтыг хэвийн загвараар орлуулж, үр дүнг дахин шалгана. Түүврийн хэмжээ хангалттай том бол хэвийн ойролцоолол нь симуляцийн загвартай ерөнхийдөө ижил дүгнэлтэд хүргэнэ.</p>
+<section id="ажиглагдсан-өгөгдөл" class="level3" data-number="13.4.1"><h3 data-number="13.4.1" class="anchored" data-anchor-id="ажиглагдсан-өгөгдөл">
+<span class="header-section-number">13.4.1</span> Ажиглагдсан өгөгдөл</h3>
+<p><a href="foundations-randomization.html#sec-caseStudyOpportunityCost" class="quarto-xref"><span>Section 11.2</span></a> хэсэгт алдагдсан боломжийн өртгийн судалгаатай танилцсан. Одоо мөнгөө зарцуулахгүй бол дараа өөр зүйлд зарцуулж болохыг сануулахад оюутнууд илүү хэмнэлттэй болсныг уг судалгаа тогтоосон. Өгөгдлийг хэвийн тархалтаар дахин шинжилж, үр дүнг харьцуулъя.</p>
+<div class="data">
+<p><a href="http://openintrostat.github.io/openintro/reference/opportunity_cost.html"><code>opportunity_cost</code></a> өгөгдөл R-ийн <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> багцад бий.</p>
+</div>
+</section><section id="статистик-хэмжигдэхүүний-хэлбэлзэл" class="level3" data-number="13.4.2"><h3 data-number="13.4.2" class="anchored" data-anchor-id="статистик-хэмжигдэхүүний-хэлбэлзэл">
+<span class="header-section-number">13.4.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</h3>
+<p><a href="#fig-OpportunityCostDiffs-w-normal" class="quarto-xref">Figure&nbsp;<span>13.9</span></a> зурагт санамсаргүйжүүлэлтийн аргаар тодорхойлсон тэг тархалтыг хураангуйлжээ. Тэг тархалтад хамгийн сайн тохирох хэвийн тархалтын дундаж 0 байна. Энэ тархалтын стандарт алдааг <a href="inference-two-props.html" class="quarto-xref">Chapter&nbsp;<span>17</span></a>-т үзэх томьёогоор бодож болно. Одоогоор <span class="math inline">\(SE = 0.078\)</span> утгыг өгөгдсөн гэж үзье. <a href="#fig-OpportunityCostDiffs-w-normal" class="quarto-xref">Figure&nbsp;<span>13.9</span></a> зурагт үзүүлснээр ялгааны цэгэн үнэлгээ 0.20 байсныг санаарай. Дараа нь хэвийн тархалтын аргаар p-утгыг тооцно.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-OpportunityCostDiffs-w-normal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Normal curve overlaid on the histogram of the simulated differences in sample proportions in the opportunity cost study. The theoretical normal distribution fits the histogram quite well. The observed difference in sample proportions of 0.2 is in the tail of both the normal curve and the histogram. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-OpportunityCostDiffs-w-normal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-OpportunityCostDiffs-w-normal-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Figure&nbsp;13.9: Null distribution of differences with an overlaid normal curve for the opportunity cost study. 10,000 simulations were run for this figure."><img src="foundations-mathematical_files/figure-html/fig-OpportunityCostDiffs-w-normal-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Normal curve overlaid on the histogram of the simulated differences in sample proportions in the opportunity cost study. The theoretical normal distribution fits the histogram quite well. The observed difference in sample proportions of 0.2 is in the tail of both the normal curve and the histogram. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-OpportunityCostDiffs-w-normal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.9: Null distribution of differences with an overlaid normal curve for the opportunity cost study. 10,000 simulations were run for this figure.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="ажиглагдсан-хэмжигдэхүүн-ба-тэг-таамаглалын-үеийн-хэмжигдэхүүнүүд" class="level3" data-number="13.4.3"><h3 data-number="13.4.3" class="anchored" data-anchor-id="ажиглагдсан-хэмжигдэхүүн-ба-тэг-таамаглалын-үеийн-хэмжигдэхүүнүүд">
+<span class="header-section-number">13.4.3</span> Ажиглагдсан хэмжигдэхүүн ба тэг таамаглалын үеийн хэмжигдэхүүнүүд</h3>
+<p><a href="#sec-normalDist" class="quarto-xref"><span>Section 13.2</span></a> хэсэгт үзсэнчлэн яг юу тооцохоо тодорхой болгохын тулд хэвийн тархалтыг зурж, харгалзах хэсгийг будах нь тустай. Энд p-утгыг илэрхийлэх 0.2-оос цааших сүүлний талбайг олно.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="foundations-mathematical_files/figure-html/OpportunityCostDiffs_normal_only-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="foundations-mathematical_files/figure-html/OpportunityCostDiffs_normal_only-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Дараа нь 0.20 гэсэн ажиглагдсан ялгаа болон загварын хоёр параметрээр Z оноог тооцно. Стандарт алдаа <span class="math inline">\(SE = 0.078,\)</span> нь загварын стандарт хазайлттай тэнцүү.</p>
+<p><span class="math display">\[Z = \frac{\text{observed difference} - 0}{SE} = \frac{0.20 - 0}{0.078} = 2.56\]</span></p>
+<p>Статистикийн программ эсвэл хэвийн магадлалын хүснэгтээр <span class="math inline">\(Z = 2.56\)</span>-д харгалзах баруун сүүлний талбайг олоход 0.0052 гарна. Энэ нь санамсаргүйжүүлэлтийн аргаар олсон баруун сүүлний талбайтай (0.006) ойролцоо. Энэ талбайг p-утга гэж үзвэл 0.05-аас бага тул арга хэмжээ оюутнуудын зарцуулалтад үнэхээр нөлөөлсөн гэж дүгнэнэ.</p>
+<div class="important">
+<p><strong>Таамаглал шалгалтын Z оноо.</strong></p>
+<p>Таамаглал шалгалтад цэгэн үнэлгээний Z оноог дараах байдлаар тооцно.</p>
+<p><span class="math display">\[Z = \frac{\text{point estimate} - \text{null value}}{SE}\]</span></p>
+<p>Энэ тохиолдолд стандарт алдаа нь цэгэн үнэлгээний стандарт хазайлттай тэнцүү. Тэг утгыг тэг таамаглалд дэвшүүлсэн өгүүлэмжээс авна.</p>
+</div>
+<p>Алдагдсан боломжийн өртгийн судалгаанд өмнөх санамсаргүйжүүлэлтийн арга, хэвийн тархалтын арга хоёр бараг ижил p-утга, дүгнэлт өгснийг баталгаажууллаа. Одоо эмнэлгийн зөвлөхийн тохиолдлын судалгаанд анхааръя.</p>
+</section></section><section id="sec-casemed" class="level2" data-number="13.5"><h2 data-number="13.5" class="anchored" data-anchor-id="sec-casemed">
+<span class="header-section-number">13.5</span> Тохиолдлын судалгаа (шалгалт): Эмнэлгийн зөвлөх</h2>
+<section id="ажиглагдсан-өгөгдөл-1" class="level3" data-number="13.5.1"><h3 data-number="13.5.1" class="anchored" data-anchor-id="ажиглагдсан-өгөгдөл-1">
+<span class="header-section-number">13.5.1</span> Ажиглагдсан өгөгдөл</h3>
+<p><a href="foundations-bootstrapping.html#sec-case-study-med-consult" class="quarto-xref"><span>Section 12.1</span></a> хэсэгт элэг шилжүүлэн суулгах мэс засалд орсон 62 үйлчлүүлэгчийн гуравт л хүндрэл гарсан гэж мэдээлсэн эмнэлгийн зөвлөхтэй танилцсан. Энэ нь нийтлэг 0.10 түвшнээс бага. Тэр үед тэг таамаглалын нөхцөлийг загварчлаагүй. Нэг эзлэх хувийн тэг тархалтыг симуляцлах аргыг <a href="inference-one-prop.html#sec-one-prop-null-boot" class="quarto-xref"><span>Section 16.1</span></a> хэсэгт үзнэ. Ийм тархалтыг <a href="#fig-MedConsNullSim-w-normal" class="quarto-xref">Figure&nbsp;<span>13.10</span></a> зурагт үзүүлэв. Зурагт хамгийн сайн тохирох 0.10 дундажтай хэвийн муруйг нэмсэн. <a href="inference-one-prop.html" class="quarto-xref">Chapter&nbsp;<span>16</span></a>-т үзэх томьёогоор тархалтын стандарт алдааг мөн тооцоход <span class="math inline">\(SE = 0.038.\)</span> гарна.</p>
+</section><section id="статистик-хэмжигдэхүүний-хэлбэлзэл-1" class="level3" data-number="13.5.2"><h3 data-number="13.5.2" class="anchored" data-anchor-id="статистик-хэмжигдэхүүний-хэлбэлзэл-1">
+<span class="header-section-number">13.5.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</h3>
+<p>Эхлэхээс өмнө анзааралгүй өнгөрч болох нэг зүйлийг онцолъё. Симуляциар гаргасан тэг тархалт бага зэрэг хазайлттай, гистограмм нь төдийлөн жигд биш. Хэвийн тархалт энэ загварт зөвхөн ойролцоогоор тохирч байна.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-MedConsNullSim-w-normal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Normal curve overlaid on the histogram of the simulated sample proportions in the medical consultant study. The theoretical normal distribution does not fit the histogram as well as in @fig-OpportunityCostDiffs-w-normal due to the skewness of the distribution of the sample proportions. The observed sample proportion of 0.0484 is towards the tail in both the normal curve and the histogram, but it is not an extreme value. ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-MedConsNullSim-w-normal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-MedConsNullSim-w-normal-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Figure&nbsp;13.10: The null distribution for the sample proportion, created from 10,000 simulated studies from the medical consultant, along with the best-fitting normal model."><img src="foundations-mathematical_files/figure-html/fig-MedConsNullSim-w-normal-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Normal curve overlaid on the histogram of the simulated sample proportions in the medical consultant study. The theoretical normal distribution does not fit the histogram as well as in @fig-OpportunityCostDiffs-w-normal due to the skewness of the distribution of the sample proportions. The observed sample proportion of 0.0484 is towards the tail in both the normal curve and the histogram, but it is not an extreme value. "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-MedConsNullSim-w-normal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.10: The null distribution for the sample proportion, created from 10,000 simulated studies from the medical consultant, along with the best-fitting normal model.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</section><section id="ажиглагдсан-хэмжигдэхүүн-ба-тэг-таамаглалын-үеийн-хэмжигдэхүүнүүд-1" class="level3" data-number="13.5.3"><h3 data-number="13.5.3" class="anchored" data-anchor-id="ажиглагдсан-хэмжигдэхүүн-ба-тэг-таамаглалын-үеийн-хэмжигдэхүүнүүд-1">
+<span class="header-section-number">13.5.3</span> Ажиглагдсан хэмжигдэхүүн ба тэг таамаглалын үеийн хэмжигдэхүүнүүд</h3>
+<p>Урьдын адил хэвийн тархалтын магадлалыг олохын өмнө зураг зурна. Доор 0.10 төвтэй, 0.038 стандарт алдаатай хэвийн тархалт байна.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="foundations-mathematical_files/figure-html/MedConsNullSim-normal-only-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img src="foundations-mathematical_files/figure-html/MedConsNullSim-normal-only-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Дараа нь ажиглагдсан хүндрэлийн хувь <span class="math inline">\(\hat{p} = 0.048\)</span> болон хэвийн загварын дундаж, стандарт хазайлтаар Z оноог тооцно. Энд ч стандарт алдааг стандарт хазайлтын оронд хэрэглэнэ.</p>
+<p><span class="math display">\[Z = \frac{\hat{p} - p_0}{SE_{\hat{p}}} = \frac{0.048 - 0.10}{0.038} = -1.37\]</span></p>
+<p>Статистикийн программ эсвэл хэвийн тархалтын магадлалын хүснэгтээр <span class="math inline">\(Z = -1.37\)</span>-д харгалзах зүүн сүүлний талбайг олоход 0.0853 гарна. Энэ нь таамаглал шалгалтын үнэлсэн p-утга юм. Энд нэг зөрүү байна. 0.0853 гэсэн p-утга нь <a href="inference-one-prop.html#sec-one-prop-null-boot" class="quarto-xref"><span>Section 16.1</span></a> хэсэгт симуляциар тооцох 0.1222 p-утгаас бараг 30%-аар бага.</p>
+<p><a href="#fig-MedConsNullSim-w-normal" class="quarto-xref">Figure&nbsp;<span>13.10</span></a> зурагт хэвийн загвар тэг тархалтыг сайн дүрслэхгүй байгаа нь энэ зөрүүг тайлбарлана. Өмнө тэмдэглэснээр симуляцийн тэг тархалт төдийлөн жигд биш, бага зэрэг хазайлттай. Энэ нь хэвийн загварын сул тал юм. Гэхдээ хэдэн энгийн шалгалтаар ийм бэрхшээлийг урьдчилан мэдэж болно. Дараагийн бүлгүүдэд эдгээр шалгалтын талаар дэлгэрүүлэн үзнэ.</p>
+<p><a href="#sec-CLTsection" class="quarto-xref"><span>Section 13.1</span></a> хэсэгт төвийн хязгаарын теорем хэрэглэх нийтлэг хоёр шаардлагыг дурдсан. (1) Түүврийн ажиглалтууд үл хамаарах, (2) түүврийн хэмжээ хангалттай том байх ёстой. <a href="inference-one-prop.html" class="quarto-xref">Chapter&nbsp;<span>16</span></a>-т үзэх энэ нөхцөлийн удирдамжийг хэрэглэвэл хэвийн загвар тааруу ойролцоолол болохыг урьдчилан мэдэх байв.</p>
+</section><section id="хэвийн-загвар-хэрэглэх-нөхцөл" class="level3" data-number="13.5.4"><h3 data-number="13.5.4" class="anchored" data-anchor-id="хэвийн-загвар-хэрэглэх-нөхцөл">
+<span class="header-section-number">13.5.4</span> Хэвийн загвар хэрэглэх нөхцөл</h3>
+<p>Энэ хэсэгт алдагдсан боломжийн өртгийн өгөгдөлд хэвийн загвар амжилттай тохирлоо. Харин эмнэлгийн зөвлөхийн тохиолдлын судалгаанд хэвийн ойролцоолол төдийлөн тохироогүй нь илүү чухал сургамж өгч байна.</p>
+<p>Статистикийн аргууд мужааны багажтай адил. Зохистой хэрэглэвэл гайхалтай бөгөөд нарийн үр дүн гаргаж чадна. Буруу эсвэл тохиромжгүй нөхцөлд хэрэглэвэл найдваргүй үр дүн гарна. Иймээс дараагийн бүлгүүдэд танилцуулах статистикийн арга бүрийг ямар нөхцөлд хэрэглэх нь үндэслэлтэйг нарийн заана. Арга хэрэглэх бүрдээ эдгээр нөхцөлийг шалгана.</p>
+<p>Энэ хичээлийн удиртгал сэдвүүдийг үзсэний дараа ахисан түвшинд, жишээлбэл өөр өөр хэлбэлзлийн бүтэцтэй олон хувьсагчийг нэгтгэсэн нарийн загвартай ажиллаж болно. Хэвийн тархалттай эх олонлогоос авсан өгөгдөл ашиглахад илүү нарийн загварыг үнэлж, тайлбарлахад хялбар байдаг. Зарим үед симуляци, санамсаргүйжүүлэлт, бутстрэпийн бүтэц эсвэл тооцооллын хэрэгцээ хэт төвөгтэй байдаг. Хэвийн тархалттай байх нь энгийн загварчлалаар өгөгдлийг маш сайн ойролцоолох боломж олгодог.</p>
+</section></section><section id="sec-casestent" class="level2" data-number="13.6"><h2 data-number="13.6" class="anchored" data-anchor-id="sec-casestent">
+<span class="header-section-number">13.6</span> Тохиолдлын судалгаа (интервал): Стент</h2>
+<p>Цэгэн үнэлгээ нь параметрийн утгын хамгийн сайн баримжаа тул итгэлцүүр интервалыг тэр утгын орчимд байгуулах нь зүйтэй. Цэгэн үнэлгээний тодорхой бус байдлыг хэмжих стандарт алдаагаар итгэлцүүр интервал хэр өргөн байхыг баримжаална. 68-95-99.7 дүрмээр ажиглалтын 95% нь ерөнхийдөө дунджаас хоёр стандарт алдааны дотор байна. Энд арай нарийвчлалтай тооцохын тулд 1.96 утгыг ашиглана.</p>
+<div class="important">
+<p><strong>95%-ийн итгэлцүүр интервал байгуулах нь.</strong></p>
+<p>Цэгэн үнэлгээний түүвэрлэлтийн тархалтыг хэвийн тархалтаар загварчлах үндэслэлтэй бол ажигласан цэгэн үнэлгээ тохиолдлын 95% орчимд сонирхож буй бодит утгаас 1.96 стандарт алдааны дотор байна. Иймээс тухайн цэгэн үнэлгээний <strong>95%-ийн итгэлцүүр интервалыг</strong> дараах байдлаар байгуулна.</p>
+<p><span class="math display">\[\text{point estimate} \pm 1.96 \times SE\]</span></p>
+<p>Энэ интервал бодит утгыг хамарна гэдэгт <strong>95%-ийн итгэлтэй</strong> байж болно.</p>
+</div>
+<div class="guidedpractice">
+<p>Дундаж 0, стандарт хазайлт 1 бүхий хэвийн тархалтын -1.96 болон 1.96 хоорондын талбайг тооц.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+</div>
+<div class="workedexample">
+<p>Алдагдсан боломжийн өртгийн судалгааны цэгэн үнэлгээгээр одоо зарцуулаагүй мөнгийг дараа өөр зүйлд зарцуулж болохыг сануулахад кино авах оюутнуудын хувь 20 нэгж хувиар буурсан. Энэ цэгэн үнэлгээг <span class="math inline">\(SE = 0.078.\)</span> стандарт алдаатай хэвийн тархалтаар загварчлах үндэслэлтэй. Цэгэн үнэлгээний 95%-ийн итгэлцүүр интервалыг байгуул.</p>
+<hr>
+<p>Цэгэн үнэлгээг хэвийн тархалтаар загварчилж болох тул дараах байдлаар бодно.</p>
+<p><span class="math display">\[\text{point estimate} \pm 1.96 \times SE = 0.20 \pm 1.96 \times 0.078 = (0.047, 0.353)\]</span></p>
+<p>Арга хэмжээ авсан бүлгийн кино худалдаж авах хувь хяналтын бүлгийнхээс 4.7–35.3 нэгж хувиар бага гэдэгт 95%-ийн итгэлтэй байна. Энэ итгэлцүүр интервал 0-ийг агуулаагүй тул “ялгаа байхгүй” гэсэн санааг няцаасан өмнөх таамаглал шалгалттай нийцэж байна.</p>
+<p>Өмнөх хэсгийн SE = 0.078 утгыг ашигласныг анзаараарай. Гэхдээ ерөнхийдөө энэ итгэлцүүр интервалын SE-г түүврийн эзлэх хувиудыг ашиглан арай өөрөөр дахин тооцох нь зохимжтой. Энэ жишээнд хоёр стандарт алдаа бараг ижил тул одоогоор энэ ялгаанд санаа зовох хэрэггүй.</p>
+</div>
+<section id="ажиглагдсан-өгөгдөл-2" class="level3" data-number="13.6.1"><h3 data-number="13.6.1" class="anchored" data-anchor-id="ажиглагдсан-өгөгдөл-2">
+<span class="header-section-number">13.6.1</span> Ажиглагдсан өгөгдөл</h3>
+<p>Цус харвах эрсдэлтэй өвчтөний тархины судсанд стент тавих нь эрсдэлийг бууруулах эсэхийг шалгасан туршилтыг авч үзье. 451 өвчтөн хамарсан судалгааны эхний 30 хоногийн үр дүнг <a href="#tbl-stentStudyResultsCIsection" class="quarto-xref">Table&nbsp;<span>13.1</span></a> хүснэгтэд хураангуйлав. Үр дүн санаанд оромгүй байв! Цэгэн үнэлгээнээс стент тавиулсан өвчтөнүүдийн цус харвах эрсдэл <em>илүү өндөр</em> байж болох нь харагдана: <span class="math inline">\(p_{trmt} - p_{ctrl} = 0.090.\)</span></p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-stentStudyResultsCIsection" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-stentStudyResultsCIsection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.1: Descriptive statistics for 30-day results for the stent study.
+</figcaption><div aria-describedby="tbl-stentStudyResultsCIsection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Group</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">No event</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Stroke</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Total</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 7em;">control</td>
+<td style="text-align: right; width: 7em;">214</td>
+<td style="text-align: right; width: 7em;">13</td>
+<td style="text-align: right; width: 7em;">227</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 7em;">treatment</td>
+<td style="text-align: right; width: 7em;">191</td>
+<td style="text-align: right; width: 7em;">33</td>
+<td style="text-align: right; width: 7em;">224</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 7em;">Total</td>
+<td style="text-align: right; width: 7em;">405</td>
+<td style="text-align: right; width: 7em;">46</td>
+<td style="text-align: right; width: 7em;">451</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="data">
+<p><a href="http://openintrostat.github.io/openintro/reference/stent30.html"><code>stent30</code></a> өгөгдөл R-ийн <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> багцад бий.</p>
+</div>
+</section><section id="статистик-хэмжигдэхүүний-хэлбэлзэл-2" class="level3" data-number="13.6.2"><h3 data-number="13.6.2" class="anchored" data-anchor-id="статистик-хэмжигдэхүүний-хэлбэлзэл-2">
+<span class="header-section-number">13.6.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</h3>
+<div class="workedexample">
+<p>Стентийн судалгаа болон үр дүнг авч үз. Цэгэн үнэлгээ <span class="math inline">\(p_{trmt} - p_{ctrl} = 0.090\)</span> нь хэвийнд ойролцоо байх нөхцөлийг шалгаж баталгаажуулсан. Стандарт алдаа нь <span class="math inline">\(SE = 0.028.\)</span> Стент хэрэглэснээр 30 хоногийн дотор цус харвах хувь хэр өөрчлөгдөхийг 95%-ийн итгэлцүүр интервалаар үнэл.</p>
+<hr>
+<p>Хэвийн загвар хэрэглэх нөхцөл хангагдсаныг шалгасан тул итгэлцүүр интервалыг байгуулж болно.</p>
+<p><span class="math display">\[\text{point estimate} \pm 1.96 \times SE = 0.090 \pm 1.96 \times 0.028 = (0.035, 0.145)\]</span></p>
+<p>Тархины судсанд стент тавихад өвчтөний 30 хоногийн дотор цус харвах эрсдэл 0.035–0.145-аар нэмэгдсэн гэдэгт 95%-ийн итгэлтэй байна. Энэ интервалыг таамаглал шалгалттай адил хэрэглэж болно. Интервалд 0 ороогүй (бүхэлдээ 0-ээс өндөр) тул судалгаанд хэрэглэсэн стент 30 хоногийн дотор цус харвах эрсдэлийг өөрчилснийг өгөгдөл үнэмшилтэй нотолж байна.</p>
+</div>
+<p>Таамаглал шалгалтын адил итгэлцүүр интервал төгс биш. Ажигласан өгөгдлийн зүй ёсны хэлбэлзлээс шалтгаалан зөв байгуулсан 95%-ийн итгэлцүүр интервалын 20 тутмын нэг орчим нь сонирхож буй параметрийг хамруулахгүй. <a href="#fig-95PercentConfidenceInterval" class="quarto-xref">Figure&nbsp;<span>13.11</span></a> зурагт бодит эзлэх хувь <span class="math inline">\(p = 0.3.\)</span> бүхий нэг эх олонлогоос авсан 25 өгөгдлийн багцаар байгуулсан эзлэх хувийн 25 итгэлцүүр интервал байна. Тэдгээрийн нэг нь бодит утгыг хамруулаагүй. <span class="math inline">\(p=0.3\)</span>-ыг хамруулаагүй интервал нь судалгааг муу хийснээс үүсээгүй. Энэ нь зүй ёсны хэлбэлзлээс үүддэг тул зарим интервал сонирхож буй параметрийг хамруулахгүй гэж <em>хүлээх</em> хэрэгтэй. Олон жилийн турш 95%-ийн интервал байгуулбал мэдээлсэн интервалынхаа ойролцоогоор 5% нь параметрийг хамруулахгүй гэж хүлээнэ. Аль интервал параметрийг хамруулж, аль нь хамруулаагүйг мэдэхгүй.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-95PercentConfidenceInterval" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A series of 25 horizontal lines are drawn, representing each of 25 different samples. Each vertical line starts at the value of the lower bound of the confidence interval and ends at the value of the upper bound of the confidence interval which was created from that particular sample. In the center of the line is a solid dot at the observed proportion of successes for that particular sample. A dashed vertical line runs through the horizontal lines at p = 0.3 (which is the true value of the population proportion). 24 of the 25 horizontal lines cross the vertical line at 0.3, but one of the horizontal lines is completely lower than 0.3. The line that does not cross 0.3 is colored red because the confidence interval from that particular sample would not have captured the true population proportion.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-95PercentConfidenceInterval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="foundations-mathematical_files/figure-html/fig-95PercentConfidenceInterval-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="Figure&nbsp;13.11: Twenty-five samples of size n=300 were collected from a population with p = 0.30. For each sample, a confidence interval was created to try to capture the true proportion p. However, 1 of these 25 intervals did not capture p = 0.30."><img src="foundations-mathematical_files/figure-html/fig-95PercentConfidenceInterval-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A series of 25 horizontal lines are drawn, representing each of 25 different samples. Each vertical line starts at the value of the lower bound of the confidence interval and ends at the value of the upper bound of the confidence interval which was created from that particular sample. In the center of the line is a solid dot at the observed proportion of successes for that particular sample. A dashed vertical line runs through the horizontal lines at p = 0.3 (which is the true value of the population proportion). 24 of the 25 horizontal lines cross the vertical line at 0.3, but one of the horizontal lines is completely lower than 0.3. The line that does not cross 0.3 is colored red because the confidence interval from that particular sample would not have captured the true population proportion."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-95PercentConfidenceInterval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.11: Twenty-five samples of size <span class="math inline">\(n=300\)</span> were collected from a population with <span class="math inline">\(p = 0.30.\)</span> For each sample, a confidence interval was created to try to capture the true proportion <span class="math inline">\(p.\)</span> However, 1 of these 25 intervals did not capture <span class="math inline">\(p = 0.30.\)</span>
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="guidedpractice">
+<p><a href="#fig-95PercentConfidenceInterval" class="quarto-xref">Figure&nbsp;<span>13.11</span></a> зурагт нэг интервал бодит эзлэх хувь <span class="math inline">\(p = 0.3.\)</span>-ыг агуулаагүй. Энэ нь сонгосон өгөгдлийн багцад асуудал байсныг илтгэх үү?<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a></p>
+</div>
+</section><section id="итгэлцүүр-интервалыг-тайлбарлах-нь" class="level3" data-number="13.6.3"><h3 data-number="13.6.3" class="anchored" data-anchor-id="итгэлцүүр-интервалыг-тайлбарлах-нь">
+<span class="header-section-number">13.6.3</span> Итгэлцүүр интервалыг тайлбарлах нь</h3>
+<p>Итгэлцүүр интервалыг тайлбарлах хэллэг бага зэрэг эвгүй санагдаж болохыг анзаарсан байж магадгүй.</p>
+<div class="important">
+<p><strong>Итгэлцүүр интервалын зөв тайлбар.</strong></p>
+<p>Эх олонлогийн параметр <em>доод</em> болон <em>дээд</em> хязгаарын хооронд байна гэдэгт XX%-ийн итгэлтэй байна (хоёр хязгаар хоёулаа тоон утга).</p>
+<p>Итгэлцүүр интервал тодорхой магадлалаар эх олонлогийн параметрийг хамарна гэж хэлэх нь <strong>буруу</strong>.</p>
+<p>Энэ нь хамгийн түгээмэл алдааны нэг. Магадлал гэж төсөөлөх нь дөхөм байж болох ч итгэлцүүрийн түвшин параметр тухайн интервалд байх нь хэр үндэслэлтэйг илэрхийлнэ.</p>
+</div>
+<p>Итгэлцүүр интервалын өөр нэг чухал шинж нь <em>зөвхөн эх олонлогийн параметрийг хамруулахыг зорьдог</em> явдал юм. Интервал нь тус тусын ажиглалт, ажиглалтын тодорхой хувь эсвэл цэгэн үнэлгээг хамруулах итгэлцүүрийн талаар мэдээлэл өгдөггүй. Итгэлцүүр интервал нь <strong>эх олонлогийн параметрүүдийн</strong> интервал үнэлгээг өгч, тэдгээрийг хамруулахыг зорьдог.</p>
+<p></p>
+</section></section><section id="sec-chp13-review" class="level2" data-number="13.7"><h2 data-number="13.7" class="anchored" data-anchor-id="sec-chp13-review">
+<span class="header-section-number">13.7</span> Бүлгийн тойм</h2>
+<section id="хураангуй" class="level3" data-number="13.7.1"><h3 data-number="13.7.1" class="anchored" data-anchor-id="хураангуй">
+<span class="header-section-number">13.7.1</span> Хураангуй</h3>
+<p>Хэвийн загвар хэрэглэх үйл явцыг дараах байдлаар нэгтгэж болно.</p>
+<ul>
+<li>
+<strong>Судалгааны асуултаа томьёол.</strong> Математик загварыг таамаглал шалгах болон итгэлцүүр интервал байгуулахад хоёуланд нь хэрэглэж болно. Судалгааны асуултад хамгийн тохирох дүгнэлтийн аргыг сонго.</li>
+<li>
+<strong>Ажиглалтын судалгаа эсвэл туршилтаар өгөгдөл цуглуул.</strong> Судалгааны асуултад хариулахын тулд сонирхож буй хувьсагчдын өгөгдлийг цуглуул. Өгөгдөл эх олонлогоос авсан санамсаргүй түүвэр эсвэл санамсаргүй хуваарилалттай туршилтын хэсэг байж болно.</li>
+<li>
+<strong>Статистик хэмжигдэхүүний санамсаргүй байдлыг загварчил.</strong> Сонирхож буй статистик хэмжигдэхүүний санамсаргүй байдлыг олон тохиолдолд хэвийн тархалтаар сайн загварчилна. Төвийн хязгаарын теоремоор түүврийн хэмжээ хангалттай том бол түүврийн дундажууд (эзлэх хувь эсвэл тоон дундаж) түүвэр хооронд ойролцоогоор хэвийн тархана.</li>
+<li>
+<strong>Статистик хэмжигдэхүүний хэлбэлзлийг тооц.</strong> Томьёогоор стандарт хазайлт (эсвэл ихэвчлэн стандарт алдаа хэмээх үнэлгээ)-ыг ол. Статистик хэмжигдэхүүний SE нь ажиглагдсан хэмжигдэхүүн тэг таамаглалын утгаас (таамаглал шалгахад) эсвэл үл мэдэгдэх эх олонлогийн параметрээс (итгэлцүүр интервал байгуулахад) хэр хол байж болохыг мэдээлнэ.</li>
+<li>
+<strong>Хэлбэлзлийг хэвийн тархалтаар хэмж.</strong> Хэвийн тархалтаар ажиглагдсан утга таамагласан эсвэл үл мэдэгдэх параметрээс ажигласан хэмжээгээр зөрөх магадлалыг тооцно. Зөрүү нь хэр ер бусын байгаагаас судалгааны асуултын дүгнэлт гарна.</li>
+<li>
+<strong>Дүгнэлт гарга.</strong> Шинжилгээнээс гарсан p-утга эсвэл итгэлцүүр интервалыг ашиглан судалгааны асуултад хариул. Мөн мэргэжлийн бус уншигч үр дүнг ойлгохоор дүгнэлтээ энгийн хэлээр бич.</li>
+</ul>
+<p><a href="#tbl-chp13-summary" class="quarto-xref">Table&nbsp;<span>13.2</span></a> хүснэгтэд математик загвараар дүгнэлт хийх аргыг өөр хэлбэрээр хураангуйлжээ.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-chp13-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-chp13-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.2: Summary of mathematical models as an inferential statistical method.
+</figcaption><div aria-describedby="tbl-chp13-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Question</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Answer</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 15em;">What does it do?</td>
+<td style="text-align: left;">Uses theory (primarily the Central Limit Theorem) to describe the hypothetical variability resulting from either repeated randomized experiments or random samples</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 15em;">What is the random process described?</td>
+<td style="text-align: left;">Randomized experiment or random sampling</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 15em;">What other random processes can be approximated?</td>
+<td style="text-align: left;">Can also be used to describe random sampling in an observational model or random allocation in an experiment</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 15em;">What is it best for?</td>
+<td style="text-align: left;">Quick analyses through, for example, calculating a Z score</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 15em;">What physical object represents the simulation process?</td>
+<td style="text-align: left;">Not applicable</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="нэр-томьёо" class="level3" data-number="13.7.2"><h3 data-number="13.7.2" class="anchored" data-anchor-id="нэр-томьёо">
+<span class="header-section-number">13.7.2</span> Нэр томьёо</h3>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-13" class="quarto-xref">Table&nbsp;<span>13.3</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-terms-chp-13" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.3: Terms introduced in this chapter.
+</figcaption><div aria-describedby="tbl-terms-chp-13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">95% confidence interval</td>
+<td style="text-align: left; width: 12em;">normal curve</td>
+<td style="text-align: left; width: 12em;">parameter</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">95% confident</td>
+<td style="text-align: left; width: 12em;">normal distribution</td>
+<td style="text-align: left; width: 12em;">percentile</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">Central Limit Theorem</td>
+<td style="text-align: left; width: 12em;">normal model</td>
+<td style="text-align: left; width: 12em;">sampling distribution</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">Z score</td>
+<td style="text-align: left; width: 12em;">normal probability table</td>
+<td style="text-align: left; width: 12em;">standard error</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">margin of error</td>
+<td style="text-align: left; width: 12em;">null distribution</td>
+<td style="text-align: left; width: 12em;">standard normal distribution</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section id="sec-chp13-exercises" class="level2" data-number="13.8"><h2 data-number="13.8" class="anchored" data-anchor-id="sec-chp13-exercises">
+<span class="header-section-number">13.8</span> Дасгал</h2>
+<p>Сондгой дугаартай дасгалын хариуг <a href="exercise-solutions.html#sec-exercise-solutions-13" class="quarto-xref">Appendix&nbsp;<span>A.13</span></a>-аас үзнэ үү.</p>
+<div class="exercises">
+<ol type="1">
+<li>
+<p><strong>Area under the curve, Part I.</strong> What percent of a standard normal distribution <span class="math inline">\(N(\mu=0, \sigma=1)\)</span> is found in each region denoted by a <span class="math inline">\(Z\)</span> inequality below? Be sure to draw a graph. In the text above, we used R to calculate normal probabilities. You might choose to use a different source, such as a <a href="https://openintro.shinyapps.io/dist_calc/">Shiny App</a> or a normal table.</p>
+<ol type="a">
+<li><p><span class="math inline">\(Z &lt; -1.35\)</span></p></li>
+<li><p><span class="math inline">\(Z &gt; 1.48\)</span></p></li>
+<li><p><span class="math inline">\(-0.4 &lt; Z &lt; 1.5\)</span></p></li>
+<li><p><span class="math inline">\(|Z| &gt; 2\)</span></p></li>
+</ol>
+</li>
+</ol>
+<ol start="2" type="1">
+<li>
+<p><strong>Area under the curve, Part II.</strong> What percent of a standard normal distribution <span class="math inline">\(N(\mu=0, \sigma=1)\)</span> is found in each region denoted by a <span class="math inline">\(Z\)</span> inequality below? Be sure to draw a graph. In the text above, we used R to calculate normal probabilities. You might choose to use a different source, such as a <a href="https://openintro.shinyapps.io/dist_calc/">Shiny App</a> or a normal table.</p>
+<ol type="a">
+<li><p><span class="math inline">\(Z &gt; -1.13\)</span></p></li>
+<li><p><span class="math inline">\(Z &lt; 0.18\)</span></p></li>
+<li><p><span class="math inline">\(Z &gt; 8\)</span></p></li>
+<li><p><span class="math inline">\(|Z| &lt; 0.5\)</span></p></li>
+</ol>
+</li>
+</ol>
+<ol start="3" type="1">
+<li>
+<p><strong>GRE scores, Z scores.</strong> Sophia who took the Graduate Record Examination (GRE) scored 160 on the Verbal Reasoning section and 157 on the Quantitative Reasoning section. The mean score for Verbal Reasoning section for all test takers was 151 with a standard deviation of 7, and the mean score for the Quantitative Reasoning was 153 with a standard deviation of 7.67. Suppose that both distributions are nearly normal. Use the information to compute each of the following. In the text above, we used R to calculate normal probabilities. You might choose to use a different source, such as a <a href="https://openintro.shinyapps.io/dist_calc/">Shiny App</a> or a normal table.</p>
+<ol type="a">
+<li><p>Write down the short-hand for each of the two normal distributions.</p></li>
+<li><p>What is Sophia’s Z score on the Verbal Reasoning section? On the Quantitative Reasoning section? Draw a standard normal distribution curve and mark the two Z scores.</p></li>
+<li><p>What do the Z scores tell you?</p></li>
+<li><p>Relative to others, which section did Sophia do better on?</p></li>
+<li><p>Find her percentile scores for each of the two exams.</p></li>
+<li><p>What percent of the test takers did better than her on the Verbal Reasoning section? On the Quantitative Reasoning section?</p></li>
+<li><p>Explain why simply comparing raw scores from the two sections could lead to an incorrect conclusion as to which section a student did better on.</p></li>
+<li><p>If the distributions of the scores on these exams are not nearly normal, would your answers to parts (b) - (f) change? Explain your reasoning.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="4" type="1">
+<li>
+<p><strong>Triathlon times, Z scores.</strong> In triathlons, it is common for racers to be placed into age and gender groups. Two friends, Leo and Mary, both completed the Hermosa Beach Triathlon, where Leo competed in the “Men, Ages 30 - 34” group and Mary competed in the “Women, Ages 25 - 29” group. Leo completed the race in 1:22:28 (4948 seconds), while Mary completed the race in 1:31:53 (5513 seconds). We can see that Leo finished faster, but they are curious about how they did within their respective groups. Can you help them? Below is some information on the performance of their groups. Use the information to compute each of the following. In the text above, we used R to calculate normal probabilities. You might choose to use a different source, such as a <a href="https://openintro.shinyapps.io/dist_calc/">Shiny App</a> or a normal table.</p>
+<ul>
+<li><p>The finishing times of the “Men, Ages 30 - 34” group has a mean of 4313 seconds with a standard deviation of 583 seconds.</p></li>
+<li><p>The finishing times of the “Women, Ages 25 - 29” group has a mean of 5261 seconds with a standard deviation of 807 seconds.</p></li>
+<li><p>The distributions of finishing times for both groups are approximately Normal.<br>
+Remember: a better performance corresponds to a faster finish.</p></li>
+</ul>
+<ol type="a">
+<li><p>Write down the short-hand for the two normal distributions.</p></li>
+<li><p>What are the Z scores for each of Leo’s and Mary’s finishing times? What do the Z scores tell you?</p></li>
+<li><p>Did Leo or Mary rank better in their respective group? Explain your reasoning.</p></li>
+<li><p>What percent of the triathletes did Leo finish faster than in his group?</p></li>
+<li><p>What percent of the triathletes did Mary finish faster than in her group?</p></li>
+<li><p>If the distributions of finishing times are not nearly normal, would your answers to parts (b) – (e) change? Explain your reasoning.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="5" type="1">
+<li>
+<p><strong>GRE scores, cutoffs.</strong> Consider the previous two distributions for GRE scores: <span class="math inline">\(N(\mu=151, \sigma=7)\)</span> for the Verbal Reasoning part of the exam and <span class="math inline">\(N(\mu=153, \sigma=7.67)\)</span> for the Quantitative Reasoning part. Use the information to compute each of the following. In the text above, we used R to calculate normal probabilities. You might choose to use a different source, such as a <a href="https://openintro.shinyapps.io/dist_calc/">Shiny App</a> or a normal table.</p>
+<ol type="a">
+<li><p>The score of a student who scored in the <span class="math inline">\(80^{th}\)</span> percentile on the Quantitative Reasoning section.</p></li>
+<li><p>The score of a student who scored worse than 70% of test takers in the Verbal Reasoning section.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="6" type="1">
+<li>
+<p><strong>Triathlon times, cutoffs.</strong> Recall the two different distributions for triathlon times: <span class="math inline">\(N(\mu=4313, \sigma=583)\)</span> for “Men, Ages 30 - 34” and <span class="math inline">\(N(\mu=5261, \sigma=807)\)</span> for the “Women, Ages 25 - 29” group. Times are listed in seconds. Use this information to compute each of the following. In the text above, we used R to calculate normal probabilities. You might choose to use a different source, such as a <a href="https://openintro.shinyapps.io/dist_calc/">Shiny App</a> or a normal table.</p>
+<ol type="a">
+<li><p>The cutoff time for the fastest 5% of athletes in the men’s group, i.e., those who took the shortest 5% of time to finish.</p></li>
+<li><p>The cutoff time for the slowest 10% of athletes in the women’s group.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="7" type="1">
+<li>
+<p><strong>LA weather, Fahrenheit.</strong> The average daily high temperature in June in LA is 77<span class="math inline">\(^\circ\)</span> F with a standard deviation of 5<span class="math inline">\(^\circ\)</span> F. Suppose that the temperatures in June closely follow a normal distribution. Use the information to compute each of the following. In the text above, we used R to calculate normal probabilities. You might choose to use a different source, such as a <a href="https://openintro.shinyapps.io/dist_calc/">Shiny App</a> or a normal table.</p>
+<ol type="a">
+<li><p>What is the probability of observing an 83<span class="math inline">\(^\circ\)</span> F temperature or higher in LA during a randomly chosen day in June?</p></li>
+<li><p>How cool are the coldest 10% of the days (days with lowest high temperature) during June in LA?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="8" type="1">
+<li>
+<p><strong>CAPM.</strong> The Capital Asset Pricing Model (CAPM) is a financial model that assumes returns on a portfolio are normally distributed. Suppose a portfolio has an average annual return of 14.7% (i.e., an average gain of 14.7%) with a standard deviation of 33%. A return of 0% means the value of the portfolio doesn’t change, a negative return means that the portfolio loses money, and a positive return means that the portfolio gains money.</p>
+<ol type="a">
+<li><p>What percent of years does this portfolio lose money, i.e., have a return less than 0%?</p></li>
+<li><p>What is the cutoff for the highest 15% of annual returns with this portfolio?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="9" type="1">
+<li>
+<p><strong>LA weather, Celsius.</strong> Recall the set-up that average daily high temperature in June in LA is 77<span class="math inline">\(^\circ\)</span> F with a standard deviation of 5<span class="math inline">\(^\circ\)</span> F, and it can be assumed that the high temperatures follow a normal distribution. We use the following equation to convert <span class="math inline">\(^\circ\)</span>F (Fahrenheit) to <span class="math inline">\(^\circ\)</span>C (Celsius): <span class="math inline">\(C = (F - 32) \times \frac{5}{9}.\)</span></p>
+<ol type="a">
+<li><p>Write the probability model for the distribution of temperature in <span class="math inline">\(^\circ\)</span>C in June in LA.</p></li>
+<li><p>What is the probability of observing a 28<span class="math inline">\(^\circ\)</span> C (which roughly corresponds to 83<span class="math inline">\(^\circ\)</span> F) temperature or higher in June in LA? Calculate using the <span class="math inline">\(^\circ\)</span>C model from part (a).</p></li>
+<li><p>Did you get the same answer or different answers in part (b) of this question and part (a) of the previous question on the LA weather? Are you surprised? Explain.</p></li>
+<li><p>Estimate the IQR of the temperatures (in <span class="math inline">\(^\circ\)</span>C) in June in LA.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="10" type="1">
+<li>
+<p><strong>Find the SD.</strong> Find the standard deviation of the distribution in the following situations.</p>
+<ol type="a">
+<li><p>MENSA is an organization whose members have IQs in the top 2% of the population. IQs are normally distributed with mean 100, and the minimum IQ score required for admission to MENSA is 132.</p></li>
+<li><p>Cholesterol levels for women aged 20 to 34 follow an approximately normal distribution with mean 185 milligrams per deciliter (mg/dl). Women with cholesterol levels above 220 mg/dl are considered to have high cholesterol and about 18.5% of women fall into this category.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="11" type="1">
+<li>
+<p><strong>Chronic illness.</strong> In 2013, the Pew Research Foundation reported that “45% of U.S. adults report that they live with one or more chronic conditions”. However, this value was based on a sample, so it may not be a perfect estimate for the population parameter of interest on its own. The study reported a standard error of about 1.2%, and a normal model may reasonably be used in this setting.</p>
+<ol type="a">
+<li><p>Create a 95% confidence interval for the proportion of U.S. adults who live with one or more chronic conditions. Also interpret the confidence interval in the context of the study. <span class="citation" data-cites="data:pewdiagnosis:2013">(<a href="references.html#ref-data:pewdiagnosis:2013" role="doc-biblioref">Pew Research Center 2013</a>)</span></p></li>
+<li>
+<p>Identify each of the following statements as true or false. Provide an explanation to justify each of your answers.</p>
+<ol type="i">
+<li><p>We can say with certainty that the confidence interval from part (a) contains the true percentage of U.S. adults who suffer from a chronic illness.</p></li>
+<li><p>If we repeated this study 1,000 times and constructed a 95% confidence interval for each study, then approximately 950 of those confidence intervals would contain the true fraction of U.S. adults who suffer from chronic illnesses.</p></li>
+<li><p>The poll provides statistically discernible evidence (at the <span class="math inline">\(\alpha = 0.05\)</span> level) that the percentage of U.S. adults who suffer from chronic illnesses is below 50%.</p></li>
+<li><p>Since the standard error is 1.2%, only 1.2% of people in the study communicated uncertainty about their answer.</p></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<ol start="12" type="1">
+<li>
+<p><strong>Social media users and news, mathematical model.</strong> A poll conducted in 2022 found that 50% of U.S. adults (i.e., a proportion of 0.5) get news from social media sometimes or often. The standard error for this estimate was 0.5% (i.e., 0.005), and a normal distribution may be used to model the sample proportion. <span class="citation" data-cites="data:socialmedianews:2022">(<a href="references.html#ref-data:socialmedianews:2022" role="doc-biblioref">Pew Research Center 2022</a>)</span></p>
+<ol type="a">
+<li><p>Construct a 99% confidence interval for the fraction of U.S. adults who get news on social media sometimes or often, and interpret the confidence interval in context.</p></li>
+<li>
+<p>Identify each of the following statements as true or false. Provide an explanation to justify each of your answers.</p>
+<ol type="i">
+<li><p>The data provide statistically discernible evidence that more than half of U.S. adults users get news through social media sometimes or often. Use a discernibility level of <span class="math inline">\(\alpha = 0.01\)</span>.</p></li>
+<li><p>Since the standard error is 0.5%, we can conclude that 99.5% of all U.S. adults users were included in the study.</p></li>
+<li><p>If we want to reduce the standard error of the estimate, we should collect less data.</p></li>
+<li><p>If we construct a 90% confidence interval for the percentage of U.S. adults who get news through social media sometimes or often, the resulting confidence interval will be wider than a corresponding 99% confidence interval.</p></li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<ol start="13" type="1">
+<li>
+<p><strong>Interpreting a Z score from a sample proportion.</strong> Suppose that you conduct a hypothesis test about a population proportion and calculate the Z score to be 0.47. Which of the following is the best interpretation of this value? For the problems which are not a good interpretation, indicate the statistical idea being described.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a></p>
+<ol type="a">
+<li><p>The probability is 0.47 that the null hypothesis is true.</p></li>
+<li><p>If the null hypothesis were true, the probability would be 0.47 of obtaining a sample proportion as far as observed from the hypothesized value of the population proportion.</p></li>
+<li><p>The sample proportion is 0.47 standard errors greater than the hypothesized value of the population proportion.</p></li>
+<li><p>The sample proportion is equal to 0.47 times the standard error.</p></li>
+<li><p>The sample proportion is 0.47 away from the hypothesized value of the population.</p></li>
+<li><p>The sample proportion is 0.47.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="14" type="1">
+<li>
+<p><strong>Mental health.</strong> The General Social Survey asked the question: “For how many days during the past 30 days was your mental health, which includes stress, depression, and problems with emotions, not good?” Based on responses from 1,151 US residents, the survey reported a 95% confidence interval of 3.40 to 4.24 days in 2010.</p>
+<ol type="a">
+<li><p>Interpret this interval in context of the data.</p></li>
+<li><p>What does “95% confident” mean? Explain in the context of the application.</p></li>
+<li><p>Suppose the researchers think a 99% confidence level would be more appropriate for this interval. Will this new interval be smaller or wider than the 95% confidence interval?</p></li>
+<li><p>If a new survey were to be done with 500 Americans, do you think the standard error of the estimate be larger, smaller, or about the same.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="15" type="1">
+<li>
+<p><strong>Repeated water samples.</strong> A nonprofit wants to understand the fraction of households that have elevated levels of lead in their drinking water. They expect at least 5% of homes will have elevated levels of lead, but not more than about 30%. They randomly sample 800 homes and work with the owners to retrieve water samples, and they compute the fraction of these homes with elevated lead levels. They repeat this 1,000 times and build a distribution of sample proportions.</p>
+<ol type="a">
+<li><p>What is this distribution called?</p></li>
+<li><p>Would you expect the shape of this distribution to be symmetric, right skewed, or left skewed? Explain your reasoning.</p></li>
+<li><p>What is the name of the variability of this distribution.</p></li>
+<li><p>Suppose the researchers’ budget is reduced, and they are only able to collect 250 observations per sample, but they can still collect 1,000 samples. They build a new distribution of sample proportions. How will the variability of this new distribution compare to the variability of the distribution when each sample contained 800 observations?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="16" type="1">
+<li>
+<p><strong>Repeated student samples.</strong> Of all freshman at a large college, 16% made the dean’s list in the current year. As part of a class project, students randomly sample 40 students and check if those students made the list. They repeat this 1,000 times and build a distribution of sample proportions.</p>
+<ol type="a">
+<li><p>What is this distribution called?</p></li>
+<li><p>Would you expect the shape of this distribution to be symmetric, right skewed, or left skewed? Explain your reasoning.</p></li>
+<li><p>What is the name of the variability of this distribution?</p></li>
+<li><p>Suppose the students decide to sample again, this time collecting 90 students per sample, and they again collect 1,000 samples. They build a new distribution of sample proportions. How will the variability of this new distribution compare to the variability of the distribution when each sample contained 40 observations?</p></li>
+</ol>
+</li>
+</ol>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-data:pewdiagnosis:2013" class="csl-entry" role="listitem">
+Pew Research Center. 2013. <em>The Diagnosis Difference</em>. <a href="https://www.openintro.org/go?id=textbook-pew-2013-diagnosis-difference">https://www.openintro.org/go?id=textbook-pew-2013-diagnosis-difference</a>.
+</div>
+<div id="ref-data:socialmedianews:2022" class="csl-entry" role="listitem">
+Pew Research Center. 2022. <em>News consumption across digital platforms</em>. <a href="https://www.pewresearch.org/journalism/fact-sheet/news-platform-fact-sheet/pj_2022-09-20_news-platforms_0-03b/">https://www.pewresearch.org/journalism/fact-sheet/news-platform-fact-sheet/pj_2022-09-20_news-platforms_0-03b/</a>.
+</div>
+</div>
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>Тархалтууд ерөнхийдөө тэгш хэмтэй. Эмнэлгийн зөвлөхийн тохиолдлын судалгааны тархалт л илэрхий хазайлттай (баруун тийш хазайсан).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Математик илэрхийллийг нь анх томьёолсон Фредерик Гауссын нэрээр Гауссын тархалт гэж бас нэрлэдэг.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Стандарт хазайлтыг баримжаа болгоно. Нэл SAT-ийн дунджаас нэг стандарт хазайлтаар дээш байна: <span class="math inline">\(1500 + 300 = 1800.\)</span> Шиан ACT-ийн дунджаас 0.6 стандарт хазайлтаар дээш байна: <span class="math inline">\(21+0.6 \times 5 = 24.\)</span> <a href="#fig-satActNormals" class="quarto-xref">Figure&nbsp;<span>13.5</span></a> зургаас Нэл өөрийн шалгалтыг өгсөн бусад хүнтэй харьцуулахад Шианаас илүү сайн үзүүлэлттэй байсныг харж болно.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><span class="math inline">\(Z_{Sian} = \frac{x_{Sian} - \mu_{ACT}}{\sigma_{ACT}} = \frac{24 - 21}{5} = 0.6\)</span><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><span class="math inline">\(x_1=95.4\)</span> мм үед <span class="math inline">\(Z_1 = \frac{x_1 - \mu}{\sigma} = \frac{95.4 - 92.6}{3.6} = 0.78.\)</span> <span class="math inline">\(x_2=85.8\)</span> мм үед <span class="math inline">\(Z_2 = \frac{85.8 - 92.6}{3.6} = -1.89.\)</span><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Хоёр дахь ажиглалтын Z онооны <em>абсолют утга</em> эхнийхээс их тул толгойн урт нь илүү ер бусын байна.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>84% нь Нэлээс бага оноо авсан бол өндөр оноо авсан хүмүүсийн эзлэх хувь 16% байна. (Хэвийн загвар эсвэл өөр тасралтгүй тархалт хэрэглэхдээ тэнцүү утгыг ерөнхийдөө тусад нь тооцдоггүй.)<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Магадлал 0.6664 байна. Энэ дасгалд харгалзах талбайг доорх зурагт “0.6664” гэсэн тэмдэглэгээний доор буджээ.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>Тоон хариу: (a) 0.9772. (b) 0.0228.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Энэ түүврийг АНУ-ын Хөдөө аж ахуйн яамны хүнсний хэрэглээний өгөгдлийн сангаас авсан.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Эхлээд зураг зурж, дараа нь Z оноог олохоо санаарай. (Зургуудыг та өөрөө зурна.) Процентиль болон хэвийн тархалтын магадлалын хүснэгтээр Z оноог олж болно. (a) Хэвийн тархалтын магадлалын хүснэгтийн гол хэсгээс 0.95-ыг хайхад 1.6 мөр, ойролцоогоор 0.05 багана таарна. Иймээс <span class="math inline">\(Z_{95}=1.65.\)</span> <span class="math inline">\(Z_{95}=1.65,\)</span> <span class="math inline">\(\mu = 1500,\)</span> <span class="math inline">\(\sigma = 300,\)</span> утгыг ашиглан Z онооны томьёог бичнэ: <span class="math inline">\(1.65 = \frac{x_{95} - 1500}{300}.\)</span> Эндээс <span class="math inline">\(x_{95}\)</span>-ийг олоход <span class="math inline">\(x_{95} = 1995.\)</span> (b) Үүний адил <span class="math inline">\(Z_{97.5} = 1.96,\)</span>-г олж, өндрийн Z онооны томьёогоор <span class="math inline">\(x_{97.5} = 76.5.\)</span> гэж тооцно.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Тоон хариу: (a) 0.1131. (b) 0.3821.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Товчилсон бодолт. (Зураг зурахаа мартуузай!) Эхлээд 1500-аас доош болон 2000-аас дээш оноо авсан хүмүүсийн эзлэх хувийг тус тус ол: <span class="math inline">\(Z_{1500} = 0.00 \to 0.5000\)</span> (доод талбай), <span class="math inline">\(Z_{2000} = 1.67 \to 0.0475\)</span> (дээд талбай). Эцсийн хариу: <span class="math inline">\(1.0000-0.5000 - 0.0475 = 0.4525.\)</span><a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>5’5” нь 65 инч. 5’7” нь 67 инч. Тоон бодолт: <span class="math inline">\(1.000 - 0.0649 - 0.8183 = 0.1168,\)</span> буюу 11.68%.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>Эхлээд зураг зур. <span class="math inline">\(Z=-1\)</span> болон <span class="math inline">\(Z=1,\)</span> хоорондын талбайг олохдоо <code><a href="https://rdrr.io/r/stats/Normal.html">pnorm()</a></code> эсвэл хэвийн тархалтын магадлалын хүснэгтээр <span class="math inline">\(Z=-1\)</span>-ээс доош, <span class="math inline">\(Z=1.\)</span>-ээс дээших талбайг ол. Дараа нь <span class="math inline">\(Z=-1\)</span> болон <span class="math inline">\(Z=1\)</span> хоорондох талбай ойролцоогоор 0.68 болохыг шалга. Үүнийг <span class="math inline">\(Z=-2\)</span>-оос <span class="math inline">\(Z=2\)</span> хүртэл болон <span class="math inline">\(Z=-3\)</span>-аас <span class="math inline">\(Z=3.\)</span> хүртэл давт.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>900, 2100 нь дунджаас хоёр стандарт хазайлтаар доош, дээш орших утга. Иймээс шалгалт өгсөн хүмүүсийн ойролцоогоор 95% нь 900–2100 оноо авна. Хэвийн загвар тэгш хэмтэй тул (a) хэсгийн хүмүүсийн тал нь (нийт шалгуулагчдын <span class="math inline">\(\frac{95\%}{2} = 47.5\%\)</span>) 900–1500 оноо, өөр 47.5% нь 1500–2100 оноо авна.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>Зургийг та өөрөө зурна. Z оноо нь <span class="math inline">\(Z_{left} = -1.96\)</span> болон <span class="math inline">\(Z_{right} = 1.96.\)</span> Хоёр онооны хоорондох талбай <span class="math inline">\(0.9750 - 0.0250 = 0.9500.\)</span> 95%-ийн итгэлцүүр интервалын томьёонд “1.96” ордгийн учир энэ юм.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>Үгүй. Зарим ажиглалт дунджаас 1.96 стандарт хазайлтаас хол байдагтай адил зарим цэгэн үнэлгээ параметрээс 1.96 стандарт алдаанаас хол байна. Итгэлцүүр интервал параметрийн үндэслэлтэй байж болох утгуудын мужийг л өгдөг. Өгөгдөлд үндэслэн бусад утгыг үндэслэл багатай гэж үзэж болох ч тэдгээрийг боломжгүй гэсэн үг биш.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>This exercise was inspired by discussion on Dr.&nbsp;Allan Rossman’s blog <a href="https://askgoodquestions.blog/">Ask Good Questions</a>.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./foundations-bootstrapping.html" class="pagination-link" aria-label="Бутстрэп аргаар итгэлцүүр интервал байгуулах нь">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./foundations-errors.html" class="pagination-link" aria-label="Шийдвэрийн алдаа">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Шийдвэрийн алдаа</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>

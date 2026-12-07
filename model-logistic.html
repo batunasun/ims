@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mn" xml:lang="mn"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Mine Çetinkaya-Rundel and Johanna Hardin">
+<title>9&nbsp; Логистик регресс – Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./model-applications.html" rel="next">
+<link href="./model-mlr.html" rel="prev">
+<link href="./images/openintro.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-31f71cfee8fb6cb433a9ce015cec3520.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5a8ea6506bd74de719dafad1d662b7b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-bad277ada0eb1bc553670a36450029fe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-44973564d40d42c1e76d94ab83dc37f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Үр дүн олдсонгүй",
+    "search-matching-documents-text": "таарах хуудас",
+    "search-copy-link-title": "Холбоос хуулах",
+    "search-hide-matches-text": "Нэмэлт үр дүнг нуух",
+    "search-more-match-text": "нэмэлт үр дүн",
+    "search-more-matches-text": "нэмэлт үр дүн",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Хайх",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="site_libs/kePrint-0.0.1/kePrint.js"></script><link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+<link href="site_libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
+<script src="site_libs/bsTable-3.3.7/bootstrapTable.js"></script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./regression-modeling.html">Регрессийн загварчлал</a></li><li class="breadcrumb-item"><a href="./model-logistic.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Орчин үеийн статистикийн удиртгал (2-р хэвлэл)</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IMS2-т тавтай морилно уу</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./authors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Зохиогчид</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Өмнөх үг</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./introduction-to-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Өгөгдлийн удиртгал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Өгөгдлийн удиртгал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-hello.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Өгөгдөлтэй танилцах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-design.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Судалгааны төлөвлөлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдөл</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./exploratory-data-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Exploratory data analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Exploratory data analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-categorical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Ангиллын өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-numerical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Тоон өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./explore-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Хэрэглээ: Өгөгдлийг шинжлэн судлах нь</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./regression-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Регрессийн загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Регрессийн загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-logistic.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./foundations-of-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Дүгнэлтийн үндэс</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Дүгнэлтийн үндэс">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-randomization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Санамсаргүйжүүлэлтээр таамаглал шалгах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-bootstrapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Бутстрэп аргаар итгэлцүүр интервал байгуулах нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-mathematical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Математик загвараар дүгнэлт хийх нь</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Шийдвэрийн алдаа</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./foundations-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлтийн үндэс</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./statistical-inference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Статистик дүгнэлт</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Статистик дүгнэлт">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-prop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Нэг пропорцийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-props.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Хоёр пропорцийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Хоёр талт хүснэгтийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-one-mean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Нэг дундажийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-two-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Хоёр бие даасан дундажийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-paired-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Хосолсон дундажуудыг харьцуулах дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-many-means.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Олон дунджийг харьцуулах статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inference-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Хэрэглээ: Дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./inferential-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Дүгнэлт хийх загварчлал</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Дүгнэлт хийх загварчлал">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-slr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Нэг таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-mlr.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-logistic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Логистик регрессийн статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./inf-model-applications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал ба статистик дүгнэлт</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./exercise-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Дасгалын хариу</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Ашигласан материал</span></span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active"><h2 id="toc-title">Гарчиг</h2>
+   
+  <ul>
+<li><a href="#%D0%B0%D0%B6%D0%B8%D0%BB%D0%B4-%D0%B0%D0%B2%D0%B0%D1%85-%D2%AF%D0%B5%D0%B8%D0%B9%D0%BD-%D1%8F%D0%BB%D0%B3%D0%B0%D0%B2%D0%B0%D1%80%D0%BB%D0%B0%D0%BD-%D0%B3%D0%B0%D0%B4%D1%83%D1%83%D1%80%D1%85%D0%B0%D0%BB%D1%82" id="toc-ажилд-авах-үеийн-ялгаварлан-гадуурхалт" class="nav-link active" data-scroll-target="#%D0%B0%D0%B6%D0%B8%D0%BB%D0%B4-%D0%B0%D0%B2%D0%B0%D1%85-%D2%AF%D0%B5%D0%B8%D0%B9%D0%BD-%D1%8F%D0%BB%D0%B3%D0%B0%D0%B2%D0%B0%D1%80%D0%BB%D0%B0%D0%BD-%D0%B3%D0%B0%D0%B4%D1%83%D1%83%D1%80%D1%85%D0%B0%D0%BB%D1%82"><span class="header-section-number">9.1</span> Ажилд авах үеийн ялгаварлан гадуурхалт</a></li>
+  <li><a href="#sec-modelingTheProbabilityOfAnEvent" id="toc-sec-modelingTheProbabilityOfAnEvent" class="nav-link" data-scroll-target="#sec-modelingTheProbabilityOfAnEvent"><span class="header-section-number">9.2</span> Үйл явдлын магадлалыг загварчлах нь</a></li>
+  <li><a href="#%D0%BE%D0%BB%D0%BE%D0%BD-%D1%85%D1%83%D0%B2%D1%8C%D1%81%D0%B0%D0%B3%D1%87%D1%82%D0%B0%D0%B9-%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80" id="toc-олон-хувьсагчтай-логистик-загвар" class="nav-link" data-scroll-target="#%D0%BE%D0%BB%D0%BE%D0%BD-%D1%85%D1%83%D0%B2%D1%8C%D1%81%D0%B0%D0%B3%D1%87%D1%82%D0%B0%D0%B9-%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D0%BA-%D0%B7%D0%B0%D0%B3%D0%B2%D0%B0%D1%80"><span class="header-section-number">9.3</span> Олон хувьсагчтай логистик загвар</a></li>
+  <li><a href="#%D3%A9%D3%A9%D1%80-%D3%A9%D3%A9%D1%80-%D1%85%D1%8D%D0%BC%D0%B6%D1%8D%D1%8D%D1%82%D1%8D%D0%B9-%D0%B1%D2%AF%D0%BB%D0%B3%D2%AF%D2%AF%D0%B4" id="toc-өөр-өөр-хэмжээтэй-бүлгүүд" class="nav-link" data-scroll-target="#%D3%A9%D3%A9%D1%80-%D3%A9%D3%A9%D1%80-%D1%85%D1%8D%D0%BC%D0%B6%D1%8D%D1%8D%D1%82%D1%8D%D0%B9-%D0%B1%D2%AF%D0%BB%D0%B3%D2%AF%D2%AF%D0%B4"><span class="header-section-number">9.4</span> Өөр өөр хэмжээтэй бүлгүүд</a></li>
+  <li>
+<a href="#sec-chp9-review" id="toc-sec-chp9-review" class="nav-link" data-scroll-target="#sec-chp9-review"><span class="header-section-number">9.5</span> Бүлгийн тойм</a>
+  <ul class="collapse">
+<li><a href="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9" id="toc-хураангуй" class="nav-link" data-scroll-target="#%D1%85%D1%83%D1%80%D0%B0%D0%B0%D0%BD%D0%B3%D1%83%D0%B9"><span class="header-section-number">9.5.1</span> Хураангуй</a></li>
+  <li><a href="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE" id="toc-нэр-томьёо" class="nav-link" data-scroll-target="#%D0%BD%D1%8D%D1%80-%D1%82%D0%BE%D0%BC%D1%8C%D1%91%D0%BE"><span class="header-section-number">9.5.2</span> Нэр томьёо</a></li>
+  </ul>
+</li>
+  <li><a href="#sec-chp09-exercises" id="toc-sec-chp09-exercises" class="nav-link" data-scroll-target="#sec-chp09-exercises"><span class="header-section-number">9.6</span> Дасгал</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./regression-modeling.html">Регрессийн загварчлал</a></li><li class="breadcrumb-item"><a href="./model-logistic.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></a></li></ol></nav><div class="quarto-title">
+<h1 class="title"><span id="sec-model-logistic" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Логистик регресс</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="chapterintro">
+<p>Энэ бүлэгт тийм, үгүй гэх мэт хоёр түвшинтэй ангиллын хариу хувьсагчийг загварчлах <strong>логистик регрессийг</strong> танилцуулна. Логистик регресс нь ердийн олон хүчин зүйлийн регресс төдийлөн тохирдоггүй хариу хувьсагчид зориулсан <strong>ерөнхийлсөн шугаман загварын (GLM)</strong> нэг төрөл юм. Ерөнхийлсөн шугаман загварыг хоёр үе шаттай арга гэж ойлгож болно. Эхлээд хариу хувьсагчийг биномиал эсвэл Пуассоны тархалт зэрэг магадлалын тархалтаар загварчилна. Дараа нь таамаглагчдын багц болон олон хүчин зүйлийн регрессийн тусгай хэлбэрээр уг тархалтын параметрийг загварчилна. Зарим нарийн зүйл өөр боловч ерөнхийлсөн шугаман загварыг хэрэглэх нь олон хүчин зүйлийн регресстэй тун төстэй санагдана.</p>
+</div>
+<section id="ажилд-авах-үеийн-ялгаварлан-гадуурхалт" class="level2" data-number="9.1"><h2 data-number="9.1" class="anchored" data-anchor-id="ажилд-авах-үеийн-ялгаварлан-гадуурхалт">
+<span class="header-section-number">9.1</span> Ажилд авах үеийн ялгаварлан гадуурхалт</h2>
+<p>Арьс өнгө болон хүйс ажилд орох хүсэлтэд ажил олгогч эргэн холбогдох хувьд хэрхэн нөлөөлдгийг судалсан туршилтын өгөгдлийг авч үзнэ <span class="citation" data-cites="bertrand2003">(<a href="references.html#ref-bertrand2003" role="doc-biblioref">Bertrand and Mullainathan 2003</a>)</span>. Ямар хүчин зүйл чухал болохыг үнэлэхийн тулд судлаачид Бостон, Чикагогийн ажлын зарыг сонгон авч, аль хүсэлтэд эргэн холбогдохыг мэдэхээр олон зохиомол намтар илгээжээ.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Судлаачид ажлын туршлагын жил, боловсролын мэдээлэл зэрэг чухал шинжийг жагсааж, эдгээрийг ашиглан зохиомол намтруудыг санамсаргүй байдлаар бүрдүүлжээ. Эцэст нь хүсэлт гаргагчийн хүйс, арьс өнгийг таамаглахад хүргэх нэрийг намтар бүрд санамсаргүй оноожээ.</p>
+<div class="data">
+<p><a href="http://openintrostat.github.io/openintro/reference/resume.html"><code>resume</code></a> өгөгдөл R-ийн <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> багцад бий.</p>
+</div>
+<p>Туршилтад санамсаргүй оноосон нэрсийг ихэнх хүн хар эсвэл цагаан арьст хүний нэр гэж хүлээн авахаар сонгожээ. Бусад арьс өнгийг судалгаанд авч үзээгүй. Нэрээр нь хүнийг хар эсвэл цагаан арьст гэж баттай мэдэх боломжгүй тул судлаачид нэрсийг хүмүүст ямар арьс өнгөтэй холбон ойлгож байгааг санал асуулгаар шалгажээ. Шалгалтад тэнцээгүй нэрсийг туршилтад ашиглаагүй. Санал асуулгын шалгалтад тэнцэж, судалгаанд ашигласан нэрсийн бүрэн жагсаалтыг <a href="#tbl-resume-names" class="quarto-xref">Table&nbsp;<span>9.1</span></a> хүснэгтээс үзнэ үү. Жишээлбэл, санал асуулгаар Lakisha-г хар арьст эмэгтэйн нэр, Greg-ийг цагаан арьст эрэгтэйн нэр гэж ойлгох хандлагатай байжээ.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-resume-names" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resume-names-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.1: List of all 36 unique names along with the commonly inferred race and sex associated with these names.
+</figcaption><div aria-describedby="tbl-resume-names-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">first_name</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">race</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">sex</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">first_name</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">race</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">sex</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">first_name</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">race</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">sex</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Aisha</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Hakim</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Laurie</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Allison</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Jamal</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Leroy</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Anne</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Jay</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Matthew</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brad</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Jermaine</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Meredith</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brendan</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Jill</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Neil</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brett</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Kareem</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Rasheed</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Carrie</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Keisha</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Sarah</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Darnell</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Kenya</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Tamika</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ebony</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Kristen</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Tanisha</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Emily</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Lakisha</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Todd</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Geoffrey</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Latonya</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Tremayne</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">male</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Greg</td>
+<td style="text-align: left;">White</td>
+<td style="text-align: left;">male</td>
+<td style="text-align: left; border-left: 1px solid;">Latoya</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">female</td>
+<td style="text-align: left; border-left: 1px solid;">Tyrone</td>
+<td style="text-align: left;">Black</td>
+<td style="text-align: left;">male</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Судалж буй хариу хувьсагч нь ажил олгогч тухайн хүсэлт гаргагчтай эргэн холбогдсон эсэх юм. Бид санамсаргүй оноосон найман шинжээс арьс өнгө, хүйсийг онцлон авч үзнэ. АНУ-д арьс өнгө, хүйс нь хуулиар хамгаалагдсан шинж бөгөөд ажилд авах, хөдөлмөр эрхлэлтийн шийдвэрийг эдгээрт үндэслэхийг хуулиар хориглодог. Авч үзсэн бүх шинжийг <a href="inf-model-logistic.html#tbl-resume-variables" class="quarto-xref">Table&nbsp;<span>26.1</span></a> хүснэгтэд жагсаав.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-resume-variables" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resume-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.2: Descriptions of nine variables from the <code>resume</code> dataset. Many of the variables are indicator variables, meaning they take the value 1 if the specified characteristic is present and 0 otherwise.
+</figcaption><div aria-describedby="tbl-resume-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">variable</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">description</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; font-family: monospace;">received_callback</td>
+<td style="text-align: left; width: 30em;">Specifies whether the employer called the applicant following submission of the application for the job.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-family: monospace;">job_city</td>
+<td style="text-align: left; width: 30em;">City where the job was located: Boston or Chicago.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-family: monospace;">college_degree</td>
+<td style="text-align: left; width: 30em;">An indicator for whether the resume listed a college degree.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-family: monospace;">years_experience</td>
+<td style="text-align: left; width: 30em;">Number of years of experience listed on the resume.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-family: monospace;">honors</td>
+<td style="text-align: left; width: 30em;">Indicator for the resume listing some sort of honors, e.g.&lt;U+00A0&gt;employee of the month.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-family: monospace;">military</td>
+<td style="text-align: left; width: 30em;">Indicator for if the resume listed any military experience.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-family: monospace;">has_email_address</td>
+<td style="text-align: left; width: 30em;">Indicator for if the resume listed an email address for the applicant.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-family: monospace;">race</td>
+<td style="text-align: left; width: 30em;">Race of the applicant, implied by their first name listed on the resume.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-family: monospace;">sex</td>
+<td style="text-align: left; width: 30em;">Sex of the applicant (limited to only man and woman), implied by the first name listed on the resume.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Намтар бүрийн шинжийг санамсаргүй оноосон тул ажилд ороход давуу эсвэл сул тал болох шинж аль нэг хүн ам зүйн бүлэгт илүү төвлөрөхөөргүй байв. Энэ нь туршилт учраас мэдэгдэхүйц ялгаа илэрвэл эдгээр хувьсагч болон эргэн холбогдох хувийн хооронд шалтгаант холбоо байна гэж дүгнэж болно. Шинжилгээгээр хувьсагч бүрийн практик ач холбогдлыг бусадтай нь харьцуулна.</p>
+</section><section id="sec-modelingTheProbabilityOfAnEvent" class="level2" data-number="9.2"><h2 data-number="9.2" class="anchored" data-anchor-id="sec-modelingTheProbabilityOfAnEvent">
+<span class="header-section-number">9.2</span> Үйл явдлын магадлалыг загварчлах нь</h2>
+<p>Логистик регресс нь үр дүн нь хоёр түвшинтэй ангиллын хувьсагч байдаг ерөнхийлсөн шугаман загвар юм. Үр дүн <span class="math inline">\(Y_i\)</span> нь <span class="math inline">\(p_i\)</span> магадлалаар 1 (энэ хэрэглээнд ажил олгогч эргэн холбогдсон), <span class="math inline">\(1 - p_i\)</span> магадлалаар 0 утга авна. Ажиглалт бүрийн нөхцөл, тухайлбал боловсролын түвшин, ажлын туршлагын жил ялгаатай учраас <span class="math inline">\(p_i\)</span> магадлал ажиглалт бүрд өөр байна. Үр дүн 1 утга авах (өөрөөр хэлбэл, “амжилт” гарах) <strong>магадлалыг</strong> таамаглагч хувьсагчтай холбон загварчилна. Намтрын ямар шинж эргэн холбогдох хувь өндөр эсвэл бага байхад харгалзахыг судална.</p>
+<div class="important">
+<p><strong>Логистик регрессийн загварын тэмдэглэгээ.</strong></p>
+<p>Ерөнхийлсөн шугаман загварын үр дүнгийн хувьсагчийг <span class="math inline">\(Y_i\)</span> гэж тэмдэглэнэ. Энд <span class="math inline">\(i\)</span> индекс нь <span class="math inline">\(i\)</span> дугаар ажиглалтыг заана. Намтрын жишээнд <span class="math inline">\(Y_i\)</span> нь <span class="math inline">\(i\)</span> дугаар намтарт ажил олгогч эргэн холбогдсон (<span class="math inline">\(Y_i=1\)</span>) эсвэл холбогдоогүй (<span class="math inline">\(Y_i=0\)</span>) болохыг илэрхийлнэ.</p>
+</div>
+<p>Таамаглагч хувьсагчдыг дараах байдлаар тэмдэглэнэ. <span class="math inline">\(x_{1,i}\)</span> нь <span class="math inline">\(i\)</span> дугаар ажиглалтын 1-р хувьсагчийн утга, <span class="math inline">\(x_{2,i}\)</span> нь <span class="math inline">\(i\)</span> дугаар ажиглалтын 2-р хувьсагчийн утга гэх мэт.</p>
+<p><span class="math display">\[
+transformation(p_i) = \beta_0 + \beta_1 x_{1,i} + \beta_2 x_{2,i} + \cdots + \beta_k x_{k,i}
+\]</span></p>
+<p>Тэгшитгэлд практик болон математикийн хувьд утга учиртай <strong>хувиргалт</strong> сонгоно. Жишээлбэл, тэгшитгэлийн зүүн, баруун талын боломжит утгын муж ижил байхыг хүснэ. Хувиргалтгүй бол зүүн тал 0-ээс 1-ийн хооронд л утга авах боловч баруун талын утга энэ мужаас хол давж болно.</p>
+<p><span class="math inline">\(p_i\)</span>-ийн түгээмэл хувиргалт нь <strong>логит хувиргалт</strong> бөгөөд дараах байдлаар бичнэ.</p>
+<p><span class="math display">\[
+logit(p_i) = \log_{e}\left( \frac{p_i}{1-p_i} \right)
+\]</span></p>
+<p><a href="#fig-logit-transformation" class="quarto-xref">Figure&nbsp;<span>9.1</span></a> зурагт <strong>логит хувиргалтыг</strong> харуулав. <span class="math inline">\(Y_i\)</span>-г таамаглагчтай нь холбосон тэгшитгэлийг <span class="math inline">\(p_i\)</span>-ийн логит хувиргалтыг ашиглан доор дахин бичив.</p>
+<p><span class="math display">\[
+\log_{e}\left( \frac{p_i}{1-p_i} \right) = \beta_0 + \beta_1 x_{1,i} + \beta_2 x_{2,i} + \cdots + \beta_k x_{k,i}
+\]</span></p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-logit-transformation" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatterplot with a superimposed line connecting values of p from -5 to +6 (on the x-axis) with their logit transformed value (on the y-axis). ">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-logit-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="model-logistic_files/figure-html/fig-logit-transformation-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;9.1: Values of p_i against values of logit(p_i)."><img src="model-logistic_files/figure-html/fig-logit-transformation-1.png" class="img-fluid figure-img" style="width:100.0%" alt="A scatterplot with a superimposed line connecting values of p from -5 to +6 (on the x-axis) with their logit transformed value (on the y-axis). "></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-logit-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1: Values of <span class="math inline">\(p_i\)</span> against values of <span class="math inline">\(logit(p_i)\)</span>.
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Намтрын жишээнд найман таамаглагч хувьсагч байгаа тул <span class="math inline">\(k = 8\)</span> байна. Яагаад заавал логит функцийг сонгодог нь шууд ойлгогдохгүй байж болно. Үүнийг ерөнхийлсөн шугаман загварын онолоор үндэслэдэг бөгөөд тэр онол энэ номын хамрах хүрээнээс гадуур. Программаар загвар тохируулсны дараа коэффициентийг тайлбарлах нь илүү төвөгтэй байсан ч олон хүчин зүйлийн регресстэй төстэй санагдана.</p>
+<p>Логистик регрессийн масштабаас магадлалын масштабад шилжихдээ урвуу хувиргалт хийж, <span class="math inline">\(p_i\)</span>-г олно.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\log_{e}\left( \frac{p_i}{1-p_i} \right) &amp;= \beta_0 + \beta_1 x_{1,i} + \cdots + \beta_k x_{k,i} \\
+\frac{p_i}{1-p_i} &amp;= e^{\beta_0 + \beta_1 x_{1,i} + \cdots + \beta_k x_{k,i}} \\
+p_i &amp;= \left( 1 - p_i \right) e^{\beta_0 + \beta_1 x_{1,i} + \cdots + \beta_k x_{k,i}} \\
+p_i &amp;= e^{\beta_0 + \beta_1 x_{1,i}  + \cdots + \beta_k x_{k,i}} - p_i \times e^{\beta_0 + \beta_1 x_{1,i} + \cdots + \beta_k x_{k,i}} \\
+p_i + p_i \text{ } e^{\beta_0 + \beta_1 x_{1,i} + \cdots + \beta_k x_{k,i}} &amp;= e^{\beta_0 + \beta_1 x_{1,i} + \cdots + \beta_k x_{k,i}} \\
+p_i(1 + e^{\beta_0 + \beta_1 x_{1,i} + \cdots + \beta_k x_{k,i}}) &amp;= e^{\beta_0 + \beta_1 x_{1,i} + \cdots + \beta_k x_{k,i}} \\
+p_i &amp;= \frac{e^{\beta_0 + \beta_1 x_{1,i}  + \cdots + \beta_k x_{k,i}}}{1 + e^{\beta_0 + \beta_1 x_{1,i} + \cdots + \beta_k x_{k,i}}}
+\end{aligned}
+\]</span></p>
+<p>Өгөгдөлтэй ажиллах ихэнх бодлогын адил сонирхож буй магадлалыг тооцохдоо цэгэн үнэлгээг (ажиглагдсан <span class="math inline">\(b_i\)</span>) орлуулна.</p>
+<div class="workedexample">
+<p><code>honors</code> гэсэн ганц таамаглагчтай загвар тохируулахаас эхэлье. Энэ хувьсагч нь хүсэлт гаргагч намтартаа сарын шилдэг ажилтан гэх мэт ямар нэг шагнал, өргөмжлөл дурдсан эсэхийг илтгэнэ. Статистикийн программаар логистик регрессийн загвар тохируулж дараах загварыг гаргав.</p>
+<p><span class="math display">\[\log_e \left( \frac{\widehat{p}_i}{1-\widehat{p}_i} \right) = -2.4998 + 0.8668 \times {\texttt{honors}}\]</span></p>
+<ol type="a">
+<li><p>Судалгаанаас санамсаргүй сонгосон намтарт ямар нэг шагнал, өргөмжлөл дурдаагүй бол ажил олгогч эргэн холбогдсон байх магадлал хэд вэ?</p></li>
+<li><p>Намтарт шагнал, өргөмжлөл дурдсан бол магадлал хэд байх вэ?</p></li>
+</ol>
+<hr>
+<ol type="a">
+<li><p>Илгээсэн намтруудаас санамсаргүй сонгосон намтарт шагнал, өргөмжлөл байхгүй бол <code>honors</code> 0 утга авч, загварын тэгшитгэлийн баруун тал -2.4998 болно. <span class="math inline">\(p_i\)</span>-г олъё: <span class="math inline">\(\frac{e^{-2.4998}}{1 + e^{-2.4998}} = 0.076\)</span>. Нэг болон олон таамаглагчтай регресст <span class="math inline">\(y_i\)</span>-ийн тохируулсан утгыг “малгай”-тай тэмдэглэсэнтэй адил энэ магадлалыг ч тэгж тэмдэглэнэ: <span class="math inline">\(\hat{p}_i = 0.076{}\)</span>.</p></li>
+<li><p>Намтарт шагнал, өргөмжлөл дурдсан бол загварын тэгшитгэлийн баруун тал <span class="math inline">\(-2.4998 + 0.8668 \times 1 = -1.6330\)</span>, харгалзах магадлал <span class="math inline">\(\hat{p}_i = 0.163\)</span> байна. Магадлалыг яг тооцохоосоо өмнө <a href="#fig-logit-transformation" class="quarto-xref">Figure&nbsp;<span>9.1</span></a> зураг дээр -2.4998, -1.6330 утгыг харж баримжаалж болохыг анзаараарай.</p></li>
+</ol>
+</div>
+<p>Намтарт шагнал, өргөмжлөл дурдсан эсэх нь ажил олгогч эргэн холбогдохыг таамаглахад тодорхой мэдээлэл өгнө. Гэхдээ намтрын шинж бүр эргэн холбогдох магадлалд хэрхэн нөлөөлснийг ойлгохын тулд хэд хэдэн хувьсагчийг зэрэг харгалзахыг хүсэж байна.</p>
+</section><section id="олон-хувьсагчтай-логистик-загвар" class="level2" data-number="9.3"><h2 data-number="9.3" class="anchored" data-anchor-id="олон-хувьсагчтай-логистик-загвар">
+<span class="header-section-number">9.3</span> Олон хувьсагчтай логистик загвар</h2>
+<p><a href="inf-model-logistic.html#tbl-resume-variables" class="quarto-xref">Table&nbsp;<span>26.1</span></a> хүснэгтэд тайлбарласан найман таамаглагчийг бүгдийг нь ашиглан статистикийн программаар логистик регрессийн загвар тохируулав. Олон хүчин зүйлийн регрессийн адил үр дүнг <a href="#tbl-resume-full-fit" class="quarto-xref">Table&nbsp;<span>9.3</span></a> хүснэгтэд нэгтгэн харуулжээ.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-resume-full-fit" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resume-full-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.3: Summary table for the full logistic regression model for the resume callback example.
+</figcaption><div aria-describedby="tbl-resume-full-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-2.66</td>
+<td style="text-align: right; width: 5em;">0.18</td>
+<td style="text-align: right; width: 5em;">-14.64</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">job_cityChicago</td>
+<td style="text-align: right; width: 5em;">-0.44</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">-3.85</td>
+<td style="text-align: right; width: 5em;">1e-04</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">college_degree1</td>
+<td style="text-align: right; width: 5em;">-0.07</td>
+<td style="text-align: right; width: 5em;">0.12</td>
+<td style="text-align: right; width: 5em;">-0.55</td>
+<td style="text-align: right; width: 5em;">0.5821</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">years_experience</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">0.01</td>
+<td style="text-align: right; width: 5em;">1.96</td>
+<td style="text-align: right; width: 5em;">0.0503</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">honors1</td>
+<td style="text-align: right; width: 5em;">0.77</td>
+<td style="text-align: right; width: 5em;">0.19</td>
+<td style="text-align: right; width: 5em;">4.14</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">military1</td>
+<td style="text-align: right; width: 5em;">-0.34</td>
+<td style="text-align: right; width: 5em;">0.22</td>
+<td style="text-align: right; width: 5em;">-1.59</td>
+<td style="text-align: right; width: 5em;">0.1127</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">has_email_address1</td>
+<td style="text-align: right; width: 5em;">0.22</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">1.93</td>
+<td style="text-align: right; width: 5em;">0.0541</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">raceWhite</td>
+<td style="text-align: right; width: 5em;">0.44</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">4.10</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">sexman</td>
+<td style="text-align: right; width: 5em;">-0.18</td>
+<td style="text-align: right; width: 5em;">0.14</td>
+<td style="text-align: right; width: 5em;">-1.32</td>
+<td style="text-align: right; width: 5em;">0.1863</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Олон хүчин зүйлийн регрессийн адил загвараас зарим хувьсагчийг хасаж болно. Энд олон хүчин зүйлийн регресст хэрэглэсэн засварласан <span class="math inline">\(R^2\)</span>-тай төстэй үүрэгтэй <strong>Акайкэгийн мэдээллийн шалгуур (AIC)</strong> хэмээх статистик хэмжигдэхүүнийг хэрэглэнэ. AIC нь олон салбарт түгээмэл хэрэглэгддэг загвар сонгох арга бөгөөд загварын тодорхой бус байдал, цөөн хувьсагчтай байх давуу талыг харгалздгаараа үнэлэгддэг. AIC загваруудыг AIC-ийн утгаар нь сайнаас муу руу эрэмбэлж, “хамгийн сайн” загварыг сонгоно. Загварын AIC-ийг тооцохдоо хувьсагч нэмж оруулахад торгууль ногдуулна. Загварын төвөгшил нэмэгдэхэд ногдуулах торгууль нь дутуу тохируулга (хэт цөөн хувьсагч) болон хэт тохируулга (хэт олон хувьсагч) хооронд тэнцвэр олохыг зорьдог. AIC-аар сонгоход бага утгатай загварыг “илүү сайн” гэж үзнэ. Засварласан <span class="math inline">\(R^2\)</span> хэрэглэвэл өндөр утгатай загварыг сонгодгийг санаарай. AIC нь загвар бусад загвартай харьцуулахад хэр сайн болохыг илэрхийлдэг. Тухайн загвар дангаараа хэр сайн болохыг энэ хэмжигдэхүүнээр тогтоохгүй.</p>
+<p><a href="#tbl-resume-full-fit-aic" class="quarto-xref">Table&nbsp;<span>9.4</span></a> хүснэгтэд AIC болон загвар тохируулахад ашигласан ажиглалтын тоог өгсөн. <a href="#tbl-resume-full-fit" class="quarto-xref">Table&nbsp;<span>9.3</span></a> хүснэгтээс найман хувьсагч (огтлолцлыг оруулбал есөн коэффициент) ашиглан загвар тохируулсныг мэдэж болно.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-resume-full-fit-aic" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resume-full-fit-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.4: AIC for the full logistic regression model fit to the full resume callback example.
+</figcaption><div aria-describedby="tbl-resume-full-fit-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">AIC</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">number_observations</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td style="text-align: right; width: 10em; font-family: monospace;">2677</td>
+<td style="text-align: right; width: 10em; font-family: monospace;">4870</td>
+</tr></tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>AIC багатай загварыг хойш чиглэсэн хасалтын аргаар хайна. <a href="#tbl-resume-fit-aic" class="quarto-xref">Table&nbsp;<span>9.5</span></a> хүснэгтэд <a href="#tbl-resume-fit" class="quarto-xref">Table&nbsp;<span>9.6</span></a> хүснэгтэд жагсаасан хувьсагчтай загварын AIC утгыг өгсөн. Ажиглалтын тоо ижил боловч нэг хувьсагчаар цөөн байгааг анзаараарай (<code>college_degree</code>-ийг загвараас хассан).</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-resume-fit-aic" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resume-fit-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.5: AIC for the logistic regression model fit to the resume callback example without <code>college_degree</code>.
+</figcaption><div aria-describedby="tbl-resume-fit-aic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">AIC</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">number_observations</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td style="text-align: right; width: 10em; font-family: monospace;">2676</td>
+<td style="text-align: right; width: 10em; font-family: monospace;">4870</td>
+</tr></tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>AIC шалгуурыг хэрэглэсний дараа <code>college_degree</code> хувьсагчийг хасна (<code>college_degree</code>-гүй загварын AIC нь бүрэн загварынхаас бага). Үлдсэн хэсэгт <a href="#tbl-resume-fit" class="quarto-xref">Table&nbsp;<span>9.6</span></a> хүснэгтэд хураангуйлсан, цөөн хувьсагчтай загварыг хэрэглэнэ.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-resume-fit" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resume-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.6: Summary table for the logistic regression model for the resume callback example, where variable selection has been performed using AIC and <code>college_degree</code> has been dropped from the model.
+</figcaption><div aria-describedby="tbl-resume-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-2.72</td>
+<td style="text-align: right; width: 5em;">0.16</td>
+<td style="text-align: right; width: 5em;">-17.51</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">job_cityChicago</td>
+<td style="text-align: right; width: 5em;">-0.44</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">-3.83</td>
+<td style="text-align: right; width: 5em;">1e-04</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">years_experience</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">0.01</td>
+<td style="text-align: right; width: 5em;">2.02</td>
+<td style="text-align: right; width: 5em;">0.043</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">honors1</td>
+<td style="text-align: right; width: 5em;">0.76</td>
+<td style="text-align: right; width: 5em;">0.19</td>
+<td style="text-align: right; width: 5em;">4.12</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">military1</td>
+<td style="text-align: right; width: 5em;">-0.34</td>
+<td style="text-align: right; width: 5em;">0.22</td>
+<td style="text-align: right; width: 5em;">-1.60</td>
+<td style="text-align: right; width: 5em;">0.1105</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">has_email_address1</td>
+<td style="text-align: right; width: 5em;">0.22</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">1.97</td>
+<td style="text-align: right; width: 5em;">0.0494</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 10em; font-family: monospace;">raceWhite</td>
+<td style="text-align: right; width: 5em;">0.44</td>
+<td style="text-align: right; width: 5em;">0.11</td>
+<td style="text-align: right; width: 5em;">4.10</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 10em; font-family: monospace;">sexman</td>
+<td style="text-align: right; width: 5em;">-0.20</td>
+<td style="text-align: right; width: 5em;">0.14</td>
+<td style="text-align: right; width: 5em;">-1.45</td>
+<td style="text-align: right; width: 5em;">0.1473</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="workedexample">
+<p><code>race</code> хувьсагч зөвхөн <code>Black</code> болон <code>White</code> гэсэн хоёр түвшинтэй. Загварын үр дүнд үндэслэвэл <code>race</code> хувьсагчийн коэффициент эргэн холбогдох шийдвэрийн талаар юу хэлж байна вэ?</p>
+<hr>
+<p>Үзүүлсэн коэффициент <code>White</code> түвшинд харгалзах бөгөөд эерэг байна. Эерэг коэффициент нь нэрээр нь цагаан арьст гэж таамагласан хүний намтарт ажил олгогч эргэн холбогдох хувь өндөр байсныг илэрхийлнэ. Загварын үр дүнгээс үзвэл ажил олгогчид цагаан арьст хүнийх гэж түгээмэл ойлгодог нэртэй хүмүүсийн намтарт давуу тал олгож байжээ.</p>
+</div>
+<p><a href="#tbl-resume-full-fit" class="quarto-xref">Table&nbsp;<span>9.3</span></a> хүснэгтийн бүрэн загвар дахь <span class="math inline">\(\texttt{race}_{\texttt{White}}\)</span> коэффициент <a href="#tbl-resume-fit" class="quarto-xref">Table&nbsp;<span>9.6</span></a> хүснэгтэд үзүүлсэн загварынхтай бараг ижил байна. Ажил олгогч эргэн холбогдоход ямар шинж чухал болохыг ялгаж тогтоох зорилгоор туршилтын таамаглагчдыг нягт төлөвлөжээ. Ингэснээр загварт өөр ямар таамаглагч орсноос коэффициентийн үнэлгээ ихээхэн хамаарахгүй байв. Ихэнх ажиглалтын өгөгдөлд загварт өөр ямар хувьсагч нэмснээс шалтгаалан цэгэн үнэлгээ бага зэрэг, заримдаа их хэмжээгээр өөрчлөгддөг.</p>
+<div class="workedexample">
+<p><a href="#tbl-resume-fit" class="quarto-xref">Table&nbsp;<span>9.6</span></a> хүснэгтэд хураангуйлсан загвараар Чикагогийн ажилд өргөдөл гаргасан, 14 жилийн туршлагатай, шагнал, өргөмжлөлгүй, цэргийн туршлагагүй, цахим шуудангийн хаягаа бичсэн, нэрээр нь цагаан арьст эрэгтэй гэж таамаглах хүний хувьд ажил олгогч эргэн холбогдох магадлалыг үнэл.</p>
+<hr>
+<p>Эхлээд загварын коэффициентүүдийг ашиглан тэгшитгэл бичье.</p>
+<p><span class="math display">\[
+\begin{aligned}
+log_e \left(\frac{\widehat{p}}{1 - \widehat{p}}\right) = -2.7162 &amp;- 0.4364 \times \texttt{job\_city}_{\texttt{Chicago}} + 0.0206 \times \texttt{years\_experience} \\
+&amp;+ 0.7634 \times \texttt{honors} - 0.3443 \times \texttt{military} + 0.2221 \times \texttt{email} \\
+&amp;+ 0.4429 \times \texttt{race}_{\texttt{White}} - 0.1959 \times \texttt{sex}_{\texttt{man}}
+\end{aligned}
+\]</span></p>
+<p>Одоо тухайн хүний хувьсагч бүрийн харгалзах утгыг орлуулна.</p>
+<p><span class="math display">\[
+\begin{aligned}
+log_e \left(\frac{\widehat{p}}{1 - \widehat{p}}\right) = - 2.7162 &amp;- 0.4364 \times 1 + 0.0206 \times 14 \\
+&amp;+ 0.7634 \times 0 - 0.3443 \times 0 + 0.2221 \times 1 \\
+&amp;+ 0.4429 \times 1 - 0.1959 \times 1 = - 2.3955  
+\end{aligned}
+\]</span></p>
+<p>Одоо тэгшитгэлээс <span class="math inline">\(\widehat{p}\)</span>-г олж болно. Ийм хүнтэй ажил олгогч эргэн холбогдох магадлал ойролцоогоор <span class="math inline">\(\frac{e^{-2.3955}}{1 + e^{-2.3955}} = 0.0835.\)</span></p>
+</div>
+<div class="workedexample">
+<p>Өмнөх жишээн дэх хүнтэй бусад бүх шинжээр ижил боловч хар арьст эрэгтэй хүнийх гэж түгээмэл ойлгодог нэртэй хүнтэй ажил олгогч эргэн холбогдох магадлалыг тооц.</p>
+<hr>
+<p>Нэрээр нь хар арьст гэж таамагласан хүний хувьд ижил алхмаар тооцно. Ганц ялгаа нь <span class="math inline">\(\texttt{race}_{\texttt{White}}\)</span> индикатор хувьсагч 0 утга авна. Ингэхэд 0.0553 магадлал гарна. Үр дүнг өмнөх жишээнийхтэй харьцуулъя.</p>
+<p>Практикт нэрээр нь цагаан арьст гэж таамагласан хүн ажил олгогчоос хариу авахын тулд дунджаар <span class="math inline">\(\frac{1}{0.0835} \approx 12\)</span> ажлын байранд хүсэлт гаргах хэрэгтэй. Нэрээр нь хар арьст гэж таамагласан хүний хувьд энэ тоо дунджаар <span class="math inline">\(\frac{1}{0.0553} \approx 18\)</span> байна. Өөрөөр хэлбэл, судалгаанд хамрагдсан ажлын байртай төстэй ажилд хүсэлт гаргахад нэрээр нь хар арьст гэж таамагласан хүн нэрээр нь цагаан арьст гэж таамагласан хүнээс 50% илүү олон ажил олгогчид хүсэлт илгээж байж хариу авна.</p>
+</div>
+<p>Энэ хэсэгт хэмжсэн ялгаа сэтгэл түгшээм байна. Арьс өнгөөр ялгаварлах явдалтай тэмцэхэд тулгардаг нэг бэрхшээл нь туршилтыг сайн төлөвлөсөн ч яг аль ажил олгогч ялгаварлаж байгааг тогтоох мэдээлэл бага байдаг явдал юм. Ялгаварлан гадуурхалт гарч байгааг хэлж болох ч эргэн холбогдсон эсвэл холбогдоогүй яг аль тохиолдолд ялгаварласан болохыг тогтоох боломжгүй. Тус тусын тохиолдолд арьс өнгөөр ялгаварласныг баттай нотлох нь ялгаварлан гадуурхалтын эсрэг хуулийг хэрэгжүүлэхэд тулгардаг байнгын бэрхшээл юм.</p>
+</section><section id="өөр-өөр-хэмжээтэй-бүлгүүд" class="level2" data-number="9.4"><h2 data-number="9.4" class="anchored" data-anchor-id="өөр-өөр-хэмжээтэй-бүлгүүд">
+<span class="header-section-number">9.4</span> Өөр өөр хэмжээтэй бүлгүүд</h2>
+<p>Ялгаварлан гадуурхалтын аливаа хэлбэр санаа зовоодог тул энэ сэдвийг өгөгдөлд тулгуурлан авч үзэх нь чухал гэж үзсэн. Намтрын судалгаа ялгаварлан гадуурхалтын зөвхөн нэг талыг буюу намтраа илгээсэн хүсэлт гаргагчтай ажил олгогч эргэн холбогдсон эсэхийг авч үзсэн. Зөвхөн нэрээр нь хар арьст гэж таамагласан хүний намтарт тулгарсан саад 50%-аар өндөр байжээ. Ялгаварлан гадуурхалт зөвхөн үүгээр зогсох магадлал бага.</p>
+<div class="workedexample">
+<p>Ажилтнуудын 20% нь эмэгтэй, 80% нь эрэгтэй хүйсийн харьцаа тэнцвэргүй нэг компанийг авч үзье. Тус компани 20,000 орчим ажилтантай том байгууллага гэж бодъё. (Илүү өргөн хүрээтэй жишээнд хүйсийн олон янз байдлыг харгалзах байсан.) Тус компанид ажилтныг дэвшүүлэхээр хэлэлцэхэд ажлынх нь талаар санал өгөх таван хамтрагчийг санамсаргүй сонгодог гэж төсөөлье.</p>
+<p>Компанийн хүмүүсийн 10% нь өөр хүйсийн хүний талаар өрөөсгөл хандлагатай гэж бодъё. Өөрөөр хэлбэл, эрэгтэйчүүдийн 10% нь эмэгтэйчүүдийн талаар, эмэгтэйчүүдийн 10% нь эрэгтэйчүүдийн талаар өрөөсгөл хандлагатай. Компанид эрэгтэйчүүд, эмэгтэйчүүдийн аль нь илүү ялгаварлан гадуурхагдах вэ?</p>
+<hr>
+<p>Сүүлийн хэдэн жилд албан тушаал дэвшүүлэхээр авч хэлэлцсэн 100 эрэгтэйг сонголоо гэж бодъё. Тэдний талаар санал авахаар <span class="math inline">\(5 \times 100 = 500\)</span> хамтрагчийг санамсаргүй сонгоно. Тэдний ойролцоогоор 20% нь эмэгтэй (100 эмэгтэй) байна. Эдгээр 100 эмэгтэйн арав нь үнэлж буй эрэгтэй ажилтандаа өрөөсгөл хандана гэж үзэж болно. Иймээс албан тушаал дэвшихээр үнэлүүлж буй эрэгтэй ажилтнуудыг үнэлэх 500 хамтрагчийн ойролцоогоор 2% нь тэднийг ялгаварлана.</p>
+<p>Сүүлийн хэдэн жилд албан тушаал дэвшүүлэхээр авч хэлэлцсэн 100 эмэгтэйн хувьд ижил тооцоо хийе. Тэдний талаар мөн санамсаргүй сонгосон 500 хамтрагч санал өгөх бөгөөд ойролцоогоор 400 нь (80%) эрэгтэй байна. Эдгээр 400 эрэгтэйн 40 орчим нь (10%) эмэгтэйчүүдийн талаар өрөөсгөл хандлагатай. Иймээс албан тушаал дэвшихээр үнэлүүлж буй эдгээр эмэгтэйн талаар санал өгөх 500 хамтрагчийн 8% нь тэдэнд өрөөсгөл хандана.</p>
+</div>
+<p>Энэ жишээ нэг чухал зүйлийг харуулж байна. Бүлэг бүр нөгөө бүлэгтээ ижил хэмжээгээр өрөөсгөл ханддаг гэж таамагласан нөхцөлд ч цөөн хүнтэй бүлэг сөрөг нөлөөнд илүү олон өртдөг. Дээрхтэй адил хэдэн жишээг өөр тоогоор бодвол бүлгүүдийн хэмжээний зөрүү ихсэх тусам цөөн хүнтэй бүлэгт ногдох сөрөг нөлөө харьцангуй ихэсдэгийг харж болно.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Энэ таамагласан жишээнд бодит амьдралын өөр олон чухал нөхцөлийг тусгаагүй. Жишээлбэл, дарамт шахалтад өртдөг бүлгийн хүмүүс өөрийн бүлгийн бусад хүнийг ялгаварлах тохиолдол байдгийг судалгаагаар тогтоосон. Олонх болсон бүлэг ч дарамт шахалтад өртөж болно. Үүний түүхэн нэг жишээ нь Өмнөд Африкийн апартеид юм. Ялгаварлан гадуурхалт бол нарийн төвөгтэй асуудал бөгөөд өмнөх жишээнд ажигласан математик шинжээс гадна олон хүчин зүйл нөлөөлдөг.</p>
+<p>Бүлгийг ялгаварлан гадуурхалтын ноцтой сэдвээр өндөрлөж байна. Энэ нь өгөгдөлд тулгуурлан эргэцүүлэхийн ач холбогдлыг бодоход түлхэц өгнө гэж найдаж байна. Албан ёсны статистик загвар ашиглах эсвэл асуудлыг шүүмжлэлтэй сэтгэж зөв томьёолох аль ч үед сурсан санаанууд тань амьдралд илүү үр дүнтэй ажиллахад тусална гэж найдаж байна.</p>
+</section><section id="sec-chp9-review" class="level2" data-number="9.5"><h2 data-number="9.5" class="anchored" data-anchor-id="sec-chp9-review">
+<span class="header-section-number">9.5</span> Бүлгийн тойм</h2>
+<section id="хураангуй" class="level3" data-number="9.5.1"><h3 data-number="9.5.1" class="anchored" data-anchor-id="хураангуй">
+<span class="header-section-number">9.5.1</span> Хураангуй</h3>
+<p>Логистик болон шугаман регрессийн загварууд олон ижил талтай. Гол ижил тал нь хариу хувьсагчтай холбоотой таамаг гаргахдаа тайлбарлагч хувьсагчдын шугаман хослолыг хэрэглэдэг явдал юм. Логистик регрессийн хариу хувьсагч хоёр утгатай тул таамаг нь амжилт гэж тодорхойлсон үйл явдал тохиох магадлалаар илэрхийлэгдэнэ. Логистик загвар тохируулах болон хувьсагч сонгохдоо олон таамаглагчтай шугаман регресстэй төстэй арга хэрэглэж болно.</p>
+</section><section id="нэр-томьёо" class="level3" data-number="9.5.2"><h3 data-number="9.5.2" class="anchored" data-anchor-id="нэр-томьёо">
+<span class="header-section-number">9.5.2</span> Нэр томьёо</h3>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-09" class="quarto-xref">Table&nbsp;<span>9.7</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
+<div class="cell" data-tbl-pos="H">
+<div id="tbl-terms-chp-09" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
+<figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-09-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.7: Terms introduced in this chapter.
+</figcaption><div aria-describedby="tbl-terms-chp-09-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">AIC</td>
+<td style="text-align: left; width: 12em;">logistic regression</td>
+<td style="text-align: left; width: 12em;">transformation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 12em;">Akaike information criterion</td>
+<td style="text-align: left; width: 12em;">logit transformation</td>
+<td style="text-align: left; width: 12em;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 12em;">generalized linear model</td>
+<td style="text-align: left; width: 12em;">probability of an event</td>
+<td style="text-align: left; width: 12em;"></td>
+</tr>
+</tbody></table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section></section><section id="sec-chp09-exercises" class="level2" data-number="9.6"><h2 data-number="9.6" class="anchored" data-anchor-id="sec-chp09-exercises">
+<span class="header-section-number">9.6</span> Дасгал</h2>
+<p>Сондгой дугаартай дасгалын хариуг <a href="exercise-solutions.html#sec-exercise-solutions-09" class="quarto-xref">Appendix&nbsp;<span>A.9</span></a>-өөс үзнэ үү.</p>
+<div class="exercises">
+<ol type="1">
+<li>
+<p><strong>True / False.</strong> Determine which of the following statements are true and false. For each statement that is false, explain why it is false.</p>
+<ol type="a">
+<li><p>In logistic regression we fit a line to model the relationship between the predictor(s) and the binary outcome.</p></li>
+<li><p>In logistic regression, we expect the residuals to be even scattered on either side of zero, just like with linear regression.</p></li>
+<li><p>In logistic regression, the outcome variable is binary but the predictor variable(s) can be either binary or continuous.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="2" type="1">
+<li>
+<p><strong>Logistic regression fact checking.</strong> Determine which of the following statements are true and false. For each statement that is false, explain why it is false.</p>
+<ol type="a">
+<li><p>Suppose we consider the first two observations based on a logistic regression model, where the first variable in observation 1 takes a value of <span class="math inline">\(x_1 = 6\)</span> and observation 2 has <span class="math inline">\(x_1 = 4\)</span>. Suppose we realized we made an error for these two observations, and the first observation was actually <span class="math inline">\(x_1 = 7\)</span> (instead of 6) and the second observation actually had <span class="math inline">\(x_1 = 5\)</span> (instead of 4). Then the predicted probability from the logistic regression model would increase the same amount for each observation after we correct these variables.</p></li>
+<li><p>When using a logistic regression model, it is impossible for the model to predict a probability that is negative or a probability that is greater than 1.</p></li>
+<li><p>Because logistic regression predicts probabilities of outcomes, observations used to build a logistic regression model need not be independent.</p></li>
+<li><p>When fitting logistic regression, we typically complete model selection using adjusted <span class="math inline">\(R^2\)</span>.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="3" type="1">
+<li>
+<p><strong>Possum classification, comparing models.</strong> The common brushtail possum of the Australia region is a bit cuter than its distant cousin, the American opossum (see <a href="model-slr.html#fig-brushtail-possum" class="quarto-xref">Figure&nbsp;<span>7.4</span></a>). We consider 104 brushtail possums from two regions in Australia, where the possums may be considered a random sample from the population. The first region is Victoria, which is in the eastern half of Australia and traverses the southern coast. The second region consists of New South Wales and Queensland, which make up eastern and northeastern Australia.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>We use logistic regression to differentiate between possums in these two regions. The outcome variable, called <code>pop</code>, takes value 1 when a possum is from Victoria and 0 when it is from New South Wales or Queensland. We consider five predictors: <code>sex</code> (an indicator for a possum being male), <code>head_l</code> (head length), <code>skull_w</code> (skull width), <code>total_l</code> (total length), and <code>tail_l</code> (tail length). Each variable is summarized in a histogram. The full logistic regression model and a reduced model after variable selection are summarized in the tables below.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="model-logistic_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="model-logistic_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" style="width:100.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-39.23</td>
+<td style="text-align: right; width: 5em;">11.54</td>
+<td style="text-align: right; width: 5em;">-3.40</td>
+<td style="text-align: right; width: 5em;">7e-04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">sexmale</td>
+<td style="text-align: right; width: 5em;">1.24</td>
+<td style="text-align: right; width: 5em;">0.67</td>
+<td style="text-align: right; width: 5em;">1.86</td>
+<td style="text-align: right; width: 5em;">0.0632</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">head_l</td>
+<td style="text-align: right; width: 5em;">0.16</td>
+<td style="text-align: right; width: 5em;">0.14</td>
+<td style="text-align: right; width: 5em;">1.16</td>
+<td style="text-align: right; width: 5em;">0.248</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">skull_w</td>
+<td style="text-align: right; width: 5em;">0.20</td>
+<td style="text-align: right; width: 5em;">0.13</td>
+<td style="text-align: right; width: 5em;">1.52</td>
+<td style="text-align: right; width: 5em;">0.1294</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">total_l</td>
+<td style="text-align: right; width: 5em;">-0.65</td>
+<td style="text-align: right; width: 5em;">0.15</td>
+<td style="text-align: right; width: 5em;">-4.24</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">tail_l</td>
+<td style="text-align: right; width: 5em;">1.87</td>
+<td style="text-align: right; width: 5em;">0.37</td>
+<td style="text-align: right; width: 5em;">5.00</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-33.51</td>
+<td style="text-align: right; width: 5em;">9.91</td>
+<td style="text-align: right; width: 5em;">-3.38</td>
+<td style="text-align: right; width: 5em;">7e-04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">sexmale</td>
+<td style="text-align: right; width: 5em;">1.42</td>
+<td style="text-align: right; width: 5em;">0.65</td>
+<td style="text-align: right; width: 5em;">2.20</td>
+<td style="text-align: right; width: 5em;">0.0278</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">skull_w</td>
+<td style="text-align: right; width: 5em;">0.28</td>
+<td style="text-align: right; width: 5em;">0.12</td>
+<td style="text-align: right; width: 5em;">2.27</td>
+<td style="text-align: right; width: 5em;">0.0231</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">total_l</td>
+<td style="text-align: right; width: 5em;">-0.57</td>
+<td style="text-align: right; width: 5em;">0.13</td>
+<td style="text-align: right; width: 5em;">-4.30</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">tail_l</td>
+<td style="text-align: right; width: 5em;">1.81</td>
+<td style="text-align: right; width: 5em;">0.36</td>
+<td style="text-align: right; width: 5em;">5.02</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Examine each of the predictors given by the individual graphs. Are there any outliers that are likely to have a very large influence on the logistic regression model?</p></li>
+<li><p>Two models are provided above for predicting the region of the possum. (In <a href="inf-model-logistic.html" class="quarto-xref"><span>Chapter 26</span></a> we will cover a method for deciding between the models based on p-values.) The first model includes <code>head_l</code> and the second model does not. Explain why the remaining estimates (model coefficients) change between the two models.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="4" type="1">
+<li>
+<p><strong>Challenger disaster and model building.</strong> On January 28, 1986, a routine launch was anticipated for the Challenger space shuttle. Seventy-three seconds into the flight, disaster happened: the shuttle broke apart, killing all seven crew members on board. An investigation into the cause of the disaster focused on a critical seal called an O-ring, and it is believed that damage to these O-rings during a shuttle launch may be related to the ambient temperature during the launch. The table below summarizes observational data on O-rings for 23 shuttle missions, where the mission order is based on the temperature at the time of the launch. <code>temperature</code> gives the temperature in Fahrenheit, <code>damaged</code> represents the number of damaged O-rings, and <code>undamaged</code> represents the number of O-rings that were not damaged.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left;">mission</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">temperature</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">69</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">damaged</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">undamaged</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody></table>
+</div>
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small"><tbody>
+<tr class="odd">
+<td style="text-align: left;">mission</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">temperature</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">damaged</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">undamaged</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">11.66</td>
+<td style="text-align: right; width: 5em;">3.30</td>
+<td style="text-align: right; width: 5em;">3.54</td>
+<td style="text-align: right; width: 5em;">4e-04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">temperature</td>
+<td style="text-align: right; width: 5em;">-0.22</td>
+<td style="text-align: right; width: 5em;">0.05</td>
+<td style="text-align: right; width: 5em;">-4.07</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Each column of the table above represents a different shuttle mission. Examine these data and describe what you observe with respect to the relationship between temperatures and damaged O-rings.</p></li>
+<li><p>Failures have been coded as 1 for a damaged O-ring and 0 for an undamaged O-ring, and a logistic regression model was fit to these data. The regression output for this model is given above. Describe the key components of the output in words.</p></li>
+<li><p>Write out the logistic model using the point estimates of the model parameters.</p></li>
+<li><p>Based on the model, do you think concerns regarding O-rings are justified? Explain.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="5" type="1">
+<li>
+<p><strong>Possum classification, prediction.</strong> A logistic regression model was proposed for classifying common brushtail possums into their two regions. The outcome variable took value 1 if the possum was from Victoria and 0 otherwise.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-33.51</td>
+<td style="text-align: right; width: 5em;">9.91</td>
+<td style="text-align: right; width: 5em;">-3.38</td>
+<td style="text-align: right; width: 5em;">7e-04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">sexmale</td>
+<td style="text-align: right; width: 5em;">1.42</td>
+<td style="text-align: right; width: 5em;">0.65</td>
+<td style="text-align: right; width: 5em;">2.20</td>
+<td style="text-align: right; width: 5em;">0.0278</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">skull_w</td>
+<td style="text-align: right; width: 5em;">0.28</td>
+<td style="text-align: right; width: 5em;">0.12</td>
+<td style="text-align: right; width: 5em;">2.27</td>
+<td style="text-align: right; width: 5em;">0.0231</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">total_l</td>
+<td style="text-align: right; width: 5em;">-0.57</td>
+<td style="text-align: right; width: 5em;">0.13</td>
+<td style="text-align: right; width: 5em;">-4.30</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">tail_l</td>
+<td style="text-align: right; width: 5em;">1.81</td>
+<td style="text-align: right; width: 5em;">0.36</td>
+<td style="text-align: right; width: 5em;">5.02</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Write out the form of the model. Also identify which of the variables are positively associated with the outcome of living in Victoria, when controlling for other variables.</p></li>
+<li><p>Suppose we see a brushtail possum at a zoo in the US, and a sign says the possum had been captured in the wild in Australia, but it doesn’t say which part of Australia. However, the sign does indicate that the possum is male, its skull is about 63 mm wide, its tail is 37 cm long, and its total length is 83 cm. What is the reduced model’s computed probability that this possum is from Victoria? How confident are you in the model’s accuracy of this probability calculation?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="6" type="1">
+<li>
+<p><strong>Challenger disaster and prediction.</strong> On January 28, 1986, a routine launch was anticipated for the Challenger space shuttle. Seventy-three seconds into the flight, disaster happened: the shuttle broke apart, killing all seven crew members on board. An investigation into the cause of the disaster focused on a critical seal called an O-ring, and it is believed that damage to these O-rings during a shuttle launch may be related to the ambient temperature during the launch. The investigation found that the ambient temperature at the time of the shuttle launch was closely related to the damage of O-rings, which are a critical component of the shuttle.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="model-logistic_files/figure-html/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="model-logistic_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" style="width:90.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ol type="a">
+<li>The data provided in the previous exercise are shown in the plot. The logistic model fit to these data may be written as</li>
+</ol>
+<p><span class="math display">\[\log\left( \frac{\hat{p}}{1 - \hat{p}} \right) = 11.6630 - 0.2162\times \texttt{temperature}\]</span></p>
+<p>where <span class="math inline">\(\hat{p}\)</span> is the model-estimated probability that an O-ring will become damaged. Use the model to calculate the probability that an O-ring will become damaged at each of the following ambient temperatures: 51, 53, and 55 degrees Fahrenheit. The model-estimated probabilities for several additional ambient temperatures are provided below, where subscripts indicate the temperature:</p>
+<p><span class="math display">\[
+\begin{aligned}
+    &amp;\hat{p}_{57} = 0.341
+        &amp;&amp; \hat{p}_{59} = 0.251
+        &amp;&amp; \hat{p}_{61} = 0.179
+        &amp;&amp; \hat{p}_{63} = 0.124 \\
+    &amp;\hat{p}_{65} = 0.084
+        &amp;&amp; \hat{p}_{67} = 0.056
+        &amp;&amp; \hat{p}_{69} = 0.037
+        &amp;&amp; \hat{p}_{71} = 0.024
+\end{aligned}
+\]</span></p>
+<ol start="2" type="a">
+<li><p>Add the model-estimated probabilities from part (a) on the plot, then connect these dots using a smooth curve to represent the model-estimated probabilities.</p></li>
+<li><p>Describe any concerns you may have regarding applying logistic regression in this application, and note any assumptions that are required to accept the model’s validity.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="7" type="1">
+<li>
+<p><strong>Spam filtering, model selection.</strong> Spam filters are built on principles similar to those used in logistic regression. Using characteristics of individual emails, we fit a probability that each message is spam or not spam. We have several email variables for this problem, and we won’t describe what each variable means here for the sake of brevity, but each is either a numerical or indicator variable.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-0.69</td>
+<td style="text-align: right; width: 5em;">0.09</td>
+<td style="text-align: right; width: 5em;">-7.42</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">to_multiple1</td>
+<td style="text-align: right; width: 5em;">-2.82</td>
+<td style="text-align: right; width: 5em;">0.31</td>
+<td style="text-align: right; width: 5em;">-9.05</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">cc</td>
+<td style="text-align: right; width: 5em;">0.03</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">1.41</td>
+<td style="text-align: right; width: 5em;">0.1585</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">attach</td>
+<td style="text-align: right; width: 5em;">0.28</td>
+<td style="text-align: right; width: 5em;">0.08</td>
+<td style="text-align: right; width: 5em;">3.44</td>
+<td style="text-align: right; width: 5em;">6e-04</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">dollar</td>
+<td style="text-align: right; width: 5em;">-0.08</td>
+<td style="text-align: right; width: 5em;">0.02</td>
+<td style="text-align: right; width: 5em;">-3.45</td>
+<td style="text-align: right; width: 5em;">6e-04</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">winneryes</td>
+<td style="text-align: right; width: 5em;">1.72</td>
+<td style="text-align: right; width: 5em;">0.34</td>
+<td style="text-align: right; width: 5em;">5.09</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">inherit</td>
+<td style="text-align: right; width: 5em;">0.32</td>
+<td style="text-align: right; width: 5em;">0.15</td>
+<td style="text-align: right; width: 5em;">2.10</td>
+<td style="text-align: right; width: 5em;">0.0355</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">password</td>
+<td style="text-align: right; width: 5em;">-0.79</td>
+<td style="text-align: right; width: 5em;">0.30</td>
+<td style="text-align: right; width: 5em;">-2.64</td>
+<td style="text-align: right; width: 5em;">0.0083</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">format1</td>
+<td style="text-align: right; width: 5em;">-1.50</td>
+<td style="text-align: right; width: 5em;">0.13</td>
+<td style="text-align: right; width: 5em;">-12.01</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">re_subj1</td>
+<td style="text-align: right; width: 5em;">-1.92</td>
+<td style="text-align: right; width: 5em;">0.38</td>
+<td style="text-align: right; width: 5em;">-5.10</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">exclaim_subj</td>
+<td style="text-align: right; width: 5em;">0.26</td>
+<td style="text-align: right; width: 5em;">0.23</td>
+<td style="text-align: right; width: 5em;">1.14</td>
+<td style="text-align: right; width: 5em;">0.2531</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">sent_email1</td>
+<td style="text-align: right; width: 5em;">-16.67</td>
+<td style="text-align: right; width: 5em;">293.19</td>
+<td style="text-align: right; width: 5em;">-0.06</td>
+<td style="text-align: right; width: 5em;">0.9547</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The AIC of the full model is 1863.5. We remove each variable one by one, refit the model, and record the updated AIC.</p>
+<ol type="a">
+<li>For variable selection, we fit the full model, which includes all variables, and then we also fit each model where we’ve dropped exactly one of the variables. In each of these reduced models, the AIC value for the model is reported below. Based on these results, which variable, if any, should we drop as part of model selection? Explain.</li>
+</ol>
+<div class="quarto-layout-panel" data-layout="[-0.05, 0.45, 0.5]">
+<div class="quarto-layout-row">
+<div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 5.0%;justify-content: flex-start;">
+<p>&nbsp;</p>
+</div>
+<div id="list1" class="quarto-layout-cell" style="flex-basis: 45.0%;justify-content: flex-start;">
+<ul>
+<li>None Dropped: 1863.5</li>
+<li>Drop <code>to_multiple</code>: 2023.5</li>
+<li>Drop <code>cc</code>: 1863.2</li>
+<li>Drop <code>attach</code>: 1871.9</li>
+<li>Drop <code>dollar</code>: 1879.7</li>
+<li>Drop <code>winner</code>: 1885</li>
+</ul>
+</div>
+<div id="list2" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<ul>
+<li>Drop <code>inherit</code>: 1865.5</li>
+<li>Drop <code>password</code>: 1879.3</li>
+<li>Drop <code>format</code>: 2008.9</li>
+<li>Drop <code>re_subj</code>: 1904.6</li>
+<li>Drop <code>exclaim_subj</code>: 1862.8</li>
+<li>Drop <code>sent_email</code>: 1958.2</li>
+</ul>
+</div>
+</div>
+</div>
+<ol start="2" type="a">
+<li>Consider the subsequent model selection stage (where the variable from part (a) has been removed, and we are considering removal of a second variable). Here again we’ve computed the AIC for each leave-one-variable-out model. Based on the results, which variable, if any, should we drop as part of model selection? Explain.</li>
+</ol>
+<div class="quarto-layout-panel" data-layout="[-0.05, 0.45, 0.5]">
+<div class="quarto-layout-row">
+<div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 5.0%;justify-content: flex-start;">
+<p>&nbsp;</p>
+</div>
+<div id="list1" class="quarto-layout-cell" style="flex-basis: 45.0%;justify-content: flex-start;">
+<ul>
+<li>None dropped: 1862.8</li>
+<li>Drop <code>to_multiple</code>: 2021.5</li>
+<li>Drop <code>cc</code>: 1862.4</li>
+<li>Drop <code>attach</code>: 1871.2</li>
+<li>Drop <code>dollar</code>: 1877.8</li>
+<li>Drop <code>winner</code>: 1885.2</li>
+</ul>
+</div>
+<div id="list1" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<ul>
+<li>Drop <code>inherit</code>: 1864.8</li>
+<li>Drop <code>password</code>: 1878.4</li>
+<li>Drop <code>format</code>: 2007</li>
+<li>Drop <code>re_subj</code>: 1904.3</li>
+<li>Drop <code>sent_email</code>: 1957.3</li>
+</ul>
+</div>
+</div>
+</div>
+<ol start="3" type="a">
+<li>Consider one more step in the process. Here again we’ve computed the AIC for each leave-one-variable-out model. Based on the results, which variable, if any, should we drop as part of model selection? Explain.</li>
+</ol>
+<div class="quarto-layout-panel" data-layout="[-0.05, 0.45, 0.5]">
+<div class="quarto-layout-row">
+<div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 5.0%;justify-content: flex-start;">
+<p>&nbsp;</p>
+</div>
+<div id="list1" class="quarto-layout-cell" style="flex-basis: 45.0%;justify-content: flex-start;">
+<ul>
+<li>None Dropped: 1862.4</li>
+<li>Drop <code>to_multiple</code>: 2019.6</li>
+<li>Drop <code>attach</code>: 1871.2</li>
+<li>Drop <code>dollar</code>: 1877.7</li>
+<li>Drop <code>winner</code>: 1885</li>
+</ul>
+</div>
+<div id="list2" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<ul>
+<li>Drop <code>inherit</code>: 1864.5</li>
+<li>Drop <code>password</code>: 1878.2</li>
+<li>Drop <code>format</code>: 2007.4</li>
+<li>Drop <code>re_subj</code>: 1902.9</li>
+<li>Drop <code>sent_email</code>: 1957.6</li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+</ol>
+<ol start="8" type="1">
+<li>
+<p><strong>Spam filtering, prediction.</strong> Recall running a logistic regression to aid in spam classification for individual emails. In this exercise, we’ve taken a small set of the variables and fit a logistic model with the following output:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">term</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">estimate</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">std.error</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">statistic</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">p.value</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">(Intercept)</td>
+<td style="text-align: right; width: 5em;">-0.81</td>
+<td style="text-align: right; width: 5em;">0.09</td>
+<td style="text-align: right; width: 5em;">-9.34</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">to_multiple1</td>
+<td style="text-align: right; width: 5em;">-2.64</td>
+<td style="text-align: right; width: 5em;">0.30</td>
+<td style="text-align: right; width: 5em;">-8.68</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">winneryes</td>
+<td style="text-align: right; width: 5em;">1.63</td>
+<td style="text-align: right; width: 5em;">0.32</td>
+<td style="text-align: right; width: 5em;">5.11</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; width: 8em; font-family: monospace;">format1</td>
+<td style="text-align: right; width: 5em;">-1.59</td>
+<td style="text-align: right; width: 5em;">0.12</td>
+<td style="text-align: right; width: 5em;">-13.28</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; width: 8em; font-family: monospace;">re_subj1</td>
+<td style="text-align: right; width: 5em;">-3.05</td>
+<td style="text-align: right; width: 5em;">0.36</td>
+<td style="text-align: right; width: 5em;">-8.40</td>
+<td style="text-align: right; width: 5em;">&lt;0.0001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Write down the model using the coefficients from the model fit.</p></li>
+<li><p>Suppose we have an observation where <span class="math inline">\(\texttt{to\_multiple} = 0\)</span>, <span class="math inline">\(\texttt{winner}= 1\)</span>, <span class="math inline">\(\texttt{format} = 0\)</span>, and <span class="math inline">\(\texttt{re\_subj} = 0\)</span>. What is the predicted probability that this message is spam?</p></li>
+<li><p>Put yourself in the shoes of a data scientist working on a spam filter. For a given message, how high must the probability a message is spam be before you think it would be reasonable to put it in a <em>spambox</em> (which the user is unlikely to check)? What tradeoffs might you consider? Any ideas about how you might make your spam-filtering system even better from the perspective of someone using your email service?</p></li>
+</ol>
+</li>
+</ol>
+<ol start="9" type="1">
+<li>
+<p><strong>Possum classification, model selection via AIC.</strong> A logistic regression model was proposed for classifying common brushtail possums into their two regions. The outcome variable took value 1 if the possum was from Victoria and 0 otherwise.</p>
+<p>We use logistic regression to classify the 104 possums in our dataset in these two regions. The outcome variable, called <code>pop</code>, takes value 1 when the possum is from Victoria and 0 when it is from New South Wales or Queensland. We consider five predictors: <code>sex</code> (an indicator for a possum being male), <code>head_l</code> (head length), <code>skull_w</code> (skull width), <code>total_l</code> (total length), and <code>tail_l</code> (tail length).</p>
+<p>A summary of the three models we fit and their AIC values are given below:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<thead><tr class="header">
+<th style="text-align: right;" data-quarto-table-cell-role="th">formula</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">AIC</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right; width: 25em; font-family: monospace;">sex + head_l + skull_w + total_l + tail_l</td>
+<td style="text-align: right; width: 5em;">84.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right; width: 25em; font-family: monospace;">sex + skull_w + total_l + tail_l</td>
+<td style="text-align: right; width: 5em;">83.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right; width: 25em; font-family: monospace;">sex + head_l + total_l + tail_l</td>
+<td style="text-align: right; width: 5em;">84.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ol type="a">
+<li><p>Using the AIC metric, which of the three models would be best to report?</p></li>
+<li><p>If, for example, the AIC is virtually equivalent for two models that have differing numbers of variables, which model would be prefered: the model with more variables or the model with fewer variables? Explain.</p></li>
+</ol>
+</li>
+</ol>
+<ol start="10" type="1">
+<li>
+<strong>Model selection.</strong> An important aspect of building a logistic regression model is figuring out which variables to include in the model. In <a href="#sec-model-logistic" class="quarto-xref"><span>Chapter 9</span></a> we covered using AIC to choose between variable subsets. In <a href="inf-model-logistic.html" class="quarto-xref"><span>Chapter 26</span></a> we will cover using something called p-values to choose between variables subsets. Alternatively, you might hope that a model gave the smallest number of false positives, the smallest number of false negatives, or the highest overall accuracy. If different criteria produce outcomes of <em>different variable subsets</em> for the final model, how might you decide which model to put forward? (Hint: There is no single correct answer to this question.)</li>
+</ol>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bertrand2003" class="csl-entry" role="listitem">
+Bertrand, M., and S. Mullainathan. 2003. <em><span>Are Emily and Greg More Employable than Lakisha and Jamal? A Field Experiment on Labor Market Discrimination</span></em>. <a href="https://doi.org/10.3386/w9873">https://doi.org/10.3386/w9873</a>.
+</div>
+</div>
+</section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
+<ol>
+<li id="fn1"><p>Энд тайлбарласан шинжилгээнд өгөгдлийн бүтцийн зарим талыг авч үзээгүй. Туршилтыг блоклож, ажлын зар бүрд ихэвчлэн дөрвөн намтар, нэрээр нь таамагласан арьс өнгө, хүйсийн хослол бүрд нэгийг илгээжээ. Блокийг харгалзвал стандарт алдаа <em>багасах</em> боловч <code>race</code> болон <code>sex</code> хувьсагчийн цэгэн үнэлгээ энэ хэсгийн шинжилгээнийхээс мэдэгдэхүйц өөрчлөгдөхгүй тул блокийг тусгаагүй. Өөрөөр хэлбэл, илүү нарийн шинжилгээ хийсэн ч судалгааны хамгийн сонирхолтой дүгнэлтүүд хэвээр байна.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Компанийн ажилтнуудын <span class="math inline">\(p\)</span> хувь нь эмэгтэй, бусад нь эрэгтэй бол энэ таамагласан нөхцөлд эмэгтэй, эрэгтэй хүмүүсийг ялгаварлах хувийн харьцаа <span class="math inline">\((1 - p) / p,\)</span> байна. <span class="math inline">\(p &lt; 0.5\)</span> үед энэ харьцаа үргэлж 1-ээс их.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The <a href="http://openintrostat.github.io/openintro/reference/possum.html"><code>possum</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>The <a href="http://openintrostat.github.io/openintro/reference/orings.html"><code>orings</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>The <a href="http://openintrostat.github.io/openintro/reference/email.html"><code>email</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="./model-mlr.html" class="pagination-link" aria-label="Олон таамаглагчтай шугаман регресс">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Олон таамаглагчтай шугаман регресс</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./model-applications.html" class="pagination-link" aria-label="Хэрэглээ: Загварчлал">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Хэрэглээ: Загварчлал</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+</body></html>
