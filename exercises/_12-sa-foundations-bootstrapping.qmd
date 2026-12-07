@@ -1,11 +1,11 @@
-1.  \(a\) The statistic is the sample proportion (0.289); the parameter is the population proportion (unknown). (b) $\hat{p}$ and $p$. (c) Bootstrap sample proportion. (d) 0.289. (e) Roughly (0.22, 0.35). (f) We can be 90% confident that between 22% and 35% of all YouTube videos take place outdoors.
+1.  \(a\) Статистик нь түүврийн харьцаа (0.289), параметр нь популяцийн харьцаа (үл мэдэгдэх). (b) $\hat{p}$ ба $p$. (c) Бутстрап түүврийн харьцаа. (d) 0.289. (e) Ойролцоогоор (0.22, 0.35). (f) YouTube-ийн бүх бичлэгийн 22%-иас 35% нь гадаа өрнөдөг гэдэгт бид 90% итгэлтэй байж болно.
 \addtocounter{enumi}{1}
 
-1. With 98% confidence, the true proportion of all US adults (in 2022) who get news from social media sometimes or often is between 0.487 and 0.51.
+1. 98%-ийн итгэлтэйгээр, нийгмийн сүлжээнээс мэдээ заримдаа эсвэл байнга авдаг АНУ-ын насанд хүрэгчдийн (2022 онд) жинхэнэ харьцаа 0.487-оос 0.51 хооронд байна.
 \addtocounter{enumi}{1}
 
-1.  \(a\) A or perhaps D. (b) A, B, C, or D. (c) B or C. (d) B. (e) None.
+1.  \(a\) A эсвэл магадгүй D. (b) A, B, C эсвэл D. (c) B эсвэл C. (d) B. (e) Аль нь ч биш.
 \addtocounter{enumi}{1}
 
-1. \(a) This claim is reasonable, since the entire interval lies above 50%. (b) The value of 70% lies outside of the interval, so we have convincing evidence that the researcher's conjecture is wrong. (c) A 90% confidence interval will be narrower than a 95% confidence interval. Even without calculating the interval, we can tell that 70% would not fall in the interval, and we would reject the researcher's conjecture based on a 90% confidence level as well.
+1. \(a) Интервал бүхэлдээ 50%-иас дээш оршиж байгаа тул энэ мэдэгдэл үндэслэлтэй. (b) 70%-ийн утга интервалаас гадна оршиж байгаа тул судлаачийн таамаглал буруу гэсэн итгэл үүсгэхүйц нотолгоо бидэнд бий. (c) 90%-ийн итгэх интервал нь 95%-ийн итгэх интервалаас нарийн байна. Интервалыг тооцоолохгүйгээр ч 70% интервалд багтахгүй, мөн 90%-ийн итгэлийн түвшинд ч судлаачийн таамаглалыг бид няцаах болно гэдгийг хэлж чадна.
 \addtocounter{enumi}{1}

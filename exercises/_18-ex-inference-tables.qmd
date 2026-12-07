@@ -1,21 +1,21 @@
-1.  **Quitters.** Does being part of a support group affect the ability of people to quit smoking?
-    A county health department enrolled 300 smokers in a randomized experiment.
-    150 participants were randomly assigned to a group that used a nicotine patch and met weekly with a support group; the other 150 received the patch and did not meet with a support group.
-    At the end of the study, 40 of the participants in the patch plus support group had quit smoking while only 30 smokers had quit in the other group.
+1.  **Тамхинаас гарах нь.** Дэмжих бүлэгт хамрагдах нь тамхинаас гарах боломжид нөлөөлдөг үү?
+    Нэг тойргийн эрүүл мэндийн газар тамхи татдаг 300 хүнийг санамсаргүй хуваарилалттай туршилтад хамруулжээ.
+    150 оролцогчийг никотины наалт хэрэглэж, дэмжих бүлэгтэй долоо хоног бүр уулзах бүлэгт санамсаргүй хуваарилжээ. Үлдсэн 150 хүн наалт хэрэглэсэн бөгөөд дэмжих бүлэгтэй уулзаагүй.
+    Судалгааны төгсгөлд наалт хэрэглэж, дэмжих бүлэгт хамрагдсан хүмүүсийн 40 нь, нөгөө бүлгийн 30 нь тамхинаас гарчээ.
 
-    a.  Create a two-way table presenting the results of this study.
+    a.  Судалгааны үр дүнг харуулах хоёр талт хүснэгт байгуул.
 
-    b.  Answer each of the following questions under the null hypothesis that being part of a support group does not affect the ability of people to quit smoking, and indicate whether the expected values are higher or lower than the observed values.
+    b.  Дэмжих бүлэгт хамрагдах нь тамхинаас гарах боломжид нөлөөлөхгүй гэсэн тэг таамаглалаар доорх асуулт бүрд хариул. Хүлээгдэж буй тоо ажиглагдсан тооноос их эсвэл бага эсэхийг мөн бич.
 
-        i.  How many subjects in the "patch + support" group would you expect to quit?
+        i.  «Наалт + дэмжлэг» бүлгийн хэдэн оролцогч тамхинаас гарна гэж хүлээх вэ?
 
-        ii. How many subjects in the "patch only" group would you expect to not quit?
+        ii. «Зөвхөн наалт» бүлгийн хэдэн оролцогч тамхинаас гарахгүй гэж хүлээх вэ?
 
 \vfill
 
-2.  **Act on climate change.** The table below summarizes results from a Pew Research poll which asked respondents whether they have personally taken action to help address climate change within the last year and their generation.
-    The differences in each generational group may be due to chance.
-    Complete the following computations under the null hypothesis of independence between an individual's generation and whether they have personally taken action to help address climate change within the last year.
+2.  **Уур амьсгалын өөрчлөлтийн эсрэг арга хэмжээ.** Доорх хүснэгтэд өнгөрсөн жил уур амьсгалын өөрчлөлтийг шийдвэрлэхэд хувь нэмэр оруулах арга хэмжээ өөрөө авсан эсэх болон аль үеийн төлөөлөл болохыг асуусан Pew Research-ийн асуулгын үр дүнг нэгтгэв.
+    Үе хоорондын ялгаа санамсаргүйгээс үүссэн байж болно.
+    Хүний харьяалагдах үе ба өнгөрсөн жил уур амьсгалын өөрчлөлтийг шийдвэрлэхэд хувь нэмэр оруулах арга хэмжээ авсан эсэх нь үл хамаарна гэсэн тэг таамаглалаар доорх тооцоог хий.
     [@pewclimatechange2021]
 
     ```{r}
@@ -51,21 +51,21 @@
       add_header_above(c(" " = 1, "Response" = 2, " " = 1))
     ```
 
-    If there is no relationship between age and action, 
+    Нас ба арга хэмжээ авсан эсэхийн хооронд хамааралгүй бол
     
-    a.  how many Gen Z'ers would you expect to have personally taken action to help address climate change within the last year?
+    a.  Z үеийн хэдэн хүн өнгөрсөн жил уур амьсгалын өөрчлөлтийг шийдвэрлэхэд хувь нэмэр оруулах арга хэмжээ өөрөө авсан гэж хүлээх вэ?
 
-    b.  how many Millenials would you expect to have personally taken action to help address climate change within the last year?
+    b.  Миллениал үеийн хэдэн хүн өнгөрсөн жил уур амьсгалын өөрчлөлтийг шийдвэрлэхэд хувь нэмэр оруулах арга хэмжээ өөрөө авсан гэж хүлээх вэ?
 
-    c.  how many Gen X'ers would you expect to have personally taken action to help address climate change within the last year?
+    c.  X үеийн хэдэн хүн өнгөрсөн жил уур амьсгалын өөрчлөлтийг шийдвэрлэхэд хувь нэмэр оруулах арга хэмжээ өөрөө авсан гэж хүлээх вэ?
 
-    d.  how many Boomers and older would you expect to have personally taken action to help address climate change within the last year?
+    d.  Бэби бумын үеийн болон түүнээс ахмад хэдэн хүн өнгөрсөн жил уур амьсгалын өөрчлөлтийг шийдвэрлэхэд хувь нэмэр оруулах арга хэмжээ өөрөө авсан гэж хүлээх вэ?
 
 \vfill
 
 \clearpage
 
-3.  **Lizard habitats, data.** In order to assess whether habitat conditions are related to the sunlight choices a lizard makes for resting, Western fence lizard (*Sceloporus occidentalis*) were observed across three different microhabitats.[^_18-ex-inference-tables-1]
+3.  **Гүрвэлийн амьдрах орчин, өгөгдөл.** Амьдрах орчны нөхцөл гүрвэл амрахдаа хэр нартай газрыг сонгохтой холбоотой эсэхийг үнэлэхийн тулд баруун нутгийн хашааны гүрвэлийг (*Sceloporus occidentalis*) гурван өөр бичил орчинд ажиглажээ.[^_18-ex-inference-tables-1]
     [@Adolph:1990; @Asbury:2007]
 
     ```{r}
@@ -81,25 +81,25 @@
       column_spec(1:5, width = "3em")
     ```
 
-    a.  If the variables describing the habitat and the amount of sunlight are independent, what proporiton of lizards (total) would be expected in each of the three sunlight categories?
+    a.  Амьдрах орчин ба нарны тусгалыг дүрслэх хувьсагчид үл хамаарах бол нийт гүрвэлийн ямар хувь нарны тусгалын гурван ангилал тус бүрд байхыг хүлээх вэ?
 
-    b.  Given the proportions of each sunlight condition, how many lizards of each type would you expect to see in the sun?
-        in the partial sun?
-        in the shade?
+    b.  Нарны тусгалын нөхцөл тус бүрийн хувийг ашиглавал орчин тус бүрд хэдэн гүрвэл наранд байна гэж хүлээх вэ?
+        Хэсэгчлэн нартай газарт хэд байх вэ?
+        Сүүдэрт хэд байх вэ?
 
-    c.  Compare the observed (original data) and expected (part b.) tables.
-        From a first glance, does it seem as though the habitat and choice of sunlight may be associated?
+    c.  Ажиглагдсан (анхны өгөгдлийн) болон хүлээгдэж буй ((b) хэсгийн) хүснэгтүүдийг харьцуул.
+        Анх харахад амьдрах орчин ба нарны тусгалын сонголт хамааралтай мэт байна уу?
 
-    d.  Regardless of your answer to part (c), is it possible to tell from looking only at the expected and observed counts whether the two variables are associated?
+    d.  (c) хэсгийн хариунаас үл хамааран, зөвхөн хүлээгдэж буй болон ажиглагдсан тоог харж хоёр хувьсагч хамааралтай эсэхийг тогтоож болох уу?
 
 \vfill
 
-4.  **Disaggregating Asian American tobacco use, data.** Understanding cultural differences in tobacco use across different demographic groups can lead to improved health care education and treatment.
-    A recent study disaggregated tobacco use across Asian American ethnic groups including Asian-Indian (n = 4,373), Chinese (n = 4,736), and Filipino (n = 4,912), in comparison to non-Hispanic Whites (n = 275,025).
-    The number of current smokers in each group was reported as Asian-Indian (n = 223), Chinese (n = 279), Filipino (n = 609), and non-Hispanic Whites (n = 50,880).
+4.  **Ази гаралтай америкчуудын тамхины хэрэглээг бүлгээр шинжлэх нь, өгөгдөл.** Хүн амын бүлгүүдийн тамхины хэрэглээний соёлын ялгааг ойлгосноор эрүүл мэндийн боловсрол, эмчилгээг сайжруулж болно.
+    Саяхны судалгаанд ази гаралтай америкчуудыг энэтхэг (n = 4,373), хятад (n = 4,736), филиппин (n = 4,912) гаралтай бүлгээр нь авч үзэж, тамхины хэрэглээг испани гаралгүй цагаан арьстнуудтай (n = 275,025) харьцуулжээ.
+    Одоо тамхи татдаг хүний тоо энэтхэг гаралтай бүлэгт 223, хятад гаралтай бүлэгт 279, филиппин гаралтай бүлэгт 609, испани гаралгүй цагаан арьстны бүлэгт 50,880 байв.
     [@Rao:2021]
 
-    In order to assess whether there is a difference in current smoking rates across three Asian American ethnic groups, the observed data is compared to the data that would be expected if there were no association between the variables.
+    Ази гаралтай америкчуудын гурван бүлэгт одоо тамхи татдаг хүний хувь ялгаатай эсэхийг үнэлэхийн тулд ажиглагдсан өгөгдлийг хувьсагчид хамааралгүй үед хүлээгдэх өгөгдөлтэй харьцуулна.
 
     ```{r}
     asian_smoke <- tibble(
@@ -128,23 +128,23 @@
       column_spec(2:4, width = "7em")
     ```
 
-    a.  If the variables on ethnicity and smoking status are independent, estimate the proporiton of individuals (total) who smoke?
+    a.  Угсаа гарал болон тамхи татдаг эсэх нь үл хамаарах бол нийт хүний хэдэн хувь нь тамхи татна гэж үнэлэх вэ?
 
-    b.  Given the overall proportion who smoke, how many of each Asian American ethnicity would you expect to smoke?
+    b.  Тамхи татдаг хүний нийт хувийг ашиглаад ази гаралтай америкчуудын бүлэг бүрд хэдэн хүн тамхи татна гэж хүлээхийг ол.
 
-    c.  Compare the observed and expected counts.
-        From a first glance, does it seem as though the Asian American ethnicity and choice of smoking may be associated?
+    c.  Ажиглагдсан болон хүлээгдэж буй тоог харьцуул.
+        Анх харахад ази гаралтай америкчуудын угсаа гарал, тамхи татдаг эсэх нь хамааралтай мэт байна уу?
 
-    d.  Regardless of your answer to part (c), is it possible to tell from looking only at the expected and observed counts whether the two variables are associated?
+    d.  (c) хэсгийн хариунаас үл хамааран, зөвхөн хүлээгдэж буй болон ажиглагдсан тоог харж хоёр хувьсагч хамааралтай эсэхийг тогтоож болох уу?
 
 \vfill
 
 \clearpage
 
-5.  **Lizard habitats, randomize once.** In order to assess whether habitat conditions are related to the sunlight choices a lizard makes for resting, Western fence lizard (*Sceloporus occidentalis*) were observed across three different microhabitats.
+5.  **Гүрвэлийн амьдрах орчин, нэг удаагийн санамсаргүй сэлгэлт.** Амьдрах орчны нөхцөл гүрвэл амрахдаа хэр нартай газрыг сонгохтой холбоотой эсэхийг үнэлэхийн тулд баруун нутгийн хашааны гүрвэлийг (*Sceloporus occidentalis*) гурван өөр бичил орчинд ажиглажээ.
     [@Adolph:1990; @Asbury:2007]
-    Then, the data were randomized once, where sunlight preference was randomly assigned to the lizards across different sites.
-    The original data are shown on the left and the results of the randomization is shown on the right.
+    Дараа нь өгөгдлийг нэг удаа санамсаргүй сэлгэж, өөр өөр газарт ажигласан гүрвэлүүдэд нарны тусгалын ангиллыг санамсаргүй оноожээ.
+    Зүүн талд анхны өгөгдөл, баруун талд сэлгэлтийн үр дүнг үзүүлэв.
 
     ```{r}
     #| layout-ncol: 2
@@ -179,16 +179,16 @@
       add_header_above(c("Randomized data" = 5))
     ```
 
-    Recall that the Chi-squared statistic $(X^2)$ measures the difference between the expected and observed counts.
-    Without calculating the actual statistic, report on whether the original data or the randomized data will have a larger Chi-squared statistic.
-    Explain your choice.
+    Хи-квадратын статистик $(X^2)$ нь хүлээгдэж буй болон ажиглагдсан тооны зөрүүг хэмждэгийг сана.
+    Статистикийг бодитоор тооцолгүйгээр анхны болон сэлгэсэн өгөгдлийн алинд хи-квадратын статистик илүү их гарахыг бич.
+    Хариултаа тайлбарла.
 
 \vfill
 
-6.  **Disaggregating Asian American tobacco use, randomize once.** In a study that aims to disaggregate tobacco use across Asian American ethnic groups (Asian-Indian, Chinese, and Filipino, in comparison to non-Hispanic Whites), respondents were asked whether they smoke tobacco or not.
+6.  **Ази гаралтай америкчуудын тамхины хэрэглээг бүлгээр шинжлэх нь, нэг удаагийн санамсаргүй сэлгэлт.** Ази гаралтай америкчуудын тамхины хэрэглээг бүлгээр нь судалж (энэтхэг, хятад, филиппин гаралтай хүмүүсийг испани гаралгүй цагаан арьстнуудтай харьцуулах) оролцогчдоос тамхи татдаг эсэхийг асуужээ.
     [@Rao:2021]
-    Then, the data were randomized once, where smoking status was randomly assigned to the participants across different ethnicities.
-    The original data are shown on the left and the results of the randomization is shown on the right.
+    Дараа нь өгөгдлийг нэг удаа санамсаргүй сэлгэж, өөр өөр угсаа гаралтай оролцогчдод тамхи татдаг эсэх утгыг санамсаргүй оноожээ.
+    Зүүн талд анхны өгөгдөл, баруун талд сэлгэлтийн үр дүнг үзүүлэв.
 
     ```{r}
     #| layout-ncol: 2
@@ -238,17 +238,17 @@
       add_header_above(c("Randomized data" = 4))
     ```
 
-    Recall that the Chi-squared statistic $(X^2)$ measures the difference between the expected and observed counts.
-    Without calculating the actual statistic, report on whether the original data or the randomized data will have a larger Chi-squared statistic.
-    Explain your choice.
+    Хи-квадратын статистик $(X^2)$ нь хүлээгдэж буй болон ажиглагдсан тооны зөрүүг хэмждэгийг сана.
+    Статистикийг бодитоор тооцолгүйгээр анхны болон сэлгэсэн өгөгдлийн алинд хи-квадратын статистик илүү их гарахыг бич.
+    Хариултаа тайлбарла.
 
 \vfill
 
 \clearpage
 
-7.  **Lizard habitats, randomization test.** In order to assess whether habitat conditions are related to the sunlight choices a lizard makes for resting, Western fence lizard (*Sceloporus occidentalis*) were observed across three different microhabitats.
+7.  **Гүрвэлийн амьдрах орчин, санамсаргүй сэлгэлтийн сорил.** Амьдрах орчны нөхцөл гүрвэл амрахдаа хэр нартай газрыг сонгохтой холбоотой эсэхийг үнэлэхийн тулд баруун нутгийн хашааны гүрвэлийг (*Sceloporus occidentalis*) гурван өөр бичил орчинд ажиглажээ.
     [@Adolph:1990; @Asbury:2007]
-    The original data were randomized 1,000 times (sunlight variable randomly assigned to the observations across different habitats), and the histogram of the Chi-squared statistic on each randomization is displayed.
+    Анхны өгөгдлийг 1,000 удаа сэлгэж, өөр өөр орчинд хийсэн ажиглалтуудад нарны тусгалын утгыг санамсаргүй оноожээ. Сэлгэлт бүрийн хи-квадратын статистикийг гистограммаар үзүүлэв.
 
     ```{r}
     #| fig-asp: 0.38
@@ -274,21 +274,21 @@
         )
     ```
 
-    a.  The histogram above describes the Chi-squared statistics for 1,000 different randomization datasets.
-        When randomizing the data, is the imposed structure that the variables are independent or that the variables are associated?
-        Explain.
+    a.  Дээрх гистограммд 1,000 өөр сэлгэлтээр гаргасан өгөгдлийн багцуудын хи-квадратын статистикийг харуулав.
+        Өгөгдлийг сэлгэхдээ хувьсагчдыг үл хамаарна гэж үзэж байна уу, эсвэл хамааралтай гэж үзэж байна уу?
+        Хариултаа тайлбарла.
 
-    b.  What is the range of plausible values for the randomized Chi-squared statistic?
+    b.  Сэлгэлтээр гарсан хи-квадратын статистикийн боломжит утгын муж хэд вэ?
 
-    c.  The observed Chi-squared statistic is 68.8 (marked in red on plot).
-        Does the observed value provide evidence against the null hypothesis?
-        To answer the question, state the null and alternative hypotheses, approximate the p-value, and conclude the test in the context of the problem.
+    c.  Ажиглагдсан хи-квадратын статистик 68.8 (графикт улаанаар тэмдэглэсэн).
+        Ажиглагдсан утга тэг таамаглалын эсрэг нотолгоо болж байна уу?
+        Асуултад хариулахын тулд тэг болон өрсөлдөгч таамаглалыг бичиж, p-утгыг баримжаалаад бодлогын нөхцөлд дүгнэлт хий.
 
-8.  **Disaggregating Asian American tobacco use, randomization test.** Understanding cultural differences in tobacco use across different demographic groups can lead to improved health care education and treatment.
-    A recent study disaggregated tobacco use across Asian American ethnic groups including Asian-Indian (n = 4373), Chinese (n = 4736), and Filipino (n = 4912), in comparison to non-Hispanic Whites (n = 275,025).
-    The number of current smokers in each group was reported as Asian-Indian (n = 223), Chinese (n = 279), Filipino (n = 609), and non-Hispanic Whites (n = 50,880).
+8.  **Ази гаралтай америкчуудын тамхины хэрэглээг бүлгээр шинжлэх нь, санамсаргүй сэлгэлтийн сорил.** Хүн амын бүлгүүдийн тамхины хэрэглээний соёлын ялгааг ойлгосноор эрүүл мэндийн боловсрол, эмчилгээг сайжруулж болно.
+    Саяхны судалгаанд ази гаралтай америкчуудыг энэтхэг (n = 4,373), хятад (n = 4,736), филиппин (n = 4,912) гаралтай бүлгээр нь авч үзэж, тамхины хэрэглээг испани гаралгүй цагаан арьстнуудтай (n = 275,025) харьцуулжээ.
+    Одоо тамхи татдаг хүний тоо энэтхэг гаралтай бүлэгт 223, хятад гаралтай бүлэгт 279, филиппин гаралтай бүлэгт 609, испани гаралгүй цагаан арьстны бүлэгт 50,880 байв.
     [@Rao:2021]
-    The original data were randomized 1000 times (smoking status randomly assigned to the observations across ethnicities), and the histogram of the Chi-squared statistic on each randomization is displayed.
+    Анхны өгөгдлийг 1,000 удаа сэлгэж, өөр өөр угсаа гаралтай ажиглалтуудад тамхи татдаг эсэх утгыг санамсаргүй оноожээ. Сэлгэлт бүрийн хи-квадратын статистикийг гистограммаар үзүүлэв.
 
     ```{r}
     #| fig-asp: 0.38
@@ -327,23 +327,23 @@
         )
     ```
 
-    a.  The histogram above describes the Chi-squared statistics for 1000 different randomization datasets.
-        When randomizing the data, is the imposed structure that the variables are independent or that the variables are associated?
-        Explain.
+    a.  Дээрх гистограммд 1,000 өөр сэлгэлтээр гаргасан өгөгдлийн багцуудын хи-квадратын статистикийг харуулав.
+        Өгөгдлийг сэлгэхдээ хувьсагчдыг үл хамаарна гэж үзэж байна уу, эсвэл хамааралтай гэж үзэж байна уу?
+        Хариултаа тайлбарла.
 
-    b.  What is the range of plausible values for the randomized Chi-squared statistic?
+    b.  Сэлгэлтээр гарсан хи-квадратын статистикийн боломжит утгын муж хэд вэ?
 
-    c.  The observed Chi-squared statistic is 209.42 (marked in red on plot).
-        Does the observed value provide evidence against the null hypothesis?
-        To answer the question, state the null and alternative hypotheses, approximate the p-value, and conclude the test in the context of the problem.
+    c.  Ажиглагдсан хи-квадратын статистик 209.42 (графикт улаанаар тэмдэглэсэн).
+        Ажиглагдсан утга тэг таамаглалын эсрэг нотолгоо болж байна уу?
+        Асуултад хариулахын тулд тэг болон өрсөлдөгч таамаглалыг бичиж, p-утгыг баримжаалаад бодлогын нөхцөлд дүгнэлт хий.
 
 \clearpage
 
-9.  **Lizard habitats, larger data.** In order to assess whether habitat conditions are related to the sunlight choices a lizard makes for resting, Western fence lizard (*Sceloporus occidentalis*) were observed across three different microhabitats.
+9.  **Гүрвэлийн амьдрах орчин, том түүвэр.** Амьдрах орчны нөхцөл гүрвэл амрахдаа хэр нартай газрыг сонгохтой холбоотой эсэхийг үнэлэхийн тулд баруун нутгийн хашааны гүрвэлийг (*Sceloporus occidentalis*) гурван өөр бичил орчинд ажиглажээ.
     [@Adolph:1990; @Asbury:2007]
 
-    Consider the situation where the dataset is 5 times *larger* than the original data (but have the same proportional representation in each category).
-    The distribution of lizards in each of the sites resting in the sun, partial sun, and shade are as follows.
+    Ангилал бүрийн эзлэх хувь адил боловч өгөгдлийн багц анхныхаас тав дахин *том* нөхцөлийг авч үз.
+    Газар тус бүрд наранд, хэсэгчлэн нартай газарт, сүүдэрт амарч байсан гүрвэлүүдийн тархалтыг доор үзүүлэв.
 
     ```{r}
     lizard_habitat_large <- lizard_habitat |> 
@@ -365,7 +365,7 @@
       add_header_above(c("Larger data" = 5))
     ```
 
-    The larger dataset was randomized 1,000 times (sunlight preference randomly assigned to the observations across sites), and the histogram of the Chi-squared statistic on each randomization is displayed.
+    Томруулсан өгөгдлийн багцыг 1,000 удаа сэлгэж, газар тус бүрийн ажиглалтуудад нарны тусгалын утгыг санамсаргүй оноожээ. Сэлгэлт бүрийн хи-квадратын статистикийг гистограммаар үзүүлэв.
 
     ```{r}
     #| fig-asp: 0.5
@@ -392,26 +392,26 @@
       scale_x_continuous(breaks = seq(0, 350, 25))
     ```
 
-    a.  The histogram above describes the Chi-squared statistics for 1,000 different randomization of the larger dataset.
-        When randomizing the data, is the imposed structure that the variables are independent or that the variables are associated?
-        Explain.
+    a.  Дээрх гистограммд томруулсан өгөгдлийн багцыг 1,000 удаа сэлгэхэд гарсан хи-квадратын статистикуудыг харуулав.
+        Өгөгдлийг сэлгэхдээ хувьсагчдыг үл хамаарна гэж үзэж байна уу, эсвэл хамааралтай гэж үзэж байна уу?
+        Хариултаа тайлбарла.
 
-    b.  What is the (approximate) range of plausible values for the randomized Chi-squared statistic?
+    b.  Сэлгэлтээр гарсан хи-квадратын статистикийн боломжит утгын муж ойролцоогоор хэд вэ?
 
-    c.  The observed Chi-squared statistic is `r obs_x2` (and seen in red on the graph).
-        Does the observed value provide evidence against the null hypothesis?
-        To answer the question, state the null and alternative hypotheses, approximate the p-value, and conclude the test in the context of the problem.
+    c.  Ажиглагдсан хи-квадратын статистик `r obs_x2` (графикт улаанаар тэмдэглэсэн).
+        Ажиглагдсан утга тэг таамаглалын эсрэг нотолгоо болж байна уу?
+        Асуултад хариулахын тулд тэг болон өрсөлдөгч таамаглалыг бичиж, p-утгыг баримжаалаад бодлогын нөхцөлд дүгнэлт хий.
 
-    d.  If the alternative hypothesis is true, how does the sample size effect the ability to reject the null hypothesis?
-        (*Hint:* Consider the original data as compared with the larger dataset that have the same proportional values.)
+    d.  Өрсөлдөгч таамаглал үнэн бол түүврийн хэмжээ тэг таамаглалыг няцаах боломжид хэрхэн нөлөөлөх вэ?
+        (*Санамж:* Ангилал бүрийн эзлэх хувь адил байгаа анхны болон томруулсан өгөгдлийн багцыг харьцуул.)
 
 \clearpage
 
-10. **Disaggregating Asian American tobacco use, smaller data.** Understanding cultural differences in tobacco use across different demographic groups can lead to improved health care education and treatment.
-    A recent study disaggregated tobacco use across Asian American ethnic groups. [@Rao:2021]
+10. **Ази гаралтай америкчуудын тамхины хэрэглээг бүлгээр шинжлэх нь, жижиг түүвэр.** Хүн амын бүлгүүдийн тамхины хэрэглээний соёлын ялгааг ойлгосноор эрүүл мэндийн боловсрол, эмчилгээг сайжруулж болно.
+    Саяхны судалгаанд ази гаралтай америкчуудын тамхины хэрэглээг угсаа гарлын бүлгээр нь авч үзжээ. [@Rao:2021]
 
-    Consider the situation where the dataset is 50 times *smaller* than the original data (but have the same proportional representation in each category).
-    The distribution of smokers in each of the ethnicity groups in the smaller data are as follows.
+    Ангилал бүрийн эзлэх хувь адил боловч өгөгдлийн багц анхныхаас 50 дахин *жижиг* нөхцөлийг авч үз.
+    Жижиг өгөгдлийн багц дахь тамхи татдаг хүмүүсийн тархалтыг угсаа гарлын бүлэг тус бүрээр доор үзүүлэв.
 
     ```{r}
     asian_smoke_small <- tibble(
@@ -442,7 +442,7 @@
       add_header_above(c("Smaller data" = 4))
     ```
 
-    The smaller dataset was randomized 1,000 times (smoking status randomly assigned to the observations across ethnicities), and the histogram of the Chi-squared statistic on each randomization is displayed.
+    Жижигрүүлсэн өгөгдлийн багцыг 1,000 удаа сэлгэж, өөр өөр угсаа гаралтай ажиглалтуудад тамхи татдаг эсэх утгыг санамсаргүй оноожээ. Сэлгэлт бүрийн хи-квадратын статистикийг гистограммаар үзүүлэв.
 
     ```{r}
     #| fig-asp: 0.5
@@ -468,51 +468,51 @@
       )
     ```
 
-    a.  The histogram above describes the Chi-squared statistics for 1,000 different randomization of the smaller dataset.
-        When randomizing the data, is the imposed structure that the variables are independent or that the variables are associated?
-        Explain.
+    a.  Дээрх гистограммд жижигрүүлсэн өгөгдлийн багцыг 1,000 удаа сэлгэхэд гарсан хи-квадратын статистикуудыг харуулав.
+        Өгөгдлийг сэлгэхдээ хувьсагчдыг үл хамаарна гэж үзэж байна уу, эсвэл хамааралтай гэж үзэж байна уу?
+        Хариултаа тайлбарла.
 
-    b.  What is the (approximate) range of plausible values for the randomized Chi-squared statistic?
+    b.  Сэлгэлтээр гарсан хи-квадратын статистикийн боломжит утгын муж ойролцоогоор хэд вэ?
 
-    c.  The observed Chi-squared statistic is 4.19 (and seen in red on the graph).
-        Does the observed value provide evidence against the null hypothesis?
-        To answer the question, state the null and alternative hypotheses, approximate the p-value, and conclude the test in the context of the problem.
+    c.  Ажиглагдсан хи-квадратын статистик 4.19 (графикт улаанаар тэмдэглэсэн).
+        Ажиглагдсан утга тэг таамаглалын эсрэг нотолгоо болж байна уу?
+        Асуултад хариулахын тулд тэг болон өрсөлдөгч таамаглалыг бичиж, p-утгыг баримжаалаад бодлогын нөхцөлд дүгнэлт хий.
 
-    d.  If the alternative hypothesis is true, how does the sample size effect the ability to reject the null hypothesis?
-        (*Hint:* Consider the original data as compared with the smaller dataset that have the same proportional values.)
+    d.  Өрсөлдөгч таамаглал үнэн бол түүврийн хэмжээ тэг таамаглалыг няцаах боломжид хэрхэн нөлөөлөх вэ?
+        (*Санамж:* Ангилал бүрийн эзлэх хувь адил байгаа анхны болон жижигрүүлсэн өгөгдлийн багцыг харьцуул.)
 
 \clearpage
 
-11. **True / False, I.** Determine if the statements below are true or false.
-    For each false statement, suggest an alternative wording to make it a true statement.
+11. **Үнэн / худал, I.** Доорх өгүүлбэрүүд үнэн эсвэл худал эсэхийг тодорхойл.
+    Худал өгүүлбэр бүрийг үнэн болгохын тулд өөрөөр хэрхэн бичихийг санал болго.
 
-    a.  The Chi-square distribution, just like the normal distribution, has two parameters, mean and standard deviation.
+    a.  Хи-квадрат тархалт нь хэвийн тархалтын адил дундаж, стандарт хазайлт гэсэн хоёр параметртэй.
 
-    b.  The Chi-square distribution is always right skewed, regardless of the value of the degrees of freedom parameter.
+    b.  Чөлөөний зэргийн утга ямар байхаас үл хамааран хи-квадрат тархалт үргэлж баруун тийш хазайлттай.
 
-    c.  The Chi-square statistic is always greater than or equal to 0.
+    c.  Хи-квадратын статистик үргэлж 0-ээс их эсвэл тэнцүү.
 
-    d.  As the degrees of freedom increases, the shape of the Chi-square distribution becomes more skewed.
-
-\vfill
-
-12. **True / False, II.** Determine if the statements below are true or false.
-    For each false statement, suggest an alternative wording to make it a true statement.
-
-    a.  As the degrees of freedom increases, the mean of the Chi-square distribution increases.
-
-    b.  If you found $\chi^2 = 10$ with $df = 5$ you would fail to reject $H_0$ at the 5% discernibility level.
-
-    c.  When finding the p-value of a Chi-square test, we always shade the tail areas in both tails.
-
-    d.  As the degrees of freedom increases, the variability of the Chi-square distribution decreases.
+    d.  Чөлөөний зэрэг нэмэгдэхэд хи-квадрат тархалт улам хазайна.
 
 \vfill
 
-13. **Sleep deprived transportation workers.** The National Sleep Foundation conducted a survey on the sleep habits of randomly sampled transportation workers and randomly sampled non-transportation workers that serve as a "control" for comparison.
+12. **Үнэн / худал, II.** Доорх өгүүлбэрүүд үнэн эсвэл худал эсэхийг тодорхойл.
+    Худал өгүүлбэр бүрийг үнэн болгохын тулд өөрөөр хэрхэн бичихийг санал болго.
+
+    a.  Чөлөөний зэрэг нэмэгдэхэд хи-квадрат тархалтын дундаж өснө.
+
+    b.  $\chi^2 = 10$, $df = 5$ гарвал ач холбогдлын 5%-ийн түвшинд $H_0$-г няцаахгүй.
+
+    c.  Хи-квадратын сорилын p-утгыг олохдоо үргэлж хоёр сүүлний талбайг будна.
+
+    d.  Чөлөөний зэрэг нэмэгдэхэд хи-квадрат тархалтын хувьсамтгай чанар багасна.
+
+\vfill
+
+13. **Тээврийн салбарын ажилтнуудын нойр дутуу байдал.** National Sleep Foundation санамсаргүй сонгосон тээврийн салбарын ажилтнууд болон харьцуулалтын «хяналтын» бүлэг болох өөр салбарын ажилтнуудаас унтах дадлынх нь талаар асуужээ. Хоёр бүлгийг хоёуланг санамсаргүй сонгосон.
     [@data:sleepTransport]
-    The results of the survey are shown below.
-    Conduct a hypothesis test to evaluate if these data provide evidence of an association between sleep levels and profession.
+    Асуулгын үр дүнг доор харуулав.
+    Унтдаг хугацааны түвшин ба ажил мэргэжил хоорондоо хамааралтай гэх нотолгоо өгөгдөлд байгаа эсэхийг таамаглалын сорилоор үнэл.
 
     ```{r}
     tribble(
@@ -531,10 +531,10 @@
 
 \vfill
 
-14. **Parasitic worm.** Lymphatic filariasis is a disease caused by a parasitic worm.
-    Complications of the disease can lead to extreme swelling and other complications.
-    Here we consider results from a randomized experiment that compared three different drug treatment options to clear people of the this parasite, which people are working to eliminate entirely.
-    The results for the second year of the study are given below: [@KingSuamani2018]
+14. **Шимэгч хорхой.** Тунгалгийн филяриаз нь шимэгч хорхойгоор үүсдэг өвчин юм.
+    Өвчний улмаас хүчтэй хаван болон бусад хүндрэл гарч болно.
+    Энд устгахаар ажиллаж буй уг шимэгчээс хүнийг ангижруулах гурван эмчилгээг харьцуулсан санамсаргүй хуваарилалттай туршилтын үр дүнг авч үзнэ.
+    Судалгааны хоёр дахь жилийн үр дүнг доор үзүүлэв. [@KingSuamani2018]
 
     ```{r}
     parasitic_worm <- tribble(
@@ -563,17 +563,17 @@
       add_header_above(c(" " = 1, "Outcome" = 2, " " = 1))
     ```
 
-    a.  Set up hypotheses for evaluating whether there is any difference in the performance of the treatments, and also check conditions.
+    a.  Эмчилгээний үр нөлөө ялгаатай эсэхийг үнэлэх таамаглалуудыг бичиж, нөхцөлүүдийг мөн шалга.
 
-    b.  Statistical software was used to run a Chi-square test, which output: $X^2 = 23.7 \quad df = 2 \quad \text{p-value} < 0.0001$.
-        Use these results to evaluate the hypotheses from part (a), and provide a conclusion in the context of the problem.
+    b.  Статистикийн программаар хи-квадратын сорил хийхэд $X^2 = 23.7 \quad df = 2 \quad \text{p-value} < 0.0001$ гэж гарчээ.
+        Энэ үр дүнг ашиглан (a) хэсгийн таамаглалуудыг үнэлж, бодлогын нөхцөлд дүгнэлт хий.
 
 \vfill
 
 \clearpage
 
-15. **Shipping holiday gifts.** A local news survey asked 500 randomly sampled Los Angeles residents which shipping carrier they prefer to use for shipping holiday gifts.
-    The table below shows the distribution of responses by age group as well as the expected counts for each cell (shown in italics).
+15. **Баярын бэлэг илгээх нь.** Орон нутгийн мэдээллийн байгууллага Лос-Анжелес хотын санамсаргүй сонгосон 500 оршин суугчаас баярын бэлэг илгээхдээ аль хүргэлтийн компанийг илүүд үздгийг асуужээ.
+    Доорх хүснэгтэд насны бүлэг тус бүрийн хариултын тархалт болон нүд бүрийн хүлээгдэж буй тоог (налуу бичгээр) харуулжээ.
 
     ```{r}
     tribble(
@@ -600,16 +600,16 @@
                   latex_options = "HOLD_position", full_width = FALSE)
     ```
 
-    a.  State the null and alternative hypotheses for testing for independence of age and preferred shipping method for holiday gifts among Los Angeles residents.
+    a.  Лос-Анжелесийн оршин суугчдын нас болон баярын бэлэг илгээхэд илүүд үздэг хүргэлтийн сонголт үл хамаарах эсэхийг шалгах тэг ба өрсөлдөгч таамаглалыг бич.
 
-    b.  Are the conditions for inference using a Chi-square test satisfied?
+    b.  Хи-квадратын сорилоор дүгнэлт хийх нөхцөлүүд хангагдсан уу?
 
 \vspace{10mm}
 
-16. **Coffee and depression.** Researchers conducted a study investigating the relationship between caffeinated coffee consumption and risk of depression in women.
-    They collected data on 50,739 women free of depression symptoms at the start of the study in the year 1996, and these women were followed through 2006.
-    The researchers used questionnaires to collect data on caffeinated coffee consumption, asked each individual about physician- diagnosed depression, and also asked about the use of antidepressants.
-    The table below shows the distribution of incidences of depression by amount of caffeinated coffee consumption.
+16. **Кофе ба сэтгэл гутрал.** Судлаачид кофейнтэй кофены хэрэглээ болон эмэгтэйчүүдийн сэтгэл гутралын эрсдэлийн хамаарлыг судалжээ.
+    Судалгааг эхэлсэн 1996 онд сэтгэл гутралын шинж тэмдэггүй 50,739 эмэгтэйн өгөгдлийг цуглуулж, тэднийг 2006 он хүртэл ажиглажээ.
+    Судлаачид кофейнтэй кофены хэрэглээг асуулгаар бүртгэж, эмч сэтгэл гутрал оношилсон эсэх болон сэтгэл гутралын эсрэг эм хэрэглэсэн эсэхийг хүн бүрээс асуужээ.
+    Доорх хүснэгтэд сэтгэл гутралын тохиолдлын тархалтыг кофейнтэй кофены хэрэглээний хэмжээгээр харуулжээ.
     [@Lucas:2011]
 
     ```{r}
@@ -629,21 +629,21 @@
       add_header_above(c(" " = 1, "Caffeinated coffee consumption" = 5, " " = 1))
     ```
 
-    a.  What type of test is appropriate for evaluating if there is an association between coffee intake and depression?
+    a.  Кофены хэрэглээ болон сэтгэл гутрал хоорондоо хамааралтай эсэхийг үнэлэхэд ямар сорил тохирох вэ?
 
-    b.  Write the hypotheses for the test you identified in part (a).
+    b.  (a) хэсэгт нэрлэсэн сорилын таамаглалуудыг бич.
 
-    c.  Calculate the overall proportion of women who do and do not suffer from depression.
+    c.  Нийт эмэгтэйчүүдэд сэтгэл гутралтай болон сэтгэл гутралгүй эмэгтэйчүүдийн эзлэх хувийг тус тус тооц.
 
-    d.  Identify the expected count for the empty cell, and calculate the contribution of this cell to the test statistic.
+    d.  Хоосон нүдний хүлээгдэж буй тоог олж, уг нүд сорилын статистикт хэдээр нэмэгдэхийг тооц.
 
-    e.  The test statistic is $\chi^2=20.93$.
-        What is the p-value?
+    e.  Сорилын статистик $\chi^2=20.93$ байна.
+        p-утга хэд вэ?
 
-    f.  What is the conclusion of the hypothesis test?
+    f.  Таамаглалын сорилоор ямар дүгнэлт хийх вэ?
 
-    g.  One of the authors of this study was quoted on the New York Times as saying it was "too early to recommend that women load up on extra coffee" based on just this study.
-        [@news:coffeeDepression] Do you agree with this statement?
-        Explain your reasoning.
+    g.  Нью-Йорк Таймс сонинд судалгааны зохиогчдын нэг нь зөвхөн энэ судалгаанд үндэслэн «эмэгтэйчүүдэд илүү их кофе уухыг зөвлөхөд эрт байна» гэж хэлснийг эш татжээ.
+        [@news:coffeeDepression] Та уг мэдэгдэлтэй санал нийлж байна уу?
+        Хариултаа тайлбарла.
 
-[^_18-ex-inference-tables-1]: The [`lizard_habitat`](http://openintrostat.github.io/openintro/reference/lizard_habitat.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_18-ex-inference-tables-1]: Энэ дасгалд ашигласан [`lizard_habitat`](http://openintrostat.github.io/openintro/reference/lizard_habitat.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.

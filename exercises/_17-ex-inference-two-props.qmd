@@ -1,9 +1,9 @@
-1.  **Disaggregating Asian American tobacco use, hypothesis testing.** Understanding cultural differences in tobacco use across different demographic groups can lead to improved health care education and treatment.
-    A recent study disaggregated tobacco use across Asian American ethnic groups including Asian-Indian (n = 4,373), Chinese (n = 4,736), and Filipino (n = 4,912), in comparison to non-Hispanic Whites (n = 275,025).
-    The number of current smokers in each group was reported as Asian-Indian (n = 223), Chinese (n = 279), Filipino (n = 609), and non-Hispanic Whites (n = 50,880).
+1.  **Ази гаралтай америкчуудын тамхины хэрэглээг бүлгээр шинжлэх нь, таамаглалын сорил.** Хүн амын бүлгүүдийн тамхины хэрэглээний соёлын ялгааг ойлгосноор эрүүл мэндийн боловсрол, эмчилгээг сайжруулж болно.
+    Саяхны судалгаанд ази гаралтай америкчуудыг энэтхэг (n = 4,373), хятад (n = 4,736), филиппин (n = 4,912) гаралтай бүлгээр нь авч үзэж, тамхины хэрэглээг испани гаралгүй цагаан арьстнуудтай (n = 275,025) харьцуулжээ.
+    Одоо тамхи татдаг хүний тоо энэтхэг гаралтай бүлэгт 223, хятад гаралтай бүлэгт 279, филиппин гаралтай бүлэгт 609, испани гаралгүй цагаан арьстны бүлэгт 50,880 байв.
     [@Rao:2021]
 
-    To determine whether the proportion of Asian-Indian Americans who are current smokers is different from the proportion of Chinese Americans who are smokers, a randomization simulation was performed.
+    Одоо тамхи татдаг энэтхэг гаралтай америкчуудын хувь хятад гаралтай америкчуудынхаас ялгаатай эсэхийг тогтоохын тулд санамсаргүй сэлгэлтийн симуляци хийжээ.
 
     ```{r}
     asian_smoke <- tibble(
@@ -30,20 +30,20 @@
       )
     ```
 
-    a.  In both words and symbols provide the parameter and statistic of interest for this study.
-        Do you know the numerical value of either the parameter or statistic of interest?
-        If so, provide the numerical value.
+    a.  Судалгааны сонирхож буй параметр, статистикийг үгээр болон тэмдэгтээр илэрхийл.
+        Параметр эсвэл статистикийн аль нэгнийх нь тоон утга мэдэгдэж байна уу?
+        Мэдэгдэж байвал утгыг бич.
 
-    b.  The histogram above provides the sampling distribution (under randomization) for $\hat{p}_{Asian-Indian} - \hat{p}_{Chinese}$ under repeated null randomizations ($\hat{p}$ is the proportion in the sample who are current smokers).
-        Estimate the standard error of $\hat{p}_{Asian-Indian} - \hat{p}_{Chinese}$ based on the randomization histogram.
+    b.  Дээрх гистограммд тэг таамаглалын дагуу санамсаргүй сэлгэлт давтаж гаргасан $\hat{p}_{Asian-Indian} - \hat{p}_{Chinese}$-ийн түүврийн тархалтыг харуулав ($\hat{p}$ нь одоо тамхи татдаг хүмүүсийн түүвэрт эзлэх хувь).
+        Сэлгэлтийн гистограммд тулгуурлан $\hat{p}_{Asian-Indian} - \hat{p}_{Chinese}$-ийн стандарт алдааг үнэл.
 
-    c.  Consider the hypothesis test to determine if there is a difference in proportion of Asian-Indian Americans as compared to Chinese Americans who are current smokers.
-        Write out the null and alternative hypotheses, estimate a p-value using the randomization histogram, and conclude the test in the context of the problem.
+    c.  Одоо тамхи татдаг энэтхэг гаралтай америкчуудын хувь хятад гаралтай америкчуудынхаас ялгаатай эсэхийг тогтоох сорилыг авч үз.
+        Тэг болон өрсөлдөгч таамаглалыг бичиж, сэлгэлтийн гистограммаар p-утгыг баримжаалаад, бодлогын нөхцөлд дүгнэлт хий.
 
 \clearpage
 
-2.  **Malaria vaccine effectiveness, hypothesis test.** With no currently licensed vaccines to inhibit malaria, good news was welcomed with a recent study reporting long-awaited vaccine success for children in Burkina Faso.
-    With 450 children randomized to either one of two different doses of the malaria vaccine or a control vaccine, 89 of 292 malaria vaccine and 106 out of 147 control vaccine children contracted malaria within 12 months after the treatment.
+2.  **Хумхаагийн вакцины үр нөлөө, таамаглалын сорил.** Хумхаагаас сэргийлэх зөвшөөрөлтэй вакцин тухайн үед байгаагүй тул Буркина-Фасогийн хүүхдүүдэд хийсэн вакцины судалгааны эерэг үр дүнг олон хүн хүлээж байв.
+    450 хүүхдийг хумхаагийн вакцины хоёр өөр тунгийн аль нэгийг эсвэл хяналтын вакцин авахаар санамсаргүй хуваарилжээ. Вакцин хийлгэснээс хойших 12 сард хумхаагийн вакцин авсан 292 хүүхдийн 89 нь, хяналтын вакцин авсан 147 хүүхдийн 106 нь хумхаа тусжээ.
     [@Datoo:2021]
 
     ```{r}
@@ -70,20 +70,20 @@
       )
     ```
 
-    a.  In both words and symbols provide the parameter and statistic of interest for this study.
-        Do you know the numerical value of either the parameter or statisic of interest?
-        If so, provide the numerical value.
+    a.  Судалгааны сонирхож буй параметр, статистикийг үгээр болон тэмдэгтээр илэрхийл.
+        Параметр эсвэл статистикийн аль нэгнийх нь тоон утга мэдэгдэж байна уу?
+        Мэдэгдэж байвал утгыг бич.
 
-    b.  The histogram above provides the sampling distribution (under randomization) for $\hat{p}_{malaria} - \hat{p}_{control}$ under repeated null randomizations ($\hat{p}$ is the proportion of children in the sample who contracted malaria).
-        Estimate the standard error of $\hat{p}_{malaria} - \hat{p}_{control}$ based on the randomization histogram.
+    b.  Дээрх гистограммд тэг таамаглалын дагуу санамсаргүй сэлгэлт давтаж гаргасан $\hat{p}_{malaria} - \hat{p}_{control}$-ийн түүврийн тархалтыг харуулав ($\hat{p}$ нь хумхаа туссан хүүхдийн түүвэрт эзлэх хувь).
+        Сэлгэлтийн гистограммд тулгуурлан $\hat{p}_{malaria} - \hat{p}_{control}$-ийн стандарт алдааг үнэл.
 
-    c.  Consider the hypothesis test constructed to show a lower proportion of children contracting malaria on the malaria vaccine as compared to the control vaccine.
-        Write out the null and alternative hypotheses, estimate a p-value using the randomization histogram, and conclude the test in the context of the problem.
+    c.  Хумхаагийн вакцин авсан хүүхдийн өвчилсөн хувь хяналтын вакцин авсан хүүхдийнхээс бага эсэхийг шалгах сорилыг авч үз.
+        Тэг болон өрсөлдөгч таамаглалыг бичиж, сэлгэлтийн гистограммаар p-утгыг баримжаалаад, бодлогын нөхцөлд дүгнэлт хий.
 
 \clearpage
 
-3.  **Disaggregating Asian American tobacco use, confidence interval.** Based on a study on the degree to which smoking practices differ across ethnic groups.
-    a confidence interval for the difference in current smoking status for Filipino versus Chinese Americans is desired.
+3.  **Ази гаралтай америкчуудын тамхины хэрэглээг бүлгээр шинжлэх нь, итгэлцлийн интервал.** Угсаа гарлын бүлгүүдийн тамхи татах дадал хэр ялгаатайг судалсан судалгаанд тулгуурлан
+    одоо тамхи татдаг филиппин болон хятад гаралтай америкчуудын хувийн зөрүүний итгэлцлийн интервал байгуулахыг хүсэж байна.
     [@Rao:2021]
 
     ```{r}
@@ -110,17 +110,17 @@
       )
     ```
 
-    a.  Consider the bootstrap distribution of difference in sample proportions of current smokers (Filipino Americans minus Chinese Americans) in 1,000 bootstrap repetitions as above.
-        Estimate the standard error of the difference in sample proportions, as seen in the histogram.
+    a.  Дээр үзүүлсэн 1,000 бутстрэп давталтаар одоо тамхи татдаг хүмүүсийн түүврийн хувийн зөрүүний (филиппин гаралтай америкчуудын хувиас хятад гаралтай америкчуудын хувийг хассан) тархалтыг авч үз.
+        Түүврийн хувийн зөрүүний стандарт алдааг гистограммаас үнэл.
 
-    b.  Using the standard error from the bootstrap distribution, find a 95% bootstrap SE confidence interval for the true difference in proportion of current smokers (Filipino Americans minus Chinese Americans) in the population.
-        Interpret the interval in the context of the problem.
+    b.  Бутстрэп тархалтын стандарт алдаагаар одоо тамхи татдаг хүмүүсийн эх олонлогийн хувийн жинхэнэ зөрүүний (филиппин гаралтай америкчуудын хувиас хятад гаралтай америкчуудын хувийг хассан) 95%-ийн бутстрэп итгэлцлийн интервалыг байгуул.
+        Интервалыг бодлогын нөхцөлд тайлбарла.
 
-    c.  Using the entire bootstrap distribution, find a 95% bootstrap percentile confidence interval for the true difference in proportion of current smokers (Filipino Americans minus Chinese Americans) in the population.
-        Interpret the interval in the context of the problem.
+    c.  Бутстрэп тархалтыг бүхэлд нь ашиглан одоо тамхи татдаг хүмүүсийн эх олонлогийн хувийн жинхэнэ зөрүүний (филиппин гаралтай америкчуудын хувиас хятад гаралтай америкчуудын хувийг хассан) 95%-ийн бутстрэп перцентилийн итгэлцлийн интервалыг байгуул.
+        Интервалыг бодлогын нөхцөлд тайлбарла.
 
-4.  **Malaria vaccine effectiveness, confidence interval.** With no currently licensed vaccines to inhibit malaria, good news was welcomed with a recent study reporting long-awaited vaccine success for children in Burkina Faso.
-    With 450 children randomized to either one of two different doses of the malaria vaccine or a control vaccine, 89 of 292 malaria vaccine and 106 out of 147 control vaccine children contracted malaria within 12 months after the treatment.
+4.  **Хумхаагийн вакцины үр нөлөө, итгэлцлийн интервал.** Хумхаагаас сэргийлэх зөвшөөрөлтэй вакцин тухайн үед байгаагүй тул Буркина-Фасогийн хүүхдүүдэд хийсэн вакцины судалгааны эерэг үр дүнг олон хүн хүлээж байв.
+    450 хүүхдийг хумхаагийн вакцины хоёр өөр тунгийн аль нэгийг эсвэл хяналтын вакцин авахаар санамсаргүй хуваарилжээ. Вакцин хийлгэснээс хойших 12 сард хумхаагийн вакцин авсан 292 хүүхдийн 89 нь, хяналтын вакцин авсан 147 хүүхдийн 106 нь хумхаа тусжээ.
     [@Datoo:2021]
 
     ```{r}
@@ -147,24 +147,24 @@
       )
     ```
 
-    a.  Consider the bootstrap distribution of difference in sample proportions of children who contracted malaria (malaria vaccine minus control vaccine) in 1000 bootstrap repetitions as above.
-        Estimate the standard error of the difference in sample proportions, as seen in the histogram.
+    a.  Дээр үзүүлсэн 1,000 бутстрэп давталтаар хумхаа туссан хүүхдийн түүврийн хувийн зөрүүний (хумхаагийн вакцины бүлгийн хувиас хяналтын бүлгийн хувийг хассан) тархалтыг авч үз.
+        Түүврийн хувийн зөрүүний стандарт алдааг гистограммаас үнэл.
 
-    b.  Using the standard error from the bootstrap distribution, find a 95% bootstrap SE confidence interval for the true difference in proportion of children who contract malaria (malaria vaccine minus control vaccine) in the population.
-        Interpret the interval in the context of the problem.
+    b.  Бутстрэп тархалтын стандарт алдаагаар хумхаа туссан хүүхдийн эх олонлогийн хувийн жинхэнэ зөрүүний (хумхаагийн вакцины бүлгийн хувиас хяналтын бүлгийн хувийг хассан) 95%-ийн бутстрэп итгэлцлийн интервалыг байгуул.
+        Интервалыг бодлогын нөхцөлд тайлбарла.
 
-    c.  Using the entire bootstrap distribution, find a 95% bootstrap percentile confidence interval for the true difference in proportion of children who contract malaria (malaria vaccine minus control vaccine) in the population.
-        Interpret the interval in the context of the problem.
+    c.  Бутстрэп тархалтыг бүхэлд нь ашиглан хумхаа туссан хүүхдийн эх олонлогийн хувийн жинхэнэ зөрүүний (хумхаагийн вакцины бүлгийн хувиас хяналтын бүлгийн хувийг хассан) 95%-ийн бутстрэп перцентилийн итгэлцлийн интервалыг байгуул.
+        Интервалыг бодлогын нөхцөлд тайлбарла.
 
 \clearpage
 
-5.  **COVID-19 and degree completion.** A 2021 Gallup poll surveyed 3,941 students pursuing a bachelor's degree and 2,064 students pursuing an associate degree (students were not randomly selected but were weighted so as to represent a random selection of currently enrolled US college students).
-    The poll found that 51% of the bachelor's degree students and 44% of associate degree students said that the COVID-19 pandemic will negatively impact their ability to complete the degree.
+5.  **COVID-19 ба сургуулиа төгсөх нь.** 2021 оны Gallup асуулгад бакалаврын зэрэг горилж буй 3,941, дэд бакалаврын зэрэг горилж буй 2,064 оюутан хамрагджээ. Тэднийг санамсаргүй сонгоогүй ч АНУ-ын их, дээд сургуульд тухайн үед суралцаж байсан оюутнуудын санамсаргүй түүврийг төлөөлүүлэхээр жин оноожээ.
+    Бакалаврын оюутнуудын 51%, дэд бакалаврын оюутнуудын 44% нь COVID-19 цар тахал сургуулиа төгсөх боломжид нь сөргөөр нөлөөлнө гэж хариулжээ.
     [@data:gallupcollegeimpact]
 
-    Below are two histograms generated with different computational approaches (both use 1,000 repetitions) to research questions which could be asked of these data.
-    One of the histograms can be used to do a randomization test on whether the proportions of bachelor's and associate students who think the COVID-19 pandemic will negatively impact their ability to complete the degree.
-    The other histogram is a bootstrap distribution used to quantify the difference in the proportions of bachelor's and associate's students who feel this way.
+    Энэ өгөгдлөөр судалж болох асуултуудад зориулж хоёр өөр тооцооллын аргаар гаргасан гистограммыг доор үзүүлэв. Арга тус бүрд 1,000 давталт хийсэн.
+    Цар тахал төгсөх боломжид нь сөргөөр нөлөөлнө гэж үзсэн бакалаврын болон дэд бакалаврын оюутнуудын эзлэх хувь ялгаатай эсэхийг нэг гистограммаар санамсаргүй сэлгэлтийн сорилоор шалгана.
+    Нөгөө гистограмм нь ингэж үзсэн хоёр бүлгийн оюутны хувийн зөрүүг үнэлэх бутстрэп тархалт юм.
 
     ```{r}
     #| fig-asp: 0.28
@@ -207,20 +207,20 @@
     p_A + p_B
     ```
 
-    a.  Are the center and standard error of the two graphs approximately the same?
-        Explain.
+    a.  Хоёр графикийн төв, стандарт алдаа ойролцоогоор ижил үү?
+        Хариултаа тайлбарла.
 
-    b.  Write a research question that can be addressed using the histogram generated with computational method A.
+    b.  Тооцооллын A аргаар гаргасан гистограммаар хариулж болох судалгааны асуулт бич.
 
-    c.  Write a research question that can addressed using the histogram generated with computational method B.
+    c.  Тооцооллын B аргаар гаргасан гистограммаар хариулж болох судалгааны асуулт бич.
 
-6.  **Renewable energy.** A 2021 Gallup poll surveyed 5,447 randomly sampled US adults who are Republican (or Republican leaning) and 7,962 who are Democrats (or Democrat leaning).
-    31% of Republicans and 81% of Democrats said "government regulations are necessary to encourage businesses and consumers to rely more on renewable energy sources".
+6.  **Сэргээгдэх эрчим хүч.** 2021 оны Gallup асуулгад санамсаргүй сонгосон АНУ-ын насанд хүрэгчдээс Бүгд найрамдах намын буюу тус намыг дэмжих хандлагатай 5,447 хүн, Ардчилсан намын буюу тус намыг дэмжих хандлагатай 7,962 хүн хамрагджээ.
+    Бүгд найрамдахчуудын 31%, ардчилагчдын 81% нь «аж ахуйн нэгж, хэрэглэгчдийг сэргээгдэх эрчим хүчний эх үүсвэр илүү ашиглахад дэмжлэг үзүүлэхийн тулд төрийн зохицуулалт шаардлагатай» гэж хариулжээ.
     [@data:gallupcollegeimpact]
 
-    Below are two histograms generated with different computational approaches (both use 1,000 repetitions) to research questions which could be asked of these data.
-    One of the histograms can be used to do a randomization test on whether the proportions of Republicans and Democrats who think government regulations are necessary to encourage businesses and consumers to rely more on renewable energy sources are different.
-    The other histogram is a bootstrap distribution used to quantify the difference in the proportions of Republicans and Democrats who agree with this statement.
+    Энэ өгөгдлөөр судалж болох асуултуудад зориулж хоёр өөр тооцооллын аргаар гаргасан гистограммыг доор үзүүлэв. Арга тус бүрд 1,000 давталт хийсэн.
+    Аж ахуйн нэгж, хэрэглэгчдийг сэргээгдэх эрчим хүчний эх үүсвэр түлхүү ашиглахад төрийн зохицуулалт хэрэгтэй гэж үздэг бүгд найрамдахчуудын хувь ардчилагчдынхаас ялгаатай эсэхийг нэг гистограммаар санамсаргүй сэлгэлтийн сорилоор шалгана.
+    Нөгөө гистограмм нь уг мэдэгдэлтэй санал нийлсэн хоёр бүлгийн хувийн зөрүүг үнэлэх бутстрэп тархалт юм.
 
     ```{r}
     #| fig-asp: 0.28
@@ -263,92 +263,92 @@
     p_A + p_B
     ```
 
-    a.  Are the center and standard error of the two graphs approximately the same?
-        Explain.
+    a.  Хоёр графикийн төв, стандарт алдаа ойролцоогоор ижил үү?
+        Хариултаа тайлбарла.
 
-    b.  Write a research question that can addressed using the histogram generated with computational method A.
+    b.  Тооцооллын A аргаар гаргасан гистограммаар хариулж болох судалгааны асуулт бич.
 
-    c.  Write a research question that can addressed using the histogram generated with computational method B.
+    c.  Тооцооллын B аргаар гаргасан гистограммаар хариулж болох судалгааны асуулт бич.
 
 \clearpage
 
-7.  **HIV in sub-Saharan Africa.** In July 2008 the US National Institutes of Health announced that it was stopping a clinical study early because of unexpected results.
-    The study population consisted of HIV-infected women in sub-Saharan Africa who had been given single dose Nevaripine (a treatment for HIV) while giving birth, to prevent transmission of HIV to the infant.
-    The study was a randomized comparison of continued treatment of a woman (after successful childbirth) with Nevaripine vs Lopinavir, a second drug used to treat HIV.
-    240 women participated in the study; 120 were randomized to each of the two treatments.
-    Twenty-four weeks after starting the study treatment, each woman was tested to determine if the HIV infection was becoming worse (an outcome called *virologic failure*).
-    Twenty-six of the 120 women treated with Nevaripine experienced virologic failure, while 10 of the 120 women treated with the other drug experienced virologic failure.
+7.  **Сахарын цөлөөс өмнөх Африк дахь ХДХВ.** 2008 оны 7-р сард АНУ-ын Эрүүл мэндийн үндэсний хүрээлэн гэнэтийн үр дүн гарсан тул эмнэлзүйн судалгааг хугацаанаас нь өмнө зогсоож байгаагаа мэдэгджээ.
+    Судалгааны эх олонлогт ХДХВ-ийн халдвартай, Сахарын цөлөөс өмнөх Африкт амьдардаг эмэгтэйчүүд багтжээ. Тэд төрөх үедээ халдварыг нярайд дамжуулахаас сэргийлэх зорилгоор ХДХВ-ийн эм болох невирапины нэг тунг авсан.
+    Амжилттай төрсний дараа невирапинаар үргэлжлүүлэн эмчлэх болон ХДХВ-ийн өөр эм болох лопинавираар үргэлжлүүлэн эмчлэх үр дүнг санамсаргүй хуваарилалтаар харьцуулжээ.
+    Судалгаанд 240 эмэгтэй оролцож, эмчилгээ тус бүрд 120 хүнийг санамсаргүй хуваарилсан.
+    Судалгааны эмчилгээг эхэлснээс 24 долоо хоногийн дараа эмэгтэй бүрийн ХДХВ-ийн халдвар даамжирсан эсэхийг шалгажээ. Энэ үр дүнг *вирус судлалын үр дүнгүйдэл* гэдэг.
+    Невирапинаар эмчлүүлсэн 120 эмэгтэйн 26-д, нөгөө эмээр эмчлүүлсэн 120 эмэгтэйн 10-т вирус судлалын үр дүнгүйдэл илэрчээ.
     [@Lockman:2007]
 
-    a.  Create a two-way table presenting the results of this study.
+    a.  Судалгааны үр дүнг харуулах хоёр талт хүснэгт байгуул.
 
-    b.  State appropriate hypotheses to test for difference in virologic failure rates between treatment groups.
+    b.  Вирус судлалын үр дүнгүйдлийн хувь хоёр эмчилгээний бүлэгт ялгаатай эсэхийг шалгах тохирох таамаглалуудыг бич.
 
-    c.  Complete the hypothesis test and state an appropriate conclusion.
-        (Reminder: Verify any necessary conditions for the test.)
-
-\vfill
-
-8.  **Supercommuters.** The fraction of workers who are considered "supercommuters", because they commute more than 90 minutes to get to work, varies by state.
-    Suppose the 1% of Nebraska residents and 6% of New York residents are supercommuters.
-    Now suppose that we plan a study to survey 1000 people from each state, and we will compute the sample proportions $\hat{p}_{NE}$ for Nebraska and $\hat{p}_{NY}$ for New York.
-
-    a.  What is the associated mean and standard deviation of $\hat{p}_{NE}$ in repeated samples of size 1000?
-
-    b.  What is the associated mean and standard deviation of $\hat{p}_{NY}$ in repeated samples of size 1000?
-
-    c.  Calculate and interpret the mean and standard deviation associated with the difference in sample proportions for the two groups, $\hat{p}_{NY} - \hat{p}_{NE}$ in repeated samples of 1000 in each group.
-
-    d.  How are the standard deviations from parts (a), (b), and (c) related?
+    c.  Таамаглалын сорил хийж, тохирох дүгнэлт гарга.
+        (Санамж: Сорилын шаардлагатай нөхцөлүүдийг шалга.)
 
 \vfill
 
-9.  **National Health Plan.** A Kaiser Family Foundation poll for US adults in 2019 found that 79% of Democrats, 55% of Independents, and 24% of Republicans supported a generic “National Health Plan”.
-    There were 347 Democrats, 298 Republicans, and 617 Independents surveyed.
-    79% of 347 Democrats and 55% of 617 Independents support a National Health Plan.
+8.  **Ажилдаа холоос явдаг хүмүүс.** Ажилдаа очиход 90 минутаас илүү хугацаа зарцуулдаг ажилтнуудын эзлэх хувь муж бүрд ялгаатай.
+    Небраскагийн оршин суугчдын 1%, Нью-Йоркийн оршин суугчдын 6% нь ажилдаа ийм удаан явдаг гэж бодъё.
+    Муж бүрээс 1,000 хүнээс асуулга авч, Небраскагийн $\hat{p}_{NE}$, Нью-Йоркийн $\hat{p}_{NY}$ гэсэн түүврийн хувийг тооцохоор төлөвлөжээ гэж үз.
+
+    a.  1,000 хэмжээтэй давтан түүврүүдийн $\hat{p}_{NE}$-ийн дундаж, стандарт хазайлт хэд вэ?
+
+    b.  1,000 хэмжээтэй давтан түүврүүдийн $\hat{p}_{NY}$-ийн дундаж, стандарт хазайлт хэд вэ?
+
+    c.  Бүлэг тус бүрээс 1,000 хэмжээтэй давтан түүвэр авахад хоёр бүлгийн түүврийн хувийн зөрүү $\hat{p}_{NY} - \hat{p}_{NE}$ ямар дундаж, стандарт хазайлттай болохыг тооцож, тайлбарла.
+
+    d.  (a), (b), (c) хэсгийн стандарт хазайлтууд хоорондоо ямар холбоотой вэ?
+
+\vfill
+
+9.  **Эрүүл мэндийн үндэсний хөтөлбөр.** Kaiser Family Foundation 2019 онд АНУ-ын насанд хүрэгчдээс асуухад ардчилагчдын 79%, намын харьяалалгүй хүмүүсийн 55%, бүгд найрамдахчуудын 24% нь ерөнхий байдлаар тодорхойлсон «Эрүүл мэндийн үндэсний хөтөлбөр»-ийг дэмжжээ.
+    Асуулгад 347 ардчилагч, 298 бүгд найрамдах намын дэмжигч, 617 намын харьяалалгүй хүн хамрагджээ.
+    347 ардчилагчийн 79%, намын харьяалалгүй 617 хүний 55% нь Эрүүл мэндийн үндэсний хөтөлбөрийг дэмжсэн.
     [@data:KFF2019nathealthplan]
 
-    a.  Calculate a 95% confidence interval for the difference between the proportion of Democrats and Independents who support a National Health Plan $(p_{D} - p_{I})$, and interpret it in this context.
-        We have already checked conditions for you.
+    a.  Эрүүл мэндийн үндэсний хөтөлбөрийг дэмждэг ардчилагчид болон намын харьяалалгүй хүмүүсийн хувийн зөрүүний $(p_{D} - p_{I})$ 95%-ийн итгэлцлийн интервалыг тооцож, тухайн нөхцөлд тайлбарла.
+        Шаардлагатай нөхцөлүүдийг өмнө нь шалгасан.
 
-    b.  True or false: If we had picked a random Democrat and a random Independent at the time of this poll, it is more likely that the Democrat would support the National Health Plan than the Independent.
+    b.  Үнэн үү, худал уу? Асуулга авсан үед ардчилагч нэг хүнийг, намын харьяалалгүй нэг хүнийг санамсаргүй сонгосон бол ардчилагч нь Эрүүл мэндийн үндэсний хөтөлбөрийг дэмжих магадлал илүү өндөр.
 
 \vfill
 
 \clearpage
 
-10. **Sleep deprivation, CA vs. OR, confidence interval.** According to a report on sleep deprivation by the Centers for Disease Control and Prevention, the proportion of California residents who reported insufficient rest or sleep during each of the preceding 30 days is 8.0%, while this proportion is 8.8% for Oregon residents.
-    These data are based on simple random samples of 11,545 California and 4,691 Oregon residents.
-    Calculate a 95% confidence interval for the difference between the proportions of Californians and Oregonians who are sleep deprived and interpret it in context of the data.
+10. **Нойр дутуу байдал, Калифорни ба Орегон, итгэлцлийн интервал.** Өвчний хяналт, урьдчилан сэргийлэх төвийн тайлангаар өмнөх 30 хоногийн өдөр бүр хангалттай амарч эсвэл унтаж чадаагүй гэж мэдээлсэн хүний хувь Калифорнид 8.0%, Орегонд 8.8% байв.
+    Өгөгдлийг Калифорнийн 11,545, Орегоны 4,691 оршин суугчийн энгийн санамсаргүй түүврээс авсан.
+    Нойр дутуу Калифорни, Орегоны оршин суугчдын хувийн зөрүүний 95%-ийн итгэлцлийн интервалыг тооцож, өгөгдлийн нөхцөлд тайлбарла.
     [@data:sleepCAandOR]
 
 \vfill
 
-11. **Gender pay gap in medicine.** A study examined the average pay for men and women entering the workforce as doctors for 21 different positions.
+11. **Анагаах ухааны салбар дахь хүйсийн цалингийн зөрүү.** Эмчээр ажлын гараагаа эхэлж буй эрэгтэй, эмэгтэй хүмүүсийн дундаж цалинг 21 өөр албан тушаалаар судалжээ.
     [@LoSassoMedicineGenderPayGap]
 
-    a.  If each gender was equally paid, then we would expect about half of those positions to have men paid more than women and women would be paid more than men in the other half of positions.
-        Write appropriate hypotheses to test this scenario.
+    a.  Хоёр хүйсийн цалин адил бол албан тушаалын ойролцоогоор хагаст эрэгтэйчүүд, үлдсэн хагаст эмэгтэйчүүд илүү цалинтай байхыг хүлээнэ.
+        Энэ нөхцөлийг шалгах тохирох таамаглалуудыг бич.
 
-    b.  Men were, on average, paid more in 19 of those 21 positions.
-        Complete a hypothesis test using your hypotheses from part (a).
-
-\vfill
-
-12. **Sleep deprivation, CA vs. OR, hypothesis test.** A CDC report on sleep deprivation rates shows that the proportion of California residents who reported insufficient rest or sleep during each of the preceding 30 days is 8.0%, while this proportion is 8.8% for Oregon residents.
-    These data are based on simple random samples of 11,545 California and 4,691 Oregon residents.
-
-    a.  Conduct a hypothesis test to determine if these data provide strong evidence that the rate of sleep deprivation is different for the two states.
-        (Reminder: Check conditions)
-
-    b.  It is possible the conclusion of the test in part (a) is incorrect.
-        If this is the case, what type of error was made?
+    b.  21 албан тушаалын 19-д эрэгтэйчүүд дунджаар илүү цалин авчээ.
+        (a) хэсэгт бичсэн таамаглалаар сорил хий.
 
 \vfill
 
-13. **Is yawning contagious?** An experiment conducted by the MythBusters, a science entertainment TV program on the Discovery Channel, tested if a person can be subconsciously influenced into yawning if another person near them yawns.
-    50 people were randomly assigned to two groups: 34 to a group where a person near them yawned (treatment) and 16 to a group where there wasn't a person yawning near them (control).
-    The visualization below displays how many participants yawned in each group.[^_17-ex-inference-two-props-1]
+12. **Нойр дутуу байдал, Калифорни ба Орегон, таамаглалын сорил.** Өвчний хяналт, урьдчилан сэргийлэх төвийн тайлангаар өмнөх 30 хоногийн өдөр бүр хангалттай амарч эсвэл унтаж чадаагүй гэж мэдээлсэн хүний хувь Калифорнид 8.0%, Орегонд 8.8% байв.
+    Өгөгдлийг Калифорнийн 11,545, Орегоны 4,691 оршин суугчийн энгийн санамсаргүй түүврээс авсан.
+
+    a.  Нойр дутуу хүний хувь хоёр мужид ялгаатай гэх хүчтэй нотолгоо байгаа эсэхийг таамаглалын сорилоор тогтоо.
+        (Санамж: Нөхцөлүүдийг шалга.)
+
+    b.  (a) хэсгийн сорилын дүгнэлт буруу байж болно.
+        Тийм бол ямар төрлийн алдаа гаргасан бэ?
+
+\vfill
+
+13. **Эвшээх халдварладаг уу?** Discovery сувгийн шинжлэх ухааны зугаатай нэвтрүүлэг MythBusters ойр байгаа хүн эвшээхэд тухайн хүн өөрийн мэдэлгүй эвшээдэг эсэхийг туршжээ.
+    50 хүнийг хоёр бүлэгт санамсаргүй хуваарилжээ. 34 хүний ойролцоо өөр хүн эвшээсэн (туршилтын бүлэг), 16 хүний ойролцоо хэн ч эвшээгээгүй (хяналтын бүлэг).
+    Доорх дүрслэл бүлэг бүрд хэдэн оролцогч эвшээснийг харуулна.[^_17-ex-inference-two-props-1]
 
     ```{r}
     #| fig-asp: 0.4
@@ -365,19 +365,19 @@
       )
     ```
 
-    Suppose we are interested in estimating the difference in yawning rates between the control and treatment groups using a confidence interval.
-    Explain why we cannot construct such an interval using the normal approximation.
-    What might go wrong if we constructed the confidence interval despite this problem?
+    Хяналтын болон туршилтын бүлгийн эвшээсэн хүний хувийн зөрүүг итгэлцлийн интервалаар үнэлэхийг хүсэж байна гэж бодъё.
+    Ийм интервал байгуулахад хэвийн тархалтын ойролцоолол яагаад хэрэглэж болохгүйг тайлбарла.
+    Энэ асуудлыг үл харгалзан интервал байгуулбал ямар хүндрэл гарч болох вэ?
 
 \vfill
 
 \clearpage
 
-14. **Heart transplant success.** The Stanford University Heart Transplant Study was conducted to determine whether an experimental heart transplant program increased lifespan.
-    Each patient entering the program was officially designated a heart transplant candidate, meaning that he was gravely ill and might benefit from a new heart.
-    Patients were randomly assigned into treatment and control groups.
-    Patients in the treatment group received a transplant, and those in the control group did not.
-    The visualization below displays how many patients survived and died in each group.[^_17-ex-inference-two-props-2]
+14. **Зүрх шилжүүлэн суулгах эмчилгээний үр дүн.** Стэнфордын их сургуулийн судалгаа зүрх шилжүүлэн суулгах туршилтын хөтөлбөр өвчтөний амьдрах хугацааг уртасгасан эсэхийг тогтоох зорилготой байв.
+    Хөтөлбөрт орсон өвчтөн бүр зүрх шилжүүлэн суулгах албан ёсны нэр дэвшигч байжээ. Тэдний биеийн байдал хүнд байсан бөгөөд шинэ зүрх суулгах нь тустай байж болох байв.
+    Өвчтөнүүдийг эмчилгээний болон хяналтын бүлэгт санамсаргүй хуваарилжээ.
+    Эмчилгээний бүлгийн өвчтөнүүдэд зүрх шилжүүлэн суулгасан бол хяналтын бүлгийн өвчтөнүүдэд суулгаагүй.
+    Доорх дүрслэл бүлэг бүрд хэдэн өвчтөн амьд үлдэж, хэд нь нас барсныг харуулна.[^_17-ex-inference-two-props-2]
     [@Turnbull+Brown+Hu:1974]
 
     ```{r}
@@ -397,123 +397,123 @@
       )
     ```
 
-    Suppose we are interested in estimating the difference in survival rate between the control and treatment groups using a confidence interval.
-    Explain why we cannot construct such an interval using the normal approximation.
-    What might go wrong if we constructed the confidence interval despite this problem?
+    Хяналтын болон эмчилгээний бүлгийн амьд үлдсэн өвчтөний хувийн зөрүүг итгэлцлийн интервалаар үнэлэхийг хүсэж байна гэж бодъё.
+    Ийм интервал байгуулахад хэвийн тархалтын ойролцоолол яагаад хэрэглэж болохгүйг тайлбарла.
+    Энэ асуудлыг үл харгалзан интервал байгуулбал ямар хүндрэл гарч болох вэ?
 
 \vfill
 
-15. **Government shutdown.** The United States federal government shutdown of 2018--2019 occurred from December 22, 2018 until January 25, 2019, a span of 35 days.
-    A Survey USA poll of 614 randomly sampled Americans during this time period reported that 48% of those who make less than \$40,000 per year and 55% of those who make \$40,000 or more per year said the government shutdown has not at all affected them personally.
-    A 95% confidence interval for $(p_\text{$<$40K} - p_\text{$\ge$40K})$, where $p$ is the proportion of those who said the government shutdown has not at all affected them personally, is (-0.16, 0.02).
-    Based on this information, determine if the following statements are true or false, and explain your reasoning if you identify the statement as false.
+15. **Засгийн газрын үйл ажиллагаа зогссон нь.** АНУ-ын холбооны засгийн газрын 2018--2019 оны үйл ажиллагааны зогсолт 2018 оны 12-р сарын 22-ноос 2019 оны 1-р сарын 25 хүртэл 35 хоног үргэлжилжээ.
+    Энэ хугацаанд Survey USA санамсаргүй сонгосон 614 америк хүнээс асуухад жилд \$40,000-аас бага орлоготой хүмүүсийн 48%, \$40,000 ба түүнээс дээш орлоготой хүмүүсийн 55% нь зогсолт өөрсдөд нь огт нөлөөлөөгүй гэж хариулжээ.
+    $(p_\text{$<$40K} - p_\text{$\ge$40K})$-ийн 95%-ийн итгэлцлийн интервал (-0.16, 0.02) байна. Энд $p$ нь зогсолт өөрсдөд нь огт нөлөөлөөгүй гэж хариулсан хүний хувь юм.
+    Энэ мэдээлэлд үндэслэн дараах өгүүлбэрүүд үнэн эсвэл худал эсэхийг тодорхойл. Худал гэж үзсэн өгүүлбэрийнхээ хариуг тайлбарла.
     [@data:govtshuthown]
 
-    a.  At the 5% discernibility level, the data provide convincing evidence of a real difference in the proportion who are not affected personally between Americans who make less than \$40,000 annually and Americans who make \$40,000 annually.
+    a.  Ач холбогдлын 5%-ийн түвшинд жилд \$40,000-аас бага орлоготой болон жилд \$40,000-ын орлоготой америкчуудын дунд зогсолт өөрсдөд нь огт нөлөөлөөгүй хүмүүсийн хувь ялгаатай гэх хангалттай нотолгоог өгөгдөл өгч байна.
 
-    b.  We are 95% confident that 16% more to 2% fewer Americans who make less than \$40,000 per year are not at all personally affected by the government shutdown compared to those who make \$40,000 or more per year.
+    b.  Жилд \$40,000-аас бага орлоготой америкчуудын дунд зогсолт өөрсдөд нь огт нөлөөлөөгүй хүмүүсийн хувь \$40,000 ба түүнээс дээш орлоготой хүмүүсийнхээс 16 нэгж хувиар ихээс 2 нэгж хувиар бага хүртэл байна гэдэгт бид 95%-ийн итгэлтэй байна.
 
-    c.  A 90% confidence interval for $(p_\text{$<$40K} - p_\text{$\ge$40K})$ would be wider than the $(-0.16, 0.02)$ interval.
+    c.  $(p_\text{$<$40K} - p_\text{$\ge$40K})$-ийн 90%-ийн итгэлцлийн интервал $(-0.16, 0.02)$ интервалаас өргөн байна.
 
-    d.  A 95% confidence interval for $(p_\text{$\ge$40K} - p_\text{$<$40K})$ is (-0.02, 0.16).
+    d.  $(p_\text{$\ge$40K} - p_\text{$<$40K})$-ийн 95%-ийн итгэлцлийн интервал (-0.02, 0.16) байна.
 
 \vfill
 
 \clearpage
 
-16. **Online harassment.** A Pew Research poll asked US adults aged 18-29 and 30-49 whether they have personally experienced harassment online.
-    A 95% confidence interval for the difference between the proportions of 18-29 year-olds and 30-49 year-olds who have personally experienced harassment online $(p_{18-29} - p_{30-49})$ was calculated to be (0.115, 0.185).
-    Based on this information, determine if the following statements are true or false, and explain your reasoning for each statement you identify as false.
+16. **Цахим дарамт.** Pew Research 18–29 болон 30–49 насны АНУ-ын насанд хүрэгчдээс цахим дарамтад өртөж байсан эсэхийг асуужээ.
+    Цахим дарамтад өртөж байсан 18–29 болон 30–49 насныхны хувийн зөрүүний $(p_{18-29} - p_{30-49})$ 95%-ийн итгэлцлийн интервалыг (0.115, 0.185) гэж тооцжээ.
+    Энэ мэдээлэлд үндэслэн дараах өгүүлбэрүүд үнэн эсвэл худал эсэхийг тодорхойлж, худал гэж үзсэн өгүүлбэр бүрийнхээ хариуг тайлбарла.
     [@onlineharassment2021]
 
-    a.  We are 95% confident that the true proportion of 18-29 year-olds who have personally experienced harassment online is 11.5% to 18.5% lower than the true proportion of 30-49 year-olds who have personally experienced harassment online.
+    a.  Цахим дарамтад өртөж байсан 18–29 насныхны жинхэнэ хувь 30–49 насныхныхаас 11.5–18.5 нэгж хувиар бага гэдэгт бид 95%-ийн итгэлтэй байна.
 
-    b.  We are 95% confident that the true proportion of 18-29 year-olds who have personally experienced harassment online is 11.5% to 18.5% higher than the true proportion of 30-49 year-olds who have personally experienced harassment online.
+    b.  Цахим дарамтад өртөж байсан 18–29 насныхны жинхэнэ хувь 30–49 насныхныхаас 11.5–18.5 нэгж хувиар их гэдэгт бид 95%-ийн итгэлтэй байна.
 
-    c.  95% of random samples will produce 95% confidence intervals that include the true difference between the population proportions of 18-29 year-olds and 30-49 year-olds who have personally experienced harassment online.
+    c.  Санамсаргүй түүврийн 95%-аар байгуулсан 95%-ийн итгэлцлийн интервал нь цахим дарамтад өртөж байсан 18–29 болон 30–49 насныхны эх олонлогийн хувийн жинхэнэ зөрүүг агуулна.
 
-    d.  We can conclude that there is a discernible difference between the proportions of 18-29 year-olds and 30-49 year-olds who have personally experienced harassment online is too large to plausibly be due to chance, if in fact there is no difference between the two proportions.
+    d.  Хэрэв хоёр хувь үнэндээ адил байсан бол цахим дарамтад өртөж байсан 18–29 болон 30–49 насныхны хувийн ажиглагдсан зөрүү дан санамсаргүйгээс гарахад хэт их байна гэж дүгнэж болно.
 
-    e.  The 90% confidence interval for $(p_{18-29} - p_{30-49})$ cannot be calculated with only the information given in this exercise.
-
-\vfill
-
-17. **Decision errors and comparing proportions I.** In the following research studies, conclusions were made based on the data provided.
-    It is always possible that the analysis conclusion could be wrong, although we will almost never actually know if an error has been made or not.
-    For each study conclusion, specify which of a Type I or Type II error could have been made, and state the error in the context of the problem.
-
-    a.  The malaria vaccine was seen to be effective at lowering the rate of contracting malaria (when compared to the control vaccine).
-
-    b.  In the US population, Asian-Indian Americans and Chinese Americans are not observed to have different proportions of current smokers.
-
-    c.  There is no evidence to claim a difference in the proportion of Americans who are not affected personally by a government shutdown when comparing Americans who make less than \$40,000 annually and Americans who make \$40,000 annually.
+    e.  Зөвхөн энэ дасгалд өгсөн мэдээллээр $(p_{18-29} - p_{30-49})$-ийн 90%-ийн итгэлцлийн интервалыг тооцох боломжгүй.
 
 \vfill
 
-18. **Decision errors and comparing proportions II.** In the following research studies, conclusions were made based on the data provided.
-    It is always possible that the analysis conclusion could be wrong, although we will almost never actually know if an error has been made or not.
-    For each study conclusion, specify which of a Type I or Type II error could have been made, and state the error in the context of the problem.
+17. **Шийдвэрийн алдаа ба хувь харьцуулах нь, I.** Дараах судалгаанд өгөгдөлд үндэслэн дүгнэлт хийжээ.
+    Шинжилгээний дүгнэлт буруу байх боломж үргэлж байдаг ч алдаа гарсан эсэхийг бид бараг хэзээ ч мэдэхгүй.
+    Дүгнэлт бүрд I эсвэл II төрлийн алдааны аль нь гарсан байж болохыг зааж, алдааг тухайн бодлогын нөхцөлд тайлбарла.
 
-    a.  Of registered voters in California, the proportion who report not knowing enough to voice an opinion on whether they support off shore drilling is different across those who have a college degree and those who do not.
+    a.  Хумхаагийн вакцин хяналтын вакцинтай харьцуулахад хумхаа тусах хувийг бууруулахад үр нөлөөтэй байжээ.
 
-    b.  In comparing Californians and Oregonians, there is no evidence to support a difference in the proportion of each who are sleep deprived.
+    b.  АНУ-ын эх олонлогт одоо тамхи татдаг энэтхэг гаралтай америкчуудын хувь хятад гаралтай америкчуудынхаас ялгаатай нь ажиглагдаагүй.
+
+    c.  Жилд \$40,000-аас бага орлоготой болон жилд \$40,000-ын орлоготой америкчуудын дунд засгийн газрын үйл ажиллагааны зогсолт өөрсдөд нь нөлөөлөөгүй хүмүүсийн хувь ялгаатай гэх нотолгоо алга.
+
+\vfill
+
+18. **Шийдвэрийн алдаа ба хувь харьцуулах нь, II.** Дараах судалгаанд өгөгдөлд үндэслэн дүгнэлт хийжээ.
+    Шинжилгээний дүгнэлт буруу байх боломж үргэлж байдаг ч алдаа гарсан эсэхийг бид бараг хэзээ ч мэдэхгүй.
+    Дүгнэлт бүрд I эсвэл II төрлийн алдааны аль нь гарсан байж болохыг зааж, алдааг тухайн бодлогын нөхцөлд тайлбарла.
+
+    a.  Калифорнийн бүртгэлтэй сонгогчдоос далайн эргээс зайдуу өрөмдлөг хийхийг дэмжих эсэх талаар байр сууриа илэрхийлэхэд мэдээлэл дутмаг гэж хариулсан хүний хувь их, дээд сургуулийн зэрэгтэй болон зэрэггүй хүмүүсийн дунд ялгаатай байна.
+
+    b.  Калифорни болон Орегоны оршин суугчдыг харьцуулахад нойр дутуу хүний хувь ялгаатай гэх нотолгоо алга.
 
 \vfill
 
 \clearpage
 
-19. **Active learning.** A teacher wanting to increase the active learning component of her course is concerned about student reactions to changes she is planning to make.
-    She conducts a survey in her class, asking students whether they believe more active learning in the classroom (hands on exercises) instead of traditional lecture will helps improve their learning.
-    She does this at the beginning and end of the semester and wants to evaluate whether students' opinions have changed over the semester.
-    Can she used the methods we learned in this chapter for this analysis?
-    Explain your reasoning.
+19. **Идэвхтэй суралцахуй.** Нэг багш хичээлдээ идэвхтэй суралцах аргыг түлхүү хэрэглэхээр төлөвлөж, оюутнууд өөрчлөлтийг хэрхэн хүлээж авах бол гэж санаа зовж байна.
+    Уламжлалт лекцийн оронд хичээл дээр дадлага ажил түлхүү хийвэл суралцахад нь тустай гэж үзэж байгаа эсэхийг оюутнуудаасаа асуужээ.
+    Улирлын эхэнд болон төгсгөлд ижил асуулга авч, хугацааны явцад оюутнуудын үзэл бодол өөрчлөгдсөн эсэхийг үнэлэхийг хүсэж байна.
+    Энэ шинжилгээнд багш уг бүлэгт үзсэн аргуудыг хэрэглэж болох уу?
+    Хариултаа тайлбарла.
 
 \vfill
 
-20. **An apple a day keeps the doctor away.** A physical education teacher at a high school wanting to increase awareness on issues of nutrition and health asked her students at the beginning of the semester whether they believed the expression "an apple a day keeps the doctor away". 
-    40% of the students responded yes.
-    Throughout the semester she started each class with a discussion of a study highlighting positive effects of eating more fruits and vegetables.
-    She conducted the same apple-a-day survey at the end of the semester, and this time 60% of the students responded yes.
-    Can she used a two-proportion method from this section for this analysis?
-    Explain your reasoning.
+20. **Өдөр бүр алим идвэл эмчид очих хэрэггүй.** Хооллолт, эрүүл мэндийн мэдлэгийг дээшлүүлэх зорилготой ахлах сургуулийн биеийн тамирын багш улирлын эхэнд сурагчдаасаа «өдөр бүр алим идвэл эмчид очих хэрэггүй» гэсэн үгэнд итгэдэг эсэхийг асуужээ.
+    Сурагчдын 40% нь тийм гэж хариулжээ.
+    Улирлын турш тэр хичээл бүрээ жимс, ногоо түлхүү хэрэглэхийн ач тусыг харуулсан судалгаа хэлэлцэж эхэлдэг байв.
+    Улирлын эцэст ижил асуулгыг дахин авахад энэ удаа сурагчдын 60% нь тийм гэж хариулжээ.
+    Багш энэ шинжилгээнд уг хэсэгт үзсэн хоёр хувь харьцуулах аргыг хэрэглэж болох уу?
+    Хариултаа тайлбарла.
 
 \vfill
 
-21. **Malaria vaccine effectiveness, effect size.** A randomized controlled trial on malaria vaccine effectiveness randomly assigned 450 children intro either one of two different doses of the malaria vaccine or a control vaccine.
-    89 of 292 malaria vaccine and 106 out of 147 control vaccine children contracted malaria within 12 months after the treatment.
+21. **Хумхаагийн вакцины үр нөлөө, нөлөөний хэмжээ.** Хумхаагийн вакцины үр нөлөөг шалгах хяналттай туршилтад 450 хүүхдийг хумхаагийн вакцины хоёр өөр тунгийн аль нэгийг эсвэл хяналтын вакцин авахаар санамсаргүй хуваарилжээ.
+    Вакцин хийлгэснээс хойших 12 сард хумхаагийн вакцин авсан 292 хүүхдийн 89 нь, хяналтын вакцин авсан 147 хүүхдийн 106 нь хумхаа тусжээ.
     [@Datoo:2021]
 
-    Recall that in order to reject the null hypothesis that the two vaccines (malaria and control) are equivalent, we'd need the sample proportion to be about 2 standard errors below the hypothesized value of zero.
+    Хоёр вакцины нөлөө тэнцүү гэсэн тэг таамаглалыг няцаахын тулд түүврийн хувийн зөрүү нь таамагласан тэг утгаас ойролцоогоор хоёр стандарт алдаагаар бага байх ёстойг сана.
 
-    Say that the true difference (in the population) is given as $\delta,$ the sample sizes are the same in both groups $(n_{malaria} = n_{control}),$ and the true proportion who contract malaria on the control vaccine is $p_{control} = 0.7.$ If you ran your own study (in the future), how likely is it that you would get a difference in sample proportions that was sufficiently far from zero that you could reject under each of the conditions below.
-    (*Hint:* Use the mathematical model.)
+    Эх олонлогийн жинхэнэ зөрүү $\delta,$ хоёр бүлгийн түүврийн хэмжээ ижил $(n_{malaria} = n_{control}),$ хяналтын бүлэгт хумхаа тусах жинхэнэ хувь $p_{control} = 0.7.$ гэж бодъё. Ирээдүйд өөрийн судалгаа явуулбал доорх нөхцөл бүрд түүврийн хувийн зөрүү тэгээс хангалттай хол гарч, тэг таамаглалыг няцаах боломж хэр их байх вэ?
+    (*Санамж:* Математик загварыг ашигла.)
 
-    a.  $\delta = -0.1$ and $n_{malaria} = n_{control} = 20$
+    a.  $\delta = -0.1$ ба $n_{malaria} = n_{control} = 20$
 
-    b.  $\delta = -0.4$ and $n_{malaria} = n_{control} = 20$
+    b.  $\delta = -0.4$ ба $n_{malaria} = n_{control} = 20$
 
-    c.  $\delta = -0.1$ and $n_{malaria} = n_{control} = 100$
+    c.  $\delta = -0.1$ ба $n_{malaria} = n_{control} = 100$
 
-    d.  $\delta = -0.4$ and $n_{malaria} = n_{control} = 100$
+    d.  $\delta = -0.4$ ба $n_{malaria} = n_{control} = 100$
 
-    e.  What can you conclude about values of $\delta$ and the sample size?
+    e.  $\delta$-ийн утга болон түүврийн хэмжээний талаар юу гэж дүгнэж болох вэ?
 
 \vfill
 
-22. **Diabetes and unemployment.** A Gallup poll surveyed Americans about their employment status and whether they have diabetes.
-    The survey results indicate that 1.5% of the 47,774 employed (full or part time) and 2.5% of the 5,855 unemployed 18-29 year-olds have diabetes.
+22. **Чихрийн шижин ба ажилгүйдэл.** Gallup санал асуулгаар америкчуудаас ажил эрхлэлт, чихрийн шижинтэй эсэхийг асуужээ.
+    Асуулгаар 18–29 насны бүтэн эсвэл хагас цагаар ажилладаг 47,774 хүний 1.5%, ажилгүй 5,855 хүний 2.5% нь чихрийн шижинтэй гэж гарчээ.
     [@data:employmentDiabetes]
 
-    a.  Create a two-way table presenting the results of this study.
+    a.  Судалгааны үр дүнг харуулах хоёр талт хүснэгт байгуул.
 
-    b.  State appropriate hypotheses to test for difference in proportions of diabetes between employed and unemployed Americans.
+    b.  Ажилтай болон ажилгүй америкчуудын дунд чихрийн шижинтэй хүний хувь ялгаатай эсэхийг шалгах тохирох таамаглалуудыг бич.
 
-    c.  The sample difference is about 1%.
-        If we completed the hypothesis test, we would find that the p-value is very small (about 0), meaning the difference is statistically discernible.
-        Use this result to explain the difference between statistically discernible and practically important findings.
+    c.  Түүврийн хувийн зөрүү ойролцоогоор 1 нэгж хувь байна.
+        Таамаглалын сорил хийвэл p-утга маш бага (ойролцоогоор 0) гарна. Иймээс зөрүү статистикийн хувьд ялгарахуйц байна.
+        Энэ үр дүнг ашиглан статистикийн хувьд ялгарахуйц ба бодит ач холбогдолтой үр дүнгийн ялгааг тайлбарла.
 
 \vfill
 
-[^_17-ex-inference-two-props-1]: The [`yawn`](http://openintrostat.github.io/openintro/reference/yawn.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_17-ex-inference-two-props-1]: Энэ дасгалд ашигласан [`yawn`](http://openintrostat.github.io/openintro/reference/yawn.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.
 
-[^_17-ex-inference-two-props-2]: The [`heart_transplant`](http://openintrostat.github.io/openintro/reference/heart_transplant.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_17-ex-inference-two-props-2]: Энэ дасгалд ашигласан [`heart_transplant`](http://openintrostat.github.io/openintro/reference/heart_transplant.html) өгөгдөл [**openintro**](http://openintrostat.github.io/openintro) R багцад бий.

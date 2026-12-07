@@ -1,7 +1,7 @@
-1.  **Area under the curve, Part I.** What percent of a standard normal distribution $N(\mu=0, \sigma=1)$ is found in each region denoted by a $Z$ inequality below?
-    Be sure to draw a graph.
-    In the text above, we used R to calculate normal probabilities.
-    You might choose to use a different source, such as a [Shiny App](https://openintro.shinyapps.io/dist_calc/) or a normal table.
+1.  **Муруйн доорх талбай, I хэсэг.** Стандарт нормаль тархалт $N(\mu=0, \sigma=1)$-ийн хэдэн хувь нь доорх $Z$ тэнцэтгэл бишээр заасан муж бүрт оршдог вэ?
+    Заавал график зурна уу.
+    Дээрх бичвэрт бид нормаль магадлалыг тооцоолохдоо R хэрэглэсэн.
+    Та [Shiny App](https://openintro.shinyapps.io/dist_calc/) эсвэл нормаль тархалтын хүснэгт гэх мэт өөр эх сурвалж сонгож болно.
 
     a.  $Z < -1.35$
 
@@ -13,10 +13,10 @@
 
 \vfill
 
-2.  **Area under the curve, Part II.** What percent of a standard normal distribution $N(\mu=0, \sigma=1)$ is found in each region denoted by a $Z$ inequality below?
-    Be sure to draw a graph.
-    In the text above, we used R to calculate normal probabilities.
-    You might choose to use a different source, such as a [Shiny App](https://openintro.shinyapps.io/dist_calc/) or a normal table.
+2.  **Муруйн доорх талбай, II хэсэг.** Стандарт нормаль тархалт $N(\mu=0, \sigma=1)$-ийн хэдэн хувь нь доорх $Z$ тэнцэтгэл бишээр заасан муж бүрт оршдог вэ?
+    Заавал график зурна уу.
+    Дээрх бичвэрт бид нормаль магадлалыг тооцоолохдоо R хэрэглэсэн.
+    Та [Shiny App](https://openintro.shinyapps.io/dist_calc/) эсвэл нормаль тархалтын хүснэгт гэх мэт өөр эх сурвалж сонгож болно.
 
     a.  $Z > -1.13$
 
@@ -28,255 +28,255 @@
 
 \vfill
 
-3.  **GRE scores, Z scores.** Sophia who took the Graduate Record Examination (GRE) scored 160 on the Verbal Reasoning section and 157 on the Quantitative Reasoning section.
-    The mean score for Verbal Reasoning section for all test takers was 151 with a standard deviation of 7, and the mean score for the Quantitative Reasoning was 153 with a standard deviation of 7.67.
-    Suppose that both distributions are nearly normal.
-    Use the information to compute each of the following.
-    In the text above, we used R to calculate normal probabilities.
-    You might choose to use a different source, such as a [Shiny App](https://openintro.shinyapps.io/dist_calc/) or a normal table.
+3.  **GRE оноо, Z оноо.** Төгсөлтийн судалгааны шалгалтад (GRE) орсон Софи Үгийн сэтгэлгээний хэсэгт 160, Тооны сэтгэлгээний хэсэгт 157 оноо авсан.
+    Бүх шалгуулагчдын Үгийн сэтгэлгээний хэсгийн дундаж оноо 151, стандарт хазайлт 7, харин Тооны сэтгэлгээний дундаж оноо 153, стандарт хазайлт 7.67 байв.
+    Хоёр тархалт хоёулаа бараг нормаль гэж үзье.
+    Мэдээллийг ашиглан дараах бүрийг тооцоол.
+    Дээрх бичвэрт бид нормаль магадлалыг тооцоолохдоо R хэрэглэсэн.
+    Та [Shiny App](https://openintro.shinyapps.io/dist_calc/) эсвэл нормаль тархалтын хүснэгт гэх мэт өөр эх сурвалж сонгож болно.
 
-    a.  Write down the short-hand for each of the two normal distributions.
+    a.  Хоёр нормаль тархалт тус бүрийн товчилсон тэмдэглэгээг бич.
 
-    b.  What is Sophia's Z score on the Verbal Reasoning section?
-        On the Quantitative Reasoning section?
-        Draw a standard normal distribution curve and mark the two Z scores.
+    b.  Софийн Үгийн сэтгэлгээний хэсэг дэх Z оноо хэд вэ?
+        Тооны сэтгэлгээний хэсэгт хэд вэ?
+        Стандарт нормаль тархалтын муруйг зурж, хоёр Z оноог тэмдэглэ.
 
-    c.  What do the Z scores tell you?
+    c.  Z оноонууд юуг хэлж байна вэ?
 
-    d.  Relative to others, which section did Sophia do better on?
+    d.  Бусадтай харьцуулахад Софи аль хэсэгт илүү сайн хийсэн бэ?
 
-    e.  Find her percentile scores for each of the two exams.
+    e.  Шалгалт тус бүрийн түүний хувийн оноог ол.
 
-    f.  What percent of the test takers did better than her on the Verbal Reasoning section?
-        On the Quantitative Reasoning section?
+    f.  Шалгуулагчдын хэдэн хувь нь Үгийн сэтгэлгээний хэсэгт түүнээс илүү сайн хийсэн бэ?
+        Тооны сэтгэлгээний хэсэгт?
 
-    g.  Explain why simply comparing raw scores from the two sections could lead to an incorrect conclusion as to which section a student did better on.
+    g.  Хоёр хэсгийн түүхий оноог харьцуулах нь оюутан аль хэсэгт илүү сайн хийсэн талаар буруу дүгнэлтэд хүргэж болох шалтгааныг тайлбарла.
 
-    h.  If the distributions of the scores on these exams are not nearly normal, would your answers to parts (b) - (f) change?
-        Explain your reasoning.
+    h.  Эдгээр шалгалтын онооны тархалтууд бараг нормаль биш бол (b) - (f) хэсгүүдийн хариулт өөрчлөгдөх үү?
+        Үндэслэлээ тайлбарла.
 
 
 \vfill
 
 \clearpage
 
-4.  **Triathlon times, Z scores.** In triathlons, it is common for racers to be placed into age and gender groups.
-    Two friends, Leo and Mary, both completed the Hermosa Beach Triathlon, where Leo competed in the "Men, Ages 30 - 34" group and Mary competed in the "Women, Ages 25 - 29" group.
-    Leo completed the race in 1:22:28 (4948 seconds), while Mary completed the race in 1:31:53 (5513 seconds).
-    We can see that Leo finished faster, but they are curious about how they did within their respective groups.
-    Can you help them?
-    Below is some information on the performance of their groups.
-    Use the information to compute each of the following.
-    In the text above, we used R to calculate normal probabilities.
-    You might choose to use a different source, such as a [Shiny App](https://openintro.shinyapps.io/dist_calc/) or a normal table.
+4.  **Триатлоны хугацаа, Z оноо.** Триатлонд тамирчдыг нас, хүйсээр бүлэглэх нь түгээмэл.
+    Лео, Мэри хоёр найз Хермоса Бичийн триатлонд оролцсон бөгөөд Лео "Эрэгтэй, 30 - 34 нас", Мэри "Эмэгтэй, 25 - 29 нас" бүлэгт өрсөлдсөн.
+    Лео уралдааныг 1:22:28 (4948 секунд), Мэри 1:31:53 (5513 секунд)-д дуусгасан.
+    Лео илүү хурдан барианд орсныг бид харж байгаа ч тэд өөр өөрийн бүлэгтээ ямар байр эзэлснийг мэдэхийг хүсэж байна.
+    Та тэдэнд туслаж чадах уу?
+    Доор тэдний бүлгүүдийн гүйцэтгэлийн тухай мэдээлэл байна.
+    Мэдээллийг ашиглан дараах бүрийг тооцоол.
+    Дээрх бичвэрт бид нормаль магадлалыг тооцоолохдоо R хэрэглэсэн.
+    Та [Shiny App](https://openintro.shinyapps.io/dist_calc/) эсвэл нормаль тархалтын хүснэгт гэх мэт өөр эх сурвалж сонгож болно.
     
     \vspace{-1mm}
 
-    -   The finishing times of the "Men, Ages 30 - 34" group has a mean of 4313 seconds with a standard deviation of 583 seconds.
+    -   "Эрэгтэй, 30 - 34 нас" бүлгийн барианд орсон хугацааны дундаж нь 4313 секунд, стандарт хазайлт нь 583 секунд.
 
-    -   The finishing times of the "Women, Ages 25 - 29" group has a mean of 5261 seconds with a standard deviation of 807 seconds.
+    -   "Эмэгтэй, 25 - 29 нас" бүлгийн барианд орсон хугацааны дундаж нь 5261 секунд, стандарт хазайлт нь 807 секунд.
 
-    -   The distributions of finishing times for both groups are approximately Normal.\
-        Remember: a better performance corresponds to a faster finish.
+    -   Хоёр бүлгийн барианд орсон хугацааны тархалт ойролцоогоор нормаль.\
+        Санаарай: илүү сайн гүйцэтгэл нь илүү хурдан барианд орсонтой тохирно.
 
-    a.  Write down the short-hand for the two normal distributions.
+    a.  Хоёр нормаль тархалтын товчилсон тэмдэглэгээг бич.
 
-    b.  What are the Z scores for each of Leo's and Mary's finishing times?
-        What do the Z scores tell you?
+    b.  Лео болон Мэри хоёрын барианд орсон хугацааны Z оноо тус бүр хэд вэ?
+        Z оноонууд юуг хэлж байна вэ?
 
-    c.  Did Leo or Mary rank better in their respective group?
-        Explain your reasoning.
+    c.  Лео эсвэл Мэри өөр өөрийн бүлэгтээ аль нь илүү сайн байр эзэлсэн бэ?
+        Үндэслэлээ тайлбарла.
 
-    d.  What percent of the triathletes did Leo finish faster than in his group?
+    d.  Лео өөрийн бүлгийн триатлончдын хэдэн хувиас нь хурдан барианд орсон бэ?
 
-    e.  What percent of the triathletes did Mary finish faster than in her group?
+    e.  Мэри өөрийн бүлгийн триатлончдын хэдэн хувиас нь хурдан барианд орсон бэ?
 
-    f.  If the distributions of finishing times are not nearly normal, would your answers to parts (b) -- (e) change?
-        Explain your reasoning.
-
-\vfill
-
-5.  **GRE scores, cutoffs.** Consider the previous two distributions for GRE scores: $N(\mu=151, \sigma=7)$ for the Verbal Reasoning part of the exam and $N(\mu=153, \sigma=7.67)$ for the Quantitative Reasoning part.
-    Use the information to compute each of the following.
-    In the text above, we used R to calculate normal probabilities.
-    You might choose to use a different source, such as a [Shiny App](https://openintro.shinyapps.io/dist_calc/) or a normal table.
-
-    a.  The score of a student who scored in the $80^{th}$ percentile on the Quantitative Reasoning section.
-
-    b.  The score of a student who scored worse than 70% of test takers in the Verbal Reasoning section.
+    f.  Барианд орсон хугацааны тархалтууд бараг нормаль биш бол (b) -- (e) хэсгүүдийн хариулт өөрчлөгдөх үү?
+        Үндэслэлээ тайлбарла.
 
 \vfill
 
-6.  **Triathlon times, cutoffs.** Recall the two different distributions for triathlon times: $N(\mu=4313, \sigma=583)$ for "Men, Ages 30 - 34" and $N(\mu=5261, \sigma=807)$ for the "Women, Ages 25 - 29" group.
-    Times are listed in seconds.
-    Use this information to compute each of the following.
-    In the text above, we used R to calculate normal probabilities.
-    You might choose to use a different source, such as a [Shiny App](https://openintro.shinyapps.io/dist_calc/) or a normal table.
+5.  **GRE оноо, босго.** GRE онооны өмнөх хоёр тархалтыг авч үзье: шалгалтын Үгийн сэтгэлгээний хэсэгт $N(\mu=151, \sigma=7)$, Тооны сэтгэлгээний хэсэгт $N(\mu=153, \sigma=7.67)$.
+    Мэдээллийг ашиглан дараах бүрийг тооцоол.
+    Дээрх бичвэрт бид нормаль магадлалыг тооцоолохдоо R хэрэглэсэн.
+    Та [Shiny App](https://openintro.shinyapps.io/dist_calc/) эсвэл нормаль тархалтын хүснэгт гэх мэт өөр эх сурвалж сонгож болно.
 
-    a.  The cutoff time for the fastest 5% of athletes in the men's group, i.e., those who took the shortest 5% of time to finish.
+    a.  Тооны сэтгэлгээний хэсэгт $80^{th}$ хувьд орсон оюутны оноо.
 
-    b.  The cutoff time for the slowest 10% of athletes in the women's group.
+    b.  Үгийн сэтгэлгээний хэсэгт шалгуулагчдын 70%-иас муу оноо авсан оюутны оноо.
 
 \vfill
 
-7.  **LA weather, Fahrenheit.** The average daily high temperature in June in LA is 77$^\circ$ F with a standard deviation of 5$^\circ$ F.
-    Suppose that the temperatures in June closely follow a normal distribution.
-    Use the information to compute each of the following.
-    In the text above, we used R to calculate normal probabilities.
-    You might choose to use a different source, such as a [Shiny App](https://openintro.shinyapps.io/dist_calc/) or a normal table.
+6.  **Триатлоны хугацаа, босго.** Триатлоны хугацааны хоёр өөр тархалтыг санаарай: "Эрэгтэй, 30 - 34 нас" бүлэгт $N(\mu=4313, \sigma=583)$, "Эмэгтэй, 25 - 29 нас" бүлэгт $N(\mu=5261, \sigma=807)$.
+    Хугацааг секундээр өгсөн.
+    Энэ мэдээллийг ашиглан дараах бүрийг тооцоол.
+    Дээрх бичвэрт бид нормаль магадлалыг тооцоолохдоо R хэрэглэсэн.
+    Та [Shiny App](https://openintro.shinyapps.io/dist_calc/) эсвэл нормаль тархалтын хүснэгт гэх мэт өөр эх сурвалж сонгож болно.
 
-    a.  What is the probability of observing an 83$^\circ$ F temperature or higher in LA during a randomly chosen day in June?
+    a.  Эрэгтэй бүлгийн хамгийн хурдан 5% тамирчдын босго хугацаа, өөрөөр хэлбэл барианд орохдоо хамгийн богино 5% хугацаа зарцуулсан тамирчид.
 
-    b.  How cool are the coldest 10% of the days (days with lowest high temperature) during June in LA?
+    b.  Эмэгтэй бүлгийн хамгийн удаан 10% тамирчдын босго хугацаа.
+
+\vfill
+
+7.  **Лос Анжелесийн цаг агаар, Фаренгейт.** Лос Анжелес дахь 6-р сарын өдрийн дээд температурын дундаж 77$^\circ$ F, стандарт хазайлт 5$^\circ$ F байна.
+    6-р сарын температур нормаль тархалтыг сайтар дагана гэж үзье.
+    Мэдээллийг ашиглан дараах бүрийг тооцоол.
+    Дээрх бичвэрт бид нормаль магадлалыг тооцоолохдоо R хэрэглэсэн.
+    Та [Shiny App](https://openintro.shinyapps.io/dist_calc/) эсвэл нормаль тархалтын хүснэгт гэх мэт өөр эх сурвалж сонгож болно.
+
+    a.  6-р сарын санамсаргүйгээр сонгосон нэг өдөр Лос Анжелест 83$^\circ$ F буюу түүнээс дээш температур ажиглагдах магадлал хэд вэ?
+
+    b.  Лос Анжелесийн 6-р сарын хамгийн хүйтэн 10% өдрүүд (дээд температур нь хамгийн бага өдрүүд) хэр хүйтэн байдаг вэ?
 
 \vfill
 
 \clearpage
 
-8.  **CAPM.** The Capital Asset Pricing Model (CAPM) is a financial model that assumes returns on a portfolio are normally distributed.
-    Suppose a portfolio has an average annual return of 14.7% (i.e., an average gain of 14.7%) with a standard deviation of 33%.
-    A return of 0% means the value of the portfolio doesn't change, a negative return means that the portfolio loses money, and a positive return means that the portfolio gains money.
+8.  **CAPM.** Хөрөнгийн үнэлгээний загвар (CAPM) нь багцын өгөөж нормаль тархалттай гэж үздэг санхүүгийн загвар юм.
+    Нэг багцын жилийн дундаж өгөөж 14.7% (өөрөөр хэлбэл дунджаар 14.7%-ийн ашиг), стандарт хазайлт 33% гэе.
+    0%-ийн өгөөж нь багцын үнэ цэнэ өөрчлөгдөхгүй гэсэн үг, сөрөг өгөөж нь багц мөнгө алдаж байна, эерэг өгөөж нь багц мөнгө олж байна гэсэн үг.
 
-    a.  What percent of years does this portfolio lose money, i.e., have a return less than 0%?
+    a.  Энэ багц жилүүдийн хэдэн хувьд мөнгө алддаг вэ, өөрөөр хэлбэл 0%-иас бага өгөөжтэй байдаг вэ?
 
-    b.  What is the cutoff for the highest 15% of annual returns with this portfolio?
-
-\vfill
-
-9.  **LA weather, Celsius.** Recall the set-up that average daily high temperature in June in LA is 77$^\circ$ F with a standard deviation of 5$^\circ$ F, and it can be assumed that the high temperatures follow a normal distribution.
-    We use the following equation to convert $^\circ$F (Fahrenheit) to $^\circ$C (Celsius): $C = (F - 32) \times \frac{5}{9}.$
-
-    a.  Write the probability model for the distribution of temperature in $^\circ$C in June in LA.
-
-    b.  What is the probability of observing a 28$^\circ$ C (which roughly corresponds to 83$^\circ$ F) temperature or higher in June in LA?
-        Calculate using the $^\circ$C model from part (a).
-
-    c.  Did you get the same answer or different answers in part (b) of this question and part (a) of the previous question on the LA weather?
-        Are you surprised?
-        Explain.
-
-    d.  Estimate the IQR of the temperatures (in $^\circ$C) in June in LA.
+    b.  Энэ багцын жилийн өгөөжийн хамгийн өндөр 15%-ийн босго хэд вэ?
 
 \vfill
 
-10. **Find the SD.** Find the standard deviation of the distribution in the following situations.
+9.  **Лос Анжелесийн цаг агаар, Цельсий.** Лос Анжелес дахь 6-р сарын өдрийн дээд температурын дундаж 77$^\circ$ F, стандарт хазайлт 5$^\circ$ F бөгөөд дээд температур нормаль тархалттай гэж үзэж болохыг санаарай.
+    $^\circ$F (Фаренгейт)-ийг $^\circ$C (Цельсий) руу хөрвүүлэхэд дараах тэгшитгэлийг хэрэглэнэ: $C = (F - 32) \times \frac{5}{9}.$
 
-    a.  MENSA is an organization whose members have IQs in the top 2% of the population.
-        IQs are normally distributed with mean 100, and the minimum IQ score required for admission to MENSA is 132.
+    a.  Лос Анжелесийн 6-р сарын температурын $^\circ$C-ээр илэрхийлсэн тархалтын магадлалын загварыг бич.
 
-    b.  Cholesterol levels for women aged 20 to 34 follow an approximately normal distribution with mean 185 milligrams per deciliter (mg/dl).
-        Women with cholesterol levels above 220 mg/dl are considered to have high cholesterol and about 18.5% of women fall into this category.
+    b.  Лос Анжелесийн 6-р сард 28$^\circ$ C (ойролцоогоор 83$^\circ$ F-тэй тэнцэх) буюу түүнээс дээш температур ажиглагдах магадлал хэд вэ?
+        (a) хэсгийн $^\circ$C загварыг ашиглан тооцоол.
+
+    c.  Лос Анжелесийн цаг агаарын тухай өмнөх асуултын (a) хэсэг болон энэ асуултын (b) хэсэгт та ижил хариулт гарсан уу, өөр хариулт гарсан уу?
+        Та гайхаж байна уу?
+        Тайлбарла.
+
+    d.  Лос Анжелесийн 6-р сарын температурын (°C-ээр) IQR-ийг тооцоол.
 
 \vfill
 
-11. **Chronic illness.** In 2013, the Pew Research Foundation reported that "45% of U.S. adults report that they live with one or more chronic conditions".
-    However, this value was based on a sample, so it may not be a perfect estimate for the population parameter of interest on its own.
-    The study reported a standard error of about 1.2%, and a normal model may reasonably be used in this setting.
+10. **СХ-ийг ол.** Дараах нөхцөлд тархалтын стандарт хазайлтыг ол.
 
-    a.  Create a 95% confidence interval for the proportion of U.S. adults who live with one or more chronic conditions.
-        Also interpret the confidence interval in the context of the study.
+    a.  MENSA нь IQ нь популяцийн дээд 2%-д ордог хүмүүс гишүүн болдог байгууллага юм.
+        IQ нормаль тархалттай, дундаж нь 100 бөгөөд MENSA-д элсэхэд шаардагдах хамгийн бага IQ оноо 132 байна.
+
+    b.  20-иос 34 насны эмэгтэйчүүдийн холестерины түвшин дундаж нь децилитрт 185 миллиграмм (mg/dl) байх ойролцоогоор нормаль тархалтыг дагадаг.
+        Холестерины түвшин 220 mg/dl-ээс дээш эмэгтэйчүүдийг өндөр холестеринтэй гэж үздэг бөгөөд эмэгтэйчүүдийн ойролцоогоор 18.5% нь энэ ангилалд ордог.
+
+\vfill
+
+11. **Архаг өвчин.** 2013 онд Pew Research Foundation "АНУ-ын насанд хүрэгчдийн 45% нь нэг буюу хэд хэдэн архаг өвчинтэй амьдарч байна гэж мэдээлдэг" гэж тайлагнасан.
+    Гэхдээ энэ утга түүвэрт тулгуурласан тул сонирхож буй популяцийн параметрийн төгс үнэлгээ биш байж магадгүй.
+    Судалгаа ойролцоогоор 1.2%-ийн стандарт алдааг тайлагнасан бөгөөд энэ нөхцөлд нормаль загварыг үндэслэлтэйгээр хэрэглэж болно.
+
+    a.  Нэг буюу хэд хэдэн архаг өвчинтэй амьдарч буй АНУ-ын насанд хүрэгчдийн харьцааны 95%-ийн итгэх интервалыг байгуул.
+        Мөн итгэх интервалыг судалгааны контекстэд тайлбарла.
         [@data:pewdiagnosis:2013]
 
-    b.  Identify each of the following statements as true or false.
-        Provide an explanation to justify each of your answers.
+    b.  Дараах мэдэгдэл бүрийг үнэн эсвэл худал гэж тодорхойл.
+        Хариулт бүрийнхээ үндэслэлийг тайлбарла.
 
-        i.  We can say with certainty that the confidence interval from part (a) contains the true percentage of U.S. adults who suffer from a chronic illness.
+        i.  (a) хэсгийн итгэх интервал нь архаг өвчнөөр шаналж буй АНУ-ын насанд хүрэгчдийн жинхэнэ хувийг агуулдаг гэдгийг бид баттай хэлж чадна.
 
-        ii. If we repeated this study 1,000 times and constructed a 95% confidence interval for each study, then approximately 950 of those confidence intervals would contain the true fraction of U.S. adults who suffer from chronic illnesses.
+        ii. Хэрэв бид энэ судалгааг 1,000 удаа давтаж, судалгаа бүрт 95%-ийн итгэх интервал байгуулбал тэдгээр итгэх интервалын ойролцоогоор 950 нь архаг өвчнөөр шаналж буй АНУ-ын насанд хүрэгчдийн жинхэнэ хувийг агуулна.
 
-        iii. The poll provides statistically discernible evidence (at the $\alpha = 0.05$ level) that the percentage of U.S. adults who suffer from chronic illnesses is below 50%.
+        iii. Санал асуулга нь архаг өвчнөөр шаналж буй АНУ-ын насанд хүрэгчдийн хувь 50%-иас доогуур гэсэн статистикийн хувьд ялгарах нотолгоог ($\alpha = 0.05$ түвшинд) өгч байна.
 
-        iv. Since the standard error is 1.2%, only 1.2% of people in the study communicated uncertainty about their answer.
+        iv. Стандарт алдаа 1.2% учраас судалгаанд оролцогчдын зөвхөн 1.2% нь хариултынхаа талаар эргэлзээтэй байгаагаа илэрхийлсэн.
 
 \vfill
 
 \clearpage
 
-12. **Social media users and news, mathematical model.** A poll conducted in 2022 found that 50% of U.S. adults (i.e., a proportion of 0.5) get news from social media sometimes or often.
-    The standard error for this estimate was 0.5% (i.e., 0.005), and a normal distribution may be used to model the sample proportion.
+12. **Нийгмийн сүлжээний хэрэглэгчид ба мэдээ, математик загвар.** 2022 онд явуулсан санал асуулгаар АНУ-ын насанд хүрэгчдийн 50% (өөрөөр хэлбэл 0.5 харьцаа) нь нийгмийн сүлжээнээс мэдээ заримдаа эсвэл байнга авдаг болохыг тогтоосон.
+    Энэ үнэлгээний стандарт алдаа 0.5% (өөрөөр хэлбэл 0.005) байсан бөгөөд түүврийн харьцааг загварчлахад нормаль тархалтыг хэрэглэж болно.
     [@data:socialmedianews:2022]
 
-    a.  Construct a 99% confidence interval for the fraction of U.S. adults who get news on social media sometimes or often, and interpret the confidence interval in context.
+    a.  Нийгмийн сүлжээнээс мэдээ заримдаа эсвэл байнга авдаг АНУ-ын насанд хүрэгчдийн хувьд 99%-ийн итгэх интервал байгуулж, итгэх интервалыг контекстэд нь тайлбарла.
 
-    b.  Identify each of the following statements as true or false.
-        Provide an explanation to justify each of your answers.
+    b.  Дараах мэдэгдэл бүрийг үнэн эсвэл худал гэж тодорхойл.
+        Хариулт бүрийнхээ үндэслэлийг тайлбарла.
 
-        i.  The data provide statistically discernible evidence that more than half of U.S. adults users get news through social media sometimes or often.
-            Use a discernibility level of $\alpha = 0.01$.
+        i.  Өгөгдөл нь АНУ-ын насанд хүрэгч хэрэглэгчдийн хагасаас илүү нь нийгмийн сүлжээгээр дамжуулан мэдээ заримдаа эсвэл байнга авдаг гэсэн статистикийн хувьд ялгарах нотолгоог өгч байна.
+            $\alpha = 0.01$ ялгарах түвшинг хэрэглэ.
 
-        ii. Since the standard error is 0.5%, we can conclude that 99.5% of all U.S. adults users were included in the study.
+        ii. Стандарт алдаа 0.5% учраас АНУ-ын насанд хүрэгч бүх хэрэглэгчдийн 99.5% нь судалгаанд хамрагдсан гэж дүгнэж болно.
 
-        iii. If we want to reduce the standard error of the estimate, we should collect less data.
+        iii. Үнэлгээний стандарт алдааг багасгахыг хүсвэл бид бага өгөгдөл цуглуулах ёстой.
 
-        iv. If we construct a 90% confidence interval for the percentage of U.S. adults who get news through social media sometimes or often, the resulting confidence interval will be wider than a corresponding 99% confidence interval.
-
-\vfill
-
-13. **Interpreting a Z score from a sample proportion.** Suppose that you conduct a hypothesis test about a population proportion and calculate the Z score to be 0.47.
-    Which of the following is the best interpretation of this value?
-    For the problems which are not a good interpretation, indicate the statistical idea being described.[^_13-ex-foundations-mathematical-1]
-
-    a.  The probability is 0.47 that the null hypothesis is true.
-
-    b.  If the null hypothesis were true, the probability would be 0.47 of obtaining a sample proportion as far as observed from the hypothesized value of the population proportion.
-
-    c.  The sample proportion is 0.47 standard errors greater than the hypothesized value of the population proportion.
-
-    d.  The sample proportion is equal to 0.47 times the standard error.
-
-    e.  The sample proportion is 0.47 away from the hypothesized value of the population.
-
-    f.  The sample proportion is 0.47.
+        iv. Хэрэв бид нийгмийн сүлжээгээр дамжуулан мэдээ заримдаа эсвэл байнга авдаг АНУ-ын насанд хүрэгчдийн хувьд 90%-ийн итгэх интервал байгуулбал гарсан итгэх интервал нь харгалзах 99%-ийн итгэх интервалаас өргөн байна.
 
 \vfill
 
-14. **Mental health.** The General Social Survey asked the question: "For how many days during the past 30 days was your mental health, which includes stress, depression, and problems with emotions, not good?" Based on responses from 1,151 US residents, the survey reported a 95% confidence interval of 3.40 to 4.24 days in 2010.
+13. **Түүврийн харьцаанаас гарсан Z оноог тайлбарлах.** Та популяцийн харьцааны талаар таамаглал шалгаж, Z оноог 0.47 гэж тооцсон гэе.
+    Дараах зүйлсийн аль нь энэ утгын хамгийн сайн тайлбар вэ?
+    Сайн тайлбар биш асуултуудын хувьд тайлбарлагдаж буй статистикийн ойлголтыг заа.[^_13-ex-foundations-mathematical-1]
 
-    a.  Interpret this interval in context of the data.
+    a.  Тэг таамаглал үнэн байх магадлал 0.47.
 
-    b.  What does "95% confident" mean?
-        Explain in the context of the application.
+    b.  Хэрэв тэг таамаглал үнэн бол популяцийн харьцааны таамагласан утгаас ажиглагдсан хэмжээгээр хол түүврийн харьцаа гарах магадлал 0.47 байна.
 
-    c.  Suppose the researchers think a 99% confidence level would be more appropriate for this interval.
-        Will this new interval be smaller or wider than the 95% confidence interval?
+    c.  Түүврийн харьцаа нь популяцийн харьцааны таамагласан утгаас 0.47 стандарт алдаагаар их байна.
 
-    d.  If a new survey were to be done with 500 Americans, do you think the standard error of the estimate be larger, smaller, or about the same.
+    d.  Түүврийн харьцаа нь стандарт алдааны 0.47 дахин тэнцүү.
+
+    e.  Түүврийн харьцаа нь популяцийн таамагласан утгаас 0.47-оор зөрж байна.
+
+    f.  Түүврийн харьцаа 0.47 байна.
+
+\vfill
+
+14. **Сэтгэцийн эрүүл мэнд.** Нийгмийн ерөнхий судалгаа (General Social Survey) дараах асуултыг асуусан: "Сүүлийн 30 хоногийн хэд хоногт таны сэтгэцийн эрүүл мэнд, үүнд стресс, сэтгэлийн гүн хямрал болон сэтгэл хөдлөлийн асуудлууд багтана, сайн биш байсан бэ?" АНУ-ын 1,151 оршин суугчийн хариултад үндэслэн судалгаа 2010 онд 3.40-өөс 4.24 хоногийн 95%-ийн итгэх интервал тайлагнасан.
+
+    a.  Энэ интервалыг өгөгдлийн контекстэд тайлбарла.
+
+    b.  "95% итгэлтэй" гэдэг нь юу гэсэн үг вэ?
+        Хэрэглээний контекстэд тайлбарла.
+
+    c.  Судлаачид энэ интервалд 99%-ийн итгэлийн түвшин илүү тохиромжтой гэж үзсэн гэе.
+        Энэ шинэ интервал 95%-ийн итгэх интервалаас нарийн уу, өргөн үү?
+
+    d.  Хэрэв 500 америк хүнтэй шинэ судалгаа хийвэл үнэлгээний стандарт алдаа илүү их, илүү бага эсвэл ойролцоо байх болов уу?
 
 \vfill
 
 \clearpage
 
-15. **Repeated water samples.** A nonprofit wants to understand the fraction of households that have elevated levels of lead in their drinking water.
-    They expect at least 5% of homes will have elevated levels of lead, but not more than about 30%.
-    They randomly sample 800 homes and work with the owners to retrieve water samples, and they compute the fraction of these homes with elevated lead levels.
-    They repeat this 1,000 times and build a distribution of sample proportions.
+15. **Давтан авсан усны дээж.** Ашгийн бус байгууллага өрхүүдийн ундны усанд хар тугалганы түвшин өндөр байгаа өрхийн хувийг ойлгохыг хүсэж байна.
+    Тэд ядаж 5% гэрт хар тугалганы түвшин өндөр байх, гэхдээ ойролцоогоор 30%-иас хэтрэхгүй гэж найдаж байна.
+    Тэд 800 гэрийг санамсаргүйгээр түүвэрлэж, эздүүдтэй хамтран усны дээж авч, хар тугалганы түвшин өндөр байгаа эдгээр гэрийн хувийг тооцоолно.
+    Үүнийг 1,000 удаа давтаж, түүврийн харьцааны тархалт байгуулна.
 
-    a.  What is this distribution called?
+    a.  Энэ тархалтыг юу гэж нэрлэдэг вэ?
 
-    b.  Would you expect the shape of this distribution to be symmetric, right skewed, or left skewed?
-        Explain your reasoning.
+    b.  Энэ тархалтын хэлбэр тэгш хэмтэй, баруун тийш налуу эсвэл зүүн тийш налуу байх гэж та хүлээх үү?
+        Үндэслэлээ тайлбарла.
 
-    c.  What is the name of the variability of this distribution.
+    c.  Энэ тархалтын хувьсах чанарыг юу гэж нэрлэдэг вэ?
 
-    d.  Suppose the researchers' budget is reduced, and they are only able to collect 250 observations per sample, but they can still collect 1,000 samples.
-        They build a new distribution of sample proportions.
-        How will the variability of this new distribution compare to the variability of the distribution when each sample contained 800 observations?
+    d.  Судлаачдын төсөв танагдаж, түүвэр бүрт ердөө 250 ажиглалт цуглуулах боломжтой болсон ч 1,000 түүвэр цуглуулж чадна гэе.
+        Тэд харьцааны шинэ тархалт байгуулна.
+        Энэ шинэ тархалтын хувьсах чанар нь түүвэр бүр 800 ажиглалттай байх үеийн тархалтын хувьсах чанартай хэрхэн харьцуулагдах вэ?
 
 \vspace{10mm}
 
-16. **Repeated student samples.** Of all freshman at a large college, 16% made the dean's list in the current year.
-    As part of a class project, students randomly sample 40 students and check if those students made the list.
-    They repeat this 1,000 times and build a distribution of sample proportions.
+16. **Давтан авсан оюутны түүвэр.** Том коллежийн нэгдүгээр курсын бүх оюутнуудын 16% нь энэ жил деканы жагсаалтад нэрээ оруулсан.
+    Ангийн төслийн хүрээнд оюутнууд 40 оюутныг санамсаргүй түүвэрлэж, тэдгээр оюутнууд жагсаалтад нэрээ оруулсан эсэхийг шалгана.
+    Тэд үүнийг 1,000 удаа давтаж, түүврийн харьцааны тархалт байгуулна.
 
-    a.  What is this distribution called?
+    a.  Энэ тархалтыг юу гэж нэрлэдэг вэ?
 
-    b.  Would you expect the shape of this distribution to be symmetric, right skewed, or left skewed?
-        Explain your reasoning.
+    b.  Энэ тархалтын хэлбэр тэгш хэмтэй, баруун тийш налуу эсвэл зүүн тийш налуу байх гэж та хүлээх үү?
+        Үндэслэлээ тайлбарла.
 
-    c.  What is the name of the variability of this distribution?
+    c.  Энэ тархалтын хувьсах чанарыг юу гэж нэрлэдэг вэ?
 
-    d.  Suppose the students decide to sample again, this time collecting 90 students per sample, and they again collect 1,000 samples.
-        They build a new distribution of sample proportions.
-        How will the variability of this new distribution compare to the variability of the distribution when each sample contained 40 observations?
+    d.  Оюутнууд дахин түүвэрлэхээр шийдэж, энэ удаад түүвэр бүрт 90 оюутан цуглуулж, дахин 1,000 түүвэр цуглуулсан гэе.
+        Тэд харьцааны шинэ тархалт байгуулна.
+        Энэ шинэ тархалтын хувьсах чанар нь түүвэр бүр 40 ажиглалттай байх үеийн тархалтын хувьсах чанартай хэрхэн харьцуулагдах вэ?
 
-[^_13-ex-foundations-mathematical-1]: This exercise was inspired by discussion on Dr. Allan Rossman's blog [Ask Good Questions](https://askgoodquestions.blog/).
+[^_13-ex-foundations-mathematical-1]: Энэ дасгалыг доктор Аллан Россманы [Ask Good Questions](https://askgoodquestions.blog/) блог дээрх яриагаас санаа авч бичсэн.
