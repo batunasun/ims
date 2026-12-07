@@ -1,24 +1,24 @@
-1.  **Passing the driver's test.** A consulting company is hired to assess whether certain characteristics of a DMV (e.g., location, number of test takers, number of test givers, hours of operation, etc.) are associated with the pass rate of the driver's test.
-    The company is given information on 100 randomly selected DMVs across the country.
-    For each DMV the annual driving test pass rate is recorded, along with other characteristics describing the DMV.
-    Can logistic regression with multiple predictors be used to predict annual driving test pass rate for DMVs in this setting?
-    Explain your reasoning.
+1.  **Жолоочийн шалгалтад тэнцэх нь.** Зөвлөх компанийг жолоочийн үнэмлэх олгох газрын (DMV) тодорхой шинж чанарууд (жишээ нь байршил, шалгалт өгөгчдийн тоо, шалгалт авагчдын тоо, ажиллах цаг гэх мэт) жолоочийн шалгалтын тэнцэлтийн хувьтай холбоотой эсэхийг үнэлэхээр хөлсөлжээ.
+    Компанид улс даяар санамсаргүй сонгосон 100 DMV-ийн мэдээллийг өгсөн.
+    DMV бүрийн хувьд жолоочийн шалгалтын жилийн тэнцэлтийн хувийг DMV-ийг тодорхойлох бусад шинж чанарын хамт бүртгэсэн.
+    Энэ нөхцөлд олон таамаглагчтай логистик регрессийг DMV-ийн жилийн шалгалтын тэнцэлтийн хувийг таамаглахад ашиглаж болох уу?
+    Үндэслэлээ тайлбарла.
 
 \vfill
 
-2.  **Oceans and skin cancer.** A researcher wants to investigate the relationship between living within 10 miles of an ocean for at least one year of life and developing skin cancer before the age of 50.
+2.  **Далай ба арьсны хорт хавдар.** Судлаач насан туршдаа дор хаяж нэг жил далайгаас 10 милийн дотор амьдарсан байх болон 50 насаа хүрэхээс өмнө арьсны хорт хавдар тусахын хоорондын хамаарлыг судлахыг хүсэж байна.
 
-    a.  Explain why logistic regression can be used to study the relationship between these two binary variables?
-        What is the technical assumption describing the relationship between the response (outcome) and explanatory (predictor) variables?
+    a.  Яагаад эдгээр хоёр хоёртын хувьсагчийн хамаарлыг судлахад логистик регрессийг ашиглаж болохыг тайлбарла?
+        Хариу (үр дүн) ба тайлбарлагч (таамаглагч) хувьсагчдын хамаарлыг тодорхойлдог техникийн таамаглал юу вэ?
 
-    b.  What other methods covered in this text might be used to address the research question of interest? What advantages does logistic regression have over these methods?
+    b.  Энэ сурах бичигт тусгагдсан өөр ямар аргуудыг сонирхсон судалгааны асуултад хариулахад ашиглаж болох вэ? Логистик регресс эдгээр аргуудаас ямар давуу талтай вэ?
 
 \vfill
 
-3.  **Marijuana use in college.** Researchers studying whether the value systems of adolescents conflict with those of their parents asked 445 college students if they use marijuana.
-    They also asked the students' parents if they used marijuana when they were in college.
-    Based on the regression output shown below for predicting student drug use from parent drug use, evaluate whether parents' marijuana usage is a discernible predictor of their kids' marijuana usage. 
-    State the hypotheses, the test statistics, the p-value, and the conclusion in context of the data and the research question.[^_26-ex-inf-model-logistic-1]
+3.  **Коллежид марихуан хэрэглэх нь.** Өсвөр насныхны үнэт зүйлийн систем эцэг эхийнхтэйгээ зөрчилддөг эсэхийг судалж буй судлаачид 445 коллежийн оюутнаас марихуан хэрэглэдэг эсэхийг асуусан.
+    Мөн оюутнуудын эцэг эхээс тэднийг коллежид байхдаа марихуан хэрэглэдэг байсан эсэхийг асуусан.
+    Эцэг эхийн мансууруулах бодис хэрэглээнээс оюутны хэрэглээг таамаглах доорх регрессийн үр дүнд үндэслэн эцэг эхийн марихуан хэрэглээ нь хүүхдүүдийнх нь марихуан хэрэглээний ялгагдах таамаглагч мөн эсэхийг үнэл.
+    Таамаглалууд, тестийн статистик, p-утга болон дүгнэлтийг өгөгдөл ба судалгааны асуултын контекстэд томьёол.[^_26-ex-inf-model-logistic-1]
     [@Ellis:1979]
 
     ```{r}
@@ -27,7 +27,7 @@
       mutate(p.value = ifelse(p.value < 0.0001, "<0.0001", round(p.value, 4))) |>
       kbl(linesep = "", booktabs = TRUE, align = "lrrrr", digits = 3) |>
       kable_styling(
-        bootstrap_options = c("striped", "condensed"), 
+        bootstrap_options = c("striped", "condensed"),
         latex_options = "HOLD_position",
         full_width = FALSE
       ) |>
@@ -37,9 +37,9 @@
 
 \vfill
 
-4.  **Treating heart attacks.** Researchers studying the effectiveness of Sulfinpyrazone in the prevention of sudden death after a heart attack conducted a randomized experiment on 1,475 patients.
-    Based on the regression output shown below for predicting the outcome (`died` or `lived`, where success is defined as `lived`) from the treatment group (`control` and `treatment`), evaluate whether treatment group is a discernible predictor of the outcome. 
-    State the hypotheses, the test statistics, the p-value, and the conclusion in context of the data and the research question.[^_26-ex-inf-model-logistic-2]
+4.  **Зүрхний шигдээсийн эмчилгээ.** Зүрхний шигдээсийн дараах гэнэтийн үхлээс сэргийлэхэд Сульфинпиразоны үр дүнтэй байдлыг судалж буй судлаачид 1,475 өвчтөн дээр санамсаргүйжүүлсэн туршилт явуулсан.
+    Эмчилгээний бүлгээс (`control` ба `treatment`) үр дүнг (`died` эсвэл `lived`, энд амжилтыг `lived` гэж тодорхойлсон) таамаглах доорх регрессийн үр дүнд үндэслэн эмчилгээний бүлэг нь үр дүнгийн ялгагдах таамаглагч мөн эсэхийг үнэл.
+    Таамаглалууд, тестийн статистик, p-утга болон дүгнэлтийг өгөгдөл ба судалгааны асуултын контекстэд томьёол.[^_26-ex-inf-model-logistic-2]
     [@Anturane:1980]
 
     ```{r}
@@ -48,7 +48,7 @@
      mutate(p.value = ifelse(p.value < 0.0001, "<0.0001", round(p.value, 4))) |>
      kbl(linesep = "", booktabs = TRUE, align = "lrrrr", digits = 3) |>
      kable_styling(
-       bootstrap_options = c("striped", "condensed"), 
+       bootstrap_options = c("striped", "condensed"),
        latex_options = "HOLD_position",
        full_width = FALSE
       ) |>
@@ -58,13 +58,13 @@
 
 \clearpage
 
-5.  **Possum classification, cross-validation.** The common brushtail possum of the Australia region is a bit cuter than its distant cousin, the American opossum.
-    We consider 104 brushtail possums from two regions in Australia, where the possums may be considered a random sample from the population.
-    The first region is Victoria, which is in the eastern half of Australia and traverses the southern coast.
-    The second region consists of New South Wales and Queensland, which make up eastern and northeastern Australia.
-    We use logistic regression to differentiate between possums in these two regions.
-    The outcome variable, called `pop`, takes value 1 when a possum is from Victoria and 0 when it is from New South Wales or Queensland.[^_26-ex-inf-model-logistic-3]
-    
+5.  **Поссумыг ангилах нь, хөндлөн баталгаажуулалт.** Австралийн нийтлэг сойз сүүлт поссум нь алс холын хамаатан болох Америкийн опоссумаас арай хөөрхөн.
+    Бид Австралийн хоёр бүс нутгийн 104 сойз сүүлт поссумыг авч үзэх бөгөөд эдгээр поссумыг популяциас авсан санамсаргүй түүвэр гэж үзэж болно.
+    Эхний бүс нь Австралийн зүүн хагаст оршиж, өмнөд эргийг дамнан сунаж тогтсон Виктория юм.
+    Хоёр дахь бүс нь Австралийн зүүн болон зүүн хойд хэсгийг бүрдүүлдэг Шинэ Өмнөд Уэльс ба Квинсленд юм.
+    Бид логистик регрессээр эдгээр хоёр бүс нутгийн поссумуудыг ялгана.
+    `pop` нэртэй үр дүнгийн хувьсагч нь поссум Викториагаас бол 1, Шинэ Өмнөд Уэльс эсвэл Квинслендээс бол 0 утга авна.[^_26-ex-inf-model-logistic-3]
+
     ```{r}
     possum <- openintro::possum |>
       mutate(pop = as.factor(ifelse(pop == "Vic", "Victoria", "other")))
@@ -93,14 +93,14 @@
       )
     )
     ```
-    
+
     :::: {layout="[0.49, -0.02, 0.49]" layout-valign="top"}
-    
+
     :::{#smaller}
     $$
     \log_e \bigg(\frac{p}{1-p}\bigg) = \beta_0 + \beta_1 \times \texttt{tail\_l}
     $$
-    
+
     ```{r}
     #| out-width: 100%
     #| fig-width: 5
@@ -149,26 +149,26 @@
       scale_fill_continuous(high = IMSCOL["blue", 1], low = IMSCOL["blue", 6])
     ```
     :::
-    
+
     ::::
 
-    a.  How many observations are in Fold2?
-        Use the model with only tail length as a predictor variable.
-        Of the observations in Fold2, how many of them were correctly predicted to be from Victoria?
-        How many of them were incorrectly predicted to be from Victoria?
+    a.  2-р хэсэгт (Fold2) хэдэн ажиглалт байна вэ?
+        Зөвхөн сүүлний уртыг таамаглагч хувьсагчаар ашигласан загварыг ашигла.
+        Fold2-ын ажиглалтуудаас хэд нь Викториагаас гэж зөв таамаглагдсан бэ?
+        Хэд нь Викториагаас гэж буруу таамаглагдсан бэ?
 
-    b.  How many observations are used to build the model which predicts for the observations in Fold2?
+    b.  Fold2-ын ажиглалтуудыг таамагладаг загварыг байгуулахад хэдэн ажиглалт ашигласан бэ?
 
-    c.  For one of the cross-validation folds, how many coefficients were estimated for the model which uses tail length as a predictor?
-        For one of the cross-validation folds, how many coefficients were estimated for the model which uses total length and sex as predictors?
+    c.  Хөндлөн баталгаажуулалтын нэг хэсэгт сүүлний уртыг таамаглагчаар ашигласан загварт хэдэн коэффициент үнэлэгдсэн бэ?
+        Хөндлөн баталгаажуулалтын нэг хэсэгт нийт урт ба хүйсийг таамаглагчаар ашигласан загварт хэдэн коэффициент үнэлэгдсэн бэ?
 
 \clearpage
 
-6.  **Premature babies, cross-validation.** US Department of Health and Human Services, Centers for Disease Control and Prevention collect information on births recorded in the country.
-    The data used here are a random sample of 1000 births from 2014 (with some rows removed due to missing data).
-    We use logistic regression to model whether the baby is premature from various explanatory variables.[^_26-ex-inf-model-logistic-4]
+6.  **Дутуу төрсөн нярай, хөндлөн баталгаажуулалт.** АНУ-ын Эрүүл мэнд, хүний үйлчилгээний яам, Өвчний хяналт, урьдчилан сэргийлэх төвүүд улсад бүртгэгдсэн төрөлтийн мэдээллийг цуглуулдаг.
+    Энд ашигласан өгөгдөл нь 2014 оны 1000 төрөлтийн санамсаргүй түүвэр бөгөөд (алдагдсан өгөгдлөөс болж зарим мөрийг хассан).
+    Бид төрөл бүрийн тайлбарлагч хувьсагчаас нярай дутуу төрсөн эсэхийг логистик регрессээр загварчилна.[^_26-ex-inf-model-logistic-4]
     [@data:births14]
-    
+
     ```{r}
     births14_nona <- births14 |>
       select(-fage) |>
@@ -201,7 +201,7 @@
       )
     )
     ```
-    
+
     :::: {layout="[0.49, -0.02, 0.49]" layout-valign="bottom"}
 
     :::{#larger}
@@ -215,7 +215,7 @@
     &+ \beta_6 \times \texttt{habit}
     \end{aligned}
     $$
-    
+
     ```{r}
     #| out-width: 100%
     #| fig-width: 5
@@ -237,7 +237,7 @@
       scale_fill_continuous(high = IMSCOL["blue", 1], low = IMSCOL["blue", 6])
     ```
     :::
-    
+
     :::{#smaller}
     $$
     \begin{aligned}
@@ -245,7 +245,7 @@
     &+ \beta_2 \times \texttt{mature}
     \end{aligned}
     $$
-    
+
     ```{r}
     #| out-width: 100%
     #| fig-width: 5
@@ -269,25 +269,25 @@
     :::
     ::::
 
-    a.  How many observations are in Fold2?
-        Use the model with only `weight` and `mature` as predictor variables.
-        Of the observations in Fold2, how many of them were correctly predicted to be premature?
-        How many of them were incorrectly predicted to be premature?
+    a.  2-р хэсэгт (Fold2) хэдэн ажиглалт байна вэ?
+        Зөвхөн `weight` ба `mature`-ийг таамаглагч хувьсагчаар ашигласан загварыг ашигла.
+        Fold2-ын ажиглалтуудаас хэд нь дутуу төрсөн гэж зөв таамаглагдсан бэ?
+        Хэд нь дутуу төрсөн гэж буруу таамаглагдсан бэ?
 
-    b.  How many observations are used to build the model which predicts for the observations in Fold2?
+    b.  Fold2-ын ажиглалтуудыг таамагладаг загварыг байгуулахад хэдэн ажиглалт ашигласан бэ?
 
-    c.  In the original dataset, are most of the births premature or full term?
-        Explain.
+    c.  Анхны өгөгдөлд төрөлтүүдийн дийлэнх нь дутуу уу, хугацаандаа юу?
+        Тайлбарла.
 
-    d.  For one of the cross-validation folds, how many coefficients were estimated for the model which uses `mage`, `weight`, `mature`, `visits`, `gained`, and `habit` as predictors?
-        For one of the cross-validation folds, how many coefficients were estimated for the model which uses `weight` and `mature` as predictors?
+    d.  Хөндлөн баталгаажуулалтын нэг хэсэгт `mage`, `weight`, `mature`, `visits`, `gained`, `habit`-ийг таамаглагчаар ашигласан загварт хэдэн коэффициент үнэлэгдсэн бэ?
+        Хөндлөн баталгаажуулалтын нэг хэсэгт `weight` ба `mature`-ийг таамаглагчаар ашигласан загварт хэдэн коэффициент үнэлэгдсэн бэ?
 
 \clearpage
 
-7.  **Possum classification, cross-validation to choose model.** In this exercise we consider 104 brushtail possums from two regions in Australia (the first region is Victoria and the second is New South Wales and Queensland), where the possums may be considered a random sample from the population.
-    We use logistic regression to classify the possums into the two regions.
-    The outcome variable, called `pop`, takes value 1 when a possum is from Victoria and 0 when it is from New South Wales or Queensland.
-    
+7.  **Поссумыг ангилах нь, загвар сонгох хөндлөн баталгаажуулалт.** Энэ бодлогод Австралийн хоёр бүс нутгийн (эхний бүс нь Виктория, хоёр дахь нь Шинэ Өмнөд Уэльс ба Квинсленд) 104 сойз сүүлт поссумыг авч үзэх бөгөөд эдгээр поссумыг популяциас авсан санамсаргүй түүвэр гэж үзэж болно.
+    Бид логистик регрессээр поссумуудыг хоёр бүс нутагт ангилна.
+    `pop` нэртэй үр дүнгийн хувьсагч нь поссум Викториагаас бол 1, Шинэ Өмнөд Уэльс эсвэл Квинслендээс бол 0 утга авна.
+
     ```{r}
     possum <- openintro::possum |>
       mutate(pop = as.factor(ifelse(pop == "Vic", "Victoria", "other")))
@@ -318,12 +318,12 @@
     ```
 
     :::: {layout="[0.49, -0.02, 0.49]" layout-valign="top"}
-    
+
     :::{#smaller}
     $$
     \log_e \bigg(\frac{p}{1-p}\bigg) = \beta_0 + \beta_1\times \texttt{tail\_l}
     $$
-    
+
     ```{r}
     #| out-width: 100%
     #| fig-width: 5
@@ -372,28 +372,28 @@
       scale_fill_continuous(high = IMSCOL["blue", 1], low = IMSCOL["blue", 6])
     ```
     :::
-    
+
     ::::
 
-    a.  For the model with tail length, how many of the observations were correctly classified?
-        What proportion of the observations were correctly classified?
+    a.  Сүүлний уртын загварын хувьд хэдэн ажиглалт зөв ангилагдсан бэ?
+        Ажиглалтуудын хэдэн хувь нь зөв ангилагдсан бэ?
 
-    b.  For the model with total length and sex, how many of the observations were correctly classified?
-        What proportion of the observations were correctly classified?
+    b.  Нийт урт ба хүйсийн загварын хувьд хэдэн ажиглалт зөв ангилагдсан бэ?
+        Ажиглалтуудын хэдэн хувь нь зөв ангилагдсан бэ?
 
-    c.  If you have to choose between using only tail length as a predictor versus using total length and sex as predictors (for classification into region), which model would you choose?
-        Explain.
+    c.  Хэрэв (бүс нутагт ангилахын тулд) зөвхөн сүүлний уртыг таамаглагчаар ашиглах эсвэл нийт урт ба хүйсийг таамаглагчаар ашиглахын аль нэгийг сонгох шаардлагатай бол аль загварыг сонгох вэ?
+        Тайлбарла.
 
-    d.  Given the predictions above, what third model might be preferable to either of the models above?
-        Explain.
+    d.  Дээрх таамаглалуудыг харгалзан дээрх хоёр загварын аль алинаас илүү байж болох гурав дахь загвар юу вэ?
+        Тайлбарла.
 
 \clearpage
 
-8.  **Premature babies, cross-validation to choose model.** US Department of Health and Human Services, Centers for Disease Control and Prevention collect information on births recorded in the country.
-    The data used here are a random sample of 1000 births from 2014 (with some rows removed due to missing data).
-    We use logistic regression to model whether the baby is premature from various explanatory variables.
+8.  **Дутуу төрсөн нярай, загвар сонгох хөндлөн баталгаажуулалт.** АНУ-ын Эрүүл мэнд, хүний үйлчилгээний яам, Өвчний хяналт, урьдчилан сэргийлэх төвүүд улсад бүртгэгдсэн төрөлтийн мэдээллийг цуглуулдаг.
+    Энд ашигласан өгөгдөл нь 2014 оны 1000 төрөлтийн санамсаргүй түүвэр бөгөөд (алдагдсан өгөгдлөөс болж зарим мөрийг хассан).
+    Бид төрөл бүрийн тайлбарлагч хувьсагчаас нярай дутуу төрсөн эсэхийг логистик регрессээр загварчилна.
     [@data:births14]
-    
+
     ```{r}
     births14_nona <- births14 |>
       select(-fage) |>
@@ -440,7 +440,7 @@
     &+ \beta_6 \times \texttt{habit}
     \end{aligned}
     $$
-    
+
     ```{r}
     #| out-width: 100%
     #| fig-width: 5
@@ -462,7 +462,7 @@
       scale_fill_continuous(high = IMSCOL["blue", 1], low = IMSCOL["blue", 6])
     ```
     :::
-    
+
     :::{#smaller}
     $$
     \begin{aligned}
@@ -470,7 +470,7 @@
     &+ \beta_2 \times \texttt{mature}
     \end{aligned}
     $$
-    
+
     ```{r}
     #| out-width: 100%
     #| fig-width: 5
@@ -494,19 +494,19 @@
     :::
     ::::
 
-    a.  For the model with 6 predictors, how many of the observations were correctly classified?
-        What proportion of the observations were correctly classified?
+    a.  6 таамаглагчтай загварын хувьд хэдэн ажиглалт зөв ангилагдсан бэ?
+        Ажиглалтуудын хэдэн хувь нь зөв ангилагдсан бэ?
 
-    b.  For the model with 2 predictors, how many of the observations were correctly classified?
-        What proportion of the observations were correctly classified?
+    b.  2 таамаглагчтай загварын хувьд хэдэн ажиглалт зөв ангилагдсан бэ?
+        Ажиглалтуудын хэдэн хувь нь зөв ангилагдсан бэ?
 
-    c.  If you have to choose between the model with 6 predictors and the model with 2 predictors (for predicting whether a baby will be premature), which model would you choose?
-        Explain.
+    c.  Хэрэв (нярай дутуу төрөх эсэхийг таамаглахын тулд) 6 таамаглагчтай загвар ба 2 таамаглагчтай загварын аль нэгийг сонгох шаардлагатай бол аль загварыг сонгох вэ?
+        Тайлбарла.
 
-[^_26-ex-inf-model-logistic-1]: The [`drug_use`](http://openintrostat.github.io/openintro/reference/drug_use.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_26-ex-inf-model-logistic-1]: [`drug_use`](http://openintrostat.github.io/openintro/reference/drug_use.html) өгөгдлийг энэ бодлогод ашигласан бөгөөд [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 
-[^_26-ex-inf-model-logistic-2]: The [`sulphinpyrazone`](http://openintrostat.github.io/openintro/reference/sulphinpyrazone.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_26-ex-inf-model-logistic-2]: [`sulphinpyrazone`](http://openintrostat.github.io/openintro/reference/sulphinpyrazone.html) өгөгдлийг энэ бодлогод ашигласан бөгөөд [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 
-[^_26-ex-inf-model-logistic-3]: The [`possum`](http://openintrostat.github.io/openintro/reference/possum.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_26-ex-inf-model-logistic-3]: [`possum`](http://openintrostat.github.io/openintro/reference/possum.html) өгөгдлийг энэ бодлогод ашигласан бөгөөд [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 
-[^_26-ex-inf-model-logistic-4]: The [`births14`](http://openintrostat.github.io/openintro/reference/births14.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_26-ex-inf-model-logistic-4]: [`births14`](http://openintrostat.github.io/openintro/reference/births14.html) өгөгдлийг энэ бодлогод ашигласан бөгөөд [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.

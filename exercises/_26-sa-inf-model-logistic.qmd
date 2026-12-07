@@ -1,11 +1,11 @@
-1. No, logistic regression is not appropriate because the response (or outcome) variable is not binary. Linear regression is likely to be more appropriate.
+1. Үгүй, хариу (буюу үр дүнгийн) хувьсагч хоёртын биш тул логистик регресс тохиромжгүй. Шугаман регресс илүү тохиромжтой байх магадлалтай.
 \addtocounter{enumi}{1}
 
-1.  $H_0: \beta_1 = 0$, the slope of the model predicting kids' marijuana use in college from their parents' marijuana use in college is 0. $H_A: \beta_1 \neq 0$, the slope of the model predicting kids' marijuana use in college from their parents' marijuana use in college is different than 0. The test statistic is $Z = 4.09$ and the associated p-value is less than 0.0001. With a small p-value we reject $H_0$. The data provide convincing evidence that the slope of the model predicting kids' marijuana use in college from their parents' marijuana use in college is different than 0, i.e., that parents' marijuana use in college is a discernible predictor of kids' marijuana use in college.
+1.  $H_0: \beta_1 = 0$, хүүхдүүдийн коллеж дахь марихуан хэрэглээг эцэг эхийнх нь коллеж дахь марихуан хэрэглээгээр таамаглах загварын налуу 0 байна. $H_A: \beta_1 \neq 0$, хүүхдүүдийн коллеж дахь марихуан хэрэглээг эцэг эхийнх нь коллеж дахь марихуан хэрэглээгээр таамаглах загварын налуу 0-ээс ялгаатай. Тестийн статистик нь $Z = 4.09$ бөгөөд холбогдох p-утга 0.0001-ээс бага. P-утга бага тул бид $H_0$-ийг няцаана. Өгөгдөл нь хүүхдүүдийн коллеж дахь марихуан хэрэглээг эцэг эхийнх нь коллеж дахь марихуан хэрэглээгээр таамаглах загварын налуу 0-ээс ялгаатай, өөрөөр хэлбэл эцэг эхийн коллеж дахь марихуан хэрэглээ нь хүүхдүүдийнх нь коллеж дахь марихуан хэрэглээний ялгагдах таамаглагч мөн гэдгийг итгэлтэйгээр нотолж байна.
 \addtocounter{enumi}{1}
 
-1.  \(a\) 26 observations are in Fold2. 8 correctly and 2 incorrectly predicted to be from Victoria. (b) 78 observations are used to build the model. (c) 2 coefficients for tail length; 3 coefficients for total length and sex.
+1.  \(a\) 2-р хэсэгт 26 ажиглалт байна. Victoria-гаас гэж 8 нь зөв, 2 нь буруу таамаглагдсан. (b) Загвар байгуулахад 78 ажиглалт ашигласан. (c) Сүүлний уртын загварт 2 коэффициент; нийт урт ба хүйсийн загварт 3 коэффициент.
 \addtocounter{enumi}{1}
 
-1.  \(a\) 76, 73.1%. (b) 58, 55.8%. (c) The tail length model should be chosen for classification purposes. (d) A model using all three predictors might be superior to either of the smaller models.
+1.  \(a\) 76, 73.1%. (b) 58, 55.8%. (c) Ангилалын зорилгоор сүүлний уртын загварыг сонгох ёстой. (d) Бүх гурван таамаглагчийг ашигласан загвар жижиг загваруудын аль алинаасаа илүү байж магадгүй.
 \addtocounter{enumi}{1}

@@ -1,18 +1,18 @@
-1.  **Fill in the blank.** When doing an ANOVA, you observe large differences in means between groups.
-    Within the ANOVA framework, this would most likely be interpreted as evidence strongly favoring the \_\_\_\_\_\_\_\_\_\_\_\_\_ hypothesis.
+1.  **Хоосон зайг нөх.** ANOVA хийхдээ та бүлгүүдийн хоорондох дундажуудын том зөрүүг ажиглана.
+    ANOVA-ийн хүрээнд энэ нь \_\_\_\_\_\_\_\_\_\_\_\_\_ таамаглалыг хүчтэй дэмжсэн нотолгоо гэж тайлбарлагдах магадлалтай.
 
 \vfill
 
-2.  **Which test?** We would like to test if students who are in the social sciences, natural sciences, arts and humanities, and other fields spend the same amount of time, on average, studying for a course.
-    What type of test should we use?
-    Explain your reasoning.
+2.  **Аль шалгалт вэ?** Нийгмийн ухаан, байгалийн ухаан, урлаг ба хүмүүнлэгийн ухаан болон бусад салбарын оюутнууд хичээл бэлдэхэд дунджаар ижил хэмжээний цаг зарцуулдаг эсэхийг бид шалгахыг хүсч байна.
+    Бид ямар төрлийн шалгалт хэрэглэх ёстой вэ?
+    Үндэслэлээ тайлбарла.
 
 \vfill
 
-3.  **Cuckoo bird egg lengths, randomize once.** Cuckoo birds lay their eggs in other birds' nests, making them known as brood parasites.
-    One question relates to whether the size of the cuckoo egg differs depending on the species of the host bird.[^_22-ex-inference-many-means-1]
+3.  **Хөхөө шувууны өндөгний урт, нэг удаа рандомчлох.** Хөхөө шувууд өндгөө бусад шувуудын үүрэнд гаргадаг тул үүрэнд хавчигч шимэгч гэж нэрлэгддэг.
+    Нэг асуулт нь хөхөөний өндөгний хэмжээ эзэн шувууны зүйлээс хамааран ялгаатай эсэхтэй холбоотой.[^_22-ex-inference-many-means-1]
     [@Latter:1902]
-    Consider the following plots, one represents the original data, the second represents data where the host species has been randomly assigned to the egg length.
+    Дараах графикуудыг авч үз, нэг нь анхны өгөгдлийг, хоёр дахь нь эзэн шувууны зүйлийг өндөгний уртад санамсаргүйгээр оноосон өгөгдлийг илэрхийлнэ.
 
     ```{r}
     #| out-width: 100%
@@ -45,25 +45,25 @@
     p_orig + p_rand
     ```
 
-    a.  Consider the average length of the eggs for each species.
-        Is the average length for the original data: more variable, less variable, or about the same as the randomized species?
-        Describe what you see in the plots.
+    a.  Зүйл бүрийн өндөгний дундаж уртыг авч үз.
+        Анхны өгөгдлийн дундаж урт нь рандомчлогдсон зүйлүүдийнхээс илүү хувьсах чанартай, бага хувьсах чанартай эсвэл ойролцоогоор ижил байна уу?
+        Графикуудаас юу харж байгаагаа тайлбарла.
 
-    b.  Consider the standard deviation of the lengths of the eggs within each species.
-        Is the within species standard deviation of the length for the original data: bigger, smaller, or about the same as the randomized species?
+    b.  Зүйл бүрийн доторх өндөгний уртын стандарт хазайлтыг авч үз.
+        Анхны өгөгдлийн зүйл доторх уртын стандарт хазайлт нь рандомчлогдсон зүйлүүдийнхээс том, жижиг эсвэл ойролцоогоор ижил байна уу?
 
-    c.  Recall that the F statistic's numerator measures how much the groups vary (MSG) with the denominator measuring how much the within species values vary (MSE), which of the plots above would have a larger F statistic, the original data or the randomized data?
-        Explain.
+    c.  F статистикийн өмнөх нь бүлгүүд хэр их хувьсахыг (MSG), хуваагч нь зүйл доторх утгууд хэр их хувьсахыг (MSE) хэмждэгийг санаарай. Дээрх графикуудын аль нь илүү том F статистиктай байх вэ, анхны өгөгдөл үү эсвэл рандомчлогдсон өгөгдөл үү?
+        Тайлбарла.
 
 \vfill
 
 \clearpage
 
-4.  **Cuckoo bird egg lengths, randomization test.** Cuckoo birds lay their eggs in other birds' nests, making them known as brood parasites.
-    One question relates to whether the size of the cuckoo egg differs depending on the species of the host bird.[^_22-ex-inference-many-means-2]
+4.  **Хөхөө шувууны өндөгний урт, рандомчлолын шалгалт.** Хөхөө шувууд өндгөө бусад шувуудын үүрэнд гаргадаг тул үүрэнд хавчигч шимэгч гэж нэрлэгддэг.
+    Нэг асуулт нь хөхөөний өндөгний хэмжээ эзэн шувууны зүйлээс хамааран ялгаатай эсэхтэй холбоотой.[^_22-ex-inference-many-means-2]
     [@Latter:1902]
-    Using the randomization distribution of the F statistic (host species randomized to egg length), conduct a hypothesis test to evaluate if there is a difference, in the population, between the average egg lengths for different host bird species.
-    Make sure to state your hypotheses clearly and interpret your results in context of the data.
+    F статистикийн рандомчлолын тархалтыг (эзэн шувууны зүйлийг өндөгний уртад рандомчилсан) ашиглан эзэн шувууны өөр өөр зүйлүүдийн өндөгний дундаж уртын хооронд популяцид зөрүү байгаа эсэхийг үнэлэх таамаглал шалгалт хий.
+    Таамаглалуудаа тодорхой бичиж, үр дүнг өгөгдлийн контекстэд тайлбарлахаа мартуузай.
 
     ```{r}
     #| fig-asp: 0.4
@@ -91,9 +91,9 @@
 
 \vfill
 
-5.  **Chicken diet and weight, many groups.** An experiment was conducted to measure and compare the effectiveness of various feed supplements on the growth rate of chickens.
-    Newly hatched chicks were randomly allocated into six groups, and each group was given a different feed supplement.
-    Sample statistics and a visualization of the observed data are shown below.
+5.  **Тахианы хоол ба жин, олон бүлэг.** Тахианы өсөлтийн хурдад янз бүрийн тэжээлийн нэмэлтүүдийн үр дүнг хэмжиж, харьцуулах туршилт явуулсан.
+    Дөнгөж гарсан дэгдээхэйнүүдийг зургаан бүлэгт санамсаргүйгээр хуваарилж, бүлэг бүрт өөр өөр тэжээлийн нэмэлт өгсөн.
+    Түүврийн статистик болон ажиглагдсан өгөгдлийн дүрслэлийг доор үзүүлэв.
     [@data:chickwts]
 
     ```{r}
@@ -123,8 +123,8 @@
       )
     ```
 
-    Using the ANOVA output below, conduct a hypothesis test to determine if these data provide convincing evidence that the average weight of chicks varies across some (or all) groups.
-    Make sure to check relevant conditions.
+    Доорх ANOVA-ийн гаралтыг ашиглан дэгдээхэйнүүдийн дундаж жин зарим (эсвэл бүх) бүлгийн хооронд ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо эдгээр өгөгдөл өгч байгаа эсэхийг тодорхойлох таамаглал шалгалт хий.
+    Хамааралтай нөхцөлүүдийг шалгахаа мартуузай.
 
     ```{r}
     lm(weight ~ feed, data = chickwts) |>
@@ -145,24 +145,24 @@
 
 \vfill
 
-6.  **Teaching descriptive statistics.** A study compared five different methods for teaching descriptive statistics.
-    The five methods were traditional lecture and discussion, programmed textbook instruction, programmed text with lectures, computer instruction, and computer instruction with lectures.
-    45 students were randomly assigned, 9 to each method.
-    After completing the course, students took a 1-hour exam.
+6.  **Дүрслэх статистик заах нь.** Нэг судалгаа дүрслэх статистик заах таван өөр аргыг харьцуулсан.
+    Таван арга нь уламжлалт лекц ба хэлэлцүүлэг, програмчилсан сурах бичгийн заавар, лекцтэй програмчилсан бичвэр, компьютерийн заавар, лекцтэй компьютерийн заавар байв.
+    45 оюутныг арга тус бүрд 9-ийг нь санамсаргүйгээр хуваарилсан.
+    Хичээлээ дуусгасны дараа оюутнууд 1 цагийн шалгалт өгсөн.
 
-    a.  What are the hypotheses for evaluating if the average test scores are different for the different teaching methods?
+    a.  Шалгалтын дундаж оноо өөр өөр заах аргуудад ялгаатай эсэхийг үнэлэх таамаглалууд юу вэ?
 
-    b.  What are the degrees of freedom associated with the $F$-test for evaluating these hypotheses?
+    b.  Эдгээр таамаглалыг үнэлэх $F$-шалгалттай холбоотой чөлөөний зэргүүд юу вэ?
 
-    c.  Suppose the p-value for this test is 0.0168.
-        What is the conclusion?
+    c.  Энэ шалгалтын p-утга 0.0168 гэе.
+        Дүгнэлт юу вэ?
 
 \clearpage
 
-7.  **Coffee, depression, and physical activity.** Caffeine is the world's most widely used stimulant, with approximately 80% consumed in the form of coffee.
-    Participants in a study investigating the relationship between coffee consumption and exercise were asked to report the number of hours they spent per week on moderate (e.g., brisk walking) and vigorous (e.g., strenuous sports and jogging) exercise.
-    Based on these data the researchers estimated the total hours of metabolic equivalent tasks (MET) per week, a value always greater than 0.
-    The table below gives summary statistics of MET for women in this study based on the amount of coffee consumed.
+7.  **Кофе, сэтгэлийн хямрал ба биеийн хөдөлгөөн.** Кофеин нь дэлхийн хамгийн өргөн хэрэглэгддэг өдөөгч бодис бөгөөд ойролцоогоор 80% нь кофены хэлбэрээр хэрэглэгддэг.
+    Кофены хэрэглээ болон дасгал хөдөлгөөний хоорондын хамаарлыг судалсан судалгааны оролцогчдоос долоо хоногт дунд зэргийн (жишээлбэл, хурдан алхалт) болон эрчимтэй (жишээлбэл, шаргуу спорт ба гүйлт) дасгалд зарцуулсан цагаа мэдээлэхийг хүссэн.
+    Эдгээр өгөгдөлд үндэслэн судлаачид долоо хоногт зарцуулсан метаболизмын эквивалент даалгаврын (MET) нийт цагийг үнэлсэн бөгөөд энэ утга үргэлж 0-ээс их байна.
+    Доорх хүснэгт нь энэ судалгаа дахь эмэгтэйчүүдийн MET-ийн хураангуй статистикийг хэрэглэсэн кофены хэмжээгээр өгч байна.
     [@Lucas:2011]
 
     ```{r}
@@ -186,12 +186,12 @@
       add_header_above(c(" " = 1, "Caffeinated coffee consumption" = 5))
     ```
 
-    a.  Write the hypotheses for evaluating if the average physical activity level varies among the different levels of coffee consumption.
+    a.  Биеийн хөдөлгөөний дундаж түвшин кофены хэрэглээний өөр өөр түвшнүүдийн хооронд өөр өөр эсэхийг үнэлэх таамаглалуудыг бич.
 
-    b.  Check conditions and describe any assumptions you must make to proceed with the test.
+    b.  Нөхцөлүүдийг шалгаж, шалгалтыг үргэлжлүүлэхийн тулд хийх ёстой ямар ч таамаглалыг тайлбарла.
 
-    c.  Below is the output associated with this test.
-        What is the conclusion of the test?
+    c.  Доор энэ шалгалттай холбоотой гаралт байна.
+        Шалгалтын дүгнэлт юу вэ?
 
     ```{r}
     tribble(
@@ -215,8 +215,8 @@
 
 \vfill
 
-8.  **Student performance across discussion sections.** A professor who teaches a large introductory statistics class (197 students) with eight discussion sections would like to test if student performance differs by discussion section, where each discussion section has a different teaching assistant.
-    The summary table below shows the average final exam score for each discussion section as well as the standard deviation of scores and the number of students in each section.
+8.  **Хэлэлцүүлгийн секцүүдийн хоорондох оюутнуудын гүйцэтгэл.** Найман хэлэлцүүлгийн секцтэй, том оршил статистикийн ангид (197 оюутан) заадаг профессор хэлэлцүүлгийн секц бүр өөр туслах багштай байх үед оюутнуудын гүйцэтгэл хэлэлцүүлгийн секцээс хамаарч ялгаатай эсэхийг шалгахыг хүсэж байна.
+    Доорх хураангуй хүснэгт нь хэлэлцүүлгийн секц бүрийн төгсөлтийн шалгалтын дундаж оноо, мөн оноонуудын стандарт хазайлт, секц бүр дэх оюутны тоог харуулж байна.
 
     ```{r}
     tribble(
@@ -235,7 +235,7 @@
       column_spec(2:9, width = "3em")
     ```
 
-    The ANOVA output below can be used to test for differences between the average scores from the different discussion sections.
+    Доорх ANOVA-ийн гаралтыг хэлэлцүүлгийн өөр өөр секцүүдийн дундаж оноонуудын хоорондох зөрүүг шалгахад хэрэглэж болно.
 
     ```{r}
     tribble(
@@ -257,14 +257,14 @@
       column_spec(2:6, width = "5em")
     ```
 
-    Conduct a hypothesis test to determine if these data provide convincing evidence that the average score varies across some (or all) groups.
-    Check conditions and describe any assumptions you must make to proceed with the test.
+    Дундаж оноо зарим (эсвэл бүх) бүлгийн хооронд ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо эдгээр өгөгдөл өгч байгаа эсэхийг тодорхойлох таамаглал шалгалт хий.
+    Нөхцөлүүдийг шалгаж, шалгалтыг үргэлжлүүлэхийн тулд хийх ёстой ямар ч таамаглалыг тайлбарла.
 
 \clearpage
 
-9.  **GPA and major.** Undergraduate students in an introductory statistics course at Duke University conducted a survey about GPA and major.
-    The density plots show the distributions of GPA among three groups of majors.
-    ANOVA output is also provided.
+9.  **GPA ба мэргэжил.** Дюкийн Их Сургуулийн оршил статистикийн хичээлийн бакалаврын оюутнууд GPA болон мэргэжлийн талаар судалгаа явуулсан.
+    Нягтралын графикууд нь мэргэжлийн гурван бүлгийн GPA-ийн тархалтыг харуулж байна.
+    ANOVA-ийн гаралтыг мөн өгсөн.
 
     ```{r}
     #| fig-asp: 0.4
@@ -298,17 +298,17 @@
       column_spec(2:6, width = "5em")
     ```
 
-    a.  Write the hypotheses for testing for a difference between average GPA across majors.
+    a.  Мэргэжлүүдийн хоорондох дундаж GPA-ийн зөрүүг шалгах таамаглалуудыг бич.
 
-    b.  What is the conclusion of the hypothesis test?
+    b.  Таамаглал шалгалтын дүгнэлт юу вэ?
 
-    c.  How many students answered the questions on the survey, i.e., what is the sample size?
+    c.  Судалгааны асуултуудад хэдэн оюутан хариулсан бэ, өөрөөр хэлбэл түүврийн хэмжээ хэд вэ?
 
 \vfill
 
-10. **Work hours and education.** The General Social Survey collects data on demographics, education, and work, among many other characteristics of US residents.
-    [@data:gss:2010] Using ANOVA, we can consider educational attainment levels for all 1,172 respondents at once.
-    Below are the distributions of hours worked by educational attainment and relevant summary statistics that will be helpful in carrying out this analysis.
+10. **Ажлын цаг ба боловсрол.** Нийгмийн ерөнхий судалгаа АНУ-ын оршин суугчдын олон шинж чанаруудын дотроос хүн ам зүй, боловсрол болон ажлын талаарх өгөгдлийг цуглуулдаг.
+    [@data:gss:2010] ANOVA-г ашиглан бид нийт 1,172 хариулагчийн боловсролын түвшнүүдийг нэг дор авч үзэж болно.
+    Доор боловсролын түвшингөөр ажилласан цагийн тархалтууд болон энэ шинжилгээг хийхэд тустай холбогдох хураангуй статистикийг өгөв.
 
     ```{r}
     #| layout-ncol: 2
@@ -347,12 +347,12 @@
       column_spec(4, width = "2em")
     ```
 
-    a.  Write hypotheses for evaluating whether the average number of hours worked varies across the five groups.
+    a.  Ажилласан цагийн дундаж тоо таван бүлгийн хооронд өөр өөр эсэхийг үнэлэх таамаглалуудыг бич.
 
-    b.  Check conditions and describe any assumptions you must make to proceed with the test.
+    b.  Нөхцөлүүдийг шалгаж, шалгалтыг үргэлжлүүлэхийн тулд хийх ёстой ямар ч таамаглалыг тайлбарла.
 
-    c.  Below is the output associated with this test.
-        What is the conclusion of the test?
+    c.  Доор энэ шалгалттай холбоотой гаралт байна.
+        Шалгалтын дүгнэлт юу вэ?
 
     ```{r}
     lm(hrs1 ~ degree, data = gss2010_hrs_degree) |>
@@ -375,34 +375,34 @@
 
 \clearpage
 
-11. **True / False: ANOVA, I.** Determine if the following statements are true or false in ANOVA, and explain your reasoning for statements you identify as false.
+11. **Үнэн / Худал: ANOVA, I.** Дараах мэдэгдлүүд ANOVA-д үнэн эсвэл худал эсэхийг тодорхойлж, худал гэж тодорхойлсон мэдэгдлүүдийнхээ үндэслэлийг тайлбарла.
 
-    a.  As the number of groups increases, the modified discernibility level for pairwise tests increases as well.
+    a.  Бүлгүүдийн тоо нэмэгдэх тусам хосоор хийх шалгалтуудын тохируулсан ялгарах түвшин мөн нэмэгддэг.
 
-    b.  As the total sample size increases, the degrees of freedom for the residuals increases as well.
+    b.  Нийт түүврийн хэмжээ нэмэгдэх тусам үлдэгдлийн чөлөөний зэрэг мөн нэмэгддэг.
 
-    c.  The constant variance condition can be somewhat relaxed when the sample sizes are relatively consistent across groups.
+    c.  Түүврийн хэмжээ бүлгүүдийн хооронд харьцангуй тогтвортой үед тогтмол дисперсийн нөхцөлийг зарим хэмжээгээр сулруулж болно.
 
-    d.  The independence assumption can be relaxed when the total sample size is large.
-
-\vfill
-
-12. **True / False: ANOVA, II.** Determine if the following statements are true or false, and explain your reasoning for statements you identify as false.
-
-    If the null hypothesis that the means of four groups are all the same is rejected using ANOVA at a 5% discernibility level, then...
-
-    a.  we can then conclude that all the means are different from one another.
-
-    b.  the standardized variability between groups is higher than the standardized variability within groups.
-
-    c.  the pairwise analysis will identify at least one pair of means that are discernibly different.
-
-    d.  the appropriate $\alpha$ to be used in pairwise comparisons is 0.05 / 4 = 0.0125 since there are four groups.
+    d.  Нийт түүврийн хэмжээ том үед бие даасан байдлын таамаглалыг сулруулж болно.
 
 \vfill
 
-13. **Matching observed data with randomized F statistics.** Consider the following two datasets.
-    The response variable is the `score` and the explanatory variable is whether the individual is in one of four groups.
+12. **Үнэн / Худал: ANOVA, II.** Дараах мэдэгдлүүд үнэн эсвэл худал эсэхийг тодорхойлж, худал гэж тодорхойлсон мэдэгдлүүдийнхээ үндэслэлийг тайлбарла.
+
+    Хэрэв дөрвөн бүлгийн дундажууд бүгд ижил гэсэн тэг таамаглалыг ANOVA ашиглан 5%-ийн ялгарах түвшинд няцаасан бол...
+
+    a.  бид бүх дундажууд бие биеэсээ ялгаатай гэж дүгнэж болно.
+
+    b.  бүлгүүдийн хоорондох стандартчилсан хувьсах чанар нь бүлгүүдийн доторх стандартчилсан хувьсах чанараас өндөр байна.
+
+    c.  хосоор хийх шинжилгээ ялгарахаар ялгаатай дор хаяж нэг хос дундажийг тодруулна.
+
+    d.  дөрвөн бүлэг байгаа тул хосоор харьцуулахад хэрэглэх зохимжтой $\alpha$ нь 0.05 / 4 = 0.0125 байна.
+
+\vfill
+
+13. **Ажиглагдсан өгөгдлийг рандомчлогдсон F статистиктай тохируулах.** Дараах хоёр өгөгдлийн санг авч үзье.
+    Хариу хувьсагч нь `score` бөгөөд тайлбарлагч хувьсагч нь хувь хүн дөрвөн бүлгийн аль нэгэнд байгаа эсэх юм.
 
     ```{r}
     #| out-width: 100%
@@ -461,21 +461,21 @@
       plot_layout(widths = c(2, 2)) 
     ```
 
-    The randomizations (randomly assigning group to the score, calculating a randomization F statistic) were done 1000 times for each of Dataset A and B.
-    The red line on each plot indicates the observed F statistic for the original (unrandomized) data.
+    Рандомчлолуудыг (бүлгийг оноонд санамсаргүйгээр оноож, рандомчлолын F статистикийг тооцоолох) А ба В өгөгдлийн сан тус бүрд 1000 удаа хийсэн.
+    График бүрийн улаан шугам нь анхны (рандомчлогдоогүй) өгөгдлийн ажиглагдсан F статистикийг заана.
 
-    a.  Does the randomization distribution on the left correspond to Dataset A or B?
-        Explain.
+    a.  Зүүн талын рандомчлолын тархалт нь А эсвэл В өгөгдлийн санд харгалзах уу?
+        Тайлбарла.
 
-    b.  Does the randomization distribution on the right correspond to Dataset A or B?
-        Explain.
+    b.  Баруун талын рандомчлолын тархалт нь А эсвэл В өгөгдлийн санд харгалзах уу?
+        Тайлбарла.
 
 \vfill
 
-14. **Child care hours.** The China Health and Nutrition Survey aims to examine the effects of the health, nutrition, and family planning policies and programs implemented by national and local governments.
-    [@data:china] It, for example, collects information on number of hours Chinese parents spend taking care of their children under age 6.
-    The side-by-side box plots below show the distribution of this variable by educational attainment of the parent.
-    Also provided below is the ANOVA output for comparing average hours across educational attainment categories.
+14. **Хүүхэд асрах цаг.** Хятадын Эрүүл мэнд, хоол тэжээлийн судалгаа нь үндэсний болон орон нутгийн засгийн газруудын хэрэгжүүлсэн эрүүл мэнд, хоол тэжээл, гэр бүл төлөвлөлтийн бодлого, хөтөлбөрийн нөлөөг судлахыг зорьдог.
+    [@data:china] Энэ нь жишээлбэл, Хятад эцэг эхчүүд 6 нас хүрээгүй хүүхдүүдээ асрахад хэдэн цаг зарцуулдаг тухай мэдээллийг цуглуулдаг.
+    Доорх зэрэгцүүлсэн хайрцган диаграммууд нь энэ хувьсагчийн тархалтыг эцэг эхийн боловсролын түвшингөөр харуулж байна.
+    Мөн боловсролын түвшний ангиллуудын хооронд дундаж цагийг харьцуулсан ANOVA-ийн гаралтыг доор өгөв.
 
     ```{r}
     #| fig-asp: 0.5
@@ -520,12 +520,12 @@
       column_spec(2:6, width = "4em")
     ```
 
-    a.  Write the hypotheses for testing for a difference between the average number of hours spent on child care across educational attainment levels.
+    a.  Боловсролын түвшнүүдийн хооронд хүүхэд асрахад зарцуулсан цагийн дундаж тооны зөрүүг шалгах таамаглалуудыг бич.
 
-    b.  What is the conclusion of the hypothesis test?
+    b.  Таамаглал шалгалтын дүгнэлт юу вэ?
 
 \vfill
 
-[^_22-ex-inference-many-means-1]: The [`Cuckoo`](https://rdrr.io/cran/Stat2Data/man/Cuckoo.html) data used in this exercise can be found in the [**Stat2Data**](https://cran.r-project.org/web/packages/Stat2Data/index.html) R package.
+[^_22-ex-inference-many-means-1]: Энэ дасгалд хэрэглэсэн [`Cuckoo`](https://rdrr.io/cran/Stat2Data/man/Cuckoo.html) өгөгдлийг [**Stat2Data**](https://cran.r-project.org/web/packages/Stat2Data/index.html) R багцаас олж болно.
 
-[^_22-ex-inference-many-means-2]: The data [`Cuckoo`](https://rdrr.io/cran/Stat2Data/man/Cuckoo.html) used in this exercise can be found in the [**Stat2Data**](https://cran.r-project.org/web/packages/Stat2Data/index.html) R package.
+[^_22-ex-inference-many-means-2]: Энэ дасгалд хэрэглэсэн [`Cuckoo`](https://rdrr.io/cran/Stat2Data/man/Cuckoo.html) өгөгдлийг [**Stat2Data**](https://cran.r-project.org/web/packages/Stat2Data/index.html) R багцаас олж болно.

@@ -1,33 +1,33 @@
-1.  \(a\) Average sleep of 25 in sample vs. all New Yorkers. (b) Average height of students in study vs all undergraduates.
+1.  \(a\) Түүвэрт хамрагдсан 25 хүний дундаж нойр ба бүх нью-йоркчуудын дундаж нойр. (b) Судалгаанд оролцсон оюутнуудын дундаж өндөр ба бүх бакалаврын оюутнуудын дундаж өндөр.
 \addtocounter{enumi}{1}
 
-1.  \(a\) Use the sample mean to estimate the population mean: 171.1. Likewise, use the sample median to estimate the population median: 170.3. (b) Use the sample standard deviation (9.4) and sample IQR ($177.8-163.8 = 14$). (c) $Z_{180} = 0.95$ and $Z_{155} = -1.71.$ Neither of these observations is more than two standard deviations away from the mean, so neither would be considered unusual. (d) No, sample point estimates only estimate the population parameter, and they vary from one sample to another. Therefore we cannot expect to get the same mean and standard deviation with each random sample. (e) We use the standard error of the mean to measure the variability in means of random samples of same size taken from a population. The variability in the means of random samples is quantified by the standard error. Based on this sample, $SE_{\bar{x}} = \frac{9.4}{\sqrt{507}} = 0.417.$
+1.  \(a\) Популяцийн дундажийг үнэлэхэд түүврийн дундажийг ашигла: 171.1. Үүний нэгэн адил популяцийн медианыг үнэлэхэд түүврийн медианыг ашигла: 170.3. (b) Түүврийн стандарт хазайлт (9.4) болон түүврийн IQR ($177.8-163.8 = 14$)-г ашигла. (c) $Z_{180} = 0.95$ ба $Z_{155} = -1.71.$ Эдгээр ажиглалтын аль нь ч дунджаас хоёр стандарт хазайлтаас илүү зайтай биш тул аль нь ч ер бусын гэж тооцогдохгүй. (d) Үгүй, түүврийн цэгэн үнэлгээ нь популяцийн параметрийг зөвхөн үнэлдэг бөгөөд нэг түүврээс нөгөөд өөр өөр байдаг. Иймд санамсаргүй түүвэр бүрээс ижил дундаж болон стандарт хазайлт гарна гэж бид хүлээж болохгүй. (e) Популяциас авсан ижил хэмжээтэй санамсаргүй түүврүүдийн дундажийн хувьсах чанарыг хэмжихэд бид дундажийн стандарт алдааг хэрэглэнэ. Санамсаргүй түүврүүдийн дундажийн хувьсах чанарыг стандарт алдаагаар тоолж илэрхийлдэг. Энэ түүвэрт үндэслэвэл $SE_{\bar{x}} = \frac{9.4}{\sqrt{507}} = 0.417.$
 \addtocounter{enumi}{1}
 
-1.  \(a\) The kindergartners will have a smaller standard deviation of heights. We would expect their heights to be more similar to each other compared to a group of adults' heights. (b) The standard error of the mean will depend on the variability of individual heights. The standard error of the adult sample averages will be around 9.4/$\sqrt{100}$ = `r round(9.4/sqrt(100), 2)`cm. The standard error of the kindergartner sample averages will be smaller.
+1.  \(a\) Цэцэрлэгийн хүүхдүүдийн өндрийн стандарт хазайлт бага байна. Тэдний өндөр насанд хүрэгчдийн өндрөөс илүү бие биетэйгээ төстэй байна гэж бид хүлээнэ. (b) Дундажийн стандарт алдаа нь хувь хүмүүсийн өндрийн хувьсах чанараас хамаарна. Насанд хүрэгчдийн түүврийн дундажуудын стандарт алдаа ойролцоогоор 9.4/$\sqrt{100}$ = `r round(9.4/sqrt(100), 2)`см байна. Цэцэрлэгийн хүүхдүүдийн түүврийн дундажуудын стандарт алдаа үүнээс бага байна.
 \addtocounter{enumi}{1}
 
 1.  \(a\) $df=6-1=5$, $t_{5}^{\star} = 2.02$. (b) $df=21-1=20$, $t_{20}^{\star} = 2.53$. (c) $df=28$, $t_{28}^{\star} = 2.05$. (d) $df=11$, $t_{11}^{\star} = 3.11$.
 \addtocounter{enumi}{1}
 
-1.  \(a\) 0.085, do not reject $H_0$. (b) 0.003, reject $H_0$. (c) 0.438, do not reject $H_0$. (d) 0.042, reject $H_0$.
+1.  \(a\) 0.085, $H_0$-ийг няцаахгүй. (b) 0.003, $H_0$-ийг няцаана. (c) 0.438, $H_0$-ийг няцаахгүй. (d) 0.042, $H_0$-ийг няцаана.
 \addtocounter{enumi}{1}
 
-1.  \(a\) Roughly 0.1 weeks. (b) Roughly (38.45 weeks, 38.85 weeks). (c) Roughly (38.49 weeks, 38.91 weeks).
+1.  \(a\) Ойролцоогоор 0.1 долоо хоног. (b) Ойролцоогоор (38.45 долоо хоног, 38.85 долоо хоног). (c) Ойролцоогоор (38.49 долоо хоног, 38.91 долоо хоног).
 \addtocounter{enumi}{1}
 
-1.  \(a\) False (b) False. (c) True. (d) False.
+1.  \(a\) Худал (b) Худал. (c) Үнэн. (d) Худал.
 \addtocounter{enumi}{1}
 
-1. The mean is the midpoint: $\bar{x} = 20$. Identify the margin of error: $ME = 1.015$, then use $t^{\star}_{35} = 2.03$ and $SE = s/ \sqrt{n}$ in the formula for margin of error to identify $s = 3$.
+1. Дундаж нь дундах цэг: $\bar{x} = 20$. Алдааны хязгаарыг тодорхойл: $ME = 1.015$, дараа нь алдааны хязгаарын томьёонд $t^{\star}_{35} = 2.03$ болон $SE = s/ \sqrt{n}$-г хэрэглэн $s = 3$ гэдгийг ол.
 \addtocounter{enumi}{1}
 
-1.  \(a\) $H_0$: $\mu = 8$ (New Yorkers sleep 8 hrs per night on average.) 
-$H_A$: $\mu \neq 8$ (New Yorkers sleep less or more than 8 hrs per night on average.) (b) Independence: The sample is random. The min/max suggest there are no concerning outliers. $T = -1.75$. $df=25-1=24$. (c) p-value $= 0.093$. If in fact the true population mean of the amount New Yorkers sleep per night was 8 hours, the probability of getting a random sample of 25 New Yorkers where the average amount of sleep is 7.73 hours per night or less (or 8.27 hours or more) is 0.093. (d) Since p-value $>$ 0.05, do not reject $H_0$. The data do not provide strong evidence that New Yorkers sleep more or less than 8 hours per night on average. (e) Yes, since we did not reject $H_0$.
+1.  \(a\) $H_0$: $\mu = 8$ (Нью-Йоркчууд дунджаар шөнөдөө 8 цаг унтдаг.)
+$H_A$: $\mu \neq 8$ (Нью-Йоркчууд дунджаар шөнөдөө 8 цагаас бага эсвэл их унтдаг.) (b) Бие даасан байдал: Түүвэр санамсаргүй. Хамгийн бага/их утгууд нь санаа зовоохоор хэтийн утга байхгүйг харуулж байна. $T = -1.75$. $df=25-1=24$. (c) p-утга $= 0.093$. Хэрэв нью-йоркчуудын шөнийн нойрны хэмжээний популяцийн жинхэнэ дундаж үнэхээр 8 цаг байсан бол нойрны дундаж хэмжээ шөнөдөө 7.73 цаг буюу түүнээс бага (эсвэл 8.27 цаг буюу түүнээс их) байх 25 нью-йоркчийн санамсаргүй түүвэр гарах магадлал 0.093 байна. (d) p-утга $>$ 0.05 тул $H_0$-ийг няцаахгүй. Өгөгдөл нь нью-йоркчууд дунджаар шөнөдөө 8 цагаас илүү эсвэл бага унтдаг гэсэн хүчтэй нотолгоо өгөхгүй байна. (e) Тийм, учир нь бид $H_0$-ийг няцаагаагүй.
 \addtocounter{enumi}{1}
 
-1. With a larger critical value, the confidence interval ends up being wider. This makes intuitive sense as when we have a small sample size and the population standard deviation is unknown, we should have a wider interval than if we knew the population standard deviation, or if we had a large enough sample size.
+1. Критик утга том байх тусам итгэх интервал өргөн болдог. Түүврийн хэмжээ бага бөгөөд популяцийн стандарт хазайлт үл мэдэгдэх үед популяцийн стандарт хазайлтыг мэдэж байх эсвэл түүврийн хэмжээ хангалттай том байх үеийнхээс илүү өргөн интервалтай байх ёстой нь зөн совингоор ойлгомжтой.
 \addtocounter{enumi}{1}
 
-1.  \(a\) We will conduct a 1-sample $t$-test. $H_0$: $\mu = 5$. $H_A$: $\mu \neq 5$. We'll use $\alpha = 0.05$. This is a random sample, so the observations are independent. To proceed, we assume the distribution of years of piano lessons is approximately normal. $SE = 2.2 / \sqrt{20} = 0.4919$. The test statistic is $T = (4.6 - 5) / SE = -0.81$. $df = 20 - 1 = 19$. The one-tail area is about 0.21, so the p-value is about 0.42, which is bigger than $\alpha = 0.05$ and we do not reject $H_0$. That is, we do not have sufficiently strong evidence to reject the notion that the average is 5 years. (b) Using $SE = 0.4919$ and $t_{df = 19}^{\star} = 2.093$, the confidence interval is (3.57, 5.63). We are 95% confident that the average number of years a child takes piano lessons in this city is 3.57 to 5.63 years. (c) They agree, since we did not reject the null hypothesis and the null value of 5 was in the $t$-interval.
+1.  \(a\) Бид нэг түүврийн $t$-шалгалт хийнэ. $H_0$: $\mu = 5$. $H_A$: $\mu \neq 5$. Бид $\alpha = 0.05$-ыг хэрэглэнэ. Энэ нь санамсаргүй түүвэр тул ажиглалтууд бие даасан. Үргэлжлүүлэхийн тулд төгөлдөр хуурын хичээлийн жилүүдийн тархалт ойролцоогоор нормаль гэж бид үзнэ. $SE = 2.2 / \sqrt{20} = 0.4919$. Шалгуур статистик нь $T = (4.6 - 5) / SE = -0.81$. $df = 20 - 1 = 19$. Нэг талын талбай ойролцоогоор 0.21 тул p-утга ойролцоогоор 0.42 бөгөөд энэ нь $\alpha = 0.05$-аас их тул бид $H_0$-ийг няцаахгүй. Өөрөөр хэлбэл, дундаж 5 жил гэсэн ойлголтыг няцаах хангалттай хүчтэй нотолгоо бидэнд алга. (b) $SE = 0.4919$ ба $t_{df = 19}^{\star} = 2.093$-г хэрэглэвэл итгэх интервал (3.57, 5.63) болно. Энэ хотод хүүхэд төгөлдөр хуурын хичээл авдаг жилийн дундаж тоо 3.57-аас 5.63 жил байна гэдэгт бид 95% итгэлтэй байна. (c) Тэд нийцэж байна, учир нь бид тэг таамаглалыг няцаагаагүй бөгөөд 5 гэсэн тэг утга $t$-интервалд багтсан.
 \addtocounter{enumi}{1}

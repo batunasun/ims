@@ -1,20 +1,20 @@
-1. Alternative.
+1. Өөр таамаглал.
 \addtocounter{enumi}{1}
 
-1.  \(a\) Means across original data are more variable. (b) Standard deviation of egg lengths are about the same for both plots. (c) F statistic is bigger for the original data.
+1.  \(a\) Анхны өгөгдлийн дундажууд илүү хувьсах чанартай. (b) Өндөгний уртын стандарт хазайлт хоёр графикт ойролцоогоор ижил. (c) Анхны өгөгдлийн F статистик илүү том.
 \addtocounter{enumi}{1}
 
-1. $H_0$: $\mu_1 = \mu_2 = \cdots = \mu_6$. $H_A$: The average weight varies across some (or all) groups. Independence: Chicks are randomly assigned to feed types (presumably kept separate from one another), therefore independence of observations is reasonable. Approx. normal: the distributions of weights within each feed type appear to be fairly symmetric. Constant variance: Based on the side-by-side box plots, the constant variance assumption appears to be reasonable. There are differences in the actual computed standard deviations, but these might be due to chance as these are quite small samples. $F_{5,65} = 15.36$ and the p-value is approximately 0. With such a small p-value, we reject $H_0$. The data provide convincing evidence that the average weight of chicks varies across some (or all) feed supplement groups.
+1. $H_0$: $\mu_1 = \mu_2 = \cdots = \mu_6$. $H_A$: Дундаж жин зарим (эсвэл бүх) бүлгийн хооронд ялгаатай. Бие даасан байдал: Дэгдээхэйнүүдийг тэжээлийн төрлүүдэд санамсаргүйгээр хуваарилсан (бие биеэсээ тусдаа байлгасан байх), тиймээс ажиглалтуудын бие даасан байдал үндэслэлтэй. Ойролцоогоор нормаль: тэжээлийн төрөл бүрийн доторх жингийн тархалтууд нэлээд тэгш хэмтэй харагдаж байна. Тогтмол дисперс: Зэрэгцүүлсэн хайрцган диаграммуудад үндэслэвэл тогтмол дисперсийн таамаглал үндэслэлтэй харагдаж байна. Бодитоор тооцсон стандарт хазайлтуудад зөрүү байгаа ч эдгээр нь нэлээд жижиг түүврүүд тул санамсаргүй байдлаас үүдсэн байж болно. $F_{5,65} = 15.36$ ба p-утга ойролцоогоор 0 байна. Ийм бага p-утгатай тул бид $H_0$-ийг няцаана. Өгөгдөл нь дэгдээхэйнүүдийн дундаж жин зарим (эсвэл бүх) тэжээлийн нэмэлтийн бүлгүүдийн хооронд ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо өгч байна.
 \addtocounter{enumi}{1}
 
-1. \(a) $H_0$: The population mean of MET for each group is equal to the others. $H_A$: At least one pair of means is different. (b) Independence: We don't have any information on how the data were collected, so we cannot assess independence. To proceed, we must assume the subjects in each group are independent. In practice, we would inquire for more details. Normality: The data are bound below by zero and the standard deviations are larger than the means, indicating very strong skew. However, since the sample sizes are extremely large, even extreme skew is acceptable. Constant variance: This condition is sufficiently met, as the standard deviations are reasonably consistent across groups. (c) Since p-value is very small, reject $H_0$. The data provide convincing evidence that the average MET differs between at least one pair of groups.
+1. \(a) $H_0$: Бүлэг бүрийн MET-ийн популяцийн дундаж бусадтайгаа тэнцүү. $H_A$: Дор хаяж нэг хос дундаж ялгаатай. (b) Бие даасан байдал: Өгөгдлийг хэрхэн цуглуулсан талаар бидэнд мэдээлэл байхгүй тул бие даасан байдлыг үнэлж чадахгүй. Үргэлжлүүлэхийн тулд бид бүлэг бүрийн субъектууд бие даасан гэж үзэх ёстой. Практикт бид илүү дэлгэрэнгүй мэдээлэл лавлах байсан. Нормаль байдал: Өгөгдөл доороосоо тэгээр хязгаарлагдсан бөгөөд стандарт хазайлтууд нь дундажаас их байгаа нь маш хүчтэй хазайлтыг илтгэнэ. Гэвч түүврийн хэмжээ туйлын том тул нэн хазайлтыг ч зөвшөөрөх боломжтой. Тогтмол дисперс: Стандарт хазайлтууд бүлгүүдийн хооронд үндэслэлтэй тогтвортой тул энэ нөхцөл хангалттай биелж байна. (c) p-утга маш бага тул $H_0$-ийг няцаана. Өгөгдөл нь дор хаяж нэг хос бүлгийн хооронд дундаж MET ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо өгч байна.
 \addtocounter{enumi}{1}
 
-1. \(a) $H_0$: Average GPA is the same for all majors. $H_A$: At least one pair of means are different. (b) Since p-value $>$ 0.05, fail to reject $H_0$. The data do not provide convincing evidence of a difference between the average GPAs across three groups of majors. (c) The total degrees of freedom is $195 + 2 = 197$, so the sample size is $197+1=198$.
+1. \(a) $H_0$: Бүх мэргэжлийн дундаж GPA ижил. $H_A$: Дор хаяж нэг хос дундаж ялгаатай. (b) p-утга $>$ 0.05 тул $H_0$-ийг няцаахгүй. Өгөгдөл нь мэргэжлийн гурван бүлгийн дундаж GPA-ийн хооронд зөрүү байна гэсэн итгэл үүсгэхүйц нотолгоо өгөхгүй байна. (c) Нийт чөлөөний зэрэг нь $195 + 2 = 197$ тул түүврийн хэмжээ $197+1=198$.
 \addtocounter{enumi}{1}
 
-1. \(a) False. As the number of groups increases, so does the number of comparisons and hence the modified discernibility level decreases. (b) True. (c) True. (d) False. We need observations to be independent regardless of sample size.
+1. \(a) Худал. Бүлгүүдийн тоо нэмэгдэх тусам харьцуулалтын тоо мөн нэмэгддэг тул тохируулсан ялгарах түвшин буурдаг. (b) Үнэн. (c) Үнэн. (d) Худал. Түүврийн хэмжээнээс үл хамааран бидэнд бие даасан ажиглалт хэрэгтэй.
 \addtocounter{enumi}{1}
 
-1.  \(a\) Left is Dataset B. (b) Right is Dataset A.
+1.  \(a\) Зүүн тал нь В өгөгдлийн сан. (b) Баруун тал нь А өгөгдлийн сан.
 \addtocounter{enumi}{1}

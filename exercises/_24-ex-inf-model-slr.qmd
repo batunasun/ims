@@ -1,7 +1,7 @@
-1.  **Body measurements, randomization test.** Researchers studying anthropometry collected body and skeletal diameter measurements, as well as age, weight, height and sex for 507 physically active individuals.
-    A linear model is built to predict height based on shoulder girth (circumference of shoulders measured over deltoid muscles), both measured in centimeters.[^_24-ex-inf-model-slr-1]
-    [@Heinz:2003] Shown below are the linear model output for predicting height from shoulder girth and the histogram of slopes from 1,000 randomized datasets (1,000 times, `hgt` was permuted and regressed against `sho_gi`).
-    The red vertical line is drawn at the observed slope value which was produced in the linear model output.
+1.  **Биеийн хэмжилт, рандомчлолын шалгалт.** Антропометрийг судалж буй судлаачид бие бялдрын хувьд идэвхтэй 507 хүний бие болон араг ясны диаметрийн хэмжилт, мөн нас, жин, өндөр, хүйсийн мэдээллийг цуглуулсан.
+    Өндрийг мөрний тойрогт (дельтоид булчингийн дээгүүр хэмжсэн мөрний тойрог) үндэслэн таамаглах шугаман загвар байгуулсан бөгөөд хоёулаа сантиметрээр хэмжигдсэн.[^_24-ex-inf-model-slr-1]
+    [@Heinz:2003] Доор өндрийг мөрний тойргоос таамаглах шугаман загварын гаралт болон 1,000 рандомчлогдсон өгөгдлийн сангаас гарсан налуугуудын гистограммыг (1,000 удаа `hgt`-г сэлгэж, `sho_gi`-тэй регресс хийсэн) үзүүлэв.
+    Улаан босоо шугамыг шугаман загварын гаралтад гарсан ажиглагдсан налуугийн утга дээр зурсан.
 
     :::: {layout="[0.6, 0.4]"}
 
@@ -44,18 +44,18 @@
     
     \vspace{-5mm}
 
-    a.  What are the null and alternative hypotheses for evaluating whether the slope of the model predicting height from shoulder girth is differen than 0.
+    a.  Мөрний тойргоос өндрийг таамаглах загварын налуу 0-ээс ялгаатай эсэхийг үнэлэх тэг ба өөр таамаглалууд юу вэ.
 
-    b.  Using the histogram which describes the distribution of slopes when the null hypothesis is true, find the p-value and conclude the hypothesis test in the context of the problem (use words like shoulder girth and height).
+    b.  Тэг таамаглал үнэн үеийн налуугуудын тархалтыг дүрсэлсэн гистограммыг ашиглан p-утгыг ол, мөн бодлогын контекстэд (мөрний тойрог, өндөр гэх мэт үгсийг хэрэглэн) таамаглал шалгалтын дүгнэлтийг гарга.
 
-    c.  Is the conclusion based on the histogram of randomized slopes consistent with the conclusion from the mathematical model?
-        Explain your reasoning.
+    c.  Рандомчлогдсон налуугуудын гистограммд үндэслэсэн дүгнэлт математик загвараас гарсан дүгнэлттэй нийцэж байна уу?
+        Үндэслэлээ тайлбарла.
 
-2.  **Baby's weight and father's age, randomization test.** US Department of Health and Human Services, Centers for Disease Control and Prevention collect information on births recorded in the country.
-    The data used here are a random sample of 1000 births from 2014.
-    Here, we study the relationship between the father's age and the weight of the baby.[^_24-ex-inf-model-slr-2]
-    [@data:births14] Shown below are the linear model output for predicting baby's weight (in pounds) from father's age (in years) and the histogram of slopes from 1000 randomized datasets (1000 times, `weight` was permuted and regressed against `fage`).
-    The red vertical line is drawn at the observed slope value which was produced in the linear model output.
+2.  **Нярайн жин ба эцгийн нас, рандомчлолын шалгалт.** АНУ-ын Эрүүл мэнд, хүний үйлчилгээний яам, Өвчний хяналт, урьдчилан сэргийлэлтийн төвүүд тус улсад бүртгэгдсэн төрөлтийн мэдээллийг цуглуулдаг.
+    Энд хэрэглэсэн өгөгдөл нь 2014 оны 1000 төрөлтийн санамсаргүй түүвэр юм.
+    Энд бид эцгийн нас болон нярайн жингийн хоорондын хамаарлыг судалж байна.[^_24-ex-inf-model-slr-2]
+    [@data:births14] Доор нярайн жинг (фунтээр) эцгийн наснаас (жилээр) таамаглах шугаман загварын гаралт болон 1000 рандомчлогдсон өгөгдлийн сангаас гарсан налуугуудын гистограммыг (1000 удаа `weight`-г сэлгэж, `fage`-тэй регресс хийсэн) үзүүлэв.
+    Улаан босоо шугамыг шугаман загварын гаралтад гарсан ажиглагдсан налуугийн утга дээр зурсан.
 
     :::: {layout="[0.6, 0.4]"}
     :::{#table}
@@ -100,17 +100,17 @@
     
     \vspace{-5mm}
 
-    a.  What are the null and alternative hypotheses for evaluating whether the slope of the model for predicting baby's weight from father's age is different than 0?
+    a.  Эцгийн наснаас нярайн жинг таамаглах загварын налуу 0-ээс ялгаатай эсэхийг үнэлэх тэг ба өөр таамаглалууд юу вэ?
 
-    b.  Using the histogram which describes the distribution of slopes when the null hypothesis is true, find the p-value and conclude the hypothesis test in the context of the problem (use words like father's age and weight of baby).
-        What does the conclusion of your test say about whether the father's age is a useful predictor of baby's weight?
+    b.  Тэг таамаглал үнэн үеийн налуугуудын тархалтыг дүрсэлсэн гистограммыг ашиглан p-утгыг ол, мөн бодлогын контекстэд (эцгийн нас, нярайн жин гэх мэт үгсийг хэрэглэн) таамаглал шалгалтын дүгнэлтийг гарга.
+        Таны шалгалтын дүгнэлт эцгийн нас нярайн жинг таамаглахад ашигтай таамаглагч мөн эсэхийн талаар юу хэлж байна вэ?
 
-    c.  Is the conclusion based on the histogram of randomized slopes consistent with the conclusion from the mathematical model?
-        Explain your reasoning.
+    c.  Рандомчлогдсон налуугуудын гистограммд үндэслэсэн дүгнэлт математик загвараас гарсан дүгнэлттэй нийцэж байна уу?
+        Үндэслэлээ тайлбарла.
 
 \clearpage
 
-3.  **Body measurements, mathematical test.** The scatterplot and least squares summary below show the relationship between weight measured in kilograms and height measured in centimeters of 507 physically active individuals.
+3.  **Биеийн хэмжилт, математик шалгалт.** Доорх цэгэн диаграмм болон хамгийн бага квадратын хураангуй нь бие бялдрын хувьд идэвхтэй 507 хүний килограммаар хэмжсэн жин болон сантиметрээр хэмжсэн өндрийн хоорондын хамаарлыг харуулж байна.
     [@Heinz:2003]
     
     :::: {layout="[0.4, 0.6]"}
@@ -149,21 +149,21 @@
     
     ::::
 
-    a.  Describe the relationship between height and weight.
+    a.  Өндөр болон жингийн хоорондын хамаарлыг тайлбарла.
 
-    b.  Write the equation of the regression line.
-        Interpret the slope and intercept in context.
+    b.  Регрессийн шулууны тэгшитгэлийг бич.
+        Налуу болон огтлолцлыг контекстэд нь тайлбарла.
 
-    c.  Do the data provide convincing evidence that the true slope parameter is different than 0?
-        State the null and alternative hypotheses, report the p-value (using a mathematical model), and state your conclusion.
+    c.  Өгөгдөл нь налуу параметрийн жинхэнэ утга 0-ээс ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо өгч байна уу?
+        Тэг ба өөр таамаглалуудыг бичиж, p-утгыг (математик загвар ашиглан) мэдээлж, дүгнэлтээ гарга.
 
-    d.  The correlation coefficient for height and weight is `r r_wgt_hgt`.
-        Calculate $R^2$ and interpret it in context.
+    d.  Өндөр болон жингийн корреляцийн коэффициент нь `r r_wgt_hgt` байна.
+        $R^2$-ийг тооцоолж, контекстэд нь тайлбарла.
 
 \vfill
 
-4.  **Baby's weight and father's age, mathematical test.** Is the father's age useful in predicting the baby's weight?
-    The scatterplot and least squares summary below show the relationship between baby's weight (measured in pounds) and father's age for a random sample of babies.
+4.  **Нярайн жин ба эцгийн нас, математик шалгалт.** Эцгийн нас нярайн жинг таамаглахад ашигтай юу?
+    Доорх цэгэн диаграмм болон хамгийн бага квадратын хураангуй нь нярайн санамсаргүй түүврийн нярайн жин (фунтээр хэмжсэн) болон эцгийн насны хоорондын хамаарлыг харуулж байна.
     [@data:births14]
     
     :::: {layout="[0.4, 0.6]"}
@@ -200,20 +200,20 @@
     :::
     ::::
 
-    a.  What is the predicted weight of a baby whose father is 30 years old?
+    a.  Эцэг нь 30 настай нярайн таамагласан жин хэд вэ?
 
-    b.  Do the data provide convincing evidence that the model for predicting baby weights from father's age has a slope different than 0?
-        State the null and alternative hypotheses, report the p-value (using a mathematical model), and state your conclusion.
+    b.  Өгөгдөл нь эцгийн наснаас нярайн жинг таамаглах загварын налуу 0-ээс ялгаатай гэсэн итгэл үүсгэхүйц нотолгоо өгч байна уу?
+        Тэг ба өөр таамаглалуудыг бичиж, p-утгыг (математик загвар ашиглан) мэдээлж, дүгнэлтээ гарга.
 
-    c.  Based on your conclusion, is father's age a useful predictor of baby's weight?
+    c.  Таны дүгнэлтэд үндэслэвэл эцгийн нас нярайн жингийн ашигтай таамаглагч мөн үү?
 
 \vfill
 
 \clearpage
 
-5.  **Body measurements, bootstrap percentile interval.** In order to estimate the slope of the model predicting height based on shoulder girth (circumference of shoulders measured over deltoid muscles), 1,000 bootstrap samples are taken from a dataset of body measurements from 507 people.
-    A linear model predicting height based on shoulder girth is fit to each bootstrap sample, and the slope is estimated.
-    A histogram of these slopes is shown below.
+5.  **Биеийн хэмжилт, бутстрап перцентилийн интервал.** Өндрийг мөрний тойрогт (дельтоид булчингийн дээгүүр хэмжсэн мөрний тойрог) үндэслэн таамаглах загварын налууг үнэлэхийн тулд 507 хүний биеийн хэмжилтийн өгөгдлийн сангаас 1,000 бутстрап түүвэр авсан.
+    Бутстрап түүвэр бүрд өндрийг мөрний тойрогт үндэслэн таамаглах шугаман загвар тохируулж, налууг үнэлсэн.
+    Эдгээр налуугуудын гистограммыг доор үзүүлэв.
     [@Heinz:2003]
 
     ```{r}
@@ -232,16 +232,16 @@
       )
     ```
 
-    a.  Using the bootstrap percentile method and the histogram above, find a 98% confidence interval for the slope parameter.
+    a.  Бутстрап перцентилийн арга болон дээрх гистограммыг ашиглан налуу параметрийн 98%-ийн итгэх интервалыг ол.
 
-    b.  Interpret the confidence interval in the context of the problem.
+    b.  Итгэх интервалыг бодлогын контекстэд тайлбарла.
 
 \vfill
 
-6.  **Baby's weight and father's age, bootstrap percentile interval.** US Department of Health and Human Services, Centers for Disease Control and Prevention collect information on births recorded in the country.
-    The data used here are a random sample of 1000 births from 2014.
-    Here, we study the relationship between the father's age and the weight of the baby.
-    Below is the bootstrap distribution of the slope statistic from 1,000 different bootstrap samples of the data.
+6.  **Нярайн жин ба эцгийн нас, бутстрап перцентилийн интервал.** АНУ-ын Эрүүл мэнд, хүний үйлчилгээний яам, Өвчний хяналт, урьдчилан сэргийлэлтийн төвүүд тус улсад бүртгэгдсэн төрөлтийн мэдээллийг цуглуулдаг.
+    Энд хэрэглэсэн өгөгдөл нь 2014 оны 1000 төрөлтийн санамсаргүй түүвэр юм.
+    Энд бид эцгийн нас болон нярайн жингийн хоорондын хамаарлыг судалж байна.
+    Доор өгөгдлийн 1,000 өөр бутстрап түүврээс гарсан налуугийн статистикийн бутстрап тархалт байна.
     [@data:births14]
 
     ```{r}
@@ -261,16 +261,16 @@
       )
     ```
 
-    a.  Using the bootstrap percentile method and the histogram above, find a 95% confidence interval for the slope parameter.
+    a.  Бутстрап перцентилийн арга болон дээрх гистограммыг ашиглан налуу параметрийн 95%-ийн итгэх интервалыг ол.
 
-    b.  Interpret the confidence interval in the context of the problem.
+    b.  Итгэх интервалыг бодлогын контекстэд тайлбарла.
 
 \vfill
 
 \clearpage
 
-7.  **Body measurements, standard error bootstrap interval.** A linear model is built to predict height based on shoulder girth (circumference of shoulders measured over deltoid muscles), both measured in centimeters.
-    [@Heinz:2003] Shown below are the linear model output for predicting height from shoulder girth and the bootstrap distribution of the slope statistic from 1,000 different bootstrap samples of the data.
+7.  **Биеийн хэмжилт, стандарт алдааны бутстрап интервал.** Өндрийг мөрний тойрогт (дельтоид булчингийн дээгүүр хэмжсэн мөрний тойрог) үндэслэн таамаглах шугаман загвар байгуулсан бөгөөд хоёулаа сантиметрээр хэмжигдсэн.
+    [@Heinz:2003] Доор өндрийг мөрний тойргоос таамаглах шугаман загварын гаралт болон өгөгдлийн 1,000 өөр бутстрап түүврээс гарсан налуугийн статистикийн бутстрап тархалтыг үзүүлэв.
 
     ```{r}
     lm(hgt ~ sho_gi, data = bdims) |>
@@ -289,11 +289,11 @@
     :::: {layout="[0.48, -0.02, 0.5]"}
 
     :::{#questions}
-    a.  Using the histogram, approximate the standard error of the slope statistic (that is, quantify the variability of the slope statistic from sample to sample).
+    a.  Гистограммыг ашиглан налуугийн статистикийн стандарт алдааг ойролцоолж ол (өөрөөр хэлбэл налуугийн статистикийн нэг түүврээс нөгөөд хувьсах чанарыг тоолж илэрхийл).
 
-    b.  Find a 98% bootstrap SE confidence interval for the slope parameter.
+    b.  Налуу параметрийн 98%-ийн бутстрап SE итгэх интервалыг ол.
 
-    c.  Interpret the confidence interval in the context of the problem.
+    c.  Итгэх интервалыг бодлогын контекстэд тайлбарла.
     :::
     
     :::{#plot}
@@ -318,10 +318,10 @@
 
 \vfill
 
-8.  **Baby's weight and father's age, standard error bootstrap interval.** US Department of Health and Human Services, Centers for Disease Control and Prevention collect information on births recorded in the country.
-    The data used here are a random sample of 1000 births from 2014.
-    Here, we study the relationship between the father's age and the weight of the baby.
-    [@data:births14] Shown below are the linear model output for predicting baby's weight (in pounds) from father's age (in years) and the the bootstrap distribution of the slope statistic from 1000 different bootstrap samples of the data.
+8.  **Нярайн жин ба эцгийн нас, стандарт алдааны бутстрап интервал.** АНУ-ын Эрүүл мэнд, хүний үйлчилгээний яам, Өвчний хяналт, урьдчилан сэргийлэлтийн төвүүд тус улсад бүртгэгдсэн төрөлтийн мэдээллийг цуглуулдаг.
+    Энд хэрэглэсэн өгөгдөл нь 2014 оны 1000 төрөлтийн санамсаргүй түүвэр юм.
+    Энд бид эцгийн нас болон нярайн жингийн хоорондын хамаарлыг судалж байна.
+    [@data:births14] Доор нярайн жинг (фунтээр) эцгийн наснаас (жилээр) таамаглах шугаман загварын гаралт болон өгөгдлийн 1000 өөр бутстрап түүврээс гарсан налуугийн статистикийн бутстрап тархалтыг үзүүлэв.
 
     ```{r}
     births14 |>
@@ -342,11 +342,11 @@
     :::: {layout="[0.48, -0.02, 0.5]"}
 
     :::{#questions}
-    a.  Using the histogram, approximate the standard error of the slope statistic (that is, quantify the variability of the slope statistic from sample to sample).
+    a.  Гистограммыг ашиглан налуугийн статистикийн стандарт алдааг ойролцоолж ол (өөрөөр хэлбэл налуугийн статистикийн нэг түүврээс нөгөөд хувьсах чанарыг тоолж илэрхийл).
 
-    b.  Find a 95% bootstrap SE confidence interval for the slope parameter.
+    b.  Налуу параметрийн 95%-ийн бутстрап SE итгэх интервалыг ол.
 
-    c.  Interpret the confidence interval in the context of the problem.
+    c.  Итгэх интервалыг бодлогын контекстэд тайлбарла.
     :::
     
     :::{#plot}
@@ -374,8 +374,8 @@
 
 \clearpage
 
-9.  **Body measurements, conditions.** The scatterplot below shows the residuals (on the y-axis) from the linear model of weight vs. height from a dataset of body measurements from 507 physically active individuals.
-    The x-axis is the height of the individuals, in cm.
+9.  **Биеийн хэмжилт, нөхцөлүүд.** Доорх цэгэн диаграмм нь бие бялдрын хувьд идэвхтэй 507 хүний биеийн хэмжилтийн өгөгдлийн сангаас жинг өндөртэй харьцуулсан шугаман загварын үлдэгдлүүдийг (у тэнхлэгт) харуулж байна.
+    х тэнхлэг нь хүмүүсийн өндөр, см-ээр.
     [@Heinz:2003]
 
     ```{r}
@@ -395,20 +395,20 @@
       )
     ```
 
-    a.  For these data, $R^2$ is `r rsq_uo`%.
-        What is the value of the correlation coefficient?
-        How can you tell if it is positive or negative?
-        (Hint: you may need to look at a previous exercise.)
+    a.  Эдгээр өгөгдлийн хувьд $R^2$ нь `r rsq_uo`%.
+        Корреляцийн коэффициентийн утга хэд вэ?
+        Энэ нь эерэг эсвэл сөрөг эсэхийг хэрхэн мэдэх вэ?
+        (Санамж: та өмнөх дасгалыг харах хэрэгтэй байж магадгүй.)
 
-    b.  Examine the residual plot.
-        What do you observe?
-        Is a simple least squares fit appropriate for these data?
-        Which of the LINE conditions are met or not met?
+    b.  Үлдэгдлийн графикийг шинжил.
+        Та юуг ажиглаж байна вэ?
+        Энгийн хамгийн бага квадратын тохируулга эдгээр өгөгдөлд тохиромжтой юу?
+        LINE нөхцөлүүдийн аль нь биелж, аль нь биелэхгүй байна вэ?
 
 \vfill
 
-10. **Baby's weight and father's age, conditions.** The scatterplot below shows the residuals (on the y-axis) from the linear model of baby's weight (measured in pounds) vs. father's age for a random sample of babies.
-    Father's age is on the x-axis.
+10. **Нярайн жин ба эцгийн нас, нөхцөлүүд.** Доорх цэгэн диаграмм нь нярайн санамсаргүй түүврийн нярайн жинг (фунтээр хэмжсэн) эцгийн насны эсрэг шугаман загварын үлдэгдлүүдийг (у тэнхлэгт) харуулж байна.
+    Эцгийн нас х тэнхлэгт байна.
     [@data:births14]
 
     ```{r}
@@ -428,23 +428,23 @@
       )
     ```
 
-    a.  For these data, $R^2$ is `r rsq_uo`%.
-        What is the value of the correlation coefficient?
-        How can you tell if it is positive or negative?
-        (Hint: you may need to look at a previous exercise.)
+    a.  Эдгээр өгөгдлийн хувьд $R^2$ нь `r rsq_uo`%.
+        Корреляцийн коэффициентийн утга хэд вэ?
+        Энэ нь эерэг эсвэл сөрөг эсэхийг хэрхэн мэдэх вэ?
+        (Санамж: та өмнөх дасгалыг харах хэрэгтэй байж магадгүй.)
 
-    b.  Examine the residual plot.
-        What do you observe?
-        Is a simple least squares fit appropriate for these data?
-        Which of the LINE conditions are met or not met?
+    b.  Үлдэгдлийн графикийг шинжил.
+        Та юуг ажиглаж байна вэ?
+        Энгийн хамгийн бага квадратын тохируулга эдгээр өгөгдөлд тохиромжтой юу?
+        LINE нөхцөлүүдийн аль нь биелж, аль нь биелэхгүй байна вэ?
 
 \vfill
 
 \clearpage
 
-11. **Murders and poverty, randomization test.** The following regression output is for predicting annual murders per million (`annual_murders_per_mil`) from percentage living in poverty (`perc_pov`) in a random sample of 20 metropolitan areas.
-    Shown below are the linear model output for predicting annual murders per million from percentage living in poverty for metropolitan areas and the histogram of slopes from 1000 randomized datasets (1000 times, `annual_murders_per_mil` was permuted and regressed against `perc_pov`).
-    The red vertical line is drawn at the observed slope value which was produced in the linear model output.
+11. **Аллага ба ядуурал, рандомчлолын шалгалт.** Дараах регрессийн гаралт нь 20 метрополисын бүсийн санамсаргүй түүвэрт ядуурлын түвшинд амьдарч буй хувиас (`perc_pov`) жилийн нэг сая хүнд ногдох аллагыг (`annual_murders_per_mil`) таамаглах регресс юм.
+    Доор метрополисын бүсүүдийн хувьд ядуурлын түвшинд амьдарч буй хувиас жилийн нэг сая хүнд ногдох аллагыг таамаглах шугаман загварын гаралт болон 1000 рандомчлогдсон өгөгдлийн сангаас гарсан налуугуудын гистограммыг (1000 удаа `annual_murders_per_mil`-г сэлгэж, `perc_pov`-той регресс хийсэн) үзүүлэв.
+    Улаан босоо шугамыг шугаман загварын гаралтад гарсан ажиглагдсан налуугийн утга дээр зурсан.
     
     ```{r}
     lm(annual_murders_per_mil ~ perc_pov, data = murders) |>
@@ -463,12 +463,12 @@
     :::: {layout="[0.48, -0.02, 0.5]"}
     
     :::{#questions}
-    a.  What are the null and alternative hypotheses for evaluating whether the slope of the model for predicting annual murder rate from poverty percentage is different than 0?
+    a.  Ядуурлын хувиас жилийн аллагын түвшинг таамаглах загварын налуу 0-ээс ялгаатай эсэхийг үнэлэх тэг ба өөр таамаглалууд юу вэ?
 
-    b.  Using the histogram which describes the distribution of slopes when the null hypothesis is true, find the p-value and conclude the hypothesis test in the context of the problem (use words like murder rate and poverty).
+    b.  Тэг таамаглал үнэн үеийн налуугуудын тархалтыг дүрсэлсэн гистограммыг ашиглан p-утгыг ол, мөн бодлогын контекстэд (аллагын түвшин, ядуурал гэх мэт үгсийг хэрэглэн) таамаглал шалгалтын дүгнэлтийг гарга.
 
-    c.  Is the conclusion based on the histogram of randomized slopes consistent with the conclusion which would have been obtained using the mathematical model?
-        Explain your reasoning.
+    c.  Рандомчлогдсон налуугуудын гистограммд үндэслэсэн дүгнэлт математик загварыг ашиглан гарах байсан дүгнэлттэй нийцэж байна уу?
+        Үндэслэлээ тайлбарла.
     :::
 
     :::{#plot}
@@ -493,7 +493,7 @@
     :::
     ::::
 
-12. **Murders and poverty, mathematical test.** The table below shows the output of a linear model annual murders per million (`annual_murders_per_mil`) from percentage living in poverty (`perc_pov`) in a random sample of 20 metropolitan areas.
+12. **Аллага ба ядуурал, математик шалгалт.** Доорх хүснэгт нь 20 метрополисын бүсийн санамсаргүй түүвэрт ядуурлын түвшинд амьдарч буй хувиас (`perc_pov`) жилийн нэг сая хүнд ногдох аллагыг (`annual_murders_per_mil`) таамаглах шугаман загварын гаралтыг харуулж байна.
 
     ```{r}
     lm(annual_murders_per_mil ~ perc_pov, data = murders) |>
@@ -509,22 +509,22 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  What are the hypotheses for evaluating whether the slope of the model predicting annual murder rate from poverty percentage is different than 0?
+    a.  Ядуурлын хувиас жилийн аллагын түвшинг таамаглах загварын налуу 0-ээс ялгаатай эсэхийг үнэлэх таамаглалууд юу вэ?
 
-    b.  State the conclusion of the hypothesis test from part (a) in context.
-        What does this say about whether poverty percentage is a useful predictor of annual murder rate?
+    b.  (a) хэсгийн таамаглал шалгалтын дүгнэлтийг контекстэд нь бич.
+        Энэ нь ядуурлын хувь жилийн аллагын түвшний ашигтай таамаглагч мөн эсэхийн талаар юу хэлж байна вэ?
 
-    c.  Calculate a 95% confidence interval for the slope of poverty percentage, and interpret it in context.
+    c.  Ядуурлын хувийн налууны 95%-ийн итгэх интервалыг тооцоолж, контекстэд нь тайлбарла.
 
-    d.  Do your results from the hypothesis test and the confidence interval agree?
-        Explain your reasoning.
+    d.  Таамаглал шалгалт болон итгэх интервалаас гарсан таны үр дүн нийцэж байна уу?
+        Үндэслэлээ тайлбарла.
 
 \clearpage
 
-13. **Murders and poverty, bootstrap percentile interval.** Data on annual murders per million (`annual_murders_per_mil`) and percentage living in poverty (`perc_pov`) is collected from a random sample of 20 metropolitan areas.
-    Using these data we want to estimate the slope of the model predicting `annual_murders_per_mil` from `perc_pov`.
-    We take 1,000 bootstrap samples of the data and fit a linear model predicting `annual_murders_per_mil` from `perc_pov` to each bootstrap sample.
-    A histogram of these slopes is shown below.
+13. **Аллага ба ядуурал, бутстрап перцентилийн интервал.** Жилийн нэг сая хүнд ногдох аллага (`annual_murders_per_mil`) болон ядуурлын түвшинд амьдарч буй хувийн (`perc_pov`) өгөгдлийг 20 метрополисын бүсийн санамсаргүй түүвэрээс цуглуулсан.
+    Эдгээр өгөгдлийг ашиглан бид `perc_pov`-оос `annual_murders_per_mil`-г таамаглах загварын налууг үнэлэхийг хүсч байна.
+    Бид өгөгдлөөс 1,000 бутстрап түүвэр авч, бутстрап түүвэр бүрд `perc_pov`-оос `annual_murders_per_mil`-г таамаглах шугаман загвар тохируулсан.
+    Эдгээр налуугуудын гистограммыг доор үзүүлэв.
 
     ```{r}
     #| fig-asp: 0.4
@@ -542,12 +542,12 @@
       )
     ```
 
-    a.  Using the percentile bootstrap method and the histogram above, find a 90% confidence interval for the slope parameter.
+    a.  Перцентилийн бутстрап арга болон дээрх гистограммыг ашиглан налуу параметрийн 90%-ийн итгэх интервалыг ол.
 
-    b.  Interpret the confidence interval in the context of the problem.
+    b.  Итгэх интервалыг бодлогын контекстэд тайлбарла.
 
-14. **Murders and poverty, standard error bootstrap interval.** A linear model is built to predict annual murders per million (`annual_murders_per_mil`) from percentage living in poverty (`perc_pov`) in a random sample of 20 metropolitan areas.
-    Shown below are the standard linear model output for predicting annual murders per million from percentage living in poverty for metropolitan areas and the bootstrap distribution of the slope statistic from 1000 different bootstrap samples of the data.
+14. **Аллага ба ядуурал, стандарт алдааны бутстрап интервал.** 20 метрополисын бүсийн санамсаргүй түүвэрт ядуурлын түвшинд амьдарч буй хувиас (`perc_pov`) жилийн нэг сая хүнд ногдох аллагыг (`annual_murders_per_mil`) таамаглах шугаман загвар байгуулсан.
+    Доор метрополисын бүсүүдийн хувьд ядуурлын түвшинд амьдарч буй хувиас жилийн нэг сая хүнд ногдох аллагыг таамаглах стандарт шугаман загварын гаралт болон өгөгдлийн 1000 өөр бутстрап түүврээс гарсан налуугийн статистикийн бутстрап тархалтыг үзүүлэв.
 
     ```{r}
     #| fig-asp: 0.4
@@ -577,16 +577,16 @@
       )
     ```
 
-    a.  Using the histogram, approximate the standard error of the slope statistic (that is, quantify the variability of the slope statistic from sample to sample).
+    a.  Гистограммыг ашиглан налуугийн статистикийн стандарт алдааг ойролцоолж ол (өөрөөр хэлбэл налуугийн статистикийн нэг түүврээс нөгөөд хувьсах чанарыг тоолж илэрхийл).
 
-    b.  Find a 90% bootstrap SE confidence interval for the slope parameter.
+    b.  Налуу параметрийн 90%-ийн бутстрап SE итгэх интервалыг ол.
 
-    c.  Interpret the confidence interval in the context of the problem.
+    c.  Итгэх интервалыг бодлогын контекстэд тайлбарла.
 
 \clearpage
 
-15. **Murders and poverty, conditions.** The scatterplot below shows the annual murders per million vs. percentage living in poverty in a random sample of 20 metropolitan areas.
-    The second figure plots residuals on the y-axis and percent living in poverty on the x-axis.
+15. **Аллага ба ядуурал, нөхцөлүүд.** Доорх цэгэн диаграмм нь 20 метрополисын бүсийн санамсаргүй түүвэрт жилийн нэг сая хүнд ногдох аллагыг ядуурлын түвшинд амьдарч буй хувийн эсрэг харуулж байна.
+    Хоёр дахь зураг у тэнхлэгт үлдэгдлүүдийг, х тэнхлэгт ядуурлын түвшинд амьдарч буй хувийг зурсан.
 
     ```{r}
     #| out-width: 100%
@@ -617,19 +617,19 @@
       )
     ```
 
-    a.  For these data, $R^2$ is `r rsq_uo`%.
-        What is the value of the correlation coefficient?
-        How can you tell if it is positive or negative?
+    a.  Эдгээр өгөгдлийн хувьд $R^2$ нь `r rsq_uo`%.
+        Корреляцийн коэффициентийн утга хэд вэ?
+        Энэ нь эерэг эсвэл сөрөг эсэхийг хэрхэн мэдэх вэ?
 
-    b.  Examine the residual plot.
-        What do you observe?
-        Is a simple least squares fit appropriate for the data?
-        Which of the LINE conditions are met or not met?
+    b.  Үлдэгдлийн графикийг шинжил.
+        Та юуг ажиглаж байна вэ?
+        Энгийн хамгийн бага квадратын тохируулга эдгээр өгөгдөлд тохиромжтой юу?
+        LINE нөхцөлүүдийн аль нь биелж, аль нь биелэхгүй байна вэ?
 
 \vfill
 
-16. **I heart cats.** Researchers collected data on heart and body weights of 144 domestic adult cats.
-    The table below shows the output of a linear model predicting heart weight (measured in grams) from body weight (measured in kilograms) of these cats.[^_24-ex-inf-model-slr-3]
+16. **Би муурыг хайрлана.** Судлаачид гэрийн 144 насанд хүрсэн муурны зүрх болон биеийн жингийн өгөгдлийг цуглуулсан.
+    Доорх хүснэгт нь эдгээр муурны зүрхний жинг (граммаар хэмжсэн) биеийн жингээс (килограммаар хэмжсэн) таамаглах шугаман загварын гаралтыг харуулж байна.[^_24-ex-inf-model-slr-3]
 
     ```{r}
     m_cat <- lm(Hwt ~ Bwt, data = cats)
@@ -646,24 +646,24 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  What are the hypotheses for evaluating whether body weight is positively associated with heart weight in cats?
+    a.  Биеийн жин муурны зүрхний жинтэй эерэг хамааралтай эсэхийг үнэлэх таамаглалууд юу вэ?
 
-    b.  State the conclusion of the hypothesis test from part (a) in context.
+    b.  (a) хэсгийн таамаглал шалгалтын дүгнэлтийг контекстэд нь бич.
 
-    c.  Calculate a 95% confidence interval for the slope of body weight, and interpret it in context.
+    c.  Биеийн жингийн налууны 95%-ийн итгэх интервалыг тооцоолж, контекстэд нь тайлбарла.
 
-    d.  Do your results from the hypothesis test and the confidence interval agree?
-        Explain your reasoning.
+    d.  Таамаглал шалгалт болон итгэх интервалаас гарсан таны үр дүн нийцэж байна уу?
+        Үндэслэлээ тайлбарла.
 
 \vfill
 
 \clearpage
 
-17. **Beer and blood alcohol content.** Many people believe that weight, drinking habits, and many other factors are much more important in predicting blood alcohol content (BAC) than simply considering the number of drinks a person consumed.
-    Here we examine data from sixteen student volunteers at Ohio State University who each drank a randomly assigned number of cans of beer.
-    These students were evenly divided between men and women, and they differed in weight and drinking habits.
-    Thirty minutes later, a police officer measured their blood alcohol content (BAC) in grams of alcohol per deciliter of blood.
-    The scatterplot and regression table summarize the findings.
+17. **Шар айраг ба цусан дахь спиртийн агууламж.** Олон хүн цусан дахь спиртийн агууламжийг (BAC) таамаглахад жин, архины зуршил болон бусад олон хүчин зүйл нь хүний уусан хундагын тооноос хамаагүй илүү чухал гэж үздэг.
+    Энд бид Охайогийн Муж улсын Их Сургуулийн арван зургаан оюутан сайн дурынхны өгөгдлийг авч үзнэ, тэд тус бүр санамсаргүйгээр оноосон тооны лааз шар айраг уусан.
+    Эдгээр оюутнууд эрэгтэй, эмэгтэй хүйсээр тэнцүү хуваагдсан бөгөөд жин болон архины зуршлаараа ялгаатай байв.
+    Гучин минутын дараа цагдаа тэдний цусан дахь спиртийн агууламжийг (BAC) децилитр цусанд ногдох грамм спиртээр хэмжсэн.
+    Цэгэн диаграмм болон регрессийн хүснэгт үр дүнг нэгтгэн харуулж байна.
     [^_24-ex-inf-model-slr-4] [@Malkevitc+Lesser:2008]
 
     ```{r}
@@ -690,27 +690,27 @@
       column_spec(2:5, width = "5em")
     ```
 
-    a.  Describe the relationship between the number of cans of beer and BAC.
+    a.  Шар айрагны лаазны тоо болон BAC-ийн хоорондын хамаарлыг тайлбарла.
 
-    b.  Write the equation of the regression line.
-        Interpret the slope and intercept in context.
+    b.  Регрессийн шулууны тэгшитгэлийг бич.
+        Налуу болон огтлолцлыг контекстэд нь тайлбарла.
 
-    c.  Do the data provide convincing evidence that drinking more cans of beer is associated with an increase in blood alcohol?
-        State the null and alternative hypotheses, report the p-value, and state your conclusion.
+    c.  Өгөгдөл нь илүү олон лааз шар айраг уух нь цусан дахь спиртийн нэмэгдэлтэй холбоотой гэсэн итгэл үүсгэхүйц нотолгоо өгч байна уу?
+        Тэг ба өөр таамаглалуудыг бичиж, p-утгыг мэдээлж, дүгнэлтээ гарга.
 
-    d.  The correlation coefficient for number of cans of beer and BAC is `r r_bac`.
-        Calculate $R^2$ and interpret it in context.
+    d.  Шар айрагны лаазны тоо болон BAC-ийн корреляцийн коэффициент нь `r r_bac` байна.
+        $R^2$-ийг тооцоолж, контекстэд нь тайлбарла.
 
-    e.  Suppose we visit a bar in our own town, ask people how many drinks they have had, and also measure their BAC.
-        Would the relationship between number of drinks and BAC would be as strong as the relationship found in the Ohio State study?
-        Why?
+    e.  Бид өөрсдийн хотын нэг баарт очиж, хүмүүсээс хэдэн хундага уусныг нь асууж, мөн тэдний BAC-ийг хэмжлээ гэе.
+        Уусан хундагын тоо болон BAC-ийн хоорондын хамаарал Охайогийн Муж улсын судалгаанаас олдсон хамаарал шиг хүчтэй байх уу?
+        Яагаад?
 
 \clearpage
 
-18. **Urban homeowners, conditions.** The scatterplot below shows the percent of families who own their home vs. the percent of the population living in urban areas.
-    [@data:urbanOwner] There are 52 observations, each corresponding to a state in the US.
-    Puerto Rico and District of Columbia are also included.
-    The second figure plots residuals on the y-axis and percent of the population living in urban areas on the x-axis.
+18. **Хотын айлуудын өмчлөл, нөхцөлүүд.** Доорх цэгэн диаграмм нь гэрээ өмчилдөг гэр бүлийн хувийг хотын газар нутагт амьдарч буй хүн амын хувийн эсрэг харуулж байна.
+    [@data:urbanOwner] 52 ажиглалт байгаа бөгөөд тус бүр нь АНУ-ын нэг мужид харгалзана.
+    Пуэрто-Рико болон Колумбын мужийг мөн оруулсан.
+    Хоёр дахь зураг у тэнхлэгт үлдэгдлүүдийг, х тэнхлэгт хотын газар нутагт амьдарч буй хүн амын хувийг зурсан.
 
     ```{r}
     #| out-width: 100%
@@ -741,19 +741,19 @@
       )
     ```
 
-    a.  For these data, $R^2$ is `r rsq_uo`%.
-        What is the value of the correlation coefficient?
-        How can you tell if it is positive or negative?
+    a.  Эдгээр өгөгдлийн хувьд $R^2$ нь `r rsq_uo`%.
+        Корреляцийн коэффициентийн утга хэд вэ?
+        Энэ нь эерэг эсвэл сөрөг эсэхийг хэрхэн мэдэх вэ?
 
-    b.  Examine the residual plot.
-        What do you observe?
-        Is a simple least squares fit appropriate for the data?
-        Which of the LINE conditions are met or not met?
+    b.  Үлдэгдлийн графикийг шинжил.
+        Та юуг ажиглаж байна вэ?
+        Энгийн хамгийн бага квадратын тохируулга эдгээр өгөгдөлд тохиромжтой юу?
+        LINE нөхцөлүүдийн аль нь биелж, аль нь биелэхгүй байна вэ?
 
 \vfill
 
-19. **I heart cats, LINE conditions.** Researchers collected data on heart and body weights of 144 domestic adult cats.
-    The figure below shows the output of the predicted values and residuals generated from a linear model predicting heart weight (measured in grams) from body weight (measured in kilograms) of these cats.
+19. **Би муурыг хайрлана, LINE нөхцөлүүд.** Судлаачид гэрийн 144 насанд хүрсэн муурны зүрх болон биеийн жингийн өгөгдлийг цуглуулсан.
+    Доорх зураг нь эдгээр муурны зүрхний жинг (граммаар хэмжсэн) биеийн жингээс (килограммаар хэмжсэн) таамаглах шугаман загвараас гарсан таамагласан утгууд болон үлдэгдлүүдийн гаралтыг харуулж байна.
 
     ```{r}
     #| fig-asp: 0.5
@@ -766,18 +766,18 @@
       labs(x = "Predicted values", y = "Residuals")
     ```
 
-    a.  Examine the residual plot.
-        Notice that for the small predicted values the residuals have a smaller magnitude than the larger residuals seen with the larger predicted values.
-        The change in magnitude of the residuals across the predicted values is an indication of violation of which LINE technical condition?
+    a.  Үлдэгдлийн графикийг шинжил.
+        Жижиг таамагласан утгуудын хувьд үлдэгдлүүд нь том таамагласан утгуудад харагдаж буй том үлдэгдлүүдээс бага хэмжээтэйг анхаараарай.
+        Таамагласан утгуудын дагуу үлдэгдлийн хэмжээ өөрчлөгдөх нь LINE-ийн техникийн аль нөхцөл зөрчигдөж байгааг илтгэх вэ?
 
-    b.  If the LINE condtion described in part (a) is violated, might it lead to an incorrect conclusion about the model (i.e., the least squares regression line itself), the inference of the model (i.e., the p-value associated with the least squares regression line), neither, or both?
-        Explain your reasoning.
+    b.  Хэрэв (a) хэсэгт тайлбарласан LINE нөхцөл зөрчигдвөл энэ нь загварын (өөрөөр хэлбэл хамгийн бага квадратын регрессийн шулууны өөрийн) талаар, загварын дүгнэлтийн (өөрөөр хэлбэл хамгийн бага квадратын регрессийн шулуунтай холбоотой p-утгын) талаар, аль нь ч биш, эсвэл хоёулаа талаар буруу дүгнэлтэд хүргэж болох уу?
+        Үндэслэлээ тайлбарла.
 
 \vfill
 
 \clearpage
 
-20. **Beer and blood alcohol content, LINE conditions.** The figure below shows the output of the predicted values and residuals generated from a linear model predicting the blood alcohol content (BAC) from number of cans of beer drunk by sixteen student volunteers at Ohio State University.[^_24-ex-inf-model-slr-5]
+20. **Шар айраг ба цусан дахь спиртийн агууламж, LINE нөхцөлүүд.** Доорх зураг нь Охайогийн Муж улсын Их Сургуулийн арван зургаан оюутан сайн дурынхны уусан шар айрагны лаазны тооноос цусан дахь спиртийн агууламжийг (BAC) таамаглах шугаман загвараас гарсан таамагласан утгууд болон үлдэгдлүүдийн гаралтыг харуулж байна.[^_24-ex-inf-model-slr-5]
     [@Malkevitc+Lesser:2008]
 
     ```{r}
@@ -790,19 +790,19 @@
       labs(x = "Predicted values", y = "Residuals")
     ```
 
-    a.  Examine the residual plot.
-        Notice that it is difficult to identify any convincing patterns for or against violation of the LINE technical conditions.
-        What is it about the residual plot that makes it difficult to assess the LINE technical conditions?
+    a.  Үлдэгдлийн графикийг шинжил.
+        LINE-ийн техникийн нөхцөлүүдийг зөрчиж байгаа эсвэл зөрчөөгүйг батлах итгэл үүсгэхүйц хэв шинжийг тодорхойлоход хэцүү байгааг анхаараарай.
+        Үлдэгдлийн графикийн ямар шинж чанар нь LINE-ийн техникийн нөхцөлүүдийг үнэлэхэд хэцүү болгож байна вэ?
 
-    b.  Is there anything about the residual plot which would make you hesitate about using the linear model for inference about all students?
-        Is there anything about the experimental design of the study which would make you hesitate about using the linear model for inference about all students?
+    b.  Бүх оюутнуудын талаар дүгнэлт хийхэд шугаман загвар хэрэглэхэд таныг эргэлзүүлэх зүйл үлдэгдлийн графикт байна уу?
+        Бүх оюутнуудын талаар дүгнэлт хийхэд шугаман загвар хэрэглэхэд таныг эргэлзүүлэх зүйл судалгааны туршилтын загварт байна уу?
 
-[^_24-ex-inf-model-slr-1]: The [`bdims`](http://openintrostat.github.io/openintro/reference/bdims.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_24-ex-inf-model-slr-1]: Энэ дасгалд хэрэглэсэн [`bdims`](http://openintrostat.github.io/openintro/reference/bdims.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 
-[^_24-ex-inf-model-slr-2]: The [`births14`](http://openintrostat.github.io/openintro/reference/births14.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_24-ex-inf-model-slr-2]: Энэ дасгалд хэрэглэсэн [`births14`](http://openintrostat.github.io/openintro/reference/births14.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 
-[^_24-ex-inf-model-slr-3]: The [`cats`](https://stat.ethz.ch/R-manual/R-patched/library/MASS/html/cats.html) data used in this exercise can be found in the [**MASS**](https://cran.r-project.org/web/packages/MASS/index.html) R package.
+[^_24-ex-inf-model-slr-3]: Энэ дасгалд хэрэглэсэн [`cats`](https://stat.ethz.ch/R-manual/R-patched/library/MASS/html/cats.html) өгөгдлийг [**MASS**](https://cran.r-project.org/web/packages/MASS/index.html) R багцаас олж болно.
 
-[^_24-ex-inf-model-slr-4]: The [`bac`](http://openintrostat.github.io/openintro/reference/bac.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_24-ex-inf-model-slr-4]: Энэ дасгалд хэрэглэсэн [`bac`](http://openintrostat.github.io/openintro/reference/bac.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 
-[^_24-ex-inf-model-slr-5]: The [`bac`](http://openintrostat.github.io/openintro/reference/bac.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_24-ex-inf-model-slr-5]: Энэ дасгалд хэрэглэсэн [`bac`](http://openintrostat.github.io/openintro/reference/bac.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.

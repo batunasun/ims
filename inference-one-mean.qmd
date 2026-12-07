@@ -225,7 +225,7 @@ $$\mbox{point estimate} \pm 2 \cdot SE_{BS}$$ 2 гэсэн тоо нь итгэ�
 @sec-one-mean-math\-д харуулах ёсоор тоон хувьсагчийн ихэнх математик статистик дүгнэлтэд шинэ тархалт ($t$-тархалт) хэрэглэгдэнэ.
 Гэхдээ бутстрэп нь энэ бүлэгт өгөгдсөн математик аргатай ижил онолд тулгуураагүй тул 95%-иас өөр итгэлийн хувьд бид стандарт хэвийн квантилуудыг (R-д 95%-иас бусад хэвийн хувийн утгыг олохдоо `qnorm()` функцийг ашиглана) баримтална.[^19-inference-one-mean-1]
 
-[^19-inference-one-mean-1]: Бутстрэп завсрыг ойлгох, сайжруулах талаар өргөн хүрээтэй бүтээл байдаг; дэлгэрэнгүйг @Hesterbeg:2015-ын ["What Teachers Should Know About the Bootstrap"](https://www.tandfonline.com/doi/full/10.1080/00031305.2015.1089789) болон @Hayden:2019-ийн ["Questionable Claims for Simple Versions of the Bootstrap"](https://www.tandfonline.com/doi/full/10.1080/10691898.2019.1669507) бүтээлээс үзнэ үү.
+[^19-inference-one-mean-1]: Бутстрэп завсрыг ойлгох, сайжруулах талаар өргөн хүрээтэй бүтээл байдаг; дэлгэрэнгүйг @Hesterbeg:2015\-ын ["What Teachers Should Know About the Bootstrap"](https://www.tandfonline.com/doi/full/10.1080/00031305.2015.1089789) болон @Hayden:2019\-ийн ["Questionable Claims for Simple Versions of the Bootstrap"](https://www.tandfonline.com/doi/full/10.1080/10691898.2019.1669507) бүтээлээс үзнэ үү.
 
 ::: {.workedexample data-latex=""}
 Бутстрэп дундажуудын стандарт алдаа (SE)-г хэрхэн тооцдог болон юуг хэмждэгийг тайлбарла.

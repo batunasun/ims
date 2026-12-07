@@ -1,4 +1,4 @@
-1.  (a) Two-way table is shown below. (b-i) $E_{row_1, col_1} = \frac{(row~1~total)\times(col~1~total)}{table~total} = 35$. This is lower than the observed value. (b-ii) $E_{row_2, col_2} = \frac{(row~2~total)\times(col~2~total)}{table~total} = 115$. This is lower than the observed value.
+1.  (a) Хоёр талт хүснэгтийг доор үзүүлэв. (b-i) $E_{row_1, col_1} = \frac{(row~1~total)\times(col~1~total)}{table~total} = 35$. Энэ нь ажиглагдсан утгаас бага. (b-ii) $E_{row_2, col_2} = \frac{(row~2~total)\times(col~2~total)}{table~total} = 115$. Энэ нь ажиглагдсан утгаас бага.
 
     ```{r}
     tribble(
@@ -18,30 +18,30 @@
 
     \addtocounter{enumi}{1}
 
-1.  \(a\) Sun = 0.343, Partial = 0.325, Shade = 0.331. (b) For each, the numbers are listed in the order sun, partial, and shade: Desert (40,9, 38,7, 39.4), Mountain (36.7, 34.8, 35.5), Valley (36.4, 34.5, 35.1). (c) Yes. (d) We can't evaluate the association without a formal test.
+1.  \(a\) Нар = 0.343, Хэсэгчилсэн = 0.325, Сүүдэр = 0.331. (b) Тус бүрийн хувьд тоонуудыг нар, хэсэгчилсэн, сүүдэр дарааллаар жагсаав: Цөл (40,9, 38,7, 39.4), Уул (36.7, 34.8, 35.5), Хөндий (36.4, 34.5, 35.1). (c) Тийм. (d) Албан ёсны шалгалтгүйгээр бид хамаарлыг үнэлж чадахгүй.
 
     \addtocounter{enumi}{1}
 
-1.  The original dataset will have a higher Chi-squared statistic than the randomized dataset.
+1.  Анхны өгөгдөл нь рандомчлогдсон өгөгдлөөс илүү өндөр хи-квадрат статистиктай байна.
 
     \addtocounter{enumi}{1}
 
-1.  \(a\) The two variables are independent. (b) The randomized Chi-squared values range from zero to approximately 15. (c) The null hypothesis is that the variables are independent; the alternative hypothesis is that the variables are associated. The p-value is extremely small. The habitat provides information about the likelihood of being in the different sunshine states.
+1.  \(a\) Хоёр хувьсагч бие даасан. (b) Рандомчлогдсон хи-квадрат утгууд тэгээс ойролцоогоор 15 хүртэл хэлбэлзэнэ. (c) Тэг таамаглал нь хувьсагчид бие даасан гэсэн, өөр таамаглал нь хувьсагчид хамааралтай гэсэн таамаглал юм. p-утга маш бага. Амьдрах орчин нь нарны гэрлийн өөр өөр төлөвт байх магадлалын талаар мэдээлэл өгдөг.
 
     \addtocounter{enumi}{1}
 
-1.  \(a\) The two variables are independent. (b) The randomized Chi-squared values range from zero to approximately 25. (c) The null hypothesis is that the variables are independent; the alternative hypothesis is that the variables are associated. The p-value is around 0. There is convincing evidence to claim that site and sunlight preference are associated. (d) With larger sample sizes, the power (the probability of rejecting $H_0$ when $H_A$ is true) is higher.
+1.  \(a\) Хоёр хувьсагч бие даасан. (b) Рандомчлогдсон хи-квадрат утгууд тэгээс ойролцоогоор 25 хүртэл хэлбэлзэнэ. (c) Тэг таамаглал нь хувьсагчид бие даасан гэсэн, өөр таамаглал нь хувьсагчид хамааралтай гэсэн таамаглал юм. p-утга ойролцоогоор 0 байна. Байршил болон нарны гэрлийн давуу сонголт хамааралтай гэж мэдэгдэх итгэл үүсгэхүйц нотолгоо бий. (d) Түүврийн хэмжээ том байх тусам хүч (өөр таамаглал үнэн үед $H_0$-ийг няцаах магадлал) илүү өндөр байна.
 
     \addtocounter{enumi}{1}
 
-1.  (a) False. The Chi-square distribution has one parameter called degrees of freedom. (b) True. (c) True. (d) False. As the degrees of freedom increases, the shape of the Chi-square distribution becomes more symmetric.
+1.  (a) Худал. Хи-квадрат тархалт нь чөлөөний зэрэг гэж нэрлэгддэг нэг параметртэй. (b) Үнэн. (c) Үнэн. (d) Худал. Чөлөөний зэрэг нэмэгдэх тусам хи-квадрат тархалтын хэлбэр илүү тэгш хэмтэй болдог.
 
     \addtocounter{enumi}{1}
 
-1.  The hypotheses are $H_0:$ Sleep levels and profession are independent. $H_A:$ Sleep levels and profession are associated. The observations are independent and the sample sizes are large enough to conduct a Chi-square test of independence. The Chi-square statistic is 1 with 2 degrees of freedom. The p-value is 0.6. Since the p-value is high (default to alpha = 0.05), we fail to reject $H_0$. The data do not provide convincing evidence of an association between sleep levels and profession.
+1.  Таамаглалууд нь $H_0:$ Нойрны түвшин болон мэргэжил бие даасан. $H_A:$ Нойрны түвшин болон мэргэжил хамааралтай. Ажиглалтууд бие даасан бөгөөд түүврийн хэмжээ хи-квадрат бие даасан байдлын шалгалт хийхэд хангалттай том. Хи-квадрат статистик нь 1, чөлөөний зэрэг нь 2. p-утга 0.6. p-утга өндөр тул (alpha = 0.05 гэж үзвэл) бид $H_0$-ийг няцаахгүй. Өгөгдөл нь нойрны түвшин болон мэргэжлийн хооронд хамаарал байна гэсэн итгэл үүсгэхүйц нотолгоо өгөхгүй байна.
 
     \addtocounter{enumi}{1}
 
-1.  (a) $H_0$: The age of Los Angeles residents is independent of shipping carrier preference variable. $H_A$: The age of Los Angeles residents is associated with the shipping carrier preference variable. (b) The conditions are not satisfied since some expected counts are below 5.
+1.  (a) $H_0$: Лос Анжелес хотын оршин суугчдын нас нь тээврийн компанийн сонголтын хувьсагчаас бие даасан. $H_A$: Лос Анжелес хотын оршин суугчдын нас нь тээврийн компанийн сонголтын хувьсагчтай хамааралтай. (b) Зарим хүлээгдэж буй тоо 5-аас бага тул нөхцөлүүд биелэхгүй байна.
 
     \addtocounter{enumi}{1}

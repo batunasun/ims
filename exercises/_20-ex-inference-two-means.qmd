@@ -1,28 +1,28 @@
 ---
 output: html_document
-editor_options: 
+editor_options:
   chunk_output_type: console
 ---
-1.  **Experimental baker.** A baker working on perfecting their bagel recipe is experimenting with active dry (AD) and instant (I) yeast.
-    They bake a dozen bagels with each type of yeast and score each bagel on a scale of 1 to 10 on how well the bagels rise.
-    They come up with the following set of hypotheses for evaluating whether there is a difference in the average rise of bagels baked with active dry and instant yeast.
-    What is wrong with the hypotheses as stated?
+1.  **Туршилтч талхчин.** Бейгелийн жорыг төгөлдөржүүлж буй талхчин хуурай идэвхтэй (AD) болон шууд (I) мөөгөнцрийг туршиж байна.
+    Тэд мөөгөнцрийн төрөл тус бүрээр арван хоёр бейгел жигнэж, бейгел тус бүрийн ургалтыг 1-ээс 10-ын шатлалаар оноож үнэлсэн.
+    Тэд хуурай идэвхтэй болон шууд мөөгөнцрөөр жигнэсэн бейгелийн дундаж ургалтад зөрүү байгаа эсэхийг үнэлэх дараах таамаглалуудыг дэвшүүлжээ.
+    Дээр тайлбарласан таамаглалуудад юу нь буруу байна вэ?
 
     $$H_0: \bar{x}_{AD} \leq \bar{x}_{I} \quad \quad H_A: \bar{x}_{AD} > \bar{x}_{I}$$
 
 \vfill
 
-2.  **Fill in the blanks.** We use a \_\_\_ to evaluate if data provide convincing evidence of a difference between two population means and we use a \_\_\_ to estimate this difference.
+2.  **Хоосон зайг нөх.** Өгөгдөл нь популяцийн хоёр дундажийн хооронд зөрүү байгаа гэсэн итгэл үүсгэхүйц нотолгоо өгч байгаа эсэхийг үнэлэхэд бид \_\_\_-г, энэ зөрүүг үнэлэхэд \_\_\_-г хэрэглэдэг.
 
 \vfill
 
-3.  **Diamonds, randomization test.** The prices of diamonds go up as the carat weight increases, but the increase is not smooth.
-    For example, the difference between the size of a 0.99 carat diamond and a 1 carat diamond is undetectable to the naked human eye, but the price of a 1 carat diamond tends to be much higher than the price of a 0.99 carat diamond.
-    We have two random samples of diamonds: 23 0.99 carat diamonds and 23 1 carat diamonds. 
-    In order to be able to compare equivalent units, we first divide the price for each diamond by 100 times its weight in carats.
-    That is, for a 0.99 carat diamond, we divide the price by 99 and for a 1 carat diamond, we divide it by 100.
-    Then, we randomize the carat weight to the price values in order simulate the null distribution of differences in average prices of 0.99 carat and 1 carat diamonds.
-    The null distribution (with 1,000 randomized differences) is shown below and depicts the distribution of differences in sample means (of price per carat) if there really was no difference in the population from which these diamonds came.[^_20-ex-inference-two-means-1]
+3.  **Алмаз, рандомчлолын шалгалт.** Алмазын үнэ каратын жин нэмэгдэх тусам өсдөг боловч өсөлт нь жигд биш.
+    Жишээлбэл, 0.99 каратын алмаз болон 1 каратын алмазын хэмжээний зөрүүг хүний нүдээр мэдэх боломжгүй ч 1 каратын алмазын үнэ 0.99 каратын алмазын үнээс хамаагүй өндөр байх хандлагатай.
+    Бидэнд алмазын хоёр санамсаргүй түүвэр байна: 23 ширхэг 0.99 каратын алмаз болон 23 ширхэг 1 каратын алмаз.
+    Тэнцүү нэгжүүдийг харьцуулж чадахын тулд бид эхлээд алмаз бүрийн үнийг каратаар илэрхийлсэн жингийнх нь 100 дахинд хуваадаг.
+    Өөрөөр хэлбэл, 0.99 каратын алмазын хувьд үнийг 99-д, 1 каратын алмазын хувьд 100-д хуваана.
+    Дараа нь 0.99 каратын болон 1 каратын алмазын дундаж үнийн зөрүүнүүдийн тэг тархалтыг симуляци хийхийн тулд бид каратын жинг үнийн утгуудад рандомчилно.
+    Тэг тархалтыг (1,000 рандомчлогдсон зөрүүтэй) доор үзүүлэв, энэ нь эдгээр алмаз гарсан популяцид үнэхээр зөрүү байхгүй бол түүврийн дундажуудын (каратад ногдох үнийн) зөрүүний тархалтыг дүрсэлж байна.[^_20-ex-inference-two-means-1]
     [@ggplot2]
 
     ```{r}
@@ -30,7 +30,7 @@ editor_options:
     diamonds_sample <- diamonds |>
       filter(carat %in% c(1, 0.99)) |>
       group_by(carat) |>
-      slice_sample(n = 23) |> 
+      slice_sample(n = 23) |>
       mutate(
         ppc   = price/carat/100,
         carat = if_else(carat == 1, paste(carat, "carat"), paste(carat, "carats"))
@@ -41,26 +41,26 @@ editor_options:
       hypothesize(null = "independence") |>
       generate(1000, type = "permute") |>
       calculate(stat = "diff in means", order = c("0.99 carats", "1 carat")) |>
-      ggplot(aes(x = stat)) + 
+      ggplot(aes(x = stat)) +
       geom_histogram(fill = IMSCOL["green", "full"]) +
       geom_vline(xintercept = -12.7, color = IMSCOL["red", "full"], size = 1) +
       labs(
         title = "1,000 randomized differences in means",
-        x = "Difference in randomized means of price per carat\n(0.99 carats - 1 carat)", 
+        x = "Difference in randomized means of price per carat\n(0.99 carats - 1 carat)",
         y = "Count"
       )
     ```
 
-    Using the randomization distribution, conduct a hypothesis test to evaluate if there is a difference between the prices per carat of diamonds that weigh 0.99 carats and diamonds that weigh 1 carat.
-    Make sure to state your hypotheses clearly and interpret your results in context of the data.
+    Рандомчлолын тархалтыг ашиглан 0.99 каратын алмаз болон 1 каратын алмазын каратад ногдох үнийн хооронд зөрүү байгаа эсэхийг үнэлэх таамаглал шалгалт хий.
+    Таамаглалуудаа тодорхой бичиж, үр дүнг өгөгдлийн контекстэд тайлбарлахаа мартуузай.
     [@ggplot2]
 
 \clearpage
 
-4.  **Lizards running, randomization test.** In order to assess physiological characteristics of common lizards, data on top speeds (in m/sec) measured on a laboratory race track for two species of lizards: Western fence lizard (Sceloporus occidentalis) and Sagebrush lizard (Sceloporus graciosus).
-    The original observed difference in lizard speeds is $\bar{x}_{Western fence} - \bar{x}_{Sagebrush} = 0.7 \mbox{m/sec}.$ The histogram below shows the distribution of average differences when speed has been randomly allocated across lizard species 1,000 times.
-    Using the randomization distribution, conduct a hypothesis test to evaluate if there is a difference between the average speed of the Western fence lizard as compared to the Sagebrush lizard.
-    Make sure to state your hypotheses clearly and interpret your results in context of the data.[^_20-ex-inference-two-means-2]
+4.  **Гүйж буй гүрвэлүүд, рандомчлолын шалгалт.** Нийтлэг гүрвэлүүдийн физиологийн шинж чанарыг үнэлэхийн тулд лабораторийн уралдааны замд хоёр зүйл гүрвэлийн дээд хурдыг (м/сек-ээр) хэмжсэн өгөгдөл: Баруун хашааны гүрвэл (Sceloporus occidentalis) болон Шаваш гүрвэл (Sceloporus graciosus).
+    Гүрвэлүүдийн хурдны анхны ажиглагдсан зөрүү нь $\bar{x}_{Western fence} - \bar{x}_{Sagebrush} = 0.7 \mbox{m/sec}.$ Доорх гистограмм нь хурдыг гүрвэлийн зүйлүүдэд 1,000 удаа санамсаргүйгээр хуваарилах үеийн дундаж зөрүүнүүдийн тархалтыг харуулж байна.
+    Рандомчлолын тархалтыг ашиглан Баруун хашааны гүрвэлийн дундаж хурд Шаваш гүрвэлийнхтэй харьцуулахад ялгаатай эсэхийг үнэлэх таамаглал шалгалт хий.
+    Таамаглалуудаа тодорхой бичиж, үр дүнг өгөгдлийн контекстэд тайлбарлахаа мартуузай.[^_20-ex-inference-two-means-2]
     [@Adolph:1987]
 
     ```{r}
@@ -71,20 +71,20 @@ editor_options:
       hypothesize(null = "independence") |>
       generate(1000, type = "permute") |>
       calculate(stat = "diff in means", order = c("Western fence lizard", "Sagebrush lizard")) |>
-      ggplot(aes(x = stat)) + 
+      ggplot(aes(x = stat)) +
       geom_histogram(fill = IMSCOL["green", "full"]) +
       geom_vline(xintercept = 0.7, color = IMSCOL["red", "full"], size = 1) +
       labs(
         title = "1,000 randomized differences in means",
-        x = "Difference in randomized means of running speed\nbetween lizard species (Western fence - Sagebush)", 
+        x = "Difference in randomized means of running speed\nbetween lizard species (Western fence - Sagebush)",
         y = "Count"
       )
     ```
 
 \vfill
 
-5.  **Diamonds, bootstrap interval.** We have data on two random samples of diamonds: 23 0.99 carat diamonds and 23 1 carat diamonds.
-    Provided below is a histogram of bootstrap differences in means of price per carat of diamonds that weigh 0.99 carats and diamonds that weigh 1 carat.
+5.  **Алмаз, бутстрап интервал.** Бидэнд алмазын хоёр санамсаргүй түүврийн өгөгдөл байна: 23 ширхэг 0.99 каратын алмаз болон 23 ширхэг 1 каратын алмаз.
+    0.99 каратын алмаз болон 1 каратын алмазын каратад ногдох үнийн дундажуудын бутстрап зөрүүнүүдийн гистограммыг доор өгөв.
     [@ggplot2]
 
     ```{r}
@@ -93,34 +93,34 @@ editor_options:
     diamonds_100_99_sample <- diamonds |>
       filter(carat %in% c(1, 0.99)) |>
       group_by(carat) |>
-      slice_sample(n = 23) |> 
+      slice_sample(n = 23) |>
       mutate(
         ppc   = price/carat/100,
         carat = if_else(carat == 1, paste(carat, "carat"), paste(carat, "carats"))
       )
-        
+
     diamonds_100_99_sample |>
       specify(ppc ~ carat) |>
       generate(1000, type = "bootstrap") |>
       calculate(stat = "diff in means", order = c("0.99 carats", "1 carat")) |>
-      ggplot(aes(x = stat)) + 
+      ggplot(aes(x = stat)) +
       geom_histogram(fill = IMSCOL["green", "full"]) +
       labs(
         title = "1,000 bootstrapped differences in means",
-        x = "Difference in bootstrapped means of price per carat\n(0.99 carats - 1 carat)", 
+        x = "Difference in bootstrapped means of price per carat\n(0.99 carats - 1 carat)",
         y = "Count"
     )
     ```
 
-    a.  Using the bootstrap distribution, create a (rough) 95% bootstrap percentile confidence interval for the true population difference in prices per carat of diamonds that weigh 0.99 carats and 1 carat.
+    a.  Бутстрап тархалтыг ашиглан 0.99 каратын болон 1 каратын алмазын каратад ногдох үнийн популяцийн жинхэнэ зөрүүний (ойролцоо) 95%-ийн бутстрап перцентилийн итгэх интервалыг байгуул.
 
-    b.  Using the bootstrap distribution, create a (rough) 95% bootstrap SE confidence interval for the true population difference in prices per carat of diamonds that weigh 0.99 carats and 1 carat.
-        Note that the standard error of the bootstrap distribution is 4.64.
+    b.  Бутстрап тархалтыг ашиглан 0.99 каратын болон 1 каратын алмазын каратад ногдох үнийн популяцийн жинхэнэ зөрүүний (ойролцоо) 95%-ийн бутстрап SE итгэх интервалыг байгуул.
+        Бутстрап тархалтын стандарт алдаа 4.64 болохыг анхаараарай.
 
 \clearpage
 
-6.  **Lizards running, bootstrap interval.** We have data on top speeds (in m/sec) measured on a laboratory race track for two species of lizards: Western fence lizard (Sceloporus occidentalis) and Sagebrush lizard (Sceloporus graciosus).
-    The bootstrap distribution below describes the variability of difference in means captured from 1,000 bootstrap samples of the lizard data.
+6.  **Гүйж буй гүрвэлүүд, бутстрап интервал.** Бидэнд лабораторийн уралдааны замд хоёр зүйл гүрвэлийн дээд хурдыг (м/сек-ээр) хэмжсэн өгөгдөл байна: Баруун хашааны гүрвэл (Sceloporus occidentalis) болон Шаваш гүрвэл (Sceloporus graciosus).
+    Доорх бутстрап тархалт нь гүрвэлийн өгөгдлөөс авсан 1,000 бутстрап түүврээс гарсан дундажуудын зөрүүний хувьсах чанарыг дүрсэлж байна.
     [@Adolph:1987]
 
     ```{r}
@@ -131,63 +131,63 @@ editor_options:
       specify(top_speed ~ common_name) |>
       generate(1000, type = "bootstrap") |>
       calculate(stat = "diff in means", order = c("Western fence lizard", "Sagebrush lizard")) |>
-      ggplot(aes(x = stat)) + 
+      ggplot(aes(x = stat)) +
       geom_histogram(binwidth = 0.04, fill = IMSCOL["green", "full"]) +
       labs(
         title = "1,000 bootstrapped differences in means",
-        x = "Difference in bootstrapped means of running speed\nbetween lizard species (Western fence - Sagebush)", 
+        x = "Difference in bootstrapped means of running speed\nbetween lizard species (Western fence - Sagebush)",
         y = "Count"
       )
     ```
 
-    a.  Using the bootstrap distribution, create a (rough) 90% percentile bootrap confidence interval for the true population difference in average speed of the Western fence lizard as compared with Sagebrush lizard.
+    a.  Бутстрап тархалтыг ашиглан Баруун хашааны гүрвэлийн Шаваш гүрвэлтэй харьцуулсан дундаж хурдны популяцийн жинхэнэ зөрүүний (ойролцоо) 90%-ийн бутстрап перцентилийн итгэх интервалыг байгуул.
 
-    b.  Using the bootstrap distribution, create a (rough) 90% bootstrap SE confidence interval for the true population difference in average speed of the Western fence lizard as compared with Sagebrush lizard.
-
-\vfill
-
-7.  **Weight loss.** You are reading an article in which the researchers have created a 95% confidence interval for the difference in average weight loss for two diets.
-    They are 95% confident that the true difference in average weight loss over 6 months for the two diets is somewhere between (1 lb, 25 lbs).
-    The authors claim that, "therefore diet A ($\bar{x}_A$ = 20 lbs average loss) results in a much larger average weight loss as compared to diet B ($\bar{x}_B$ = 7 lbs average loss)." Comment on the authors' claim.
+    b.  Бутстрап тархалтыг ашиглан Баруун хашааны гүрвэлийн Шаваш гүрвэлтэй харьцуулсан дундаж хурдны популяцийн жинхэнэ зөрүүний (ойролцоо) 90%-ийн бутстрап SE итгэх интервалыг байгуул.
 
 \vfill
 
-8.  **Possible randomized means.** Data were collected on data from two groups (A and B).
-    There were 3 measurements taken on Group A and two measurements in Group B.
-    
+7.  **Жин хасалт.** Та судлаачид хоёр хоолны дэглэмийн дундаж жин хасалтын зөрүүний 95%-ийн итгэх интервал байгуулсан нийтлэл уншиж байна.
+    Тэд хоёр дэглэмийн 6 сарын дундаж жин хасалтын жинхэнэ зөрүү (1 фунт, 25 фунт)-ын хооронд байна гэдэгт 95% итгэлтэй байна.
+    Зохиогчид "иймд А дэглэм ($\bar{x}_A$ = дунджаар 20 фунт хасалт) нь В дэглэмтэй ($\bar{x}_B$ = дунджаар 7 фунт хасалт) харьцуулахад хамаагүй илүү дундаж жин хасалт өгдөг" гэж мэдэгджээ. Зохиогчдын мэдэгдлийн талаар сэтгэгдэл бич.
+
+\vfill
+
+8.  **Боломжит рандомчлогдсон дундажууд.** Хоёр бүлгээс (А ба В) өгөгдөл цуглуулсан.
+    А бүлэгт 3 хэмжилт, В бүлэгт хоёр хэмжилт хийсэн.
+
     \vspace{-2mm}
 
     ```{r}
     tribble(
-      ~Group, ~`Measurement 1`, ~`Measurement 2`, ~`Measurement 3`, 
+      ~Group, ~`Measurement 1`, ~`Measurement 2`, ~`Measurement 3`,
       "A",     1,        15,        5,
       "B",     7,        3,         NA
     ) |>
       kbl(linesep = "", booktabs = TRUE, align = "lccc") |>
-      kable_styling(bootstrap_options = c("striped", "condensed"), 
+      kable_styling(bootstrap_options = c("striped", "condensed"),
                     latex_options = "HOLD_position",
-                    full_width = FALSE) 
+                    full_width = FALSE)
     ```
-    
-    If the data are (repeatedly) randomly allocated across the two conditions, provide the following: (1) the values which are assigned to group A, (2) the values which are assigned to group B, and (3) the difference in averages $(\bar{x}_A - \bar{x}_B)$ for each of the following:
 
-    a.  When the randomized difference in averages is as large as possible.
+    Хэрэв өгөгдлийг хоёр нөхцөлд (давтан) санамсаргүйгээр хуваарилбал дараах тохиолдол бүрийн хувьд: (1) А бүлэгт оноогдсон утгууд, (2) В бүлэгт оноогдсон утгууд, (3) дундажуудын зөрүү $(\bar{x}_A - \bar{x}_B)$-г өг:
 
-    b.  When the randomized difference in averages is as small as possible (a big in magnitude negative number).
+    a.  Рандомчлогдсон дундажуудын зөрүү аль болох том байх үед.
 
-    c.  When the randomized difference in averages is as close to zero as possible.
+    b.  Рандомчлогдсон дундажуудын зөрүү аль болох бага байх үед (модулиараа том сөрөг тоо).
 
-    d.  When the observed values are randomly assigned to the two groups, to which of the previous parts would you expect the difference in means to fall closest?
-        Explain your reasoning.
+    c.  Рандомчлогдсон дундажуудын зөрүү тэгт аль болох ойр байх үед.
+
+    d.  Ажиглагдсан утгуудыг хоёр бүлэгт санамсаргүйгээр оноох үед дундажуудын зөрүү өмнөх хэсгүүдийн аль нэгтэй хамгийн ойр байна гэж та хүлээх вэ?
+        Үндэслэлээ тайлбарла.
 
 \clearpage
 
-9.  **Diamonds, mathematical test.** We have data on two random samples of diamonds: one with diamonds that weigh 0.99 carats and one with diamonds that weigh 1 carat.
-    Each sample has 23 diamonds.
-    Sample statistics for the price per carat of diamonds in each sample are provided below.
-    Conduct a hypothesis test using a mathematical model to evaluate if there is a difference between the prices per carat of diamonds that weigh 0.99 carats and diamonds that weigh 1 carat Make sure to state your hypotheses clearly, check relevant conditions, and interpret your results in context of the data.
+9.  **Алмаз, математик шалгалт.** Бидэнд алмазын хоёр санамсаргүй түүврийн өгөгдөл байна: нэг нь 0.99 каратын, нөгөө нь 1 каратын алмазтай.
+    Түүвэр бүр 23 алмазтай.
+    Түүвэр бүр дэх алмазын каратад ногдох үнийн түүврийн статистикийг доор өгөв.
+    Математик загвар ашиглан 0.99 каратын алмаз болон 1 каратын алмазын каратад ногдох үнийн хооронд зөрүү байгаа эсэхийг үнэлэх таамаглал шалгалт хий. Таамаглалуудаа тодорхой бичиж, хамааралтай нөхцөлүүдийг шалгаж, үр дүнг өгөгдлийн контекстэд тайлбарлахаа мартуузай.
     [@ggplot2]
-    
+
     \vspace{-3mm}
 
     ```{r}
@@ -199,7 +199,7 @@ editor_options:
     diamonds_100_99_sample <- diamonds |>
       filter(carat %in% c(1, 0.99)) |>
       group_by(carat) |>
-      slice_sample(n = 23) |> 
+      slice_sample(n = 23) |>
       mutate(
         ppc   = price/carat/100,
         carat = if_else(carat == 1, paste(carat, "carat"), paste(carat, "carats"))
@@ -216,10 +216,10 @@ editor_options:
         Mean = paste0("$", Mean),
         SD = paste0("$", SD)
         )
-        
+
     diamonds_100_99_summary |>
       kbl(linesep = "", booktabs = TRUE, align = "lccc", col.names = c("", "Mean", "SD", "n"), digits = 2) |>
-      kable_styling(bootstrap_options = c("striped", "condensed"), 
+      kable_styling(bootstrap_options = c("striped", "condensed"),
                     latex_options = "HOLD_position",
                     full_width = FALSE) |>
       column_spec(1, width = "5em") |>
@@ -234,16 +234,16 @@ editor_options:
 
 \vspace{-2mm}
 
-10. **A/B testing.** A/B testing is a user experience research methodology where two variants of a page are shown to users at random.
-    A company wants to evaluate whether users will spend more time, on average, on Page A or Page B using an A/B test.
-    Two user experience designers at the company, Lucie and Müge, are tasked with conducting the analysis of the data collected.
-    They agree on how the null hypothesis should be set: on average, users spend the same amount of time on Page A and Page B. Lucie believes that Page B will provide a better experience for users and hence wants to use a one-tailed test, Müge believes that a two-tailed test would be a better choice.
-    Which designer do you agree with, and why?
+10. **A/B туршилт.** A/B туршилт нь хуудасны хоёр хувилбарыг хэрэглэгчдэд санамсаргүйгээр үзүүлдэг хэрэглэгчийн туршлагын судалгааны арга зүй юм.
+    Нэг компани A/B туршилтаар хэрэглэгчид дунджаар A хуудас эсвэл B хуудсанд илүү их цаг зарцуулах эсэхийг үнэлэхийг хүсэж байна.
+    Компанийн хэрэглэгчийн туршлагын хоёр дизайнер Люси болон Мүге цуглуулсан өгөгдлийн шинжилгээг хийх үүрэг хүлээв.
+    Тэд тэг таамаглалыг хэрхэн тавих талаар тохиролцсон: дунджаар хэрэглэгчид A хуудас болон B хуудсанд ижил хэмжээний цаг зарцуулдаг. Люси B хуудас хэрэглэгчдэд илүү сайн туршлага өгнө гэж үзэж, нэг талт шалгалт хэрэглэхийг хүсэж байгаа бол Мүге хоёр талт шалгалт илүү сайн сонголт гэж үздэг.
+    Та аль дизайнертай санал нийлж байна вэ, яагаад?
 
-11. **Diamonds, mathematical interval.** We have data on two random samples of diamonds: one with diamonds that weigh 0.99 carats and one with diamonds that weigh 1 carat.
-    Each sample has 23 diamonds.
-    Sample statistics for the price per carat of diamonds in each sample are provided below.
-    Assuming that the conditions for conducting inference using a mathematical model are satisfied, construct a 95% confidence interval for the true population difference in prices per carat of diamonds that weigh 0.99 carats and 1 carat.
+11. **Алмаз, математик интервал.** Бидэнд алмазын хоёр санамсаргүй түүврийн өгөгдөл байна: нэг нь 0.99 каратын, нөгөө нь 1 каратын алмазтай.
+    Түүвэр бүр 23 алмазтай.
+    Түүвэр бүр дэх алмазын каратад ногдох үнийн түүврийн статистикийг доор өгөв.
+    Математик загвараар дүгнэлт хийх нөхцөлүүд биелсэн гэж үзэж, 0.99 каратын болон 1 каратын алмазын каратад ногдох үнийн популяцийн жинхэнэ зөрүүний 95%-ийн итгэх интервалыг байгуул.
     [@ggplot2]
 
     ```{r}
@@ -251,7 +251,7 @@ editor_options:
     diamonds_100_99_sample <- diamonds |>
       filter(carat %in% c(1, 0.99)) |>
       group_by(carat) |>
-      slice_sample(n = 23) |> 
+      slice_sample(n = 23) |>
       mutate(
         ppc   = price/carat/100,
         carat = if_else(carat == 1, paste(carat, "carat"), paste(carat, "carats"))
@@ -268,10 +268,10 @@ editor_options:
         Mean = paste0("$", Mean),
         SD = paste0("$", SD)
         )
-        
+
     diamonds_100_99_summary |>
       kbl(linesep = "", booktabs = TRUE, align = "lccc", col.names = c("", "Mean", "SD", "n"), digits = 2) |>
-      kable_styling(bootstrap_options = c("striped", "condensed"), 
+      kable_styling(bootstrap_options = c("striped", "condensed"),
                     latex_options = "HOLD_position",
                     full_width = FALSE) |>
       column_spec(1:4, width = "6em")
@@ -279,17 +279,17 @@ editor_options:
 
 \vspace{-5mm}
 
-12. **True / False: comparing means.** Determine if the following statements are true or false, and explain your reasoning for statements you identify as false.
+12. **Үнэн / Худал: дундажуудыг харьцуулах.** Дараах мэдэгдлүүд үнэн эсвэл худал эсэхийг тодорхойлж, худал гэж тодорхойлсон мэдэгдлүүдийнхээ үндэслэлийг тайлбарла.
 
-    a.  As the degrees of freedom increases, the $t$-distribution approaches normality.
+    a.  Чөлөөний зэрэг нэмэгдэх тусам $t$-тархалт нормаль тархалтад ойртдог.
 
-    b.  If a 95% confidence interval for the difference between two population means contains 0, a 99% confidence interval calculated based on the same two samples will also contain 0.
+    b.  Хэрэв популяцийн хоёр дундажийн зөрүүний 95%-ийн итгэх интервал 0-г агуулж байвал нэг ижил хоёр түүвэрт үндэслэн тооцсон 99%-ийн итгэх интервал мөн 0-г агуулна.
 
-    c.  If a 95% confidence interval for the difference between two population means contains 0, a 90% confidence interval calculated based on the same two samples will also contain 0.
+    c.  Хэрэв популяцийн хоёр дундажийн зөрүүний 95%-ийн итгэх интервал 0-г агуулж байвал нэг ижил хоёр түүвэрт үндэслэн тооцсон 90%-ийн итгэх интервал мөн 0-г агуулна.
 
-13. **Difference of means.** We collect two random samples from two different populations
-    In each part below, consider the sample means $\bar{x}_1$ and $\bar{x}_2$ that we might observe from these two samples.
-    
+13. **Дундажуудын зөрүү.** Бид хоёр өөр популяциас хоёр санамсаргүй түүвэр цуглуулна
+    Доорх хэсэг бүрд эдгээр хоёр түүврээс бидний ажиглаж болох түүврийн дундаж $\bar{x}_1$ ба $\bar{x}_2$-ыг авч үз.
+
     \vspace{-1mm}
 
     ```{r}
@@ -301,38 +301,38 @@ editor_options:
 
     sample_stats |>
       kbl(linesep = "", booktabs = TRUE, align = "lccc") |>
-      kable_styling(bootstrap_options = c("striped", "condensed"), 
+      kable_styling(bootstrap_options = c("striped", "condensed"),
                     latex_options = "HOLD_position",
                     full_width = FALSE)
     ```
 
     \vspace{-3mm}
 
-    a.  What is the associated mean and standard deviation of $\bar{x}_1$?
+    a.  $\bar{x}_1$-д харгалзах дундаж болон стандарт хазайлт нь юу вэ?
 
-    b.  What is the associated mean and standard deviation of $\bar{x}_2$?
+    b.  $\bar{x}_2$-д харгалзах дундаж болон стандарт хазайлт нь юу вэ?
 
-    c.  Calculate and interpret the mean and standard deviation associated with the difference in sample means for the two groups, $\bar{x}_2 - \bar{x}_1$.
+    c.  Хоёр бүлгийн түүврийн дундажуудын зөрүү $\bar{x}_2 - \bar{x}_1$-д харгалзах дундаж болон стандарт хазайлтыг тооцоолж, тайлбарла.
 
-    d.  How are the standard deviations from parts (a), (b), and (c) related?
+    d.  (a), (b), (c) хэсгүүдийн стандарт хазайлтууд хэрхэн хоорондоо холбоотой вэ?
 
 \clearpage
 
-14. **Mindfulness intervention for nurses.** In order to address extremely challenging and stressful situations for intensive care unit nurses, researchers ran a mindfulness-based intervention (MBI) study on 60 nurses working in three hospitals in El-Beheira, Egypt.
-    The participants were randomly allocated to one of the two groups: the treatment group (MBI) received 8 MBI sessions and the control group received no intervention.
-    The nurses' emotional exhaustion was measured using 9 items from a questionnaire of the Maslach Burnout Inventory-Human Services Survey for Medical Personnel; the questions are recorded on a Likert scale where 0 indicated "Never" and 6 indicates "Every day".
-    Nurses in the treatment group had an emotional exhaustion score of 15.47, with a standard deviation of 4.44, and nurses in the control group had an emotional exhaustion score of 32.43, with a standard deviation of 8.87.
-    Do these data provide convincing evidence that the emotional exhaustion decrease is different for the patients in the treatment group compared to the control group?
-    Assume that conditions for conducting inference using mathematical models are satisfied.
+14. **Сувилагчдад зориулсан анхаарал төвлөрүүлэх оролцоо.** Эрчимт эмчилгээний тасгийн сувилагчдын туйлын хэцүү, стресстэй нөхцөл байдлыг шийдэхийн тулд судлаачид Египетийн Эль-Бехейра дахь гурван эмнэлэгт ажилладаг 60 сувилагчид анхаарал төвлөрүүлэхэд суурилсан оролцооны (MBI) судалгаа явуулсан.
+    Оролцогчдыг хоёр бүлгийн аль нэгэнд санамсаргүйгээр хуваарилсан: туршилтын бүлэг (MBI) 8 MBI хичээл авч, хяналтын бүлэг ямар ч оролцоо аваагүй.
+    Сувилагчдын сэтгэл хөдлөлийн ядрал нь Эмнэлгийн мэргэжилтнүүдэд зориулсан Маслачийн Ажлын ядралтын жагсаалт-Хүний үйлчилгээний судалгааны (Maslach Burnout Inventory-Human Services Survey for Medical Personnel) асуулгын 9 зүйлээр хэмжигдсэн; асуултууд Ликертийн шатлалаар бүртгэгдсэн бөгөөд 0 нь "Хэзээ ч үгүй", 6 нь "Өдөр бүр" гэсэн утгатай.
+    Туршилтын бүлгийн сувилагчдын сэтгэл хөдлөлийн ядралтын оноо 15.47, стандарт хазайлт 4.44, хяналтын бүлгийн сувилагчдын сэтгэл хөдлөлийн ядралтын оноо 32.43, стандарт хазайлт 8.87 байв.
+    Эдгээр өгөгдөл нь туршилтын бүлгийн өвчтөнүүдийн сэтгэл хөдлөлийн ядралтын бууралт хяналтын бүлэгтэй харьцуулахад өөр байна гэсэн итгэл үүсгэхүйц нотолгоо өгч байна уу?
+    Математик загвараар дүгнэлт хийх нөхцөлүүд биелсэн гэж үз.
     [@Othman:2023]
 
 \vfill
 
-15. **Chicken diet: horsebean vs. linseed.** Chicken farming is a multi-billion dollar industry, and any methods that increase the growth rate of young chicks can reduce consumer costs while increasing company profits, possibly by millions of dollars.
-    An experiment was conducted to measure and compare the effectiveness of various feed supplements on the growth rate of chickens.
-    Newly hatched chicks were randomly allocated into six groups, and each group was given a different feed supplement.
-    In this exercise we consider chicks that were fed horsebean and linseed.
-    Below are some summary statistics from this dataset along with box plots showing the distribution of weights by feed type.[^_20-ex-inference-two-means-3]
+15. **Тахианы хоол: морины буурцаг ба маалингын үр.** Тахиа үржүүлэх нь олон тэрбум долларын салбар бөгөөд дэгдээхэйн өсөлтийн хурдыг нэмэгдүүлэх аливаа арга нь хэрэглэгчийн зардлыг бууруулж, компанийн ашгийг магадгүй сая сая доллароор нэмэгдүүлж чадна.
+    Тахианы өсөлтийн хурдад янз бүрийн тэжээлийн нэмэлтүүдийн үр дүнг хэмжиж, харьцуулах туршилт явуулсан.
+    Дөнгөж гарсан дэгдээхэйнүүдийг зургаан бүлэгт санамсаргүйгээр хуваарилж, бүлэг бүрт өөр өөр тэжээлийн нэмэлт өгсөн.
+    Энэ дасгалд бид морины буурцаг болон маалингын үрээр тэжээсэн дэгдээхэйнүүдийг авч үзнэ.
+    Энэ өгөгдлийн сангийн зарим хураангуй статистикийг тэжээлийн төрлөөр жингийн тархалтыг харуулсан хайрцган диаграммын хамт доор үзүүлэв.[^_20-ex-inference-two-means-3]
     [@data:chickwts]
 
     ```{r}
@@ -352,10 +352,10 @@ editor_options:
       ) |>
       pivot_longer(cols = -feed, names_to = "Statistic", values_to = "Value") |>
       pivot_wider(names_from = feed, values_from = Value) |>
-      kbl(linesep = "", booktabs = TRUE, align = "lrr", 
+      kbl(linesep = "", booktabs = TRUE, align = "lrr",
           col.names = c("", "Horsebean", "Linseed")) |>
       kable_styling(
-        bootstrap_options = c("striped", "condensed"), 
+        bootstrap_options = c("striped", "condensed"),
         latex_options = "HOLD_position",
         full_width = FALSE
       )
@@ -372,21 +372,21 @@ editor_options:
       labs(y = "Feed type", x = "Weight (in grams)")
     ```
 
-    a.  Describe the distributions of weights of chickens that were fed horsebean and linseed.
+    a.  Морины буурцаг болон маалингын үрээр тэжээсэн тахиануудын жингийн тархалтыг дүрсэл.
 
-    b.  Do these data provide strong evidence that the average weights of chickens that were fed linseed and horsebean are different?
-        Use a 5% discernibility level.
+    b.  Эдгээр өгөгдөл нь маалингын үр болон морины буурцгаар тэжээсэн тахиануудын дундаж жин ялгаатай гэсэн хүчтэй нотолгоо өгч байна уу?
+        5%-ийн ялгарах түвшинг хэрэглэ.
 
-    c.  What type of error might we have committed?
-        Explain.
+    c.  Бид ямар төрлийн алдаа гаргасан байж болох вэ?
+        Тайлбарла.
 
-    d.  Would your conclusion change if we used $\alpha = 0.01$?
+    d.  Хэрэв бид $\alpha = 0.01$-ийг хэрэглэсэн бол таны дүгнэлт өөрчлөгдөх үү?
 
 \vfill
 
-16. **Fuel efficiency in the city.** Each year the US Environmental Protection Agency (EPA) releases fuel economy data on cars manufactured in that year.
-    Below are summary statistics on fuel efficiency (in miles/gallon) from random samples of cars with manual and automatic transmissions manufactured in 2021.
-    Do these data provide strong evidence of a difference between the average fuel efficiency of cars with manual and automatic transmissions in terms of their average city mileage?[^_20-ex-inference-two-means-4]
+16. **Хот доторх түлшний үр ашиг.** АНУ-ын Байгаль орчныг хамгаалах агентлаг (EPA) жил бүр тухайн жилд үйлдвэрлэсэн автомашины түлшний хэмнэлтийн өгөгдлийг нийтэлдэг.
+    Доор 2021 онд үйлдвэрлэсэн механик болон автомат хурдны хайрцагтай автомашинуудын санамсаргүй түүврийн түлшний үр ашгийн (миль/галлоноор) хураангуй статистикийг өгөв.
+    Эдгээр өгөгдөл нь механик болон автомат хурдны хайрцагтай автомашинуудын хот доторх дундаж гүйлтийн хувьд дундаж түлшний үр ашигт зөрүү байна гэсэн хүчтэй нотолгоо өгч байна уу?[^_20-ex-inference-two-means-4]
     [@data:epa2021]
 
     ```{r}
@@ -408,7 +408,7 @@ editor_options:
         n    = n()
       ) |>
       kbl(linesep = "", booktabs = TRUE, align = "lccc", col.names = c("CITY", "Mean", "SD", "n"), digits = 2) |>
-      kable_styling(bootstrap_options = c("striped", "condensed"), 
+      kable_styling(bootstrap_options = c("striped", "condensed"),
                     latex_options = "HOLD_position",
                     full_width = FALSE)
 
@@ -419,13 +419,13 @@ editor_options:
 
 \clearpage
 
-17. **Chicken diet: casein vs. soybean.** Casein is a common weight gain supplement for humans.
-    Does it have an effect on chickens?
-    An experiment was conducted to measure and compare the effectiveness of various feed supplements on the growth rate of chickens.
-    Newly hatched chicks were randomly allocated into six groups, and each group was given a different feed supplement.
-    In this exercise we consider chicks that were fed casein and soybean.
-    Assume that the conditions for conducting inference using mathematical models are met, and using the data provided below, test the hypothesis that the average weight of chickens that were fed casein is different than the average weight of chickens that were fed soybean.
-    If your hypothesis test yields a statistically discernible result, discuss whether the higher average weight of chickens can be attributed to the casein diet.
+17. **Тахианы хоол: казеин ба шар буурцаг.** Казеин нь хүний жин нэмэхэд хэрэглэдэг түгээмэл нэмэлт юм.
+    Энэ нь тахианд нөлөөтэй юу?
+    Тахианы өсөлтийн хурдад янз бүрийн тэжээлийн нэмэлтүүдийн үр дүнг хэмжиж, харьцуулах туршилт явуулсан.
+    Дөнгөж гарсан дэгдээхэйнүүдийг зургаан бүлэгт санамсаргүйгээр хуваарилж, бүлэг бүрт өөр өөр тэжээлийн нэмэлт өгсөн.
+    Энэ дасгалд бид казеин болон шар буурцгаар тэжээсэн дэгдээхэйнүүдийг авч үзнэ.
+    Математик загвараар дүгнэлт хийх нөхцөлүүд биелсэн гэж үзэж, доор өгсөн өгөгдлийг ашиглан казеинээр тэжээсэн тахиануудын дундаж жин шар буурцгаар тэжээсэн тахиануудын дундаж жингээс ялгаатай гэсэн таамаглалыг шалга.
+    Хэрэв таны таамаглал шалгалт статистикийн хувьд ялгарах үр дүн өгвөл тахиануудын илүү өндөр дундаж жинг казеин тэжээлд хамааруулж болох эсэхийг хэлэлц.
     [@data:chickwts]
 
     ```{r}
@@ -437,18 +437,18 @@ editor_options:
         sd   = format(sd(weight), digits = 2, nsmall = 2),
         n    = n()
       ) |>
-      kbl(linesep = "", booktabs = TRUE, align = "lccc", 
+      kbl(linesep = "", booktabs = TRUE, align = "lccc",
           col.names = c("Feed type", "Mean", "SD", "n")) |>
-      kable_styling(bootstrap_options = c("striped", "condensed"), 
+      kable_styling(bootstrap_options = c("striped", "condensed"),
                     latex_options = "HOLD_position",
                     full_width = FALSE)
     ```
 
 \vfill
 
-18. **Fuel efficiency on the highway.** Each year the US Environmental Protection Agency (EPA) releases fuel economy data on cars manufactured in that year.
-    Below are summary statistics on fuel efficiency (in miles/gallon) from random samples of cars with manual and automatic transmissions manufactured in 2021.
-    Do these data provide strong evidence of a difference between the average fuel efficiency of cars with manual and automatic transmissions in terms of their average highway mileage?
+18. **Хурдны замын түлшний үр ашиг.** АНУ-ын Байгаль орчныг хамгаалах агентлаг (EPA) жил бүр тухайн жилд үйлдвэрлэсэн автомашины түлшний хэмнэлтийн өгөгдлийг нийтэлдэг.
+    Доор 2021 онд үйлдвэрлэсэн механик болон автомат хурдны хайрцагтай автомашинуудын санамсаргүй түүврийн түлшний үр ашгийн (миль/галлоноор) хураангуй статистикийг өгөв.
+    Эдгээр өгөгдөл нь механик болон автомат хурдны хайрцагтай автомашинуудын хурдны замын дундаж гүйлтийн хувьд дундаж түлшний үр ашигт зөрүү байна гэсэн хүчтэй нотолгоо өгч байна уу?
     [@data:epa2021]
 
     ```{r}
@@ -470,7 +470,7 @@ editor_options:
         n    = n()
       ) |>
       kbl(linesep = "", booktabs = TRUE, align = "lccc", col.names = c("HIGHWAY", "Mean", "SD", "n"), digits = 2) |>
-      kable_styling(bootstrap_options = c("striped", "condensed"), 
+      kable_styling(bootstrap_options = c("striped", "condensed"),
                     latex_options = "HOLD_position",
                     full_width = FALSE)
 
@@ -481,28 +481,28 @@ editor_options:
 
 \vfill
 
-19. **Gaming, distracted eating, and intake.** A group of researchers who are interested in the possible effects of distracting stimuli during eating, such as an increase or decrease in the amount of food consumption, monitored food intake for a group of 44 patients who were randomized into two equal groups.
-    The treatment group ate lunch while playing solitaire, and the control group ate lunch without any added distractions.
-    Patients in the treatment group ate 52.1 grams of biscuits, with a standard deviation of 45.1 grams, and patients in the control group ate 27.1 grams of biscuits, with a standard deviation of 26.4 grams.
-    Do these data provide convincing evidence that the average food intake (measured in amount of biscuits consumed) is different for the patients in the treatment group compared to the control group?
-    Assume that conditions for conducting inference using mathematical models are satisfied.
+19. **Тоглоом, анхаарал сарниулсан хооллолт ба хэрэглээ.** Хооллох үеийн анхаарал сарниулах өдөөгчүүд, жишээлбэл хоолны хэрэглээ нэмэгдэх эсвэл буурах зэрэг боломжит нөлөөг сонирхсон судлаачдын бүлэг тэнцүү хоёр бүлэгт санамсаргүйгээр хуваарилсан 44 өвчтөний хоолны хэрэглээг хянасан.
+    Туршилтын бүлэг үдийн хоолоо солитер тоглож байхдаа идэж, хяналтын бүлэг нэмэлт анхаарал сарниулалтгүйгээр үдийн хоолоо идсэн.
+    Туршилтын бүлгийн өвчтөнүүд 52.1 грамм жигнэмэг идсэн, стандарт хазайлт 45.1 грамм, хяналтын бүлгийн өвчтөнүүд 27.1 грамм жигнэмэг идсэн, стандарт хазайлт 26.4 грамм байв.
+    Эдгээр өгөгдөл нь хоолны дундаж хэрэглээ (идсэн жигнэмгийн хэмжээгээр хэмжсэн) туршилтын бүлгийн өвчтөнүүдэд хяналтын бүлэгтэй харьцуулахад өөр байна гэсэн итгэл үүсгэхүйц нотолгоо өгч байна уу?
+    Математик загвараар дүгнэлт хийх нөхцөлүүд биелсэн гэж үз.
     [@Oldham:2011]
 
 \vfill
 
-20. **Gaming, distracted eating, and recall.** A group of researchers who are interested in the possible effects of distracting stimuli during eating, such as an increase or decrease in the amount of food consumption, monitored food intake for a group of 44 patients who were randomized into two equal groups.
-    The 22 patients in the treatment group who ate their lunch while playing solitaire were asked to do a serial-order recall of the food lunch items they ate.
-    The average number of items recalled by the patients in this group was 4.
-    9, with a standard deviation of 1.8.
-    The average number of items recalled by the patients in the control group (no distraction) was 6.1, with a standard deviation of 1.8.
-    Do these data provide strong evidence that the average numbers of food items recalled by the patients in the treatment and control groups are different?
-    Assume that conditions for conducting inference using mathematical models are satisfied.
+20. **Тоглоом, анхаарал сарниулсан хооллолт ба санах байдал.** Хооллох үеийн анхаарал сарниулах өдөөгчүүд, жишээлбэл хоолны хэрэглээ нэмэгдэх эсвэл буурах зэрэг боломжит нөлөөг сонирхсон судлаачдын бүлэг тэнцүү хоёр бүлэгт санамсаргүйгээр хуваарилсан 44 өвчтөний хоолны хэрэглээг хянасан.
+    Үдийн хоолоо солитер тоглож байхдаа идсэн туршилтын бүлгийн 22 өвчтөнөөс идсэн үдийн хоолныхоо зүйлсийг дарааллаар нь санахыг хүссэн.
+    Энэ бүлгийн өвчтөнүүдийн санасан зүйлсийн дундаж тоо 4.
+    9, стандарт хазайлт 1.8 байв.
+    Хяналтын бүлгийн (анхаарал сарниулалтгүй) өвчтөнүүдийн санасан зүйлсийн дундаж тоо 6.1, стандарт хазайлт 1.8 байв.
+    Эдгээр өгөгдөл нь туршилтын болон хяналтын бүлгийн өвчтөнүүдийн санасан хоолны зүйлсийн дундаж тоо ялгаатай гэсэн хүчтэй нотолгоо өгч байна уу?
+    Математик загвараар дүгнэлт хийх нөхцөлүүд биелсэн гэж үз.
     [@Oldham:2011]
 
-[^_20-ex-inference-two-means-1]: The [`diamonds`](https://ggplot2.tidyverse.org/reference/diamonds.html) data used in this exercise can be found in the [**ggplot2**](http://ggplot2.tidyverse.org/) R package.
+[^_20-ex-inference-two-means-1]: Энэ дасгалд хэрэглэсэн [`diamonds`](https://ggplot2.tidyverse.org/reference/diamonds.html) өгөгдлийг [**ggplot2**](http://ggplot2.tidyverse.org/) R багцаас олж болно.
 
-[^_20-ex-inference-two-means-2]: The [`lizard_run`](http://openintrostat.github.io/openintro/reference/lizard_run.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_20-ex-inference-two-means-2]: Энэ дасгалд хэрэглэсэн [`lizard_run`](http://openintrostat.github.io/openintro/reference/lizard_run.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
 
-[^_20-ex-inference-two-means-3]: The [`chickwts`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/chickwts.html) data used in this exercise can be found in the [**datasets**](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/00Index.html) R package.
+[^_20-ex-inference-two-means-3]: Энэ дасгалд хэрэглэсэн [`chickwts`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/chickwts.html) өгөгдлийг [**datasets**](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/00Index.html) R багцаас олж болно.
 
-[^_20-ex-inference-two-means-4]: The [`epa2021`](http://openintrostat.github.io/openintro/reference/epa2021.html) data used in this exercise can be found in the [**openintro**](http://openintrostat.github.io/openintro) R package.
+[^_20-ex-inference-two-means-4]: Энэ дасгалд хэрэглэсэн [`epa2021`](http://openintrostat.github.io/openintro/reference/epa2021.html) өгөгдлийг [**openintro**](http://openintrostat.github.io/openintro) R багцаас олж болно.
