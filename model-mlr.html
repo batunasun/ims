@@ -648,14 +648,14 @@ window.Quarto = {
 </div>
 <p>Олон хүчин зүйлийн регресс нь нэг хариу хувьсагчтай хэвээр боловч олон таамаглагчтай (<span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span>, <span class="math inline">\(x_3\)</span>, … гэж тэмдэглэнэ) тохиолдолд нэг таамаглагчтай регрессийг өргөтгөсөн хэлбэр юм. Олон хувьсагч нэг үр дүнтэй зэрэг холбоотой байж болох нөхцөлд энэ аргыг ашиглана.</p>
 <p><a href="data-hello.html" class="quarto-xref">Chapter&nbsp;<span>1</span></a>-т анх үзсэн, хүмүүс хоорондын зээл зуучлагч Lending Club-ийн зээлийн өгөгдлийг авч үзье. Зээлийн өгөгдөлд зээлийн нөхцөл болон зээлдэгчийн талаарх мэдээлэл багтана. Бидний илүү сайн ойлгохыг зорьж буй үр дүнгийн хувьсагч нь тухайн зээлд тогтоосон хүү юм. Жишээлбэл, бусад шинж ижил үед тухайн хүний одоо байгаа өрийн хэмжээ нөлөөлөх үү? Орлого нь баталгаажсан эсэх нь нөлөөлөх үү? Эдгээр болон бусад асуултад олон хүчин зүйлийн регрессээр хариулж болно.</p>
-<p>Багцад 10000 зээлийн мэдээлэл бий. Бид боломжит хувьсагчдын тодорхой хэсгийг авч үзэх бөгөөд зарим нь өмнөх бүлгүүдэд гараагүй шинэ хувьсагч юм. Багцын эхний six ажиглалтыг <a href="#tbl-loans-data-matrix" class="quarto-xref">Table&nbsp;<span>8.1</span></a> хүснэгтэд, хувьсагч бүрийн тайлбарыг <a href="#tbl-loans-variables" class="quarto-xref">Table&nbsp;<span>8.2</span></a> хүснэгтэд харуулжээ. Өмнө нь дампуурсан эсэхийг илэрхийлэх <code>bankruptcy</code> нь индикатор хувьсагч юм. Зээлдэгчийн бүртгэлд өмнөх дампуурал байвал 1, үгүй бол 0 утга авна. Ангиллын нэрийн оронд индикатор хувьсагч ашиглавал түүнийг регресст шууд оруулж болно. Бусад хувьсагчийн хоёр нь ангиллынх (<code>verified_income</code> болон <code>issue_month</code>) бөгөөд тус бүр хэд хэдэн тоон бус утгын аль нэгийг авна. Загварт тэдгээрийг хэрхэн оруулахыг <a href="#sec-ind-and-cat-predictors" class="quarto-xref"><span>Section 8.1</span></a> хэсэгт үзнэ.</p>
+<p>Багцад 10000 зээлийн мэдээлэл бий. Бид боломжит хувьсагчдын тодорхой хэсгийг авч үзэх бөгөөд зарим нь өмнөх бүлгүүдэд гараагүй шинэ хувьсагч юм. Багцын эхний six ажиглалтыг <a href="#tbl-loans-data-matrix" class="quarto-xref">Хүснэгт&nbsp;<span>8.1</span></a> хүснэгтэд, хувьсагч бүрийн тайлбарыг <a href="#tbl-loans-variables" class="quarto-xref">Хүснэгт&nbsp;<span>8.2</span></a> хүснэгтэд харуулжээ. Өмнө нь дампуурсан эсэхийг илэрхийлэх <code>bankruptcy</code> нь индикатор хувьсагч юм. Зээлдэгчийн бүртгэлд өмнөх дампуурал байвал 1, үгүй бол 0 утга авна. Ангиллын нэрийн оронд индикатор хувьсагч ашиглавал түүнийг регресст шууд оруулж болно. Бусад хувьсагчийн хоёр нь ангиллынх (<code>verified_income</code> болон <code>issue_month</code>) бөгөөд тус бүр хэд хэдэн тоон бус утгын аль нэгийг авна. Загварт тэдгээрийг хэрхэн оруулахыг <a href="#sec-ind-and-cat-predictors" class="quarto-xref"><span>Section 8.1</span></a> хэсэгт үзнэ.</p>
 <div class="data">
 <p><a href="http://openintrostat.github.io/openintro/reference/loans_full_schema.html"><code>loans_full_schema</code></a> өгөгдөл R-ийн <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> багцад бий. Энэ багцын өгөгдлөөс хоёр шинэ хувьсагч гаргасан. <code>credit_util</code> нь ашигласан зээлийн нийт дүнг зээлийн нийт лимитэд хуваасан утга юм. <code>bankruptcy</code> нь дампуурлын тоог индикатор хувьсагч болгон хувиргасан утга (дампууралгүй бол 0, дор хаяж нэг дампууралтай бол 1) юм. Өөрчилсөн өгөгдлийн энэ багцыг <code>loans</code> гэж нэрлэнэ.</p>
 </div>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-loans-data-matrix" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loans-data-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.1: First six rows of the <code>loans</code> dataset.
+Хүснэгт&nbsp;8.1: <code>loans</code> өгөгдлийн багцын эхний зургаан мөр.
 </figcaption><div aria-describedby="tbl-loans-data-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -740,7 +740,7 @@ Table&nbsp;8.1: First six rows of the <code>loans</code> dataset.
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-loans-variables" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loans-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.2: Variables and their descriptions for the <code>loans</code> dataset.
+Хүснэгт&nbsp;8.2: <code>loans</code> өгөгдлийн багцын хувьсагчид ба тэдгээрийн тайлбар.
 </figcaption><div aria-describedby="tbl-loans-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -794,11 +794,11 @@ Table&nbsp;8.2: Variables and their descriptions for the <code>loans</code> data
 <p><span class="math display">\[
 \widehat{\texttt{interest\_rate}} = 12.34 + 0.74 \times \texttt{bankruptcy}
 \]</span></p>
-<p>Загварын үр дүнг <a href="#tbl-int-rate-bankruptcy" class="quarto-xref">Table&nbsp;<span>8.3</span></a> хүснэгтэд үзүүлэв.</p>
+<p>Загварын үр дүнг <a href="#tbl-int-rate-bankruptcy" class="quarto-xref">Хүснэгт&nbsp;<span>8.3</span></a> хүснэгтэд үзүүлэв.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-int-rate-bankruptcy" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-int-rate-bankruptcy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.3: Summary of a linear model for predicting <code>interest_rate</code> based on whether the borrower has a bankruptcy in their record. Degrees of freedom for this model is 9998.
+Хүснэгт&nbsp;8.3: Зээлдэгчийн бүртгэлд дампуурал байгаа эсэхэд суурилан <code>interest_rate</code>-ийг таамаглах шугаман загварын нэгтгэл. Энэ загварын чөлөөний зэрэг 9998.
 </figcaption><div aria-describedby="tbl-int-rate-bankruptcy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -836,11 +836,11 @@ Table&nbsp;8.3: Summary of a linear model for predicting <code>interest_rate</co
 <hr>
 <p>Хувьсагч хоёр утга авна. Зээлдэгч өмнө нь дампуурч байсан бол 1, бусад тохиолдолд 0. 0.74 налалт гэдэг нь өмнө дампуурсан бүртгэлтэй зээлдэгчдийн хүүг загвар 0.74 нэгж хувиар өндөр гэж таамагласныг илэрхийлнэ. (Хоёр түвшинтэй ангиллын таамаглагчийн тайлбарыг <a href="model-slr.html#sec-categorical-predictor-two-levels" class="quarto-xref"><span>Section 7.2.6</span></a> хэсгээс давтан үзээрэй.)</p>
 </div>
-<p><code>verified_income</code> зэрэг гурван түвшинтэй ангиллын хувьсагч ашиглан загвар тохируулсан гэж бодъё. Программын үр дүнг <a href="#tbl-int-rate-ver-income" class="quarto-xref">Table&nbsp;<span>8.4</span></a> хүснэгтэд харуулав. Регрессийн энэ үр дүнд тухайн хувьсагч хэд хэдэн мөртэй байна. Мөр бүр <code>verified_income</code> хувьсагчийн түвшний харьцангуй ялгааг илэрхийлнэ. Гэвч <code>Not Verified</code> түвшин жагсаалтад алга байна. Орхигдсон түвшнийг <strong>суурь түвшин</strong> гэнэ. Бусад түвшнийг түүнтэй харьцуулж хэмжинэ.</p>
+<p><code>verified_income</code> зэрэг гурван түвшинтэй ангиллын хувьсагч ашиглан загвар тохируулсан гэж бодъё. Программын үр дүнг <a href="#tbl-int-rate-ver-income" class="quarto-xref">Хүснэгт&nbsp;<span>8.4</span></a> хүснэгтэд харуулав. Регрессийн энэ үр дүнд тухайн хувьсагч хэд хэдэн мөртэй байна. Мөр бүр <code>verified_income</code> хувьсагчийн түвшний харьцангуй ялгааг илэрхийлнэ. Гэвч <code>Not Verified</code> түвшин жагсаалтад алга байна. Орхигдсон түвшнийг <strong>суурь түвшин</strong> гэнэ. Бусад түвшнийг түүнтэй харьцуулж хэмжинэ.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-int-rate-ver-income" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-int-rate-ver-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.4: Summary of a linear model for predicting <code>interest_rate</code> from the borrower&lt;U+2019&gt;s income source and amount verification. This predictor has three levels, which results in 2 rows in the regression output.
+Хүснэгт&nbsp;8.4: Зээлдэгчийн орлогын эх үүсвэр ба дүнгийн баталгаажуулалтаас <code>interest_rate</code>-ийг таамаглах шугаман загварын нэгтгэл. Энэ таамаглагч гурван түвшинтэй тул регрессийн гаралтад 2 мөр үүснэ.
 </figcaption><div aria-describedby="tbl-int-rate-ver-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -946,11 +946,11 @@ Table&nbsp;8.4: Summary of a linear model for predicting <code>interest_rate</co
 SSE = e_1^2 + e_2^2 + \dots + e_{10000}^2 = \sum_{i=1}^{10000} e_i^2 = \sum_{i=1}^{10000} \left(y_i - \hat{y}_i\right)^2
 \]</span></p>
 <p>Энд <span class="math inline">\(y_i\)</span> болон <span class="math inline">\(\hat{y}_i\)</span> нь ажиглагдсан хүү болон загвараар үнэлсэн харгалзах хүү юм. Ажиглалт бүрд нэг, нийт 10,000 үлдэгдэл тооцно. Эдгээр утга нь түүврийн статистик хэмжигдэхүүн юм. Ажигласан өгөгдөл нь дүгнэхийг зорьж буй эх олонлогоос авсан санамсаргүй түүвэр бол тэдгээр нь эх олонлогийн <span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_1\)</span>, <span class="math inline">\(\beta_2\)</span>, <span class="math inline">\(\cdots\)</span>, <span class="math inline">\(\beta_9\)</span> параметрийн үнэлгээ болно. Шугаман загварт үндэслэн дүгнэлт хийхийг <a href="inf-model-mlr.html" class="quarto-xref">Chapter&nbsp;<span>25</span></a>-т үзнэ. Одоогоор түүврийн статистик хэмжигдэхүүн <span class="math inline">\(b_i\)</span>-г тооцоход анхаарна.</p>
-<p>Квадратуудын нийлбэрийг хамгийн бага болгож, цэгэн үнэлгээг тооцохдоо ихэвчлэн компьютер ашигладаг. Үр дүнгийн жишээг <a href="#tbl-loans-full" class="quarto-xref">Table&nbsp;<span>8.5</span></a> хүснэгтээс үзнэ үү. Энэ үр дүнгээс нэг таамаглагчтай загварын адил <span class="math inline">\(b_i,\)</span>-г олно.</p>
+<p>Квадратуудын нийлбэрийг хамгийн бага болгож, цэгэн үнэлгээг тооцохдоо ихэвчлэн компьютер ашигладаг. Үр дүнгийн жишээг <a href="#tbl-loans-full" class="quarto-xref">Хүснэгт&nbsp;<span>8.5</span></a> хүснэгтээс үзнэ үү. Энэ үр дүнгээс нэг таамаглагчтай загварын адил <span class="math inline">\(b_i,\)</span>-г олно.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-loans-full" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loans-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.5: Output for the regression model, where interest rate is the outcome and the variables listed are the predictors. Degrees of freedom for this model is 9990.
+Хүснэгт&nbsp;8.5: Хүүгийн түвшин нь үр дүн, жагсаасан хувьсагчид нь таамаглагч байх регрессийн загварын гаралт. Энэ загварын чөлөөний зэрэг 9990.
 </figcaption><div aria-describedby="tbl-loans-full-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -1048,7 +1048,7 @@ Table&nbsp;8.5: Output for the regression model, where interest rate is the outc
 <p>Энд <span class="math inline">\(k\)</span> нь таамаглагчийн тоо. <span class="math inline">\(b_i\)</span>-г статистикийн программаар тооцно.</p>
 </div>
 <div class="workedexample">
-<p><a href="#tbl-loans-full" class="quarto-xref">Table&nbsp;<span>8.5</span></a> хүснэгт дэх үр дүнг ашиглан регрессийн загварыг бич. Энэ загварт хэдэн таамаглагч байна вэ?</p>
+<p><a href="#tbl-loans-full" class="quarto-xref">Хүснэгт&nbsp;<span>8.5</span></a> хүснэгт дэх үр дүнг ашиглан регрессийн загварыг бич. Энэ загварт хэдэн таамаглагч байна вэ?</p>
 <hr>
 <p>Зээлийн хүүд тохируулсан загвар дараах байдалтай.</p>
 <p><span class="math display">\[
@@ -1067,7 +1067,7 @@ Table&nbsp;8.5: Output for the regression model, where interest rate is the outc
 <p><code>credit_checks</code> хувьсагчийн коэффициентийг тайлбарла.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
 </div>
 <div class="guidedpractice">
-<p>Бүрэн загварыг ашиглан <a href="#tbl-loans-data-matrix" class="quarto-xref">Table&nbsp;<span>8.1</span></a> хүснэгтийн эхний ажиглалтын үлдэгдлийг тооц.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>Бүрэн загварыг ашиглан <a href="#tbl-loans-data-matrix" class="quarto-xref">Хүснэгт&nbsp;<span>8.1</span></a> хүснэгтийн эхний ажиглалтын үлдэгдлийг тооц.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
 </div>
 <div class="workedexample">
 <p><a href="#sec-ind-and-cat-predictors" class="quarto-xref"><span>Section 8.1</span></a> хэсэгт <code>bankruptcy</code>-ийн налалтын коэффициентийг 0.74 гэж тооцсон бол энд 0.39 байна. Нэг болон олон таамаглагчтай загварын коэффициент яагаад өөр байна вэ?</p>
@@ -1122,11 +1122,11 @@ R^2 = 1 - \frac{\text{variability in residuals}}{\text{variability in the outcom
 <p><strong>Урагш чиглэсэн сонголт</strong> нь хойш чиглэсэн хасалтын урвуу арга юм. Загварыг цааш сайжруулах таамаглагч олдохгүй болтол таамаглагчийг нэг нэгээр нэмнэ.</p>
 <p>Аль ч аргыг хэрэглэхдээ таамаглагчийг хасах эсвэл нэмэх шийдвэрийн шалгуур чухал. Түгээмэл шалгуурын нэг нь засварласан <span class="math inline">\(R^2\)</span> юм. Засварласан <span class="math inline">\(R^2\)</span>-ыг шийдвэрийн шалгуур болговол загвараас хасах эсвэл нэмэхэд засварласан <span class="math inline">\(R^2\)</span>-ыг хамгийн ихээр өсгөх таамаглагчийг сонгоно. Өөр таамаглагч нэмэх, хасахад засварласан <span class="math inline">\(R^2\)</span> цааш өсөхгүй болсон үед зогсоно.</p>
 <p>Засварласан <span class="math inline">\(R^2\)</span> нь загварын тохирлын хүчийг илэрхийлдэг бөгөөд аль таамаглагч загварт нэмэртэйг үнэлэхэд тустай. Энд <em>нэмэртэй</em> гэдэг нь ирээдүйн үр дүнг илүү нарийн таамаглахад дэмжлэг үзүүлэх магадлалтай гэсэн үг.</p>
-<p><a href="#tbl-loans-full-for-model-selection" class="quarto-xref">Table&nbsp;<span>8.6</span></a> болон <a href="#tbl-loans-full-except-issue-month" class="quarto-xref">Table&nbsp;<span>8.7</span></a> хүснэгтэд үзүүлсэн хоёр загварыг авч үзье. Эхний хүснэгт бүх таамаглагчтай бүрэн загварыг хураангуйлсан. Хоёр дахь загварт <code>issue_month</code> хувьсагч ороогүй.</p>
+<p><a href="#tbl-loans-full-for-model-selection" class="quarto-xref">Хүснэгт&nbsp;<span>8.6</span></a> болон <a href="#tbl-loans-full-except-issue-month" class="quarto-xref">Хүснэгт&nbsp;<span>8.7</span></a> хүснэгтэд үзүүлсэн хоёр загварыг авч үзье. Эхний хүснэгт бүх таамаглагчтай бүрэн загварыг хураангуйлсан. Хоёр дахь загварт <code>issue_month</code> хувьсагч ороогүй.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-loans-full-for-model-selection" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loans-full-for-model-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.6: The fit for the full regression model, including the adjusted <span class="math inline">\(R^2\)</span>.
+Хүснэгт&nbsp;8.6: Тохируулсан <span class="math inline">\(R^2\)</span>-ийг оруулсан бүтэн регрессийн загварын тохируулга.
 </figcaption><div aria-describedby="tbl-loans-full-for-model-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -1235,7 +1235,7 @@ Table&nbsp;8.6: The fit for the full regression model, including the adjusted <s
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-loans-full-except-issue-month" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loans-full-except-issue-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.7: The fit for the regression model after dropping issue month, including the adjusted <span class="math inline">\(R^2\)</span>.
+Хүснэгт&nbsp;8.7: Олгосон сарыг хассаны дараах регрессийн загварын тохируулга, тохируулсан <span class="math inline">\(R^2\)</span>-ийг оруулсан.
 </figcaption><div aria-describedby="tbl-loans-full-except-issue-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -1333,7 +1333,7 @@ Table&nbsp;8.7: The fit for the regression model after dropping issue month, inc
 <p>Аль загварыг сонгохоо шийдэхийн тулд тус бүрийн засварласан <span class="math inline">\(R^2\)</span>-ыг харьцуулна. Хоёр дахь загварын засварласан <span class="math inline">\(R^2\)</span> эхнийхээс өндөр тул хоёр дахь загварыг сонгоно. Үүнийг баттай мэдэх боломжгүй ч засварласан <span class="math inline">\(R^2\)</span>-д үндэслэвэл бидний хамгийн сайн үнэлгээ энэ юм.</p>
 </div>
 <div class="workedexample">
-<p><code>loans</code> өгөгдлийн бүрэн загварын үр дүнг <a href="#tbl-loans-full-for-model-selection" class="quarto-xref">Table&nbsp;<span>8.6</span></a> хүснэгтэд үзүүлэв. Хойш чиглэсэн хасалтын аргаар хэрхэн үргэлжлүүлэх вэ?</p>
+<p><code>loans</code> өгөгдлийн бүрэн загварын үр дүнг <a href="#tbl-loans-full-for-model-selection" class="quarto-xref">Хүснэгт&nbsp;<span>8.6</span></a> хүснэгтэд үзүүлэв. Хойш чиглэсэн хасалтын аргаар хэрхэн үргэлжлүүлэх вэ?</p>
 <hr>
 <p>Бүрэн загварын суурь засварласан <span class="math inline">\(R^2\)</span> нь 0.2597 байна. Нэг таамаглагчийг хасвал засварласан <span class="math inline">\(R^2\)</span> өсөх эсэхийг тогтоох хэрэгтэй. Үүнийг шалгахдаа тус бүр өөр нэг таамаглагчийг орхисон загваруудыг тохируулж, засварласан <span class="math inline">\(R^2\)</span>-ыг тэмдэглэнэ.</p>
 <ul>
@@ -1368,7 +1368,7 @@ Table&nbsp;8.7: The fit for the regression model after dropping issue month, inc
 <li>
 <code>issue_month</code> болон <code>credit_checks</code> хассан: 0.24801</li>
 </ul>
-<p>Эдгээр загварын аль нь ч засварласан <span class="math inline">\(R^2\)</span>-ыг өсгөхгүй тул үлдсэн таамаглагчаас дахин хасахгүй. Хойш чиглэсэн хасалтын дараа <code>issue_month</code>-оос бусад бүх таамаглагчтай загвар үлдэнэ. Үүнийг <a href="#tbl-loans-full-except-issue-month" class="quarto-xref">Table&nbsp;<span>8.7</span></a> хүснэгтийн коэффициентээр хураангуйлж болно.</p>
+<p>Эдгээр загварын аль нь ч засварласан <span class="math inline">\(R^2\)</span>-ыг өсгөхгүй тул үлдсэн таамаглагчаас дахин хасахгүй. Хойш чиглэсэн хасалтын дараа <code>issue_month</code>-оос бусад бүх таамаглагчтай загвар үлдэнэ. Үүнийг <a href="#tbl-loans-full-except-issue-month" class="quarto-xref">Хүснэгт&nbsp;<span>8.7</span></a> хүснэгтийн коэффициентээр хураангуйлж болно.</p>
 <p><span class="math display">\[
 \begin{aligned}
 \widehat{\texttt{interest\_rate}} &amp;= 1.90 \\
@@ -1449,11 +1449,11 @@ Table&nbsp;8.7: The fit for the regression model after dropping issue month, inc
 <p>Бодит өгөгдөлд хэд хэдэн хувьсагчийг хамтад нь хэрхэн загварчилж болохыг тодорхойлох шаардлага байнга гардаг. Энэ бүлэгт олон таамаглагчтай шугаман регресс ашиглах нэг аргыг танилцууллаа. Коэффициент бүр загвар дахь бусад таамаглагч хувьсагчийг <em>тогтмол байлгахад</em> тухайн таамаглагч нэг нэгжээр нэмэгдэхэд үр дүн хэрхэн өөрчлөгдөхийг илэрхийлнэ. Олон хувьсагчтай загвартай ажиллах, үр дүнг тайлбарлах нь ялангуяа таамаглагчид коллинеар үед төвөгтэй байж болно. Төгс эсвэл цорын ганц “зөв” загвар тэр бүр байдаггүй. Эцсийн регрессийн загварт чухал таамаглагчдыг тогтоох нэг арга нь засварласан <span class="math inline">\(R^2\)</span> ашиглах юм. Дараагийн бүлгүүдэд олон таамаглагчтай шугаман регрессийн загварыг өгөгдлийг түүвэрлэсэн илүү өргөн эх олонлогт ерөнхийлөн хэрэглэнэ.</p>
 </section><section id="нэр-томьёо" class="level3" data-number="8.5.2"><h3 data-number="8.5.2" class="anchored" data-anchor-id="нэр-томьёо">
 <span class="header-section-number">8.5.2</span> Нэр томьёо</h3>
-<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-08" class="quarto-xref">Table&nbsp;<span>8.8</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-08" class="quarto-xref">Хүснэгт&nbsp;<span>8.8</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-terms-chp-08" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-08-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;8.8: Terms introduced in this chapter.
+Хүснэгт&nbsp;8.8: Энэ бүлэгт танилцуулсан нэр томьёонууд.
 </figcaption><div aria-describedby="tbl-terms-chp-08-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
@@ -1488,10 +1488,10 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 <p>Сондгой дугаартай дасгалын хариуг <a href="exercise-solutions.html#sec-exercise-solutions-08" class="quarto-xref">Appendix&nbsp;<span>A.8</span></a>-аас үзнэ үү.</p>
 <div class="exercises">
 <ol type="1">
-<li><p><strong>High correlation, good or bad?</strong> Two friends, Frances and Annika, are in disagreement about whether high correlation values are <em>always</em> good in the context of regression. Frances claims that it’s desirable for all variables in the dataset to be highly correlated to each other when building linear models. Annika claims that while it’s desirable for each of the predictors to be highly correlated with the outcome, it is not desirable for the predictors to be highly correlated with each other. Who is right: Frances, Annika, both, or neither? Explain your reasoning using appropriate terminology.</p></li>
-<li><p><strong>Dealing with categorical predictors.</strong> Two friends, Elliott and Adrian, want to build a model predicting typing speed (average number of words typed per minute) from whether the person wears glasses or not. Before building the model they want to conduct some exploratory analysis to evaluate the strength of the association between these two variables, but they’re in disagreement about how to evaluate how strongly a categorical predictor is associated with a numerical outcome. Elliott claims that it is not possible to calculate a correlation coefficient to summarize the relationship between a categorical predictor and a numerical outcome, however they’re not sure what a better alternative is. Adrian claims that you can recode a binary predictor as a 0/1 variable (assign one level to be 0 and the other to be 1), thus converting it to a numerical variable. According to Adrian, you can then calculate the correlation coefficient between the predictor and the outcome. Who is right: Elliott or Adrian? If you pick Elliott, can you suggest a better alternative for evaluating the association between the categorical predictor and the numerical outcome?</p></li>
+<li><p><strong>Өндөр корреляц сайн уу, муу юу?</strong> Фрэнсис, Анника хоёр регресст корреляцын утга өндөр байх нь <em>үргэлж</em> сайн эсэх дээр санал зөржээ. Фрэнсис шугаман загвар байгуулахад өгөгдлийн багцын бүх хувьсагч хоорондоо хүчтэй корреляцтай байх нь сайн гэж үзэж байна. Анника таамаглагч бүр хариу хувьсагчтай хүчтэй корреляцтай байх нь сайн боловч таамаглагчид хоорондоо хүчтэй корреляцтай байх нь зохимжгүй гэж үзэж байна. Хэн нь зөв бэ? Фрэнсис үү, Анника юу, хоёулаа юу, эсвэл аль нь ч биш үү? Тохирох нэр томьёо ашиглан хариултаа тайлбарла.</p></li>
+<li><p><strong>Ангиллын таамаглагчтай ажиллах нь.</strong> Эллиотт, Адриан хоёр нүдний шил зүүдэг эсэхээр нь тухайн хүний бичих хурдыг (минутад шивдэг үгийн дундаж тоо) таамаглах загвар байгуулахыг хүсэж байна. Загвар байгуулахаасаа өмнө хоёр хувьсагчийн хамаарлын хүчийг тандалтын шинжилгээгээр үнэлэхийг хүсжээ. Гэхдээ ангиллын таамаглагч ба тоон хариу хувьсагчийн хамаарал хэр хүчтэйг яаж үнэлэх дээр санал зөрөв. Эллиотт ангиллын таамаглагч ба тоон хариу хувьсагчийн хамаарлыг корреляцын коэффициентоор хэмжих боломжгүй гэж үзсэн ч өөр ямар арга илүү тохиромжтойг мэдэхгүй байна. Адриан хоёр түвшинтэй таамаглагчийн нэг түвшинд 0, нөгөөд нь 1 оноож, тоон хувьсагч болгож болно гэж үзэж байна. Адрианы үзсэнээр дараа нь таамаглагч ба хариу хувьсагчийн корреляцын коэффициентийг тооцож болно. Эллиотт, Адриан хоёрын хэн нь зөв бэ? Эллиоттын зөв гэж үзвэл ангиллын таамаглагч болон тоон хариу хувьсагчийн хамаарлыг үнэлэх өөр, илүү тохиромжтой арга санал болгож чадах уу?</p></li>
 <li>
-<p><strong>Meat consumption and life expectancy.</strong> In data collected for <span class="citation" data-cites="You:2022">You et al. (<a href="references.html#ref-You:2022" role="doc-biblioref">2022</a>)</span>, total meat intake is associated with life expectancy (at birth) in 175 countries. Meat intake is measured in kg per capita per year (averaged over 2011 to 2013). The scatterplot on the top left displays the relationship between life expectancy at birth vs.&nbsp;per capita meat consumption. The scatterplot on the top right displays the same relationship colored by income status of the country. The set of scatterplots across the bottom display the same relationship by income status of the country.</p>
+<p><strong>Махны хэрэглээ ба дундаж наслалт.</strong> <span class="citation" data-cites="You:2022">You et al. (<a href="references.html#ref-You:2022" role="doc-biblioref">2022</a>)</span> судалгаанд зориулж цуглуулсан 175 улсын өгөгдөлд махны нийт хэрэглээ нь төрөх үеийн дундаж наслалттай хамааралтай байна. Махны хэрэглээг нэг хүнд жилд ногдох килограммаар хэмжсэн (2011–2013 оны дундаж). Зүүн дээд талын цэгэн графикт төрөх үеийн дундаж наслалт ба нэг хүнд ногдох махны хэрэглээний хамаарлыг харуулжээ. Баруун дээд талын цэгэн графикт ижил хамаарлыг харуулж, улс бүрийг орлогын түвшнээр нь өнгөөр ялгажээ. Доод талын цэгэн графикууд ижил хамаарлыг улсын орлогын түвшин тус бүрээр харуулна.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1501,15 +1501,15 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Describe the relationship between meat consumption and life expectancy.</p></li>
-<li><p>Why do you think the variables are positively associated?</p></li>
-<li><p>Is the relationship between meat consumption and life expectancy stronger, similar, or weaker when broken down by income bracket in the separate plots along the bottom (as compared with the relationship when combined in the top left figure)?</p></li>
+<li><p>Махны хэрэглээ ба дундаж наслалтын хамаарлыг дүрсэл.</p></li>
+<li><p>Хоёр хувьсагч яагаад эерэг хамааралтай гэж та бодож байна вэ?</p></li>
+<li><p>Зүүн дээд талын нэгтгэсэн графиктай харьцуулахад доод талд орлогын түвшин тус бүрээр салгаж зурсан графикуудад махны хэрэглээ ба дундаж наслалтын хамаарал илүү хүчтэй, ойролцоо, эсвэл сул байна уу?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="4" type="1">
 <li>
-<p><strong>Arrival delays.</strong> Consider all of the flights out of New York City in 2013 that flew into Puerto Rico (BQN) or San Francisco (SFO) on the following two airlines: JetBlue (B6) or United Airlines (UA). We consider the relationship between day of the year and arrival delay (in minutes). Note that a negative arrival delay means that the flight arrived early. The figures display a least squares regression line for arrival delay versus time (day of the year).<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<p><strong>Нислэгийн хоцролт.</strong> 2013 онд Нью-Йорк хотоос Пуэрто Рико (BQN) эсвэл Сан-Франциско (SFO) руу ниссэн JetBlue (B6) болон United Airlines (UA)-ийн бүх нислэгийг авч үзье. Жилийн хэд дэх өдөр болох болон нислэгийн ирэх үеийн хоцролт (минутаар) хоорондын хамаарлыг авч үзнэ. Хоцролтын утга сөрөг бол нислэг товлосон цагаасаа эрт ирснийг анхаар. Зурагт ирэх үеийн хоцролтыг хугацаатай (жилийн хэд дэх өдөр) харьцуулсан хамгийн бага квадратын регрессийн шулууныг харуулжээ.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1519,13 +1519,13 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Does it seem like there are differences in arrival delays across time when looking at BQN and SFO airports combined (left figure)? Explain.</p></li>
-<li><p>Does it seem like there are difference in arrival delays across time when looking at BQN and SFO airports separately (right figure)? Explain.</p></li>
-<li><p>Would it be more appropriate to display the combined plot or the plots which display the airports separately? Explain.</p></li>
+<li><p>BQN болон SFO буудлын нислэгийг нэгтгэж үзэхэд (зүүн талын зураг) хугацааны явцад ирэх үеийн хоцролт өөрчлөгдөж байна уу? Хариултаа тайлбарла.</p></li>
+<li><p>BQN болон SFO буудлын нислэгийг тусад нь үзэхэд (баруун талын зураг) хугацааны явцад ирэх үеийн хоцролт өөрчлөгдөж байна уу? Хариултаа тайлбарла.</p></li>
+<li><p>Хоёр буудлыг нэгтгэсэн график эсвэл тус тусад нь дүрсэлсэн графикийн аль нь илүү тохиромжтой вэ? Хариултаа тайлбарла.</p></li>
 </ol>
 </li>
 <li>
-<p><strong>Training for a 5K.</strong> Nico signs up for a 5K (a 5,000 metre running race) 30 days prior to the race. They decide to run a 5K every day to train for it, and each day they record the following information: <code>days_since_start</code> (number of days since starting training), <code>days_till_race</code> (number of days left until the race), <code>mood</code> (poor, good, awesome), <code>tiredness</code> (1-not tired to 10-very tired), and <code>time</code> (time it takes to run 5K, recorded as mm:ss). Top few rows of the data they collect is shown below. Using these data Nico wants to build a model predicting <code>time</code> from the other variables. Should they include all variables shown above in their model? Why or why not?</p>
+<p><strong>5 км-ийн гүйлтэд бэлтгэх нь.</strong> Нико уралдаан эхлэхээс 30 хоногийн өмнө 5 км-ийн (5,000 метрийн) гүйлтэд бүртгүүлжээ. Нико бэлтгэл хийхийн тулд өдөр бүр 5 км гүйж, дараах мэдээллийг бүртгэхээр шийджээ. <code>days_since_start</code> (бэлтгэл эхэлснээс хойших хоног), <code>days_till_race</code> (уралдаан хүртэл үлдсэн хоног), <code>mood</code> (сэтгэл санааны байдал: муу, сайн, маш сайн), <code>tiredness</code> (ядралтын түвшин: 1 буюу ядраагүйгээс 10 буюу маш их ядарсан хүртэл), <code>time</code> (5 км гүйхэд зарцуулсан хугацаа, минут:секунд хэлбэрээр). Цуглуулсан өгөгдлийн эхний хэдэн мөрийг доор харуулав. Нико энэ өгөгдлөөр <code>time</code>-ийг бусад хувьсагчаас таамаглах загвар байгуулахыг хүсэж байна. Дээрх бүх хувьсагчийг загварт оруулах хэрэгтэй юу? Яагаад?</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed caption-top table-sm small">
@@ -1571,17 +1571,17 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </div>
 </li>
 <li>
-<p><strong>Multiple regression fact checking.</strong> Determine which of the following statements are true and false. For each statement that is false, explain why it is false.</p>
+<p><strong>Олон хувьсагчтай регрессийн тухай өгүүлбэрүүдийг шалгах нь.</strong> Дараах өгүүлбэрүүд үнэн эсвэл худал эсэхийг тодорхойл. Худал өгүүлбэр бүр яагаад худал болохыг тайлбарла.</p>
 <ol type="a">
-<li><p>If predictors are collinear, then removing one variable will have no influence on the point estimate of another variable’s coefficient.</p></li>
-<li><p>Suppose a numerical variable <span class="math inline">\(x\)</span> has a coefficient of <span class="math inline">\(b_1 = 2.5\)</span> in the multiple regression model. Suppose also that the first observation has <span class="math inline">\(x_1 = 7.2\)</span>, the second observation has a value of <span class="math inline">\(x_1 = 8.2\)</span>, and these two observations have the same values for all other predictors. Then the predicted value of the second observation will be 2.5 higher than the prediction of the first observation based on the multiple regression model.</p></li>
-<li><p>If a regression model’s first variable has a coefficient of <span class="math inline">\(b_1 = 5.7\)</span>, then if we are able to influence the data so that an observation will have its <span class="math inline">\(x_1\)</span> be 1 larger than it would otherwise, the value <span class="math inline">\(y_1\)</span> for this observation would increase by 5.7.</p></li>
+<li><p>Таамаглагчид шугаман хамааралтай бол нэг хувьсагчийг хасахад нөгөө хувьсагчийн коэффициентийн цэгэн үнэлгээ өөрчлөгдөхгүй.</p></li>
+<li><p>Олон хувьсагчтай регрессийн загварт тоон хувьсагч <span class="math inline">\(x\)</span>-ийн коэффициент <span class="math inline">\(b_1 = 2.5\)</span> гэж үзье. Мөн эхний ажиглалтад <span class="math inline">\(x_1 = 7.2\)</span>, хоёр дахь ажиглалтад <span class="math inline">\(x_1 = 8.2\)</span> бөгөөд бусад бүх таамаглагчийн утга хоёр ажиглалтад адил гэж үзье. Тэгвэл уг загвараар хоёр дахь ажиглалтын таамагласан утга эхний ажиглалтынхаас 2.5-аар их гарна.</p></li>
+<li><p>Регрессийн загварын эхний хувьсагчийн коэффициент <span class="math inline">\(b_1 = 5.7\)</span> бол нэг ажиглалтын <span class="math inline">\(x_1\)</span>-ийг өөрөөр авах байсан утгаас нь 1-ээр их болгож чадвал тухайн ажиглалтын <span class="math inline">\(y_1\)</span> утга 5.7-оор өснө.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="7" type="1">
 <li>
-<p><strong>Baby weights and smoking.</strong> US Department of Health and Human Services, Centers for Disease Control and Prevention collect information on births recorded in the country. The data used here are a random sample of 1,000 births from 2014. Here, we study the relationship between smoking and weight of the baby. The variable <code>smoke</code> is coded 1 if the mother is a smoker, and 0 if not. The summary table below shows the results of a linear regression model for predicting the average birth weight of babies, measured in pounds, based on the smoking status of the mother.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
+<p><strong>Нярайн жин ба тамхидалт.</strong> АНУ-ын Эрүүл мэнд, нийгмийн үйлчилгээний яамны Өвчний хяналт, урьдчилан сэргийлэх төв тус улсад бүртгэгдсэн төрөлтийн мэдээллийг цуглуулдаг. Энд 2014 оны төрөлтөөс санамсаргүй сонгосон 1,000 төрөлтийн өгөгдлийг ашиглав. Эхийн тамхидалт ба нярайн жингийн хамаарлыг судална. Эх тамхи татдаг бол <code>smoke</code> хувьсагчийг 1, татдаггүй бол 0 гэж кодолжээ. Доорх хураангуй хүснэгтэд эх тамхи татдаг эсэхээр нярайн төрөх үеийн дундаж жинг (фунтээр) таамаглах шугаман регрессийн загварын үр дүнг үзүүлжээ.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed caption-top table-sm small">
@@ -1612,14 +1612,14 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Write the equation of the regression model.</p></li>
-<li><p>Interpret the slope in this context, and calculate the predicted birth weight of babies born to smoker and non-smoker mothers.</p></li>
+<li><p>Регрессийн загварын тэгшитгэлийг бич.</p></li>
+<li><p>Налалтыг тухайн нөхцөлд тайлбарлаж, тамхи татдаг болон татдаггүй эхчүүдээс төрсөн хүүхдийн төрөх үеийн таамагласан жинг тооц.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="8" type="1">
 <li>
-<p><strong>Baby weights and mature moms.</strong> The following is a model for predicting baby weight from whether the mom is classified as a <code>mature</code> mom (35 years or older at the time of pregnancy). <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
+<p><strong>Нярайн жин ба ахимаг насны эхчүүд.</strong> Доорх загвар нь эхийг <code>mature</code> буюу ахимаг настай (жирэмсэн үедээ 35 ба түүнээс дээш настай) гэж ангилсан эсэхээр нярайн жинг таамаглана. <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed caption-top table-sm small">
@@ -1650,14 +1650,14 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Write the equation of the regression model.</p></li>
-<li><p>Interpret the slope in this context, and calculate the predicted birth weight of babies born to mature and younger mothers.</p></li>
+<li><p>Регрессийн загварын тэгшитгэлийг бич.</p></li>
+<li><p>Налалтыг тухайн нөхцөлд тайлбарлаж, ахимаг болон залуу эхчүүдээс төрсөн хүүхдийн төрөх үеийн таамагласан жинг тооц.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="9" type="1">
 <li>
-<p><strong>Movie returns, prediction.</strong> A model was fit to predict return-on-investment (ROI) on movies based on release year and genre (Adventure, Action, Drama, Horror, and Comedy). The model output is shown below. <span class="citation" data-cites="webpage:horrormovies">(<a href="references.html#ref-webpage:horrormovies" role="doc-biblioref">FiveThirtyEight 2015</a>)</span></p>
+<p><strong>Киноны өгөөжийг таамаглах нь.</strong> Кино нээлтээ хийсэн он болон төрлөөр нь (адал явдалт, тулаант, драм, аймшгийн, инээдмийн) хөрөнгө оруулалтын өгөөжийг (ROI) таамаглах загвар тохируулжээ. Загварын үр дүнг доор үзүүлэв. <span class="citation" data-cites="webpage:horrormovies">(<a href="references.html#ref-webpage:horrormovies" role="doc-biblioref">FiveThirtyEight 2015</a>)</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed caption-top table-sm small">
@@ -1716,14 +1716,14 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>For a given release year, which genre of movies are predicted, on average, to have the highest predicted return on investment?</p></li>
-<li><p>The adjusted <span class="math inline">\(R^2\)</span> of this model is 10.71%. Adding the production budget of the movie to the model increases the adjusted <span class="math inline">\(R^2\)</span> to 10.84%. Should production budget be added to the model?</p></li>
+<li><p>Нээлт хийсэн он ижил бол аль төрлийн киноны хөрөнгө оруулалтын өгөөж дунджаар хамгийн өндөр гэж загвар таамаглаж байна вэ?</p></li>
+<li><p>Энэ загварын засварласан <span class="math inline">\(R^2\)</span> нь 10.71%. Киноны үйлдвэрлэлийн төсвийг загварт нэмэхэд засварласан <span class="math inline">\(R^2\)</span> нь 10.84% болж өснө. Үйлдвэрлэлийн төсвийг загварт нэмэх хэрэгтэй юу?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="10" type="1">
 <li>
-<p><strong>Movie returns by genre.</strong> A model was fit to predict return-on-investment (ROI) on movies based on release year and genre (Adventure, Action, Drama, Horror, and Comedy). The plots below show the predicted ROI vs.&nbsp;actual ROI for each of the genres separately. Do these figures support the comment in the FiveThirtyEight.com article that states, “The return-on-investment potential for horror movies is absurd.” Note that the x-axis range varies for each plot. <span class="citation" data-cites="webpage:horrormovies">(<a href="references.html#ref-webpage:horrormovies" role="doc-biblioref">FiveThirtyEight 2015</a>)</span></p>
+<p><strong>Киноны өгөөжийг төрлөөр нь харьцуулах нь.</strong> Кино нээлтээ хийсэн он болон төрлөөр нь (адал явдалт, тулаант, драм, аймшгийн, инээдмийн) хөрөнгө оруулалтын өгөөжийг (ROI) таамаглах загвар тохируулжээ. Доорх графикуудад таамагласан ROI-г бодит ROI-той киноны төрөл тус бүрээр харьцуулжээ. FiveThirtyEight.com-ын өгүүлэлд «Аймшгийн киноны хөрөнгө оруулалтын боломжит өгөөж санаанд оромгүй өндөр» гэжээ. Эдгээр график уг дүгнэлтийг дэмжиж байна уу? График бүрийн x тэнхлэгийн муж өөр болохыг анхаар. <span class="citation" data-cites="webpage:horrormovies">(<a href="references.html#ref-webpage:horrormovies" role="doc-biblioref">FiveThirtyEight 2015</a>)</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1736,7 +1736,7 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </ol>
 <ol start="11" type="1">
 <li>
-<p><strong>Predicting baby weights.</strong> A more realistic approach to modeling baby weights is to consider all possibly related variables at once. Other variables of interest include length of pregnancy in weeks (<code>weeks</code>), mother’s age in years (<code>mage</code>), the sex of the baby (<code>sex</code>), smoking status of the mother (<code>habit</code>), and the number of hospital (<code>visits</code>) visits during pregnancy. Below are three observations from this dataset.</p>
+<p><strong>Нярайн жинг таамаглах нь.</strong> Нярайн жинг загварчлахдаа хамааралтай байж болох бүх хувьсагчийг нэгэн зэрэг авч үзэх нь бодит байдалд илүү нийцнэ. Сонирхож буй бусад хувьсагч гэвэл жирэмсний хугацаа (долоо хоногоор, <code>weeks</code>), эхийн нас (жилээр, <code>mage</code>), хүүхдийн хүйс (<code>sex</code>), эх тамхи татдаг эсэх (<code>habit</code>), жирэмсний хугацаанд эмнэлэгт үзүүлсэн тоо (<code>visits</code>) юм. Доор энэ өгөгдлийн багцын гурван ажиглалтыг үзүүлэв.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed caption-top table-sm small">
@@ -1777,7 +1777,7 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </table>
 </div>
 </div>
-<p>The summary table below shows the results of a regression model for predicting the average birth weight of babies based on all of the variables presented above.</p>
+<p>Доорх хураангуй хүснэгтэд дээрх бүх хувьсагчаар нярайн төрөх үеийн дундаж жинг таамаглах регрессийн загварын үр дүнг үзүүлжээ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed caption-top table-sm small">
@@ -1836,16 +1836,16 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Write the equation of the regression model that includes all of the variables.</p></li>
-<li><p>Interpret the slopes of <code>weeks</code> and <code>habit</code> in this context.</p></li>
-<li><p>If we fit a model predicting baby weight from only <code>habit</code> (whether the mom smokes), we observe a difference in the slope coefficient for <code>habit</code> in this small model and the slope coefficient for <code>habit</code> in the larger model. Why might there be a difference?</p></li>
-<li><p>Calculate the residual for the first observation in the dataset.</p></li>
+<li><p>Бүх хувьсагчийг багтаасан регрессийн загварын тэгшитгэлийг бич.</p></li>
+<li><p><code>weeks</code> болон <code>habit</code>-ийн налалтыг тухайн нөхцөлд тайлбарла.</p></li>
+<li><p>Нярайн жинг зөвхөн <code>habit</code>-аар (эх тамхи татдаг эсэхээр) таамаглах загвар тохируулбал жижиг загварын <code>habit</code>-ийн налалтын коэффициент том загварын <code>habit</code>-ийн коэффициентоос ялгаатай гарна. Яагаад ийм ялгаа гарч болох вэ?</p></li>
+<li><p>Өгөгдлийн багцын эхний ажиглалтын үлдэгдлийг тооц.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="12" type="1">
 <li>
-<p><strong>Palmer penguins, predicting body mass.</strong> Researchers studying a community of Antarctic penguins collected body measurement (bill length, bill depth, and flipper length measured in millimeters and body mass, measured in grams), species (<em>Adelie</em>, <em>Chinstrap</em>, or <em>Gentoo</em>), and sex (female or male) data on 344 penguins living on three islands (Torgersen, Biscoe, and Dream) in the Palmer Archipelago, Antarctica.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> The summary table below shows the results of a linear regression model for predicting body mass (which is more difficult to measure) from the other variables in the dataset. <span class="citation" data-cites="palmerpenguins">(<a href="references.html#ref-palmerpenguins" role="doc-biblioref">Gorman et al. 2014</a>)</span></p>
+<p><strong>Палмерын оцон шувуудын биеийн массыг таамаглах нь.</strong> Судлаачид Антарктидын Палмерын олтригийн Торгерсен, Биско, Дрим гэсэн гурван аралд амьдардаг 344 оцон шувууны биеийн хэмжээс (хошууны урт, гүн, сэлүүрийн урт миллиметрээр, биеийн масс граммаар), зүйл (<em>Adelie</em>, <em>Chinstrap</em> эсвэл <em>Gentoo</em>), хүйсийг (эм эсвэл эр) бүртгэжээ.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> Доорх хураангуй хүснэгтэд хэмжихэд илүү хэцүү биеийн массыг өгөгдлийн бусад хувьсагчаар таамаглах шугаман регрессийн загварын үр дүнг үзүүлжээ. <span class="citation" data-cites="palmerpenguins">(<a href="references.html#ref-palmerpenguins" role="doc-biblioref">Gorman et al. 2014</a>)</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed caption-top table-sm small">
@@ -1911,10 +1911,10 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Write the equation of the regression model.</p></li>
-<li><p>Interpret each one of the slopes in this context.</p></li>
+<li><p>Регрессийн загварын тэгшитгэлийг бич.</p></li>
+<li><p>Налалт бүрийг тухайн нөхцөлд тайлбарла.</p></li>
 <li>
-<p>Calculate the residual for a male Adelie penguin that weighs 3,750 grams with the following body measurements:</p>
+<p>3,750 грамм жинтэй, доорх биеийн хэмжээс бүхий эр Adelie оцон шувууны үлдэгдлийг тооц:</p>
 <ul>
 <li>
 <code>bill_length_mm</code> = 39.1</li>
@@ -1923,28 +1923,33 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 <li>
 <code>flipper_length_mm</code> = 181</li>
 </ul>
-<p>Does the model overpredict or underpredict this penguin’s weight?</p>
+<p>Загвар уг оцон шувууны жинг хэтрүүлж эсвэл дутуу таамагласан уу?</p>
 </li>
-<li><p>The <span class="math inline">\(R^2\)</span> of this model is 87.5%. Interpret this value in context of the data and the model.</p></li>
+<li><p>Энэ загварын <span class="math inline">\(R^2\)</span> нь 87.5%. Уг утгыг өгөгдөл болон загварын нөхцөлд тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="13" type="1">
 <li>
-<p><strong>Baby weights, backwards elimination.</strong> Let’s consider a model that predicts <code>weight</code> of newborns using several predictors: whether the mother is considered <code>mature</code>, number of <code>weeks</code> of gestation, number of hospital <code>visits</code> during pregnancy, weight <code>gained</code> by the mother during pregnancy, <code>sex</code> of the baby, and whether the mother smoke cigarettes during pregnancy (<code>habit</code>). <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
-<p>The adjusted <span class="math inline">\(R^2\)</span> of the full model is 0.326. We remove each variable one by one, refit the model, and record the adjusted <span class="math inline">\(R^2\)</span>. Which, if any, variable should be removed from the model?</p>
+<p><strong>Нярайн жин, хойш чиглэсэн хасалт.</strong> Нярайн жин <code>weight</code>-ийг хэд хэдэн хувьсагчаар таамаглах загварыг авч үзье. Таамаглагчид нь эхийн насны ангилал <code>mature</code>, жирэмсний долоо хоногийн тоо <code>weeks</code>, жирэмсэн үед эмнэлэгт үзүүлсэн тоо <code>visits</code>, эхийн нэмсэн жин <code>gained</code>, хүүхдийн хүйс <code>sex</code>, жирэмсэн үедээ эх тамхи татсан эсэх <code>habit</code> юм. <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
+<p>Бүрэн загварын засварласан <span class="math inline">\(R^2\)</span> нь 0.326. Хувьсагчдыг нэг нэгээр нь хасаж, загварыг дахин тохируулаад засварласан <span class="math inline">\(R^2\)</span>-ыг бүртгэнэ. Загвараас ямар нэг хувьсагч хасах хэрэгтэй юу? Тийм бол алийг нь хасах вэ?</p>
 <ul>
-<li>Drop <code>mature</code>: 0.321</li>
-<li>Drop <code>weeks</code>: 0.061</li>
-<li>Drop <code>visits</code>: 0.326</li>
-<li>Drop <code>gained</code>: 0.327</li>
-<li>Drop <code>sex</code>: 0.301</li>
+<li>
+<code>mature</code>-ийг хасахад: 0.321</li>
+<li>
+<code>weeks</code>-ийг хасахад: 0.061</li>
+<li>
+<code>visits</code>-ийг хасахад: 0.326</li>
+<li>
+<code>gained</code>-ийг хасахад: 0.327</li>
+<li>
+<code>sex</code>-ийг хасахад: 0.301</li>
 </ul>
 </li>
 </ol>
 <ol start="14" type="1">
 <li>
-<p><strong>Palmer penguins, backwards elimination.</strong> The following full model is built to predict the weights of three species (<em>Adelie</em>, <em>Chinstrap</em>, or <em>Gentoo</em>) of penguins living in the Palmer Archipelago, Antarctica. <span class="citation" data-cites="palmerpenguins">(<a href="references.html#ref-palmerpenguins" role="doc-biblioref">Gorman et al. 2014</a>)</span></p>
+<p><strong>Палмерын оцон шувууд, хойш чиглэсэн хасалт.</strong> Антарктидын Палмерын олтригт амьдардаг гурван зүйл (<em>Adelie</em>, <em>Chinstrap</em> эсвэл <em>Gentoo</em>) оцон шувууны жинг таамаглахаар дараах бүрэн загварыг байгуулжээ. <span class="citation" data-cites="palmerpenguins">(<a href="references.html#ref-palmerpenguins" role="doc-biblioref">Gorman et al. 2014</a>)</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed caption-top table-sm small">
@@ -2009,42 +2014,53 @@ Table&nbsp;8.8: Terms introduced in this chapter.
 </table>
 </div>
 </div>
-<p>The adjusted <span class="math inline">\(R^2\)</span> of the full model is 0.9. In order to evaluate whether any of the predictors can be dropped from the model without losing predictive performance of the model, the researchers dropped one variable at a time, refit the model, and recorded the adjusted <span class="math inline">\(R^2\)</span> of the smaller model. These values are given below.</p>
+<p>Бүрэн загварын засварласан <span class="math inline">\(R^2\)</span> нь 0.9. Загварын таамаглах чадварыг сулруулахгүйгээр ямар нэг таамаглагч хасаж болох эсэхийг үнэлэхийн тулд судлаачид нэг удаад нэг хувьсагч хасаж, загварыг дахин тохируулаад жижиг загвар тус бүрийн засварласан <span class="math inline">\(R^2\)</span>-ыг бүртгэжээ. Эдгээр утгыг доор үзүүлэв.</p>
 <ul>
-<li>Drop <code>bill_length_mm</code>: 0.87</li>
-<li>Drop <code>bill_depth_mm</code>: 0.869</li>
-<li>Drop <code>flipper_length_mm</code>: 0.861</li>
-<li>Drop <code>sex</code>: 0.845</li>
-<li>Drop <code>species</code>: 0.821</li>
+<li>
+<code>bill_length_mm</code>-ийг хасахад: 0.87</li>
+<li>
+<code>bill_depth_mm</code>-ийг хасахад: 0.869</li>
+<li>
+<code>flipper_length_mm</code>-ийг хасахад: 0.861</li>
+<li>
+<code>sex</code>-ийг хасахад: 0.845</li>
+<li>
+<code>species</code>-ийг хасахад: 0.821</li>
 </ul>
-<p>Which, if any, variable should be removed from the model first?</p>
+<p>Загвараас ямар нэг хувьсагч хасах хэрэгтэй юу? Тийм бол алийг нь эхэлж хасах вэ?</p>
 </li>
 </ol>
 <ol start="15" type="1">
 <li>
-<p><strong>Baby weights, forward selection.</strong> Using information on the mother and the sex of the baby (which can be determined prior to birth), we want to build a model that predicts the birth weight of babies. In order to do so, we will evaluate six candidate predictors: whether the mother is considered <code>mature</code>, number of <code>weeks</code> of gestation, number of hospital <code>visits</code> during pregnancy, weight <code>gained</code> by the mother during pregnancy, <code>sex</code> of the baby, and whether the mother smoke cigarettes during pregnancy (<code>habit</code>). And we will make a decision about including them in the model using forward selection and adjusted <span class="math inline">\(R^2\)</span>. Below are the six models we evaluate and their adjusted <span class="math inline">\(R^2\)</span> values. <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
+<p><strong>Нярайн жин, урагш чиглэсэн сонголт.</strong> Эхийн мэдээлэл болон төрөхөөс өмнө тодорхойлох боломжтой хүүхдийн хүйсийг ашиглан нярайн төрөх үеийн жинг таамаглах загвар байгуулахыг хүсэж байна. Үүний тулд дараах зургаан таамаглагчийг үнэлнэ. Эхийн ахимаг насны ангилал <code>mature</code>, жирэмсний долоо хоногийн тоо <code>weeks</code>, жирэмсэн үед эмнэлэгт үзүүлсэн тоо <code>visits</code>, эхийн нэмсэн жин <code>gained</code>, хүүхдийн хүйс <code>sex</code>, жирэмсэн үедээ эх тамхи татсан эсэх <code>habit</code>. Тэдгээрийг загварт оруулах эсэхийг урагш чиглэсэн сонголт болон засварласан <span class="math inline">\(R^2\)</span>-аар шийднэ. Доор үнэлэх зургаан загвар болон тэдгээрийн засварласан <span class="math inline">\(R^2\)</span> утгыг үзүүлэв. <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
 <ul>
-<li>Predict <code>weight</code> from <code>mature</code>: 0.002</li>
-<li>Predict <code>weight</code> from <code>weeks</code>: 0.3</li>
-<li>Predict <code>weight</code> from <code>visits</code>: 0.034</li>
-<li>Predict <code>weight</code> from <code>gained</code>: 0.021</li>
-<li>Predict <code>weight</code> from <code>sex</code>: 0.018</li>
-<li>Predict <code>weight</code> from <code>habit</code>: 0.021</li>
+<li>
+<code>weight</code>-ийг <code>mature</code>-аар таамаглахад: 0.002</li>
+<li>
+<code>weight</code>-ийг <code>weeks</code>-аар таамаглахад: 0.3</li>
+<li>
+<code>weight</code>-ийг <code>visits</code>-аар таамаглахад: 0.034</li>
+<li>
+<code>weight</code>-ийг <code>gained</code>-аар таамаглахад: 0.021</li>
+<li>
+<code>weight</code>-ийг <code>sex</code>-аар таамаглахад: 0.018</li>
+<li>
+<code>weight</code>-ийг <code>habit</code>-аар таамаглахад: 0.021</li>
 </ul>
-<p>Which variable should be added to the model first?</p>
+<p>Загварт аль хувьсагчийг эхэлж нэмэх вэ?</p>
 </li>
 </ol>
 <ol start="16" type="1">
 <li>
-<p><strong>Palmer penguins, forward selection.</strong> Using body measurement and other relevant data on three species (<em>Adelie</em>, <em>Chinstrap</em>, or <em>Gentoo</em>) of penguins living in the Palmer Archipelago, Antarctica, we want to predict their body mass. In order to do so, we will evaluate five candidate predictors and make a decision about including them in the model using forward selection and adjusted <span class="math inline">\(R^2\)</span>. Below are the five models we evaluate and their adjusted <span class="math inline">\(R^2\)</span> values:</p>
+<p><strong>Палмерын оцон шувууд, урагш чиглэсэн сонголт.</strong> Антарктидын Палмерын олтригт амьдардаг гурван зүйл (<em>Adelie</em>, <em>Chinstrap</em> эсвэл <em>Gentoo</em>) оцон шувууны биеийн хэмжээс болон холбогдох бусад мэдээллээр биеийн массыг нь таамаглахыг хүсэж байна. Үүний тулд таван боломжит таамаглагчийг үнэлж, урагш чиглэсэн сонголт болон засварласан <span class="math inline">\(R^2\)</span>-аар тэдгээрийг загварт оруулах эсэхийг шийднэ. Доор үнэлэх таван загвар болон тэдгээрийн засварласан <span class="math inline">\(R^2\)</span> утгыг үзүүлэв:</p>
 <ul>
-<li>Predict body mass from <code>bill_length_mm</code>: 0.352</li>
-<li>Predict body mass from <code>bill_depth_mm</code>: 0.22</li>
-<li>Predict body mass from <code>flipper_length_mm</code>: 0.758</li>
-<li>Predict body mass from <code>sex</code>: 0.178</li>
-<li>Predict body mass from <code>species</code>: 0.668</li>
+<li>Биеийн массыг <code>bill_length_mm</code>-ээр таамаглахад: 0.352</li>
+<li>Биеийн массыг <code>bill_depth_mm</code>-ээр таамаглахад: 0.22</li>
+<li>Биеийн массыг <code>flipper_length_mm</code>-ээр таамаглахад: 0.758</li>
+<li>Биеийн массыг <code>sex</code>-ээр таамаглахад: 0.178</li>
+<li>Биеийн массыг <code>species</code>-ээр таамаглахад: 0.668</li>
 </ul>
-<p>Which variable should be added to the model first?</p>
+<p>Загварт аль хувьсагчийг эхэлж нэмэх вэ?</p>
 </li>
 </ol>
 </div>
@@ -2075,9 +2091,9 @@ You, W., R. Henneberg, A. Saniotis, Y. Ge, and M. Henneberg. 2022. <span>«Total
 <li id="fn7"><p><span class="math inline">\(R^2 = 1 - \frac{18.53}{25.01} = 0.2591\)</span>.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn8"><p><span class="math inline">\(R_{adj}^2 = 1 - \frac{18.53}{25.01}\times \frac{10000-1}{10000-9-1} = 0.2584\)</span>. Ялгаа маш бага боловч дараагийн хэсэгт загварыг нарийвчлан тохируулахад чухал болно.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn9"><p>Засварлаагүй <span class="math inline">\(R^2\)</span> хэвээр үлдэж, засварласан <span class="math inline">\(R^2\)</span> буурна.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p>The <code>flights</code> data used in this exercise can be found in the <a href="https://github.com/tidyverse/nycflights13"><strong>nycflights13</strong></a> R package.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn11"><p>The <a href="http://openintrostat.github.io/openintro/reference/births14.html"><code>births14</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn12"><p>The <a href="https://allisonhorst.github.io/palmerpenguins/reference/penguins.html"><code>penguins</code></a> data used in this exercise can be found in the <a href="https://allisonhorst.github.io/palmerpenguins/"><strong>palmerpenguins</strong></a> R package.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Энэ дасгалд ашигласан <code>flights</code> өгөгдөл <a href="https://github.com/tidyverse/nycflights13"><strong>nycflights13</strong></a> R багцад бий.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Энэ дасгалд ашигласан <a href="http://openintrostat.github.io/openintro/reference/births14.html"><code>births14</code></a> өгөгдөл <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцад бий.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Энэ дасгалд ашигласан <a href="https://allisonhorst.github.io/palmerpenguins/reference/penguins.html"><code>penguins</code></a> өгөгдөл <a href="https://allisonhorst.github.io/palmerpenguins/"><strong>palmerpenguins</strong></a> R багцад бий.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

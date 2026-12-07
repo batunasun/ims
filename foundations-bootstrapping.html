@@ -707,41 +707,41 @@ window.Quarto = {
 <span class="header-section-number">12.1.2</span> Статистик хэмжигдэхүүний хэлбэлзэл</h3>
 <p>Эмнэлгийн зөвлөхийн тохиолдлын судалгаанд параметр <span class="math inline">\(p,\)</span> нь түүний үйлчлүүлэгчид хүндрэл гарах бодит магадлал юм. <span class="math inline">\(p\)</span> нь яг <span class="math inline">\(\hat{p} = 3/62,\)</span> гэж үзэх үндэсгүй. Гэхдээ <span class="math inline">\(p\)</span> нь <span class="math inline">\(\hat{p} = 3/62.\)</span>-оос онцгой хол гэж үзэх үндэс ч байхгүй. Өгөгдлийн багцаас буцаалттай түүвэрлэж (үүнийг бутстрэп гэнэ), боломжит <span class="math inline">\(\hat{p}\)</span> утгуудын хэлбэлзлийг ойролцоолж болно.</p>
 <p>Энэ номын дүгнэлтийн ихэнх арга нэг эх олонлогоос авсан хоёр өгөгдлийн багц хоорондоо хэр ялгаатайг хэмжихэд тулгуурладаг. Нэг эх олонлогоос илүү их өгөгдөл авах боломжтой бол яг ижил хэмжээтэй хоёр түүврийг тусад нь шинжлэхээс нэг том түүвэр авах нь илүү өгөөжтэй. Иймээс ижил хэмжээтэй түүврийг давтан авах нь оновчтой биш. Харин эх олонлогийг ойролцоолсон нөхцөлд түүврүүд хэрхэн өөрчлөгдөхийг хэмжинэ.</p>
-<p><a href="#fig-boot1" class="quarto-xref">Figure&nbsp;<span>12.1</span></a> зурагт түүврээр амжилт, амжилтгүй тохиолдлын эзлэх хувийг (энэ жишээнд зөвлөхийн үйлчлүүлэгчдийн хүндрэлтэй, хүндрэлгүй тохиолдлын хувийг) ойролцоолж, үл мэдэгдэх анхны эх олонлогийг хэрхэн үнэлэхийг харуулжээ.</p>
+<p><a href="#fig-boot1" class="quarto-xref">Зураг&nbsp;<span>12.1</span></a> зурагт түүврээр амжилт, амжилтгүй тохиолдлын эзлэх хувийг (энэ жишээнд зөвлөхийн үйлчлүүлэгчдийн хүндрэлтэй, хүндрэлгүй тохиолдлын хувийг) ойролцоолж, үл мэдэгдэх анхны эх олонлогийг хэрхэн үнэлэхийг харуулжээ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-boot1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A small sample of 3 red marbles and 4 white marbles is taken from a large population with predominately unknown individual values. The sample is then replicated infinitely many times to create a proxy population where the values are known to be 3/7 red and 4/7 white. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/boot1prop1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;12.1: The unknown population is estimated using the observed sample data. Note that we can use the sample to create an estimated or bootstrapped population from which to sample. The observed data include three red and four white marbles, so the estimated population contains 3/7 red marbles and 4/7 white marbles."><img src="images/boot1prop1.png" class="img-fluid figure-img" style="width:50.0%" alt="A small sample of 3 red marbles and 4 white marbles is taken from a large population with predominately unknown individual values. The sample is then replicated infinitely many times to create a proxy population where the values are known to be 3/7 red and 4/7 white. "></a>
+<a href="images/boot1prop1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Зураг&nbsp;12.1: Үл мэдэгдэх популяцийг ажиглагдсан түүвэр өгөгдлөөр үнэлдэг. Түүвэрлэх зорилгоор түүврээс үнэлсэн буюу бутстрэп популяц үүсгэж болохыг анхаараарай. Ажиглагдсан өгөгдөлд гурван улаан, дөрвөн цагаан шар байгаа тул үнэлсэн популяц 3/7 улаан, 4/7 цагаан шартай."><img src="images/boot1prop1.png" class="img-fluid figure-img" style="width:50.0%" alt="A small sample of 3 red marbles and 4 white marbles is taken from a large population with predominately unknown individual values. The sample is then replicated infinitely many times to create a proxy population where the values are known to be 3/7 red and 4/7 white. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12.1: The unknown population is estimated using the observed sample data. Note that we can use the sample to create an estimated or bootstrapped population from which to sample. The observed data include three red and four white marbles, so the estimated population contains 3/7 red marbles and 4/7 white marbles.
+Зураг&nbsp;12.1: Үл мэдэгдэх популяцийг ажиглагдсан түүвэр өгөгдлөөр үнэлдэг. Түүвэрлэх зорилгоор түүврээс үнэлсэн буюу бутстрэп популяц үүсгэж болохыг анхаараарай. Ажиглагдсан өгөгдөлд гурван улаан, дөрвөн цагаан шар байгаа тул үнэлсэн популяц 3/7 улаан, 4/7 цагаан шартай.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>Ойролцоолсон эх олонлогоос давтан түүвэр авахад түүвэр хоорондын хэлбэлзэл ажиглагдана. <a href="#fig-boot2" class="quarto-xref">Figure&nbsp;<span>12.2</span></a> зурагт давтан авсан бутстрэп түүврүүд хоорондоо болон анхны эх олонлогоос ялгаатай байна. Бутстрэп түүврүүдийг ижил (ойролцоолсон) эх олонлогоос авсан тул ялгаа нь бүхэлдээ түүвэрлэлтийн зүй ёсны хэлбэлзлээс үүдсэнийг санаарай.</p>
+<p>Ойролцоолсон эх олонлогоос давтан түүвэр авахад түүвэр хоорондын хэлбэлзэл ажиглагдана. <a href="#fig-boot2" class="quarto-xref">Зураг&nbsp;<span>12.2</span></a> зурагт давтан авсан бутстрэп түүврүүд хоорондоо болон анхны эх олонлогоос ялгаатай байна. Бутстрэп түүврүүдийг ижил (ойролцоолсон) эх олонлогоос авсан тул ялгаа нь бүхэлдээ түүвэрлэлтийн зүй ёсны хэлбэлзлээс үүдсэнийг санаарай.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-boot2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same unknown large population is given with a sample of 3 red and 4 white marbles. After the proxy population is created (infinite replicates of the sample), new resamples of size 7 can be taken from the proxy population. Three resamples of size 7 are shown: Resample 1 has 2/7 red; Resample 2 has 4/7 red; and Resample k has 5/7 red. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/boot1prop2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;12.2: Bootstrap sampling provides a measure of the sample to sample variability. Note that we are taking samples from the estimated population that was created from the observed data."><img src="images/boot1prop2.png" class="img-fluid figure-img" style="width:60.0%" alt="The same unknown large population is given with a sample of 3 red and 4 white marbles. After the proxy population is created (infinite replicates of the sample), new resamples of size 7 can be taken from the proxy population. Three resamples of size 7 are shown: Resample 1 has 2/7 red; Resample 2 has 4/7 red; and Resample k has 5/7 red. "></a>
+<a href="images/boot1prop2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Зураг&nbsp;12.2: Бутстрэп түүвэрлэлт нь түүвэр хоорондын хувьсалын хэмжүүрийг өгнө. Бид ажиглагдсан өгөгдлөөс үүсгэсэн үнэлсэн популяциас түүвэр авч байгааг анхаараарай."><img src="images/boot1prop2.png" class="img-fluid figure-img" style="width:60.0%" alt="The same unknown large population is given with a sample of 3 red and 4 white marbles. After the proxy population is created (infinite replicates of the sample), new resamples of size 7 can be taken from the proxy population. Three resamples of size 7 are shown: Resample 1 has 2/7 red; Resample 2 has 4/7 red; and Resample k has 5/7 red. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12.2: Bootstrap sampling provides a measure of the sample to sample variability. Note that we are taking samples from the estimated population that was created from the observed data.
+Зураг&nbsp;12.2: Бутстрэп түүвэрлэлт нь түүвэр хоорондын хувьсалын хэмжүүрийг өгнө. Бид ажиглагдсан өгөгдлөөс үүсгэсэн үнэлсэн популяциас түүвэр авч байгааг анхаараарай.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p>Бутстрэп түүвэр бүрийг хураангуйлснаар (энд түүврийн эзлэх хувийг тооцсоноор) түүврийн эзлэх хувь <span class="math inline">\(\hat{p},\)</span> түүврээс түүвэрт хэр хэлбэлзэхийг шууд харна. Жишээний <span class="math inline">\(\hat{p}_{boot}\)</span> тархалтыг <a href="#fig-boot3" class="quarto-xref">Figure&nbsp;<span>12.3</span></a> зурагт, эмнэлгийн зөвлөхийн өгөгдлийн бутстрэп тархалтыг бүрэн хэмжээгээр <a href="#fig-MedConsBSSim" class="quarto-xref">Figure&nbsp;<span>12.6</span></a> зурагт харуулав.</p>
+<p>Бутстрэп түүвэр бүрийг хураангуйлснаар (энд түүврийн эзлэх хувийг тооцсоноор) түүврийн эзлэх хувь <span class="math inline">\(\hat{p},\)</span> түүврээс түүвэрт хэр хэлбэлзэхийг шууд харна. Жишээний <span class="math inline">\(\hat{p}_{boot}\)</span> тархалтыг <a href="#fig-boot3" class="quarto-xref">Зураг&nbsp;<span>12.3</span></a> зурагт, эмнэлгийн зөвлөхийн өгөгдлийн бутстрэп тархалтыг бүрэн хэмжээгээр <a href="#fig-MedConsBSSim" class="quarto-xref">Зураг&nbsp;<span>12.6</span></a> зурагт харуулав.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-boot3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The same unknown large population with a sample of 3 red and 4 white marbles; the proxy population which is infinite with 3/7 red marbles; and the k Resamples of size 7 are shown. From each of the resamples the bootstrapped proportion of red is calculated (shown as 2/7, 4/7, and 5/7). Many many resamples are taken and summarized in a dotplot of the bootstrapped proportions. The proportions range from 0/7 to 7/7 in a bell shape with the majority of bootstrapped proportions falling between 1/7 and 6/7. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/boot1prop3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;12.3: The bootstrapped proportion is estimated for each bootstrap sample. The resulting bootstrap distribution (dotplot) provides a measure for how the proportions vary from sample to sample"><img src="images/boot1prop3.png" class="img-fluid figure-img" style="width:100.0%" alt="The same unknown large population with a sample of 3 red and 4 white marbles; the proxy population which is infinite with 3/7 red marbles; and the k Resamples of size 7 are shown. From each of the resamples the bootstrapped proportion of red is calculated (shown as 2/7, 4/7, and 5/7). Many many resamples are taken and summarized in a dotplot of the bootstrapped proportions. The proportions range from 0/7 to 7/7 in a bell shape with the majority of bootstrapped proportions falling between 1/7 and 6/7. "></a>
+<a href="images/boot1prop3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Зураг&nbsp;12.3: Бутстрэп түүвэр бүрийн хувьд бутстрэп пропорцийг үнэлнэ. Үүссэн бутстрэп тархалт (цэгэн диаграмм) нь пропорцууд түүвэр бүрд хэрхэн өөр өөр байхыг харуулна."><img src="images/boot1prop3.png" class="img-fluid figure-img" style="width:100.0%" alt="The same unknown large population with a sample of 3 red and 4 white marbles; the proxy population which is infinite with 3/7 red marbles; and the k Resamples of size 7 are shown. From each of the resamples the bootstrapped proportion of red is calculated (shown as 2/7, 4/7, and 5/7). Many many resamples are taken and summarized in a dotplot of the bootstrapped proportions. The proportions range from 0/7 to 7/7 in a bell shape with the majority of bootstrapped proportions falling between 1/7 and 6/7. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12.3: The bootstrapped proportion is estimated for each bootstrap sample. The resulting bootstrap distribution (dotplot) provides a measure for how the proportions vary from sample to sample
+Зураг&nbsp;12.3: Бутстрэп түүвэр бүрийн хувьд бутстрэп пропорцийг үнэлнэ. Үүссэн бутстрэп тархалт (цэгэн диаграмм) нь пропорцууд түүвэр бүрд хэрхэн өөр өөр байхыг харуулна.
 </figcaption></figure>
 </div>
 </div>
@@ -752,10 +752,10 @@ Figure&nbsp;12.3: The bootstrapped proportion is estimated for each bootstrap sa
 <div class="cell-output-display">
 <div id="fig-boot4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Shown is the unknown large population with a sample of 3 red and 4 white marbles. Without creating the infinitely large proxy population, resamples are taken from the original sample (by sampling with replacement from the sample). Three resamples of size 7 are shown: Resample 1 has 2/7 red; Resample 2 has 4/7 red; and Resample k has 5/7 red. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/boot1prop4.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;12.4: Taking repeated resamples from the sample data is the same process as creating an infinitely large estimate of the population. It is computationally more feasible to take resamples directly from the sample. Note that the resampling is now done with replacement (that is, the original sample does not ever change) so that the original sample and estimated hypothetical population are equivalent."><img src="images/boot1prop4.png" class="img-fluid figure-img" style="width:70.0%" alt="Shown is the unknown large population with a sample of 3 red and 4 white marbles. Without creating the infinitely large proxy population, resamples are taken from the original sample (by sampling with replacement from the sample). Three resamples of size 7 are shown: Resample 1 has 2/7 red; Resample 2 has 4/7 red; and Resample k has 5/7 red. "></a>
+<a href="images/boot1prop4.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Зураг&nbsp;12.4: Түүвэр өгөгдлөөс давтан дахин түүвэрлэх нь популяцийн хязгааргүй том үнэлгээг үүсгэхтэй ижил үйл явц юм. Дахин түүвэрлэлтийг шууд түүвэрээс хийх нь тооцооллын хувьд илүү боломжтой. Дахин түүвэрлэлтийг одоо буцаан оруулан хийдэг (өөрөөр хэлбэл анхны түүвэр хэзээ ч өөрчлөгддөггүй) тул анхны түүвэр ба үнэлсэн таамаглалт популяц тэнцүү болохыг анхаараарай."><img src="images/boot1prop4.png" class="img-fluid figure-img" style="width:70.0%" alt="Shown is the unknown large population with a sample of 3 red and 4 white marbles. Without creating the infinitely large proxy population, resamples are taken from the original sample (by sampling with replacement from the sample). Three resamples of size 7 are shown: Resample 1 has 2/7 red; Resample 2 has 4/7 red; and Resample k has 5/7 red. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12.4: Taking repeated resamples from the sample data is the same process as creating an infinitely large estimate of the population. It is computationally more feasible to take resamples directly from the sample. Note that the resampling is now done with replacement (that is, the original sample does not ever change) so that the original sample and estimated hypothetical population are equivalent.
+Зураг&nbsp;12.4: Түүвэр өгөгдлөөс давтан дахин түүвэрлэх нь популяцийн хязгааргүй том үнэлгээг үүсгэхтэй ижил үйл явц юм. Дахин түүвэрлэлтийг шууд түүвэрээс хийх нь тооцооллын хувьд илүү боломжтой. Дахин түүвэрлэлтийг одоо буцаан оруулан хийдэг (өөрөөр хэлбэл анхны түүвэр хэзээ ч өөрчлөгддөггүй) тул анхны түүвэр ба үнэлсэн таамаглалт популяц тэнцүү болохыг анхаараарай.
 </figcaption></figure>
 </div>
 </div>
@@ -764,10 +764,10 @@ Figure&nbsp;12.4: Taking repeated resamples from the sample data is the same pro
 <div class="cell-output-display">
 <div id="fig-boot1prop" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Top image includes the steps of (1) a large unknown population, (2) observed sample of size 7 (with 3 red and 4 white), (3) creation of an infinitely large proxy population, and (4) three resamples. (5) Many resamples are considered with a dotplot of bootstrapped proportions. The bottom image follows the same process without the infinitely large proxy population. That is, in the bottom image a (1) single sample is taken from the original population and (2) the three resamples are taken directly from the observed data (using sampling with replacement). (3) Again, many resamples are considered with a dotplot of bootstrapped proportions. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boot1prop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/boot1propboth.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;12.5: A comparison of the process of sampling from the estimate infinite population and resampling with replacement from the original sample. Note that the dotplot of bootstrapped proportions is the same because the process by which the statistics were estimated is equivalent."><img src="images/boot1propboth.png" class="img-fluid figure-img" style="width:100.0%" alt="Top image includes the steps of (1) a large unknown population, (2) observed sample of size 7 (with 3 red and 4 white), (3) creation of an infinitely large proxy population, and (4) three resamples. (5) Many resamples are considered with a dotplot of bootstrapped proportions. The bottom image follows the same process without the infinitely large proxy population. That is, in the bottom image a (1) single sample is taken from the original population and (2) the three resamples are taken directly from the observed data (using sampling with replacement). (3) Again, many resamples are considered with a dotplot of bootstrapped proportions. "></a>
+<a href="images/boot1propboth.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Зураг&nbsp;12.5: Хязгааргүй популяцийн үнэлгээнээс түүвэрлэх болон анхны түүврээс буцаан оруулан дахин түүвэрлэх үйл явцын харьцуулалт. Статистикуудыг үнэлсэн үйл явц тэнцүү тул бутстрэп пропорцуудын цэгэн диаграмм адилхан байгааг анхаараарай."><img src="images/boot1propboth.png" class="img-fluid figure-img" style="width:100.0%" alt="Top image includes the steps of (1) a large unknown population, (2) observed sample of size 7 (with 3 red and 4 white), (3) creation of an infinitely large proxy population, and (4) three resamples. (5) Many resamples are considered with a dotplot of bootstrapped proportions. The bottom image follows the same process without the infinitely large proxy population. That is, in the bottom image a (1) single sample is taken from the original population and (2) the three resamples are taken directly from the observed data (using sampling with replacement). (3) Again, many resamples are considered with a dotplot of bootstrapped proportions. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-boot1prop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12.5: A comparison of the process of sampling from the estimate infinite population and resampling with replacement from the original sample. Note that the dotplot of bootstrapped proportions is the same because the process by which the statistics were estimated is equivalent.
+Зураг&nbsp;12.5: Хязгааргүй популяцийн үнэлгээнээс түүвэрлэх болон анхны түүврээс буцаан оруулан дахин түүвэрлэх үйл явцын харьцуулалт. Статистикуудыг үнэлсэн үйл явц тэнцүү тул бутстрэп пропорцуудын цэгэн диаграмм адилхан байгааг анхаараарай.
 </figcaption></figure>
 </div>
 </div>
@@ -777,16 +777,16 @@ Figure&nbsp;12.5: A comparison of the process of sampling from the estimate infi
 <p>62 өвчтөний симуляцид ойролцоогоор хэдэн хүнд хүндрэл гарна гэж хүлээх вэ?<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 </div>
 <p>Бутстрэп хувиудын хоорондын хэлбэлзлийг ойлгоход ганц симуляци хангалтгүй тул компьютерээр 10,000 удаа давтана.</p>
-<p><a href="#fig-MedConsBSSim" class="quarto-xref">Figure&nbsp;<span>12.6</span></a> зурагт бутстрэпийн 10,000 симуляциас гарсан тархалтыг харуулав. Бутстрэпээр гаргасан эзлэх хувиуд ойролцоогоор тэгээс 11.3% хүртэл хэлбэлзэнэ. Дахин түүвэрлэсэн бутстрэп утгуудын 95% нь 0%–11.3%-ийн хооронд багтаж байна. Иймээс хүндрэл гарах бодит магадлал (параметр <span class="math inline">\(p\)</span>) энэ завсарт байх үндэслэлтэй гэж үзнэ.</p>
+<p><a href="#fig-MedConsBSSim" class="quarto-xref">Зураг&nbsp;<span>12.6</span></a> зурагт бутстрэпийн 10,000 симуляциас гарсан тархалтыг харуулав. Бутстрэпээр гаргасан эзлэх хувиуд ойролцоогоор тэгээс 11.3% хүртэл хэлбэлзэнэ. Дахин түүвэрлэсэн бутстрэп утгуудын 95% нь 0%–11.3%-ийн хооронд багтаж байна. Иймээс хүндрэл гарах бодит магадлал (параметр <span class="math inline">\(p\)</span>) энэ завсарт байх үндэслэлтэй гэж үзнэ.</p>
 <p>Бодит эзлэх хувийн энэ мужийг <strong>бутстрэп процентилийн итгэлцүүр интервал</strong> гэнэ. Дараагийн хэд хэдэн хэсэг, бүлэгт үүнийг дахин авч үзнэ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-MedConsBSSim" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Histogram of 10,000 bootstrapped proportions. The bootstrap 2.5 percentile proportion is zero and the 97.5 percentile is 0.113. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-MedConsBSSim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="foundations-bootstrapping_files/figure-html/fig-MedConsBSSim-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;12.6: The original medical consultant data is bootstrapped 10,000 times. Each simulation creates a sample from the original data where the probability of a complication is \hat{p} = 3/62. The bootstrap 2.5 percentile proportion is 0 and the 97.5 percentile is 0.113. The result is: we are confident that, in the population, the true probability of a complication is between 0% and 11.3%."><img src="foundations-bootstrapping_files/figure-html/fig-MedConsBSSim-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Histogram of 10,000 bootstrapped proportions. The bootstrap 2.5 percentile proportion is zero and the 97.5 percentile is 0.113. "></a>
+<a href="foundations-bootstrapping_files/figure-html/fig-MedConsBSSim-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Зураг&nbsp;12.6: Анхны эмнэлгийн зөвлөхийн өгөгдлийг 10,000 удаа бутстрэп хийсэн. Симуляци бүр анхны өгөгдлөөс хүндрэл гарах магадлал \hat{p} = 3/62 байх түүвэр үүсгэнэ. Бутстрэпийн 2.5-р перцентил пропорц 0, 97.5-р перцентил 0.113 байна. Үр дүнд нь бид популяцид хүндрэл гарах жинхэнэ магадлал 0%-иас 11.3%-ийн хооронд байна гэдэгт итгэлтэй байна."><img src="foundations-bootstrapping_files/figure-html/fig-MedConsBSSim-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Histogram of 10,000 bootstrapped proportions. The bootstrap 2.5 percentile proportion is zero and the 97.5 percentile is 0.113. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-MedConsBSSim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12.6: The original medical consultant data is bootstrapped 10,000 times. Each simulation creates a sample from the original data where the probability of a complication is <span class="math inline">\(\hat{p} = 3/62.\)</span> The bootstrap 2.5 percentile proportion is 0 and the 97.5 percentile is 0.113. The result is: we are confident that, in the population, the true probability of a complication is between 0% and 11.3%.
+Зураг&nbsp;12.6: Анхны эмнэлгийн зөвлөхийн өгөгдлийг 10,000 удаа бутстрэп хийсэн. Симуляци бүр анхны өгөгдлөөс хүндрэл гарах магадлал <span class="math inline">\(\hat{p} = 3/62\)</span> байх түүвэр үүсгэнэ. Бутстрэпийн 2.5-р перцентил пропорц 0, 97.5-р перцентил 0.113 байна. Үр дүнд нь бид популяцид хүндрэл гарах жинхэнэ магадлал 0%-иас 11.3%-ийн хооронд байна гэдэгт итгэлтэй байна.
 </figcaption></figure>
 </div>
 </div>
@@ -825,15 +825,15 @@ Figure&nbsp;12.6: The original medical consultant data is bootstrapped 10,000 ti
 </table>
 <p>120 бөмбөлөг сугалсны дараа хоёр улаан бөмбөлөг тоологдож, <span class="math inline">\(\hat{p}_{boot1} = 0.0167.\)</span> гарлаа. Санамсаргүйжүүлэлтийн аргад үзсэнчлэн ганц симуляциас юу болохыг харах нь хангалтгүй. Ажиглагдсан 0.025 хувь бодит параметрээс хэр хол байж болохыг ойлгохын тулд дахин олон удаа симуляци хийнэ. Энд симуляцийг бүхэлд нь арван удаа давтсан.</p>
 <p><span class="math display">\[0.0417 \quad 0.025 \quad 0.025 \quad 0.0083 \quad 0.05 \quad 0.0333 \quad 0.025 \quad 0 \quad 0.0083 \quad 0\]</span> <!-- % round(rbinom(10, 120, 0.5) / 120, 3) --></p>
-<p>Өмнөхийн адил компьютерээр нийт 10,000 симуляци хийнэ. <a href="#fig-tappers-bs-sim" class="quarto-xref">Figure&nbsp;<span>12.7</span></a> зурагт үзүүлснээр дахин түүвэрлэсэн <span class="math inline">\(\hat{p}_{boot}\)</span> утгуудын 95% нь 0.000–0.0583 хооронд багтжээ. Өөрөөр хэлбэл, товшигчийн аяыг үнэхээр тааж чадах хүмүүсийн эзлэх хувь 0%–5.83%-ийн хооронд байна гэж тооцож байна.</p>
+<p>Өмнөхийн адил компьютерээр нийт 10,000 симуляци хийнэ. <a href="#fig-tappers-bs-sim" class="quarto-xref">Зураг&nbsp;<span>12.7</span></a> зурагт үзүүлснээр дахин түүвэрлэсэн <span class="math inline">\(\hat{p}_{boot}\)</span> утгуудын 95% нь 0.000–0.0583 хооронд багтжээ. Өөрөөр хэлбэл, товшигчийн аяыг үнэхээр тааж чадах хүмүүсийн эзлэх хувь 0%–5.83%-ийн хооронд байна гэж тооцож байна.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-tappers-bs-sim" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Histogram of 10,000 bootstrapped proportions. The bootstrap 2.5 percentile proportion is zero and the 97.5 percentile is 0.0583. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-tappers-bs-sim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="foundations-bootstrapping_files/figure-html/fig-tappers-bs-sim-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;12.7: The original listener-tapper data is bootstrapped 10,000 times. Each simulation creates a sample where the probability of being correct is \hat{p} = 3/120. The 2.5 percentile proportion is 0 and the 97.5 percentile is 0.0583. The result is that we are confident that, in the population, the true percent of people who can guess correctly is between 0% and 5.83%."><img src="foundations-bootstrapping_files/figure-html/fig-tappers-bs-sim-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Histogram of 10,000 bootstrapped proportions. The bootstrap 2.5 percentile proportion is zero and the 97.5 percentile is 0.0583. "></a>
+<a href="foundations-bootstrapping_files/figure-html/fig-tappers-bs-sim-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Зураг&nbsp;12.7: Анхны сонсогч-товшигчийн өгөгдлийг 10,000 удаа бутстрэп хийсэн. Симуляци бүр зөв таах магадлал \hat{p} = 3/120 байх түүвэр үүсгэнэ. 2.5-р перцентил пропорц 0, 97.5-р перцентил 0.0583 байна. Үр дүнд нь бид популяцид зөв таах хүмүүсийн жинхэнэ хувь 0%-иас 5.83%-ийн хооронд байна гэдэгт итгэлтэй байна."><img src="foundations-bootstrapping_files/figure-html/fig-tappers-bs-sim-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Histogram of 10,000 bootstrapped proportions. The bootstrap 2.5 percentile proportion is zero and the 97.5 percentile is 0.0583. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tappers-bs-sim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12.7: The original listener-tapper data is bootstrapped 10,000 times. Each simulation creates a sample where the probability of being correct is <span class="math inline">\(\hat{p} = 3/120.\)</span> The 2.5 percentile proportion is 0 and the 97.5 percentile is 0.0583. The result is that we are confident that, in the population, the true percent of people who can guess correctly is between 0% and 5.83%.
+Зураг&nbsp;12.7: Анхны сонсогч-товшигчийн өгөгдлийг 10,000 удаа бутстрэп хийсэн. Симуляци бүр зөв таах магадлал <span class="math inline">\(\hat{p} = 3/120\)</span> байх түүвэр үүсгэнэ. 2.5-р перцентил пропорц 0, 97.5-р перцентил 0.0583 байна. Үр дүнд нь бид популяцид зөв таах хүмүүсийн жинхэнэ хувь 0%-иас 5.83%-ийн хооронд байна гэдэгт итгэлтэй байна.
 </figcaption></figure>
 </div>
 </div>
@@ -876,15 +876,15 @@ Figure&nbsp;12.7: The original listener-tapper data is bootstrapped 10,000 times
 <span class="header-section-number">12.4</span> Бүлгийн тойм</h2>
 <section id="хураангуй" class="level3" data-number="12.4.1"><h3 data-number="12.4.1" class="anchored" data-anchor-id="хураангуй">
 <span class="header-section-number">12.4.1</span> Хураангуй</h3>
-<p><a href="#fig-bootboth" class="quarto-xref">Figure&nbsp;<span>12.8</span></a> зурагт бутстрэп итгэлцүүр интервал байгуулах үйл явцыг дүрслэн хураангуйлжээ.</p>
+<p><a href="#fig-bootboth" class="quarto-xref">Зураг&nbsp;<span>12.8</span></a> зурагт бутстрэп итгэлцүүр интервал байгуулах үйл явцыг дүрслэн хураангуйлжээ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-bootboth" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Full depiction of the bootstrapping process. Cartoon of the population and potential bootstrap samples is shown, each with a different bootstrap proportion. A dot plot of the bootstrapped proportions shows how they are naturally variable. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-bootboth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/boot1propboth.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;12.8: We will use sampling with replacement to measure the variability of the statistic of interest (here the proportion). Sampling with replacement is a computational tool which is equivalent to using the sample as a way of estimating an infinitely large population from which to sample."><img src="images/boot1propboth.png" class="img-fluid figure-img" style="width:100.0%" alt="Full depiction of the bootstrapping process. Cartoon of the population and potential bootstrap samples is shown, each with a different bootstrap proportion. A dot plot of the bootstrapped proportions shows how they are naturally variable. "></a>
+<a href="images/boot1propboth.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Зураг&nbsp;12.8: Сонирхсон статистикийн (энд пропорц) хувьсалыг хэмжихэд буцаан оруулан түүвэрлэлт ашиглана. Буцаан оруулан түүвэрлэлт нь түүврийг түүвэрлэх хязгааргүй том популяцийн үнэлгээ болгон ашиглахтай тэнцүү тооцооллын хэрэгсэл юм."><img src="images/boot1propboth.png" class="img-fluid figure-img" style="width:100.0%" alt="Full depiction of the bootstrapping process. Cartoon of the population and potential bootstrap samples is shown, each with a different bootstrap proportion. A dot plot of the bootstrapped proportions shows how they are naturally variable. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bootboth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;12.8: We will use sampling with replacement to measure the variability of the statistic of interest (here the proportion). Sampling with replacement is a computational tool which is equivalent to using the sample as a way of estimating an infinitely large population from which to sample.
+Зураг&nbsp;12.8: Сонирхсон статистикийн (энд пропорц) хувьсалыг хэмжихэд буцаан оруулан түүвэрлэлт ашиглана. Буцаан оруулан түүвэрлэлт нь түүврийг түүвэрлэх хязгааргүй том популяцийн үнэлгээ болгон ашиглахтай тэнцүү тооцооллын хэрэгсэл юм.
 </figcaption></figure>
 </div>
 </div>
@@ -904,11 +904,11 @@ Figure&nbsp;12.8: We will use sampling with replacement to measure the variabili
 <li>
 <strong>Дүгнэлт гарга.</strong> Шинжилгээнээс гарсан итгэлцүүр интервалыг ашиглан сонирхож буй параметрийн интервал үнэлгээг мэдээл. Мөн мэргэжлийн бус уншигч үр дүнг ойлгохоор дүгнэлтээ энгийн хэлээр бич.</li>
 </ul>
-<p><a href="#tbl-chp12-summary" class="quarto-xref">Table&nbsp;<span>12.1</span></a> хүснэгтэд бутстрэпийн үйл явцыг өөр хэлбэрээр хураангуйлжээ.</p>
+<p><a href="#tbl-chp12-summary" class="quarto-xref">Хүснэгт&nbsp;<span>12.1</span></a> хүснэгтэд бутстрэпийн үйл явцыг өөр хэлбэрээр хураангуйлжээ.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-chp12-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-chp12-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;12.1: Summary of bootstrapping as an inferential statistical method.
+Хүснэгт&nbsp;12.1: Бутстрэпийг статистик дүгнэлтийн арга болгон нэгтгэсэн.
 </figcaption><div aria-describedby="tbl-chp12-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -946,11 +946,11 @@ Table&nbsp;12.1: Summary of bootstrapping as an inferential statistical method.
 </div>
 </section><section id="нэр-томьёо" class="level3" data-number="12.4.2"><h3 data-number="12.4.2" class="anchored" data-anchor-id="нэр-томьёо">
 <span class="header-section-number">12.4.2</span> Нэр томьёо</h3>
-<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-12" class="quarto-xref">Table&nbsp;<span>12.2</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-12" class="quarto-xref">Хүснэгт&nbsp;<span>12.2</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-terms-chp-12" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;12.2: Terms introduced in this chapter.
+Хүснэгт&nbsp;12.2: Энэ бүлэгт танилцуулсан нэр томьёонууд.
 </figcaption><div aria-describedby="tbl-terms-chp-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
@@ -981,7 +981,7 @@ Table&nbsp;12.2: Terms introduced in this chapter.
 <div class="exercises">
 <ol type="1">
 <li>
-<p><strong>Outside YouTube videos.</strong> Let’s say that you want to estimate the proportion of YouTube videos which take place outside (define “outside” to be if any part of the video takes place outdoors). You take a random sample of 128 YouTube videos<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> and determine that 37 of them take place outside. You’d like to estimate the proportion of all YouTube videos which take place outside, so you decide to create a bootstrap interval from the original sample of 128 videos.</p>
+<p><strong>Гадаа авсан YouTube бичлэгүүд.</strong> YouTube-ийн бичлэгүүдийн хэдэн хувийг гадаа авсныг үнэлэхийг хүсэж байна гэж бодъё. Бичлэгийн аль нэг хэсгийг гадаа авсан бол «гадаа авсан» гэж үзнэ. YouTube-ийн 128 бичлэгийг санамсаргүй сонгоод<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> тэдгээрийн 37-г нь гадаа авсныг тогтоожээ. YouTube-ийн бүх бичлэгт гадаа авсан бичлэгийн эзлэх хувийг үнэлэхийн тулд анхны 128 бичлэгийн түүврээс бутстрэп интервал байгуулахаар шийджээ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -991,18 +991,18 @@ Table&nbsp;12.2: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Describe in words the relevant statistic and parameter for this problem. If you know the numerical value for either one, provide it. If you don’t know the numerical value, explain why the value is unknown.</p></li>
-<li><p>What notation is used to describe, respectively, the statistic and the parameter?</p></li>
-<li><p>If using software to bootstrap the original dataset, what is the statistic calculated on each bootstrap sample?</p></li>
-<li><p>When creating a bootstrap sampling distribution (histogram) of the bootstrapped sample proportions, where should the center of the histogram lie?</p></li>
-<li><p>The histogram provides a bootstrap sampling distribution for the sample proportion (with 1000 bootstrap repetitions). Using the histogram, estimate a 90% confidence interval for the proportion of YouTube videos which take place outdoors.</p></li>
-<li><p>Interpret the confidence interval in context of the data.</p></li>
+<li><p>Энэ бодлогод хамаарах статистик болон параметрийг үгээр тайлбарла. Аль нэгнийх нь тоон утгыг мэдэж байвал бич. Тоон утгыг мэдэхгүй бол яагаад мэдэгдэхгүй байгааг тайлбарла.</p></li>
+<li><p>Статистик болон параметрийг тус тус ямар тэмдэглэгээгээр илэрхийлдэг вэ?</p></li>
+<li><p>Анхны өгөгдлийн багцад программаар бутстрэп хийхэд бутстрэп түүвэр бүрд ямар статистик тооцох вэ?</p></li>
+<li><p>Бутстрэп түүврүүдийн хувиар түүврийн тархалт (гистограмм) байгуулахад гистограммын төв хаана байх ёстой вэ?</p></li>
+<li><p>Гистограммд 1,000 удаа давтан бутстрэп хийж олсон түүврийн хувийн тархалтыг харуулжээ. Гистограммыг ашиглан гадаа авсан YouTube бичлэгийн хувийн 90%-ийн итгэлцлийн интервалыг ойролцоогоор ол.</p></li>
+<li><p>Итгэлцлийн интервалыг өгөгдлийн нөхцөлд тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="2" type="1">
 <li>
-<p><strong>Chronic illness.</strong> In 2012 the Pew Research Foundation reported that “45% of US adults report that they live with one or more chronic conditions.” However, this value was based on a sample, so it may not be a perfect estimate for the population parameter of interest on its own. The study was based on a sample of 3014 adults. Below is a distribution of 1000 bootstrapped sample proportions from the Pew dataset. <span class="citation" data-cites="data:pewdiagnosis:2013">(<a href="references.html#ref-data:pewdiagnosis:2013" role="doc-biblioref">Pew Research Center 2013</a>)</span> Using the distribution of 1,000 bootstrapped proportions, approximate a 92% confidence interval for the true proportion of US adults who live with one or more chronic conditions and interpret it.</p>
+<p><strong>Архаг өвчин.</strong> Pew Research Foundation 2012 онд «АНУ-ын насанд хүрэгчдийн 45% нь нэг буюу хэд хэдэн архаг өвчтэй гэж мэдээлсэн» гэж тайлагнажээ. Энэ утгыг түүврээс тооцсон тул дангаараа сонирхож буй эх олонлогийн параметрийг яг таг үнэлэхгүй байж болно. Судалгааг 3,014 насанд хүрэгчийн түүвэрт үндэслэжээ. Доор Pew-ийн өгөгдлөөр тооцсон бутстрэп түүврийн 1,000 хувийн тархалтыг харуулав. <span class="citation" data-cites="data:pewdiagnosis:2013">(<a href="references.html#ref-data:pewdiagnosis:2013" role="doc-biblioref">Pew Research Center 2013</a>)</span> Бутстрэпээр тооцсон 1,000 хувийн тархалтыг ашиглан нэг буюу хэд хэдэн архаг өвчтэй АНУ-ын насанд хүрэгчдийн жинхэнэ хувийн 92%-ийн итгэлцлийн интервалыг ойролцоогоор олж, тайлбарла.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1015,7 +1015,7 @@ Table&nbsp;12.2: Terms introduced in this chapter.
 </ol>
 <ol start="3" type="1">
 <li>
-<p><strong>Social media users and news, bootstrapping.</strong> A poll conducted in 2022 found that 50% of U.S. adults get news from social media sometimes or often. However, the value was based on a sample, so it may not be a perfect estimate for the population parameter of interest on its own. The study was based on a sample of 12,147 adults. Below is a distribution of 1,000 bootstrapped sample proportions from the Pew dataset. <span class="citation" data-cites="data:socialmedianews:2022">(<a href="references.html#ref-data:socialmedianews:2022" role="doc-biblioref">Pew Research Center 2022</a>)</span> Using the distribution of 1,000 bootstrapped proportions, approximate a 98% confidence interval for the true proportion of US adult social media users (in 2022) who get at least some of their news from Twitter. Interpret the interval in the context of the problem.</p>
+<p><strong>Нийгмийн сүлжээний хэрэглэгчид ба мэдээ, бутстрэп.</strong> 2022 оны санал асуулгаар АНУ-ын насанд хүрэгчдийн 50% нь нийгмийн сүлжээнээс заримдаа эсвэл байнга мэдээ авдгийг тогтоожээ. Энэ утгыг түүврээс тооцсон тул дангаараа сонирхож буй эх олонлогийн параметрийг яг таг үнэлэхгүй байж болно. Судалгааг 12,147 насанд хүрэгчийн түүвэрт үндэслэжээ. Доор Pew-ийн өгөгдлөөр тооцсон бутстрэп түүврийн 1,000 хувийн тархалтыг харуулав. <span class="citation" data-cites="data:socialmedianews:2022">(<a href="references.html#ref-data:socialmedianews:2022" role="doc-biblioref">Pew Research Center 2022</a>)</span> Бутстрэпээр тооцсон 1,000 хувийн тархалтыг ашиглан 2022 онд мэдээнийхээ дор хаяж заримыг Twitter-ээс авдаг АНУ-ын насанд хүрсэн нийгмийн сүлжээ хэрэглэгчдийн жинхэнэ хувийн 98%-ийн итгэлцлийн интервалыг ойролцоогоор ол. Интервалыг бодлогын нөхцөлд тайлбарла.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1028,7 +1028,7 @@ Table&nbsp;12.2: Terms introduced in this chapter.
 </ol>
 <ol start="4" type="1">
 <li>
-<p><strong>Bootstrap distributions of</strong> <span class="math inline">\(\hat{p}\)</span><strong>, I.</strong> Each of the following four distributions was created using a different dataset. Each dataset was based on <span class="math inline">\(n=23\)</span> observations. The original datasets had the following proportions of successes: <span class="math display">\[\hat{p} = 0.13 \ \ \hat{p} = 0.22 \ \ \hat{p} = 0.30 \ \ \hat{p} = 0.43.\]</span> Match each histogram with the original data proportion of success.</p>
+<p><strong>Бутстрэп тархалт,</strong> <span class="math inline">\(\hat{p}\)</span><strong>, I.</strong> Дараах дөрвөн тархалтыг тус бүр өөр өгөгдлийн багцаас гаргажээ. Өгөгдлийн багц бүр <span class="math inline">\(n=23\)</span> ажиглалтаас бүрдэнэ. Анхны өгөгдлийн багцуудад амжилтын хувь дараах байдалтай байв: <span class="math display">\[\hat{p} = 0.13 \ \ \hat{p} = 0.22 \ \ \hat{p} = 0.30 \ \ \hat{p} = 0.43.\]</span> Гистограмм бүрийг анхны өгөгдлийн харгалзах амжилтын хувьтай хослуул.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1041,7 +1041,7 @@ Table&nbsp;12.2: Terms introduced in this chapter.
 </ol>
 <ol start="5" type="1">
 <li>
-<p><strong>Bootstrap distributions of</strong> <span class="math inline">\(\hat{p}\)</span><strong>, II.</strong> Each of the following four distributions was created using a different dataset. Each dataset was based on <span class="math inline">\(n=23\)</span> observations.</p>
+<p><strong>Бутстрэп тархалт,</strong> <span class="math inline">\(\hat{p}\)</span><strong>, II.</strong> Дараах дөрвөн тархалтыг тус бүр өөр өгөгдлийн багцаас гаргажээ. Өгөгдлийн багц бүр <span class="math inline">\(n=23\)</span> ажиглалтаас бүрдэнэ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1050,7 +1050,7 @@ Table&nbsp;12.2: Terms introduced in this chapter.
 </div>
 </div>
 </div>
-<p>Consider each of the following values for the true popluation <span class="math inline">\(p\)</span> (proportion of success). Datasets A, B, C, D were bootstrapped 1000 times, with bootstrap proportions as given in the histograms provided. For each parameter value, list the datasets which could plausibly have come from that population. (Hint: there may be more than one dataset for each parameter value.)</p>
+<p>Эх олонлогийн жинхэнэ <span class="math inline">\(p\)</span> (амжилтын хувь) дараах утга тус бүрийг авч үз. A, B, C, D өгөгдлийн багц бүрд 1,000 удаа бутстрэп хийсэн бөгөөд бутстрэп хувийн тархалтыг өгсөн гистограммуудад харуулав. Параметрийн утга бүрд тухайн эх олонлогоос гарсан байж болох өгөгдлийн багцуудыг жагсаа. (Санамж: Параметрийн нэг утгад хэд хэдэн өгөгдлийн багц харгалзаж болно.)</p>
 <ol type="a">
 <li><p><span class="math inline">\(p = 0.05\)</span></p></li>
 <li><p><span class="math inline">\(p = 0.25\)</span></p></li>
@@ -1062,7 +1062,7 @@ Table&nbsp;12.2: Terms introduced in this chapter.
 </ol>
 <ol start="6" type="1">
 <li>
-<p><strong>Bootstrap distributions of</strong> <span class="math inline">\(\hat{p}\)</span><strong>, III.</strong> Each of the following four distributions was created using a different dataset. Each dataset had the same proportion of successes <span class="math inline">\((\hat{p} = 0.4)\)</span> but a different sample size. The four datasets were given by <span class="math inline">\(n = 10, 100, 500\)</span>, and <span class="math inline">\(1000\)</span>.</p>
+<p><strong>Бутстрэп тархалт,</strong> <span class="math inline">\(\hat{p}\)</span><strong>, III.</strong> Дараах дөрвөн тархалтыг тус бүр өөр өгөгдлийн багцаас гаргажээ. Өгөгдлийн багц бүрийн амжилтын хувь ижил <span class="math inline">\((\hat{p} = 0.4)\)</span> боловч түүврийн хэмжээ нь өөр. Дөрвөн өгөгдлийн багцын түүврийн хэмжээ <span class="math inline">\(n = 10, 100, 500\)</span> болон <span class="math inline">\(1000\)</span> байв.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1071,7 +1071,7 @@ Table&nbsp;12.2: Terms introduced in this chapter.
 </div>
 </div>
 </div>
-<p>Consider each of the following values for the true popluation <span class="math inline">\(p\)</span> (proportion of success). Datasets A, B, C, D were bootstrapped 1000 times, with bootstrap proportions as given in the histograms provided. For each parameter value, list the datasets which could plausibly have come from that population. (Hint: there may be more than one dataset for each parameter value.)</p>
+<p>Эх олонлогийн жинхэнэ <span class="math inline">\(p\)</span> (амжилтын хувь) дараах утга тус бүрийг авч үз. A, B, C, D өгөгдлийн багц бүрд 1,000 удаа бутстрэп хийсэн бөгөөд бутстрэп хувийн тархалтыг өгсөн гистограммуудад харуулав. Параметрийн утга бүрд тухайн эх олонлогоос гарсан байж болох өгөгдлийн багцуудыг жагсаа. (Санамж: Параметрийн нэг утгад хэд хэдэн өгөгдлийн багц харгалзаж болно.)</p>
 <ol type="a">
 <li><p><span class="math inline">\(p = 0.05\)</span></p></li>
 <li><p><span class="math inline">\(p = 0.25\)</span></p></li>
@@ -1083,21 +1083,21 @@ Table&nbsp;12.2: Terms introduced in this chapter.
 </ol>
 <ol start="7" type="1">
 <li>
-<p><strong>Cyberbullying rates.</strong> Teens were surveyed about cyberbullying, and 54% to 64% reported experiencing cyberbullying (95% confidence interval). Answer the following questions based on this interval. <span class="citation" data-cites="pewcyberbully2018">(<a href="references.html#ref-pewcyberbully2018" role="doc-biblioref">Pew Research Center 2018</a>)</span></p>
+<p><strong>Цахим дээрэлхэлтийн тархалт.</strong> Өсвөр насныхнаас цахим дээрэлхэлтийн талаар асуухад тэдний 54–64% нь цахим дээрэлхэлтэд өртөж байсан гэж мэдээлжээ (95%-ийн итгэлцлийн интервал). Энэ интервалд тулгуурлан дараах асуултуудад хариул. <span class="citation" data-cites="pewcyberbully2018">(<a href="references.html#ref-pewcyberbully2018" role="doc-biblioref">Pew Research Center 2018</a>)</span></p>
 <ol type="a">
-<li><p>A newspaper claims that a majority of teens have experienced cyberbullying. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
-<li><p>A researcher conjectured that 70% of teens have experienced cyberbullying. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
-<li><p>Without actually calculating the interval, determine if the claim of the researcher from part&nbsp;(b) would be supported based on a 90% confidence interval?</p></li>
+<li><p>Нэг сонинд өсвөр насныхны олонх нь цахим дээрэлхэлтэд өртөж байсан гэжээ. Итгэлцлийн интервал энэ мэдэгдлийг дэмжиж байна уу? Хариултаа тайлбарла.</p></li>
+<li><p>Нэг судлаач өсвөр насныхны 70% нь цахим дээрэлхэлтэд өртөж байсан гэж таамаглажээ. Итгэлцлийн интервал энэ таамгийг дэмжиж байна уу? Хариултаа тайлбарла.</p></li>
+<li><p>90%-ийн итгэлцлийн интервалыг тооцолгүйгээр (b) хэсгийн судлаачийн таамгийг тэр интервал дэмжих эсэхийг тодорхойл.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="8" type="1">
 <li>
-<p><strong>Waiting at an ER.</strong> A 95% confidence interval for the mean waiting time at an emergency room (ER) of (128 minutes, 147 minutes). Answer the following questions based on this interval.</p>
+<p><strong>Яаралтай тусламжийн тасагт хүлээх нь.</strong> Яаралтай тусламжийн тасгийн хүлээлгийн дундаж хугацааны 95%-ийн итгэлцлийн интервал (128 минут, 147 минут) байна. Энэ интервалд тулгуурлан дараах асуултуудад хариул.</p>
 <ol type="a">
-<li><p>A local newspaper claims that the average waiting time at this ER exceeds 3 hours. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
-<li><p>The Dean of Medicine at this hospital claims the average wait time is 2.2 hours. Is this claim supported by the confidence interval? Explain your reasoning.</p></li>
-<li><p>Without actually calculating the interval, determine if the claim of the Dean from part&nbsp;(b) would be supported based on a 99% confidence interval?</p></li>
+<li><p>Орон нутгийн нэг сонинд энэ тасгийн хүлээлгийн дундаж хугацаа 3 цагаас илүү гэжээ. Итгэлцлийн интервал энэ мэдэгдлийг дэмжиж байна уу? Хариултаа тайлбарла.</p></li>
+<li><p>Энэ эмнэлгийн анагаах ухааны декан хүлээлгийн дундаж хугацаа 2.2 цаг гэж мэдэгджээ. Итгэлцлийн интервал энэ мэдэгдлийг дэмжиж байна уу? Хариултаа тайлбарла.</p></li>
+<li><p>99%-ийн итгэлцлийн интервалыг тооцолгүйгээр (b) хэсгийн деканы мэдэгдлийг тэр интервал дэмжих эсэхийг тодорхойл.</p></li>
 </ol>
 </li>
 </ol>
@@ -1121,7 +1121,7 @@ Pew Research Center. 2022. <em>News consumption across digital platforms</em>. <
 <li id="fn2"><p>Энэ тохиолдлын судалгааг Чип, Дэн Хит нарын <a href="https://en.wikipedia.org/wiki/Made_to_Stick">Made to Stick</a> номд тайлбарласан. Сонирхуулахад, OpenIntro-ийн олон материалын сургалтын зарчим <em>Made to Stick</em> номд тулгуурласан.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>50% нь бодит параметрийн интервал үнэлгээнд багтаагүй тул сонсогчдын 50% нь аяыг тааж чадна гэсэн таамаглалын эсрэг үнэмшилтэй нотолгоо байна гэж хэлж болно. Түүнчлэн 50% нь дахин авсан түүврийн хамгийн их статистик хэмжигдэхүүнээс ч нэлээд хол тул уг таамаглалын эсрэг <strong>маш</strong> үнэмшилтэй нотолгоо байна.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>Загас барих боломжоо нэмэгдүүлэхийг хүсвэл илүү өргөн тор хэрэглэж болно. Үүний адил параметрийг хамруулахдаа илүү итгэлтэй байхын тулд өргөн итгэлцүүр интервал хэрэглэнэ.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>There are many choices for implementing a random selection of YouTube videos, but it isn’t clear how “random” they are.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>YouTube-ийн бичлэгийг санамсаргүй сонгох олон арга байдаг ч тэдгээр нь хэр «санамсаргүй» болох нь тодорхойгүй.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

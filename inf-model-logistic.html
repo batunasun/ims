@@ -647,7 +647,7 @@ window.Quarto = {
 <div class="cell">
 <div id="tbl-resume-variables" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resume-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;26.1: Variables and their descriptions for the <code>email</code> dataset. Many of the variables are indicator variables, meaning they take the value 1 if the specified characteristic is present and 0 otherwise.
+Хүснэгт&nbsp;26.1: <code>email</code> өгөгдлийн багцын хувьсагчид ба тэдгээрийн тайлбар. Олон хувьсагч нь заагч хувьсагч бөгөөд заасан шинж чанар байвал 1, үгүй бол 0 утга авна.
 </figcaption><div aria-describedby="tbl-resume-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -682,11 +682,11 @@ Table&nbsp;26.1: Variables and their descriptions for the <code>email</code> dat
 </tr>
 <tr class="odd">
 <td style="text-align: left; font-family: monospace;">dollar</td>
-<td style="text-align: left; width: 30em;">The number of times a dollar sign or the word &lt;U+201C&gt;dollar&lt;U+201D&gt; appeared in the email.</td>
+<td style="text-align: left; width: 30em;">The number of times a dollar sign or the word “dollar” appeared in the email.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left; font-family: monospace;">winner</td>
-<td style="text-align: left; width: 30em;">Indicates whether &lt;U+201C&gt;winner&lt;U+201D&gt; appeared in the email.</td>
+<td style="text-align: left; width: 30em;">Indicates whether “winner” appeared in the email.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left; font-family: monospace;">format</td>
@@ -694,7 +694,7 @@ Table&nbsp;26.1: Variables and their descriptions for the <code>email</code> dat
 </tr>
 <tr class="even">
 <td style="text-align: left; font-family: monospace;">re_subj</td>
-<td style="text-align: left; width: 30em;">Whether the subject started with &lt;U+201C&gt;Re:&lt;U+201D&gt;, &lt;U+201C&gt;RE:&lt;U+201D&gt;, &lt;U+201C&gt;re:&lt;U+201D&gt;, or &lt;U+201C&gt;rE:&lt;U+201D&gt;</td>
+<td style="text-align: left; width: 30em;">Whether the subject started with “Re:”, “RE:”, “re:”, or “rE:”</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left; font-family: monospace;">exclaim_subj</td>
@@ -702,7 +702,7 @@ Table&nbsp;26.1: Variables and their descriptions for the <code>email</code> dat
 </tr>
 <tr class="even">
 <td style="text-align: left; font-family: monospace;">urgent_subj</td>
-<td style="text-align: left; width: 30em;">Whether the word &lt;U+201C&gt;urgent&lt;U+201D&gt; was in the email subject.</td>
+<td style="text-align: left; width: 30em;">Whether the word “urgent” was in the email subject.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left; font-family: monospace;">exclaim_mess</td>
@@ -732,15 +732,15 @@ Table&nbsp;26.1: Variables and their descriptions for the <code>email</code> dat
 </ol>
 </div>
 <p>Хэдэн сарын турш нэг шуудангийн хайрцагт ирсэн цахим шуудангуудын спам эсэх нь хоорондоо хамааралгүй гэж үзэж болох бол эхний нөхцөл буюу үр дүнгийн үл хамаарах байдал үндэслэлтэй.</p>
-<p>Хангалттай олон өгөгдөлгүй бол логистик регрессийн загварын хоёр дахь нөхцөлийг шалгахад амаргүй. Аз болоход өгөгдлийн багцад 3921 цахим шуудан бий. Эхлээд <a href="#fig-spam-predict" class="quarto-xref">Figure&nbsp;<span>26.1</span></a> зурагт үзүүлснээр цахим шуудангийн жинхэнэ ангиллыг загвараар үнэлсэн магадлалтай нь харьцуулж дүрсэлье.</p>
+<p>Хангалттай олон өгөгдөлгүй бол логистик регрессийн загварын хоёр дахь нөхцөлийг шалгахад амаргүй. Аз болоход өгөгдлийн багцад 3921 цахим шуудан бий. Эхлээд <a href="#fig-spam-predict" class="quarto-xref">Зураг&nbsp;<span>26.1</span></a> зурагт үзүүлснээр цахим шуудангийн жинхэнэ ангиллыг загвараар үнэлсэн магадлалтай нь харьцуулж дүрсэлье.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-spam-predict" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatterplot with predicted probability of being spam on the x-axis and original class, either spam or not spam, on the y-axis. We can see that the predictions do not perfectly classify the emails; however, the not spam emails generally have lower prediction probabilities than the spam emails. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-spam-predict-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="inf-model-logistic_files/figure-html/fig-spam-predict-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;26.1: The predicted probability that each of the 3921 emails are spam. Points have been jittered so that those with nearly identical values aren’t plotted exactly on top of one another."><img src="inf-model-logistic_files/figure-html/fig-spam-predict-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Scatterplot with predicted probability of being spam on the x-axis and original class, either spam or not spam, on the y-axis. We can see that the predictions do not perfectly classify the emails; however, the not spam emails generally have lower prediction probabilities than the spam emails. "></a>
+<a href="inf-model-logistic_files/figure-html/fig-spam-predict-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Зураг&nbsp;26.1: 3921 имэйл тус бүрийн спам байх таамагласан магадлал. Бараг ижил утгатай цэгүүд бие биенийхээ яг дээр зурагдахгүйн тулд цэгүүдийг життерлэсэн."><img src="inf-model-logistic_files/figure-html/fig-spam-predict-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Scatterplot with predicted probability of being spam on the x-axis and original class, either spam or not spam, on the y-axis. We can see that the predictions do not perfectly classify the emails; however, the not spam emails generally have lower prediction probabilities than the spam emails. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spam-predict-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;26.1: The predicted probability that each of the 3921 emails are spam. Points have been jittered so that those with nearly identical values aren’t plotted exactly on top of one another.
+Зураг&nbsp;26.1: 3921 имэйл тус бүрийн спам байх таамагласан магадлал. Бараг ижил утгатай цэгүүд бие биенийхээ яг дээр зурагдахгүйн тулд цэгүүдийг життерлэсэн.
 </figcaption></figure>
 </div>
 </div>
@@ -752,20 +752,20 @@ Figure&nbsp;26.1: The predicted probability that each of the 3921 emails are spa
 <li>Бүлэг бүрийн ажиглагдсан магадлал болон тухайн бүлгийн жинхэнэ амжилтын магадлалын 95%-ийн итгэлцлийн интервалыг тооц.</li>
 <li>Бүлэг бүрийн ажиглагдсан магадлалыг (95%-ийн итгэлцлийн интервалтай нь) таамагласан магадлалын дундажтай харьцуулж дүрсэл.</li>
 </ol>
-<p>Загвар өгөгдлийг сайн дүрсэлж байвал таамагласан ба ажиглагдсан магадлал ойролцоо тул цэгүүд <span class="math inline">\(y = x\)</span> шулууны ойролцоо оршино. Итгэлцлийн интервалыг ашиглан мэдэгдэхүйц зөрүү байгаа эсэхийг тоймлон үнэлж болно. Ийм графикийг <a href="#fig-logisticModelBucketDiag" class="quarto-xref">Figure&nbsp;<span>26.2</span></a> зурагт үзүүлжээ.</p>
+<p>Загвар өгөгдлийг сайн дүрсэлж байвал таамагласан ба ажиглагдсан магадлал ойролцоо тул цэгүүд <span class="math inline">\(y = x\)</span> шулууны ойролцоо оршино. Итгэлцлийн интервалыг ашиглан мэдэгдэхүйц зөрүү байгаа эсэхийг тоймлон үнэлж болно. Ийм графикийг <a href="#fig-logisticModelBucketDiag" class="quarto-xref">Зураг&nbsp;<span>26.2</span></a> зурагт үзүүлжээ.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-logisticModelBucketDiag" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Scatterplot with predicted probability of being spam on the x-axis and original class, either spam or not spam, on the y-axis. Superimposed are the observed probabilities of being spam, calculated by the proportion of spam emails in each bucket of predicted probabilities. The observed probabilities and predicted probabilities line up reasonably well. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-logisticModelBucketDiag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="inf-model-logistic_files/figure-html/fig-logisticModelBucketDiag-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;26.2: A reconfiguration of Figure&nbsp;fig-spam-predict. Again, the predicted probabilities are on the x-axis and the truth is on the y-axis for each email. After data have been bucketed into predicted probability groups, the proportion of spam emails (i.e., the observed probability) is given by the black circles. The dashed line is within the confidence bound of the 95% confidence intervals for many of the buckets, suggesting the logistic fit is reasonable."><img src="inf-model-logistic_files/figure-html/fig-logisticModelBucketDiag-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Scatterplot with predicted probability of being spam on the x-axis and original class, either spam or not spam, on the y-axis. Superimposed are the observed probabilities of being spam, calculated by the proportion of spam emails in each bucket of predicted probabilities. The observed probabilities and predicted probabilities line up reasonably well. "></a>
+<a href="inf-model-logistic_files/figure-html/fig-logisticModelBucketDiag-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Зураг&nbsp;26.2: Зураг&nbsp;fig-spam-predict-ийн дахин зохион байгуулалт. Дахин, таамагласан магадлал x тэнхлэгт, бодит үр дүн имэйл бүрийн хувьд y тэнхлэгт байна. Өгөгдлийг таамагласан магадлалын бүлгүүдэд хуваасны дараа спам имэйлийн пропорцыг (өөрөөр хэлбэл ажиглагдсан магадлал) хар тойргоор харуулсан. Тасархай шугам олон бүлгийн 95%-ийн итгэлийн завсрын хүрээнд байгаа нь логистик тохируулга боломжийн гэдгийг илтгэнэ."><img src="inf-model-logistic_files/figure-html/fig-logisticModelBucketDiag-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Scatterplot with predicted probability of being spam on the x-axis and original class, either spam or not spam, on the y-axis. Superimposed are the observed probabilities of being spam, calculated by the proportion of spam emails in each bucket of predicted probabilities. The observed probabilities and predicted probabilities line up reasonably well. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-logisticModelBucketDiag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;26.2: A reconfiguration of <a href="#fig-spam-predict" class="quarto-xref">Figure&nbsp;<span>26.1</span></a>. Again, the predicted probabilities are on the x-axis and the truth is on the y-axis for each email. After data have been bucketed into predicted probability groups, the proportion of spam emails (i.e., the observed probability) is given by the black circles. The dashed line is within the confidence bound of the 95% confidence intervals for many of the buckets, suggesting the logistic fit is reasonable.
+Зураг&nbsp;26.2: <a href="#fig-spam-predict" class="quarto-xref">Зураг&nbsp;<span>26.1</span></a>-ийн дахин зохион байгуулалт. Дахин, таамагласан магадлал x тэнхлэгт, бодит үр дүн имэйл бүрийн хувьд y тэнхлэгт байна. Өгөгдлийг таамагласан магадлалын бүлгүүдэд хуваасны дараа спам имэйлийн пропорцыг (өөрөөр хэлбэл ажиглагдсан магадлал) хар тойргоор харуулсан. Тасархай шугам олон бүлгийн 95%-ийн итгэлийн завсрын хүрээнд байгаа нь логистик тохируулга боломжийн гэдгийг илтгэнэ.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p><a href="#fig-logisticModelBucketDiag" class="quarto-xref">Figure&nbsp;<span>26.2</span></a> зурагтай адил график нь хазайлтыг илүү сайн ойлгоход тусална. <a href="inf-model-slr.html#sec-tech-cond-linmod" class="quarto-xref"><span>Section 24.6</span></a> хэсэгт үзүүлсэнтэй төстэй нэмэлт оношилгоо хийж болно. Жишээлбэл, үлдэгдлийг ажиглагдсан үр дүнгээс хүлээгдэж буй үр дүнг хасаж (<span class="math inline">\(e_i = Y_i - \hat{p}_i\)</span>) тооцоод таамаглагч бүртэй харьцуулж дүрсэлж болно.</p>
+<p><a href="#fig-logisticModelBucketDiag" class="quarto-xref">Зураг&nbsp;<span>26.2</span></a> зурагтай адил график нь хазайлтыг илүү сайн ойлгоход тусална. <a href="inf-model-slr.html#sec-tech-cond-linmod" class="quarto-xref"><span>Section 24.6</span></a> хэсэгт үзүүлсэнтэй төстэй нэмэлт оношилгоо хийж болно. Жишээлбэл, үлдэгдлийг ажиглагдсан үр дүнгээс хүлээгдэж буй үр дүнг хасаж (<span class="math inline">\(e_i = Y_i - \hat{p}_i\)</span>) тооцоод таамаглагч бүртэй харьцуулж дүрсэлж болно.</p>
 <p></p>
 </section><section id="sec-inf-log-reg-soft" class="level2" data-number="26.2"><h2 data-number="26.2" class="anchored" data-anchor-id="sec-inf-log-reg-soft">
 <span class="header-section-number">26.2</span> Олон хувьсагчтай логистик регрессийн программын үр дүн</h2>
@@ -790,7 +790,7 @@ Figure&nbsp;26.2: A reconfiguration of <a href="#fig-spam-predict" class="quarto
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-emaillogmodel" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-emaillogmodel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;26.2: Summary of a logistic model for predicting whether an email is spam based on the variables to_multiple, cc, dollar, and urgent_subj. Each of the variables has its own coefficient estimate and p-value.
+Хүснэгт&nbsp;26.2: to_multiple, cc, dollar, urgent_subj хувьсагчдад суурилан имэйл спам эсэхийг таамаглах логистик загварын нэгтгэл. Хувьсагч бүр өөрийн коэффициентийн үнэлгээ ба p-утгатай.
 </figcaption><div aria-describedby="tbl-emaillogmodel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -844,12 +844,12 @@ Table&nbsp;26.2: Summary of a logistic model for predicting whether an email is 
 </figure>
 </div>
 </div>
-<p><a href="#tbl-emaillogmodel" class="quarto-xref">Table&nbsp;<span>26.2</span></a> хүснэгтэд коэффициентүүдийн үнэлгээ болон энэ бүлгийн гол сэдэв болох статистик дүгнэлтийн шинжилгээний (таамаглал шалгах) мэдээлэл бий.</p>
+<p><a href="#tbl-emaillogmodel" class="quarto-xref">Хүснэгт&nbsp;<span>26.2</span></a> хүснэгтэд коэффициентүүдийн үнэлгээ болон энэ бүлгийн гол сэдэв болох статистик дүгнэлтийн шинжилгээний (таамаглал шалгах) мэдээлэл бий.</p>
 <p><a href="inf-model-mlr.html" class="quarto-xref"><span>Chapter 25</span></a> хэсгийн адил <strong>олон таамаглагчтай</strong> үед тайлбарлагч хувьсагч бүрийн таамаглалын сорилыг бусад хувьсагч загварт орсон нөхцөлд хийнэ.</p>
 <blockquote class="blockquote">
 <p>Олон таамаглагчтай бол бусад хувьсагч загварт орсон нөхцөлд <span class="math inline">\(H_0: \beta_i = 0\)</span></p>
 </blockquote>
-<p>Дээрх жишээний хувьсагч бүрийн p-утгыг авч үзээд (огтлолцлын p-утгыг энд хэлэлцэхгүй) дараах дөрвөн таамаглалыг бичнэ. Таамаглал бүр <a href="#tbl-emaillogmodel" class="quarto-xref">Table&nbsp;<span>26.2</span></a> хүснэгтийн нэг мөр дэх коэффициентийн p-утгад харгалзана.</p>
+<p>Дээрх жишээний хувьсагч бүрийн p-утгыг авч үзээд (огтлолцлын p-утгыг энд хэлэлцэхгүй) дараах дөрвөн таамаглалыг бичнэ. Таамаглал бүр <a href="#tbl-emaillogmodel" class="quarto-xref">Хүснэгт&nbsp;<span>26.2</span></a> хүснэгтийн нэг мөр дэх коэффициентийн p-утгад харгалзана.</p>
 <ul>
 <li>
 <span class="math inline">\(H_0: \beta_1 = 0\)</span>, загварт <code>cc</code>, <code>dollar</code> болон <code>urgent_subj</code> орсон нөхцөлд</li>
@@ -860,18 +860,18 @@ Table&nbsp;26.2: Summary of a logistic model for predicting whether an email is 
 <li>
 <span class="math inline">\(H_0: \beta_4 = 0\)</span>, загварт <code>to_multiple</code>, <code>cc</code> болон <code>dollar</code> орсон нөхцөлд</li>
 </ul>
-<p>Программын гаргасан маш бага p-утгууд бусад хувьсагчийг загварт оруулсан ч гурван хувьсагч 0.05 ач холбогдлын түвшинд статистикийн хувьд ялгарах таамаглагчид болохыг харуулна. Харин <code>cc</code> энэ түвшинд ялгарахгүй байна. <span class="math inline">\(H_0: \beta_1 = 0\)</span> таамаглалын p-утгыг авч үзье. Бага p-утга нь <code>to_multiple</code>-ийн коэффициент 0-ээс -1.91-тэй тэнцүү буюу түүнээс хол (өөрөөр хэлбэл <span class="math inline">\(|b_1| &gt; 1.91\)</span>) гарах өгөгдөл ажиглагдах магадлал маш бага гэсэн үг. Энэ дүгнэлт нь <code>to_multiple</code> ба <code>spam</code> хооронд жинхэнэ хамааралгүй (өөрөөр хэлбэл <span class="math inline">\(\beta_1 = 0\)</span>), <strong>мөн</strong> загварт <code>cc</code>, <code>dollar</code>, <code>urgent_subj</code> орсон нөхцөлд хүчинтэй. <code>dollar</code>-ийн коэффициентийн p-утга бага боловч коэффициентийн хэмжээ ч бага мэт харагдана (0.07). Гэвч стандарт алдаагаар (энд 0.02) хэмжвэл 0.07 нь тэгээс нэлээд хол. Утгын ач холбогдол тухайн нөхцөлөөс хамаарна. Үлдсэн хувьсагчдын p-утгыг мөн адил тайлбарлана. <a href="#tbl-emaillogmodel" class="quarto-xref">Table&nbsp;<span>26.2</span></a> хүснэгтийн эхний үр дүнгээс (p-утгуудаас) үзэхэд <code>to_multiple</code>, <code>dollar</code> болон <code>urgent_subj</code> нь цахим шуудан <code>spam</code> мөн эсэхийг загварчлахад чухал хувьсагчид бололтой. p-утга нь таамаглагч тус бүрийн ач холбогдлын талаар мэдээлэл өгдөг. Гэхдээ хамгийн сайн загварыг сонгохдоо үүнээс ч чухал байж болох бусад олон талыг харгалзана.</p>
+<p>Программын гаргасан маш бага p-утгууд бусад хувьсагчийг загварт оруулсан ч гурван хувьсагч 0.05 ач холбогдлын түвшинд статистикийн хувьд ялгарах таамаглагчид болохыг харуулна. Харин <code>cc</code> энэ түвшинд ялгарахгүй байна. <span class="math inline">\(H_0: \beta_1 = 0\)</span> таамаглалын p-утгыг авч үзье. Бага p-утга нь <code>to_multiple</code>-ийн коэффициент 0-ээс -1.91-тэй тэнцүү буюу түүнээс хол (өөрөөр хэлбэл <span class="math inline">\(|b_1| &gt; 1.91\)</span>) гарах өгөгдөл ажиглагдах магадлал маш бага гэсэн үг. Энэ дүгнэлт нь <code>to_multiple</code> ба <code>spam</code> хооронд жинхэнэ хамааралгүй (өөрөөр хэлбэл <span class="math inline">\(\beta_1 = 0\)</span>), <strong>мөн</strong> загварт <code>cc</code>, <code>dollar</code>, <code>urgent_subj</code> орсон нөхцөлд хүчинтэй. <code>dollar</code>-ийн коэффициентийн p-утга бага боловч коэффициентийн хэмжээ ч бага мэт харагдана (0.07). Гэвч стандарт алдаагаар (энд 0.02) хэмжвэл 0.07 нь тэгээс нэлээд хол. Утгын ач холбогдол тухайн нөхцөлөөс хамаарна. Үлдсэн хувьсагчдын p-утгыг мөн адил тайлбарлана. <a href="#tbl-emaillogmodel" class="quarto-xref">Хүснэгт&nbsp;<span>26.2</span></a> хүснэгтийн эхний үр дүнгээс (p-утгуудаас) үзэхэд <code>to_multiple</code>, <code>dollar</code> болон <code>urgent_subj</code> нь цахим шуудан <code>spam</code> мөн эсэхийг загварчлахад чухал хувьсагчид бололтой. p-утга нь таамаглагч тус бүрийн ач холбогдлын талаар мэдээлэл өгдөг. Гэхдээ хамгийн сайн загварыг сонгохдоо үүнээс ч чухал байж болох бусад олон талыг харгалзана.</p>
 <p>Шугаман регрессийн адил (<a href="inf-model-mlr.html#sec-inf-mult-reg-collin" class="quarto-xref"><span>Section 25.2</span></a> хэсгийг үзнэ үү) хоорондоо корреляцтай таамаглагчид коэффициентүүдийн үнэлгээ болон харгалзах p-утгад нөлөөлж болно. Логистик регрессийн загварын олон шугаман хамаарлыг логистик регрессийг дэлгэрүүлэн үзэх номд авч үзнэ. Дараа нь загвар сонгохдоо p-утгыг орлуулах эсвэл нөхөх арга болгон цахим шуудан бүрийн ангиллыг таамаглах жишээн дээр хөндлөн баталгаажуулалтад эргэн оръё.</p>
 </section><section id="sec-inf-log-reg-cv" class="level2" data-number="26.3"><h2 data-number="26.3" class="anchored" data-anchor-id="sec-inf-log-reg-cv">
 <span class="header-section-number">26.3</span> Таамаглалын алдааг хөндлөн баталгаажуулалтаар үнэлэх</h2>
 <p>p-утга нь хамааралгүй гэсэн нөхцөлд тооцдог магадлал юм. p-утга нь хамаарлын талаар мэдээлэл өгнө. Жишээлбэл, дээр <code>spam</code> ба <code>to_multiple</code> хоорондын хамаарлыг p-утгаар авч үзсэн. Харин цахим шуудан бүрийг загвар хэр зөв ангилах буюу загварын таамаглалын нарийвчлалыг p-утга хэмжихгүй. Судалгааны зорилгоосоо шалтгаалан хувьсагчийн ач холбогдлыг p-утгаар эсвэл таамаглалын нарийвчлалыг хөндлөн баталгаажуулалтаар үнэлж болно.</p>
-<p>Энд цахим шуудан спам эсэхийг таамаглах загварт ямар хувьсагч оруулахыг <strong>хөндлөн баталгаажуулалтын</strong> <strong>ангиллын нарийвчлалаар</strong> тогтоох аргыг танилцуулна. Хөндлөн баталгаажуулалт болон логистик регрессийн загварыг бүрэн авч үзэх нь энэ номын хүрээнээс гадуур юм. <span class="math inline">\(k\)</span> хэсэгтэй хөндлөн баталгаажуулалтаар <span class="math inline">\(k\)</span> өөр загвар байгуулж, тусад нь үлдээсэн <span class="math inline">\(k\)</span> түүвэр бүрийн ажиглалтыг таамаглаж болно. Шугаман регрессийн адил (<a href="inf-model-mlr.html#sec-inf-mult-reg-cv" class="quarto-xref"><span>Section 25.3</span></a> хэсгийг үзнэ үү) жижиг ба том логистик регрессийн загварыг харьцуулна. Жижиг загварт зөвхөн <code>to_multiple</code> хувьсагчийг ашиглана. Бүх өгөгдөлд тохируулсан (хөндлөн баталгаажуулаагүй) загварын үр дүнг <a href="#tbl-emaillogmodel1" class="quarto-xref">Table&nbsp;<span>26.3</span></a> хүснэгтээс харна уу. Логистик регрессийн загварыг дараах байдлаар бичнэ. Энд <span class="math inline">\(\hat{p}\)</span> нь цахим шуудан спам байх магадлалын үнэлгээ юм.</p>
+<p>Энд цахим шуудан спам эсэхийг таамаглах загварт ямар хувьсагч оруулахыг <strong>хөндлөн баталгаажуулалтын</strong> <strong>ангиллын нарийвчлалаар</strong> тогтоох аргыг танилцуулна. Хөндлөн баталгаажуулалт болон логистик регрессийн загварыг бүрэн авч үзэх нь энэ номын хүрээнээс гадуур юм. <span class="math inline">\(k\)</span> хэсэгтэй хөндлөн баталгаажуулалтаар <span class="math inline">\(k\)</span> өөр загвар байгуулж, тусад нь үлдээсэн <span class="math inline">\(k\)</span> түүвэр бүрийн ажиглалтыг таамаглаж болно. Шугаман регрессийн адил (<a href="inf-model-mlr.html#sec-inf-mult-reg-cv" class="quarto-xref"><span>Section 25.3</span></a> хэсгийг үзнэ үү) жижиг ба том логистик регрессийн загварыг харьцуулна. Жижиг загварт зөвхөн <code>to_multiple</code> хувьсагчийг ашиглана. Бүх өгөгдөлд тохируулсан (хөндлөн баталгаажуулаагүй) загварын үр дүнг <a href="#tbl-emaillogmodel1" class="quarto-xref">Хүснэгт&nbsp;<span>26.3</span></a> хүснэгтээс харна уу. Логистик регрессийн загварыг дараах байдлаар бичнэ. Энд <span class="math inline">\(\hat{p}\)</span> нь цахим шуудан спам байх магадлалын үнэлгээ юм.</p>
 <p><strong>Жижиг загвар:</strong></p>
 <p><span class="math display">\[\log_e\bigg(\frac{\hat{p}}{1-\hat{p}}\bigg) =  -2.12 + -1.81 \times \texttt{to\_multiple}\]</span></p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-emaillogmodel1" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-emaillogmodel1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;26.3: The smaller model. Summary of a logistic model for predicting whether an email is spam based on only the predictor variable to_multiple. Each of the variables has its own coefficient estimate and p-value.
+Хүснэгт&nbsp;26.3: Жижиг загвар. Зөвхөн to_multiple таамаглагч хувьсагчид суурилан имэйл спам эсэхийг таамаглах логистик загварын нэгтгэл. Хувьсагч бүр өөрийн коэффициентийн үнэлгээ ба p-утгатай.
 </figcaption><div aria-describedby="tbl-emaillogmodel1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -904,15 +904,15 @@ Table&nbsp;26.3: The smaller model. Summary of a logistic model for predicting w
 </figure>
 </div>
 </div>
-<p>Хөндлөн баталгаажуулалтаар байгуулсан загвар бүрийн коэффициент бага зэрэг өөрчлөгдөх бөгөөд тусад нь үлдээсэн түүвэрт бие даасан таамаглал хийхэд тухайн загварыг ашиглана. Хөндлөн баталгаажуулалтын эхний түүврээс авсан загварыг <a href="#fig-emailCV1" class="quarto-xref">Figure&nbsp;<span>26.3</span></a> зурагт үзүүлжээ. Үүнийг <a href="#tbl-emaillogmodel1" class="quarto-xref">Table&nbsp;<span>26.3</span></a> хүснэгтийн коэффициентүүдтэй харьцуулж болно.</p>
+<p>Хөндлөн баталгаажуулалтаар байгуулсан загвар бүрийн коэффициент бага зэрэг өөрчлөгдөх бөгөөд тусад нь үлдээсэн түүвэрт бие даасан таамаглал хийхэд тухайн загварыг ашиглана. Хөндлөн баталгаажуулалтын эхний түүврээс авсан загварыг <a href="#fig-emailCV1" class="quarto-xref">Зураг&nbsp;<span>26.3</span></a> зурагт үзүүлжээ. Үүнийг <a href="#tbl-emaillogmodel1" class="quarto-xref">Хүснэгт&nbsp;<span>26.3</span></a> хүснэгтийн коэффициентүүдтэй харьцуулж болно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-emailCV1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The left panel shows the logistic model predicting the probability of an email being spam as a function of whether the email was sent to multiple individuals; the model was built using the red, green, and yellow triangular sections of the observed data. The right panel shows a confusion matrix of the predicted spam label crossed with the observed spam label for the set of observations in the blue triangular section of the observed data. Of the 83 spam emails, 80 were correctly classified as spam. Of the 897 non-spam emails, 143 were correctly classified as not spam. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-emailCV1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/emailCV1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;26.3: The smaller model. The coefficients are estimated using the least squares model on 3/4 of the data with a single predictor variable. Predictions are made on the remaining 1/4 of the observations. Note that the prediction error rate is quite high."><img src="images/emailCV1.png" class="img-fluid figure-img" style="width:90.0%" alt="The left panel shows the logistic model predicting the probability of an email being spam as a function of whether the email was sent to multiple individuals; the model was built using the red, green, and yellow triangular sections of the observed data. The right panel shows a confusion matrix of the predicted spam label crossed with the observed spam label for the set of observations in the blue triangular section of the observed data. Of the 83 spam emails, 80 were correctly classified as spam. Of the 897 non-spam emails, 143 were correctly classified as not spam. "></a>
+<a href="images/emailCV1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Зураг&nbsp;26.3: Жижиг загвар. Коэффициентүүдийг нэг таамаглагч хувьсагчтай өгөгдлийн 3/4 дээр хамгийн бага квадратын загвараар үнэлсэн. Таамаглалыг үлдсэн 1/4 ажиглалт дээр хийсэн. Таамаглалын алдааны түвшин нэлээд өндөр байгааг анхаараарай."><img src="images/emailCV1.png" class="img-fluid figure-img" style="width:90.0%" alt="The left panel shows the logistic model predicting the probability of an email being spam as a function of whether the email was sent to multiple individuals; the model was built using the red, green, and yellow triangular sections of the observed data. The right panel shows a confusion matrix of the predicted spam label crossed with the observed spam label for the set of observations in the blue triangular section of the observed data. Of the 83 spam emails, 80 were correctly classified as spam. Of the 897 non-spam emails, 143 were correctly classified as not spam. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-emailCV1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;26.3: The smaller model. The coefficients are estimated using the least squares model on 3/4 of the data with a single predictor variable. Predictions are made on the remaining 1/4 of the observations. Note that the prediction error rate is quite high.
+Зураг&nbsp;26.3: Жижиг загвар. Коэффициентүүдийг нэг таамаглагч хувьсагчтай өгөгдлийн 3/4 дээр хамгийн бага квадратын загвараар үнэлсэн. Таамаглалыг үлдсэн 1/4 ажиглалт дээр хийсэн. Таамаглалын алдааны түвшин нэлээд өндөр байгааг анхаараарай.
 </figcaption></figure>
 </div>
 </div>
@@ -920,7 +920,7 @@ Figure&nbsp;26.3: The smaller model. The coefficients are estimated using the le
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-email-spam" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-email-spam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;26.4: The smaller model. One quarter at a time, the data were removed from the model building, and whether the email was spam (TRUE) or not (FALSE) was predicted. The logistic regression model was fit independently of the removed emails. Only <code>to_multiple</code> is used to predict whether the email is spam. Because we used a cutoff designed to identify spam emails, the accuracy of the non-spam email predictions is very low. <code>spamTP</code> is the proportion of true spam emails that were predicted to be spam. <code>notspamTP</code> is the proportion of true not spam emails that were predicted to be not spam.
+Хүснэгт&nbsp;26.4: Жижиг загвар. Өгөгдлийг дөрөвний нэгээр нь загвар байгуулахаас хасаж, имэйл спам (TRUE) эсвэл спам биш (FALSE) эсэхийг таамагласан. Логистик регрессийн загварыг хасагдсан имэйлүүдээс хамааралгүйгээр тохируулсан. Имэйл спам эсэхийг таамаглахад зөвхөн <code>to_multiple</code>-ийг ашигласан. Спам имэйлийг илрүүлэхэд зориулсан таслалтыг ашигласан тул спам биш имэйлийн таамаглалын нарийвчлал маш бага. <code>spamTP</code> нь бодит спам имэйлүүдээс спам гэж таамагласан хэсгийн пропорц. <code>notspamTP</code> нь бодит спам биш имэйлүүдээс спам биш гэж таамагласан хэсгийн пропорц.
 </figcaption><div aria-describedby="tbl-email-spam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -967,8 +967,8 @@ Table&nbsp;26.4: The smaller model. One quarter at a time, the data were removed
 </figure>
 </div>
 </div>
-<p><code>email</code> өгөгдлийн багцад шуудангийн ойролцоогоор 90% нь спам биш, 10% нь спам тул бүгдийг нь спам биш гэж таамагласан загварын нийт ангиллын нарийвчлал 90% гарна. Спамыг илрүүлэх нь зорилго учраас спам шуудангийн хэдэн хувийг спам гэж зөв ангилсныг сонирхоно (<a href="#tbl-email-spam" class="quarto-xref">Table&nbsp;<span>26.4</span></a> хүснэгтийг үзнэ үү). Мөн логистик регрессийн загварт цахим шууданг спам гэж ангилах босго магадлалыг 10% гэж авна. Спамыг таних таамаглал сайн гарлаа. Үүний зэрэгцээ спам биш шуудангийн ихэнхийг спам гэж ангилсан нь таамаглах алгоритмын хувьд хүлээн зөвшөөрөхийн аргагүй. Загварт хувьсагч нэмснээр спам болон спам биш шууданг хоёуланг нь илүү сайн ангилж магадгүй.</p>
-<p>Том загварт <code>to_multiple</code>, <code>attach</code>, <code>winner</code>, <code>format</code>, <code>re_subj</code>, <code>exclaim_mess</code> болон <code>number</code> гэсэн долоон таамаглагчийг ашиглана. Бүх өгөгдөлд тохируулсан (хөндлөн баталгаажуулаагүй) загварын үр дүнг <a href="#tbl-emaillogmodel2" class="quarto-xref">Table&nbsp;<span>26.5</span></a> хүснэгтээс харна уу. Логистик регрессийн загварыг дараах байдлаар бичнэ. Энд <span class="math inline">\(\hat{p}\)</span> нь цахим шуудан спам байх магадлалын үнэлгээ юм.</p>
+<p><code>email</code> өгөгдлийн багцад шуудангийн ойролцоогоор 90% нь спам биш, 10% нь спам тул бүгдийг нь спам биш гэж таамагласан загварын нийт ангиллын нарийвчлал 90% гарна. Спамыг илрүүлэх нь зорилго учраас спам шуудангийн хэдэн хувийг спам гэж зөв ангилсныг сонирхоно (<a href="#tbl-email-spam" class="quarto-xref">Хүснэгт&nbsp;<span>26.4</span></a> хүснэгтийг үзнэ үү). Мөн логистик регрессийн загварт цахим шууданг спам гэж ангилах босго магадлалыг 10% гэж авна. Спамыг таних таамаглал сайн гарлаа. Үүний зэрэгцээ спам биш шуудангийн ихэнхийг спам гэж ангилсан нь таамаглах алгоритмын хувьд хүлээн зөвшөөрөхийн аргагүй. Загварт хувьсагч нэмснээр спам болон спам биш шууданг хоёуланг нь илүү сайн ангилж магадгүй.</p>
+<p>Том загварт <code>to_multiple</code>, <code>attach</code>, <code>winner</code>, <code>format</code>, <code>re_subj</code>, <code>exclaim_mess</code> болон <code>number</code> гэсэн долоон таамаглагчийг ашиглана. Бүх өгөгдөлд тохируулсан (хөндлөн баталгаажуулаагүй) загварын үр дүнг <a href="#tbl-emaillogmodel2" class="quarto-xref">Хүснэгт&nbsp;<span>26.5</span></a> хүснэгтээс харна уу. Логистик регрессийн загварыг дараах байдлаар бичнэ. Энд <span class="math inline">\(\hat{p}\)</span> нь цахим шуудан спам байх магадлалын үнэлгээ юм.</p>
 <p><strong>Том загвар:</strong></p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -980,7 +980,7 @@ Table&nbsp;26.4: The smaller model. One quarter at a time, the data were removed
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-emaillogmodel2" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-emaillogmodel2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;26.5: The larger model. Summary of a logistic model for predicting whether an email is spam based on the variables <code>to_multiple</code>, <code>attach</code>, <code>winner</code>, <code>format</code>, <code>re_subj</code>, <code>exclaim_mess</code>, and <code>number</code>. Each of the variables has its own coefficient estimate and p-value.
+Хүснэгт&nbsp;26.5: Том загвар. <code>to_multiple</code>, <code>attach</code>, <code>winner</code>, <code>format</code>, <code>re_subj</code>, <code>exclaim_mess</code>, <code>number</code> хувьсагчдад суурилан имэйл спам эсэхийг таамаглах логистик загварын нэгтгэл. Хувьсагч бүр өөрийн коэффициентийн үнэлгээ ба p-утгатай.
 </figcaption><div aria-describedby="tbl-emaillogmodel2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -1066,10 +1066,10 @@ Table&nbsp;26.5: The larger model. Summary of a logistic model for predicting wh
 <div class="cell-output-display">
 <div id="fig-emailCV2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The left panel shows the logistic model predicting the probability of an email being spam as a function of the email being sent to multiple recipients, number of attachments, using the word winner, format of HTML, RE in the subject line, number of exclamation points in the message, and the existence of a number in the email; the model was built using the red, green, and yellow triangular sections of the observed data. The right panel shows a confusion matrix of the predicted spam label crossed with the observed spam label for the set of observations in the blue triangular section of the observed data. Of the 97 spam emails, 73 were correctly classified as spam. Of the 883 non-spam emails, 688 were correctly classified as not spam. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-emailCV2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="images/emailCV2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;26.4: The larger model. The coefficients are estimated using the least squares model on 3/4 of the dataset with the seven specified predictor variables. Predictions are made on the remaining 1/4 of the observations. Note that the predictions are independent of the estimated model coefficients. The predictions are now much better for both the spam and the non-spam emails (than they were with a single predictor variable)."><img src="images/emailCV2.png" class="img-fluid figure-img" style="width:100.0%" alt="The left panel shows the logistic model predicting the probability of an email being spam as a function of the email being sent to multiple recipients, number of attachments, using the word winner, format of HTML, RE in the subject line, number of exclamation points in the message, and the existence of a number in the email; the model was built using the red, green, and yellow triangular sections of the observed data. The right panel shows a confusion matrix of the predicted spam label crossed with the observed spam label for the set of observations in the blue triangular section of the observed data. Of the 97 spam emails, 73 were correctly classified as spam. Of the 883 non-spam emails, 688 were correctly classified as not spam. "></a>
+<a href="images/emailCV2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Зураг&nbsp;26.4: Том загвар. Коэффициентүүдийг заасан долоон таамаглагч хувьсагчтай өгөгдлийн 3/4 дээр хамгийн бага квадратын загвараар үнэлсэн. Таамаглалыг үлдсэн 1/4 ажиглалт дээр хийсэн. Таамаглалууд үнэлсэн загварын коэффициентүүдээс хамааралгүй гэдгийг анхаараарай. Таамаглалууд спам болон спам биш имэйл аль алинд нь (нэг таамаглагч хувьсагчтай үеийнхээс) одоо хамаагүй сайн байна."><img src="images/emailCV2.png" class="img-fluid figure-img" style="width:100.0%" alt="The left panel shows the logistic model predicting the probability of an email being spam as a function of the email being sent to multiple recipients, number of attachments, using the word winner, format of HTML, RE in the subject line, number of exclamation points in the message, and the existence of a number in the email; the model was built using the red, green, and yellow triangular sections of the observed data. The right panel shows a confusion matrix of the predicted spam label crossed with the observed spam label for the set of observations in the blue triangular section of the observed data. Of the 97 spam emails, 73 were correctly classified as spam. Of the 883 non-spam emails, 688 were correctly classified as not spam. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-emailCV2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;26.4: The larger model. The coefficients are estimated using the least squares model on 3/4 of the dataset with the seven specified predictor variables. Predictions are made on the remaining 1/4 of the observations. Note that the predictions are independent of the estimated model coefficients. The predictions are now much better for both the spam and the non-spam emails (than they were with a single predictor variable).
+Зураг&nbsp;26.4: Том загвар. Коэффициентүүдийг заасан долоон таамаглагч хувьсагчтай өгөгдлийн 3/4 дээр хамгийн бага квадратын загвараар үнэлсэн. Таамаглалыг үлдсэн 1/4 ажиглалт дээр хийсэн. Таамаглалууд үнэлсэн загварын коэффициентүүдээс хамааралгүй гэдгийг анхаараарай. Таамаглалууд спам болон спам биш имэйл аль алинд нь (нэг таамаглагч хувьсагчтай үеийнхээс) одоо хамаагүй сайн байна.
 </figcaption></figure>
 </div>
 </div>
@@ -1077,7 +1077,7 @@ Figure&nbsp;26.4: The larger model. The coefficients are estimated using the lea
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-email-spam2" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-email-spam2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;26.6: The larger model. One quarter at a time, the data were removed from the model building, and whether the email was spam (TRUE) or not (FALSE) was predicted. The logistic regression model was fit independently of the removed emails. Now, the variables <code>to_multiple</code>, <code>attach</code>, <code>winner</code>, <code>format</code>, <code>re_subj</code>, <code>exclaim_mess</code>, and <code>number</code> are used to predict whether the email is spam. <code>spamTP</code> is the proportion of true spam emails that were predicted to be spam. <code>notspamTP</code> is the proportion of true not spam emails that were predicted to be not spam.’
+Хүснэгт&nbsp;26.6: Том загвар. Өгөгдлийг дөрөвний нэгээр нь загвар байгуулахаас хасаж, имэйл спам (TRUE) эсвэл спам биш (FALSE) эсэхийг таамагласан. Логистик регрессийн загварыг хасагдсан имэйлүүдээс хамааралгүйгээр тохируулсан. Одоо имэйл спам эсэхийг таамаглахад <code>to_multiple</code>, <code>attach</code>, <code>winner</code>, <code>format</code>, <code>re_subj</code>, <code>exclaim_mess</code>, <code>number</code> хувьсагчдыг ашигласан. <code>spamTP</code> нь бодит спам имэйлүүдээс спам гэж таамагласан хэсгийн пропорц. <code>notspamTP</code> нь бодит спам биш имэйлүүдээс спам биш гэж таамагласан хэсгийн пропорц.’
 </figcaption><div aria-describedby="tbl-email-spam2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -1124,20 +1124,20 @@ Table&nbsp;26.6: The larger model. One quarter at a time, the data were removed 
 </figure>
 </div>
 </div>
-<p>Таамагласанчлан, том загвар (<a href="#tbl-email-spam2" class="quarto-xref">Table&nbsp;<span>26.6</span></a> хүснэгтийг үзнэ үү) цахим шуудангийн шинжийг илүү нарийн тусгаснаар ангиллын таамаглалыг сайжруулжээ. Гэхдээ хувьсагч нэмэх бүрд таамаглал сайжрах албагүй. Корреляцтай эсвэл хэрэгтэй мэдээлэлгүй хувьсагчид ангиллыг үнэхээр таамагладаг хувьсагчдын дохиог бүдгэрүүлж болдог. Статистикийг цааш судлахдаа олон хувьсагчтай загвар болон хөндлөн баталгаажуулалтыг гүнзгийрүүлэн үзээрэй.</p>
+<p>Таамагласанчлан, том загвар (<a href="#tbl-email-spam2" class="quarto-xref">Хүснэгт&nbsp;<span>26.6</span></a> хүснэгтийг үзнэ үү) цахим шуудангийн шинжийг илүү нарийн тусгаснаар ангиллын таамаглалыг сайжруулжээ. Гэхдээ хувьсагч нэмэх бүрд таамаглал сайжрах албагүй. Корреляцтай эсвэл хэрэгтэй мэдээлэлгүй хувьсагчид ангиллыг үнэхээр таамагладаг хувьсагчдын дохиог бүдгэрүүлж болдог. Статистикийг цааш судлахдаа олон хувьсагчтай загвар болон хөндлөн баталгаажуулалтыг гүнзгийрүүлэн үзээрэй.</p>
 </section><section id="sec-chp27-review" class="level2" data-number="26.4"><h2 data-number="26.4" class="anchored" data-anchor-id="sec-chp27-review">
 <span class="header-section-number">26.4</span> Бүлгийн тойм</h2>
 <section id="хураангуй" class="level3" data-number="26.4.1"><h3 data-number="26.4.1" class="anchored" data-anchor-id="хураангуй">
 <span class="header-section-number">26.4.1</span> Хураангуй</h3>
-<p>Энэ номд статистикийн удиртгалыг орчин үеийн хандлагаар танилцууллаа. Эхэнд олон хувьсагчийн хоорондын хамаарлыг харуулах график аргуудыг үзсэн. Мөн хамаарлыг загвараар албан ёсоор илэрхийлсэн. <a href="#sec-inf-model-logistic" class="quarto-xref"><span>Chapter 26</span></a> хэсэгт үр дүн амжилт байх магадлалыг олон хувьсагчаар таамаглах загвараас статистик дүгнэлт хэрхэн хийхийг авч үзсэн. Судалгааны таамаглалын талаар дүгнэлт хийхэд туршилтын зохиомж чухал хэвээр байна. Хувьсамтгай чанар санамсаргүй түүвэрлэлт, санамсаргүй хуваарилалт зэрэг өөр өөр эх үүсвэрээс гарч болдгийг санаарай (<a href="data-design.html#fig-randsampValloc" class="quarto-xref">Figure&nbsp;<span>2.8</span></a> зургийг үзнэ үү).</p>
+<p>Энэ номд статистикийн удиртгалыг орчин үеийн хандлагаар танилцууллаа. Эхэнд олон хувьсагчийн хоорондын хамаарлыг харуулах график аргуудыг үзсэн. Мөн хамаарлыг загвараар албан ёсоор илэрхийлсэн. <a href="#sec-inf-model-logistic" class="quarto-xref"><span>Chapter 26</span></a> хэсэгт үр дүн амжилт байх магадлалыг олон хувьсагчаар таамаглах загвараас статистик дүгнэлт хэрхэн хийхийг авч үзсэн. Судалгааны таамаглалын талаар дүгнэлт хийхэд туршилтын зохиомж чухал хэвээр байна. Хувьсамтгай чанар санамсаргүй түүвэрлэлт, санамсаргүй хуваарилалт зэрэг өөр өөр эх үүсвэрээс гарч болдгийг санаарай (<a href="data-design.html#fig-randsampValloc" class="quarto-xref">Зураг&nbsp;<span>2.8</span></a> зургийг үзнэ үү).</p>
 <p>Энэ номд өөр өөр өгөгдлийн багцад хэрэглэж болох статистик шинжилгээний үндсэн ойлголтуудаас л үзлээ. Тухайлбал, бидний танилцуулсан шугаман загвар болон ерөнхийлсөн шугаман загвар тус бүрийг бие даасан хичээл эсвэл номоор дэлгэрүүлж болно. Шаталсан загвар, параметр тохируулах бусад арга (жишээлбэл, риж регресс эсвэл LASSO), олон хувьсагчтай загварт хэрэглэдэг ахисан шатны тооцооллын аргууд (хариу хувьсагчийг сэлгэх үү, нэг тайлбарлагчийг сэлгэх үү, эсвэл бүгдийг нь сэлгэх үү гэх мэт) энэ номын хүрээнээс гадуур юм. Энд үзсэн ойлголтуудыг эзэмшсэнээр статистик загварчлал, дүгнэлтийн ахисан шатанд шилжихэд бэлэн боллоо. Цаашдын судалгаанд тань амжилт хүсье!</p>
 </section><section id="нэр-томьёо" class="level3" data-number="26.4.2"><h3 data-number="26.4.2" class="anchored" data-anchor-id="нэр-томьёо">
 <span class="header-section-number">26.4.2</span> Нэр томьёо</h3>
-<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-26" class="quarto-xref">Table&nbsp;<span>26.7</span></a> хүснэгтэд үзүүлэв. Зарим нэр томьёоны утга тодорхойгүй байвал номын өмнөх хэсгээс тодорхойлолтыг нь дахин хараарай. Тэдгээрийг <strong>тод үсгээр</strong> тэмдэглэсэн тул олоход хялбар.</p>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-26" class="quarto-xref">Хүснэгт&nbsp;<span>26.7</span></a> хүснэгтэд үзүүлэв. Зарим нэр томьёоны утга тодорхойгүй байвал номын өмнөх хэсгээс тодорхойлолтыг нь дахин хараарай. Тэдгээрийг <strong>тод үсгээр</strong> тэмдэглэсэн тул олоход хялбар.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-terms-chp-26" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-26-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;26.7: Terms introduced in this chapter.
+Хүснэгт&nbsp;26.7: Энэ бүлэгт танилцуулсан нэр томьёонууд.
 </figcaption><div aria-describedby="tbl-terms-chp-26-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
@@ -1163,20 +1163,20 @@ Table&nbsp;26.7: Terms introduced in this chapter.
 <div class="exercises">
 <ol type="1">
 <li>
-<strong>Passing the driver’s test.</strong> A consulting company is hired to assess whether certain characteristics of a DMV (e.g., location, number of test takers, number of test givers, hours of operation, etc.) are associated with the pass rate of the driver’s test. The company is given information on 100 randomly selected DMVs across the country. For each DMV the annual driving test pass rate is recorded, along with other characteristics describing the DMV. Can logistic regression with multiple predictors be used to predict annual driving test pass rate for DMVs in this setting? Explain your reasoning.</li>
+<strong>Жолоочийн шалгалтад тэнцэх нь.</strong> Зөвлөх компанийг жолоочийн үнэмлэх олгох газрын (DMV) тодорхой шинж чанарууд (жишээ нь байршил, шалгалт өгөгчдийн тоо, шалгалт авагчдын тоо, ажиллах цаг гэх мэт) жолоочийн шалгалтын тэнцэлтийн хувьтай холбоотой эсэхийг үнэлэхээр хөлсөлжээ. Компанид улс даяар санамсаргүй сонгосон 100 DMV-ийн мэдээллийг өгсөн. DMV бүрийн хувьд жолоочийн шалгалтын жилийн тэнцэлтийн хувийг DMV-ийг тодорхойлох бусад шинж чанарын хамт бүртгэсэн. Энэ нөхцөлд олон таамаглагчтай логистик регрессийг DMV-ийн жилийн шалгалтын тэнцэлтийн хувийг таамаглахад ашиглаж болох уу? Үндэслэлээ тайлбарла.</li>
 </ol>
 <ol start="2" type="1">
 <li>
-<p><strong>Oceans and skin cancer.</strong> A researcher wants to investigate the relationship between living within 10 miles of an ocean for at least one year of life and developing skin cancer before the age of 50.</p>
+<p><strong>Далай ба арьсны хорт хавдар.</strong> Судлаач насан туршдаа дор хаяж нэг жил далайгаас 10 милийн дотор амьдарсан байх болон 50 насаа хүрэхээс өмнө арьсны хорт хавдар тусахын хоорондын хамаарлыг судлахыг хүсэж байна.</p>
 <ol type="a">
-<li><p>Explain why logistic regression can be used to study the relationship between these two binary variables? What is the technical assumption describing the relationship between the response (outcome) and explanatory (predictor) variables?</p></li>
-<li><p>What other methods covered in this text might be used to address the research question of interest? What advantages does logistic regression have over these methods?</p></li>
+<li><p>Яагаад эдгээр хоёр хоёртын хувьсагчийн хамаарлыг судлахад логистик регрессийг ашиглаж болохыг тайлбарла? Хариу (үр дүн) ба тайлбарлагч (таамаглагч) хувьсагчдын хамаарлыг тодорхойлдог техникийн таамаглал юу вэ?</p></li>
+<li><p>Энэ сурах бичигт тусгагдсан өөр ямар аргуудыг сонирхсон судалгааны асуултад хариулахад ашиглаж болох вэ? Логистик регресс эдгээр аргуудаас ямар давуу талтай вэ?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="3" type="1">
 <li>
-<p><strong>Marijuana use in college.</strong> Researchers studying whether the value systems of adolescents conflict with those of their parents asked 445 college students if they use marijuana. They also asked the students’ parents if they used marijuana when they were in college. Based on the regression output shown below for predicting student drug use from parent drug use, evaluate whether parents’ marijuana usage is a discernible predictor of their kids’ marijuana usage. State the hypotheses, the test statistics, the p-value, and the conclusion in context of the data and the research question.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <span class="citation" data-cites="Ellis:1979">(<a href="references.html#ref-Ellis:1979" role="doc-biblioref">Ellis and Stone 1979</a>)</span></p>
+<p><strong>Коллежид марихуан хэрэглэх нь.</strong> Өсвөр насныхны үнэт зүйлийн систем эцэг эхийнхтэйгээ зөрчилддөг эсэхийг судалж буй судлаачид 445 коллежийн оюутнаас марихуан хэрэглэдэг эсэхийг асуусан. Мөн оюутнуудын эцэг эхээс тэднийг коллежид байхдаа марихуан хэрэглэдэг байсан эсэхийг асуусан. Эцэг эхийн мансууруулах бодис хэрэглээнээс оюутны хэрэглээг таамаглах доорх регрессийн үр дүнд үндэслэн эцэг эхийн марихуан хэрэглээ нь хүүхдүүдийнх нь марихуан хэрэглээний ялгагдах таамаглагч мөн эсэхийг үнэл. Таамаглалууд, тестийн статистик, p-утга болон дүгнэлтийг өгөгдөл ба судалгааны асуултын контекстэд томьёол.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <span class="citation" data-cites="Ellis:1979">(<a href="references.html#ref-Ellis:1979" role="doc-biblioref">Ellis and Stone 1979</a>)</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed caption-top table-sm small">
@@ -1210,7 +1210,7 @@ Table&nbsp;26.7: Terms introduced in this chapter.
 </ol>
 <ol start="4" type="1">
 <li>
-<p><strong>Treating heart attacks.</strong> Researchers studying the effectiveness of Sulfinpyrazone in the prevention of sudden death after a heart attack conducted a randomized experiment on 1,475 patients. Based on the regression output shown below for predicting the outcome (<code>died</code> or <code>lived</code>, where success is defined as <code>lived</code>) from the treatment group (<code>control</code> and <code>treatment</code>), evaluate whether treatment group is a discernible predictor of the outcome. State the hypotheses, the test statistics, the p-value, and the conclusion in context of the data and the research question.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> <span class="citation" data-cites="Anturane:1980">(<a href="references.html#ref-Anturane:1980" role="doc-biblioref">Anturane Reinfarction Trial Research Group 1980</a>)</span></p>
+<p><strong>Зүрхний шигдээсийн эмчилгээ.</strong> Зүрхний шигдээсийн дараах гэнэтийн үхлээс сэргийлэхэд Сульфинпиразоны үр дүнтэй байдлыг судалж буй судлаачид 1,475 өвчтөн дээр санамсаргүйжүүлсэн туршилт явуулсан. Эмчилгээний бүлгээс (<code>control</code> ба <code>treatment</code>) үр дүнг (<code>died</code> эсвэл <code>lived</code>, энд амжилтыг <code>lived</code> гэж тодорхойлсон) таамаглах доорх регрессийн үр дүнд үндэслэн эмчилгээний бүлэг нь үр дүнгийн ялгагдах таамаглагч мөн эсэхийг үнэл. Таамаглалууд, тестийн статистик, p-утга болон дүгнэлтийг өгөгдөл ба судалгааны асуултын контекстэд томьёол.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> <span class="citation" data-cites="Anturane:1980">(<a href="references.html#ref-Anturane:1980" role="doc-biblioref">Anturane Reinfarction Trial Research Group 1980</a>)</span></p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed caption-top table-sm small">
@@ -1244,7 +1244,7 @@ Table&nbsp;26.7: Terms introduced in this chapter.
 </ol>
 <ol start="5" type="1">
 <li>
-<p><strong>Possum classification, cross-validation.</strong> The common brushtail possum of the Australia region is a bit cuter than its distant cousin, the American opossum. We consider 104 brushtail possums from two regions in Australia, where the possums may be considered a random sample from the population. The first region is Victoria, which is in the eastern half of Australia and traverses the southern coast. The second region consists of New South Wales and Queensland, which make up eastern and northeastern Australia. We use logistic regression to differentiate between possums in these two regions. The outcome variable, called <code>pop</code>, takes value 1 when a possum is from Victoria and 0 when it is from New South Wales or Queensland.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p><strong>Поссумыг ангилах нь, хөндлөн баталгаажуулалт.</strong> Австралийн нийтлэг сойз сүүлт поссум нь алс холын хамаатан болох Америкийн опоссумаас арай хөөрхөн. Бид Австралийн хоёр бүс нутгийн 104 сойз сүүлт поссумыг авч үзэх бөгөөд эдгээр поссумыг популяциас авсан санамсаргүй түүвэр гэж үзэж болно. Эхний бүс нь Австралийн зүүн хагаст оршиж, өмнөд эргийг дамнан сунаж тогтсон Виктория юм. Хоёр дахь бүс нь Австралийн зүүн болон зүүн хойд хэсгийг бүрдүүлдэг Шинэ Өмнөд Уэльс ба Квинсленд юм. Бид логистик регрессээр эдгээр хоёр бүс нутгийн поссумуудыг ялгана. <code>pop</code> нэртэй үр дүнгийн хувьсагч нь поссум Викториагаас бол 1, Шинэ Өмнөд Уэльс эсвэл Квинслендээс бол 0 утга авна.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
 <div class="quarto-layout-panel" data-layout="[0.49, -0.02, 0.49]">
 <div class="quarto-layout-row quarto-layout-valign-top">
 <div id="smaller" class="quarto-layout-cell" style="flex-basis: 49.0%;justify-content: flex-start;">
@@ -1279,15 +1279,15 @@ Table&nbsp;26.7: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>How many observations are in Fold2? Use the model with only tail length as a predictor variable. Of the observations in Fold2, how many of them were correctly predicted to be from Victoria? How many of them were incorrectly predicted to be from Victoria?</p></li>
-<li><p>How many observations are used to build the model which predicts for the observations in Fold2?</p></li>
-<li><p>For one of the cross-validation folds, how many coefficients were estimated for the model which uses tail length as a predictor? For one of the cross-validation folds, how many coefficients were estimated for the model which uses total length and sex as predictors?</p></li>
+<li><p>2-р хэсэгт (Fold2) хэдэн ажиглалт байна вэ? Зөвхөн сүүлний уртыг таамаглагч хувьсагчаар ашигласан загварыг ашигла. Fold2-ын ажиглалтуудаас хэд нь Викториагаас гэж зөв таамаглагдсан бэ? Хэд нь Викториагаас гэж буруу таамаглагдсан бэ?</p></li>
+<li><p>Fold2-ын ажиглалтуудыг таамагладаг загварыг байгуулахад хэдэн ажиглалт ашигласан бэ?</p></li>
+<li><p>Хөндлөн баталгаажуулалтын нэг хэсэгт сүүлний уртыг таамаглагчаар ашигласан загварт хэдэн коэффициент үнэлэгдсэн бэ? Хөндлөн баталгаажуулалтын нэг хэсэгт нийт урт ба хүйсийг таамаглагчаар ашигласан загварт хэдэн коэффициент үнэлэгдсэн бэ?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="6" type="1">
 <li>
-<p><strong>Premature babies, cross-validation.</strong> US Department of Health and Human Services, Centers for Disease Control and Prevention collect information on births recorded in the country. The data used here are a random sample of 1000 births from 2014 (with some rows removed due to missing data). We use logistic regression to model whether the baby is premature from various explanatory variables.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
+<p><strong>Дутуу төрсөн нярай, хөндлөн баталгаажуулалт.</strong> АНУ-ын Эрүүл мэнд, хүний үйлчилгээний яам, Өвчний хяналт, урьдчилан сэргийлэх төвүүд улсад бүртгэгдсэн төрөлтийн мэдээллийг цуглуулдаг. Энд ашигласан өгөгдөл нь 2014 оны 1000 төрөлтийн санамсаргүй түүвэр бөгөөд (алдагдсан өгөгдлөөс болж зарим мөрийг хассан). Бид төрөл бүрийн тайлбарлагч хувьсагчаас нярай дутуу төрсөн эсэхийг логистик регрессээр загварчилна.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
 <div class="quarto-layout-panel" data-layout="[0.49, -0.02, 0.49]">
 <div class="quarto-layout-row quarto-layout-valign-bottom">
 <div id="larger" class="quarto-layout-cell" style="flex-basis: 49.0%;justify-content: flex-start;">
@@ -1332,16 +1332,16 @@ Table&nbsp;26.7: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>How many observations are in Fold2? Use the model with only <code>weight</code> and <code>mature</code> as predictor variables. Of the observations in Fold2, how many of them were correctly predicted to be premature? How many of them were incorrectly predicted to be premature?</p></li>
-<li><p>How many observations are used to build the model which predicts for the observations in Fold2?</p></li>
-<li><p>In the original dataset, are most of the births premature or full term? Explain.</p></li>
-<li><p>For one of the cross-validation folds, how many coefficients were estimated for the model which uses <code>mage</code>, <code>weight</code>, <code>mature</code>, <code>visits</code>, <code>gained</code>, and <code>habit</code> as predictors? For one of the cross-validation folds, how many coefficients were estimated for the model which uses <code>weight</code> and <code>mature</code> as predictors?</p></li>
+<li><p>2-р хэсэгт (Fold2) хэдэн ажиглалт байна вэ? Зөвхөн <code>weight</code> ба <code>mature</code>-ийг таамаглагч хувьсагчаар ашигласан загварыг ашигла. Fold2-ын ажиглалтуудаас хэд нь дутуу төрсөн гэж зөв таамаглагдсан бэ? Хэд нь дутуу төрсөн гэж буруу таамаглагдсан бэ?</p></li>
+<li><p>Fold2-ын ажиглалтуудыг таамагладаг загварыг байгуулахад хэдэн ажиглалт ашигласан бэ?</p></li>
+<li><p>Анхны өгөгдөлд төрөлтүүдийн дийлэнх нь дутуу уу, хугацаандаа юу? Тайлбарла.</p></li>
+<li><p>Хөндлөн баталгаажуулалтын нэг хэсэгт <code>mage</code>, <code>weight</code>, <code>mature</code>, <code>visits</code>, <code>gained</code>, <code>habit</code>-ийг таамаглагчаар ашигласан загварт хэдэн коэффициент үнэлэгдсэн бэ? Хөндлөн баталгаажуулалтын нэг хэсэгт <code>weight</code> ба <code>mature</code>-ийг таамаглагчаар ашигласан загварт хэдэн коэффициент үнэлэгдсэн бэ?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="7" type="1">
 <li>
-<p><strong>Possum classification, cross-validation to choose model.</strong> In this exercise we consider 104 brushtail possums from two regions in Australia (the first region is Victoria and the second is New South Wales and Queensland), where the possums may be considered a random sample from the population. We use logistic regression to classify the possums into the two regions. The outcome variable, called <code>pop</code>, takes value 1 when a possum is from Victoria and 0 when it is from New South Wales or Queensland.</p>
+<p><strong>Поссумыг ангилах нь, загвар сонгох хөндлөн баталгаажуулалт.</strong> Энэ бодлогод Австралийн хоёр бүс нутгийн (эхний бүс нь Виктория, хоёр дахь нь Шинэ Өмнөд Уэльс ба Квинсленд) 104 сойз сүүлт поссумыг авч үзэх бөгөөд эдгээр поссумыг популяциас авсан санамсаргүй түүвэр гэж үзэж болно. Бид логистик регрессээр поссумуудыг хоёр бүс нутагт ангилна. <code>pop</code> нэртэй үр дүнгийн хувьсагч нь поссум Викториагаас бол 1, Шинэ Өмнөд Уэльс эсвэл Квинслендээс бол 0 утга авна.</p>
 <div class="quarto-layout-panel" data-layout="[0.49, -0.02, 0.49]">
 <div class="quarto-layout-row quarto-layout-valign-top">
 <div id="smaller" class="quarto-layout-cell" style="flex-basis: 49.0%;justify-content: flex-start;">
@@ -1376,16 +1376,16 @@ Table&nbsp;26.7: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>For the model with tail length, how many of the observations were correctly classified? What proportion of the observations were correctly classified?</p></li>
-<li><p>For the model with total length and sex, how many of the observations were correctly classified? What proportion of the observations were correctly classified?</p></li>
-<li><p>If you have to choose between using only tail length as a predictor versus using total length and sex as predictors (for classification into region), which model would you choose? Explain.</p></li>
-<li><p>Given the predictions above, what third model might be preferable to either of the models above? Explain.</p></li>
+<li><p>Сүүлний уртын загварын хувьд хэдэн ажиглалт зөв ангилагдсан бэ? Ажиглалтуудын хэдэн хувь нь зөв ангилагдсан бэ?</p></li>
+<li><p>Нийт урт ба хүйсийн загварын хувьд хэдэн ажиглалт зөв ангилагдсан бэ? Ажиглалтуудын хэдэн хувь нь зөв ангилагдсан бэ?</p></li>
+<li><p>Хэрэв (бүс нутагт ангилахын тулд) зөвхөн сүүлний уртыг таамаглагчаар ашиглах эсвэл нийт урт ба хүйсийг таамаглагчаар ашиглахын аль нэгийг сонгох шаардлагатай бол аль загварыг сонгох вэ? Тайлбарла.</p></li>
+<li><p>Дээрх таамаглалуудыг харгалзан дээрх хоёр загварын аль алинаас илүү байж болох гурав дахь загвар юу вэ? Тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="8" type="1">
 <li>
-<p><strong>Premature babies, cross-validation to choose model.</strong> US Department of Health and Human Services, Centers for Disease Control and Prevention collect information on births recorded in the country. The data used here are a random sample of 1000 births from 2014 (with some rows removed due to missing data). We use logistic regression to model whether the baby is premature from various explanatory variables. <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
+<p><strong>Дутуу төрсөн нярай, загвар сонгох хөндлөн баталгаажуулалт.</strong> АНУ-ын Эрүүл мэнд, хүний үйлчилгээний яам, Өвчний хяналт, урьдчилан сэргийлэх төвүүд улсад бүртгэгдсэн төрөлтийн мэдээллийг цуглуулдаг. Энд ашигласан өгөгдөл нь 2014 оны 1000 төрөлтийн санамсаргүй түүвэр бөгөөд (алдагдсан өгөгдлөөс болж зарим мөрийг хассан). Бид төрөл бүрийн тайлбарлагч хувьсагчаас нярай дутуу төрсөн эсэхийг логистик регрессээр загварчилна. <span class="citation" data-cites="data:births14">(<a href="references.html#ref-data:births14" role="doc-biblioref">ICPSR 2014</a>)</span></p>
 <div class="quarto-layout-panel" data-layout="[0.49, -0.02, 0.49]">
 <div class="quarto-layout-row quarto-layout-valign-bottom">
 <div id="larger" class="quarto-layout-cell" style="flex-basis: 49.0%;justify-content: flex-start;">
@@ -1430,9 +1430,9 @@ Table&nbsp;26.7: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>For the model with 6 predictors, how many of the observations were correctly classified? What proportion of the observations were correctly classified?</p></li>
-<li><p>For the model with 2 predictors, how many of the observations were correctly classified? What proportion of the observations were correctly classified?</p></li>
-<li><p>If you have to choose between the model with 6 predictors and the model with 2 predictors (for predicting whether a baby will be premature), which model would you choose? Explain.</p></li>
+<li><p>6 таамаглагчтай загварын хувьд хэдэн ажиглалт зөв ангилагдсан бэ? Ажиглалтуудын хэдэн хувь нь зөв ангилагдсан бэ?</p></li>
+<li><p>2 таамаглагчтай загварын хувьд хэдэн ажиглалт зөв ангилагдсан бэ? Ажиглалтуудын хэдэн хувь нь зөв ангилагдсан бэ?</p></li>
+<li><p>Хэрэв (нярай дутуу төрөх эсэхийг таамаглахын тулд) 6 таамаглагчтай загвар ба 2 таамаглагчтай загварын аль нэгийг сонгох шаардлагатай бол аль загварыг сонгох вэ? Тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
@@ -1452,10 +1452,10 @@ ICPSR. 2014. <em>United States Department of Health and Human Services. Centers 
 </div>
 </section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><hr>
 <ol>
-<li id="fn1"><p>The <a href="http://openintrostat.github.io/openintro/reference/drug_use.html"><code>drug_use</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>The <a href="http://openintrostat.github.io/openintro/reference/sulphinpyrazone.html"><code>sulphinpyrazone</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>The <a href="http://openintrostat.github.io/openintro/reference/possum.html"><code>possum</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>The <a href="http://openintrostat.github.io/openintro/reference/births14.html"><code>births14</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p><a href="http://openintrostat.github.io/openintro/reference/drug_use.html"><code>drug_use</code></a> өгөгдлийг энэ бодлогод ашигласан бөгөөд <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="http://openintrostat.github.io/openintro/reference/sulphinpyrazone.html"><code>sulphinpyrazone</code></a> өгөгдлийг энэ бодлогод ашигласан бөгөөд <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="http://openintrostat.github.io/openintro/reference/possum.html"><code>possum</code></a> өгөгдлийг энэ бодлогод ашигласан бөгөөд <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="http://openintrostat.github.io/openintro/reference/births14.html"><code>births14</code></a> өгөгдлийг энэ бодлогод ашигласан бөгөөд <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцаас олж болно.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

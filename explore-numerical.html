@@ -646,40 +646,40 @@ window.Quarto = {
 </div>
 <p><code>loan50</code> багцын 50 зээл тус бүрийн хэмжээг илэрхийлдэг <code>loan_amount</code> хувьсагчийг авч үзье.</p>
 <p>Хоёр зээлийн хэмжээний тоон ялгааг авч үзэх нь утга учиртай тул энэ нь тоон хувьсагч юм. Харин утасны бүсийн код, шуудангийн код нь ангиллын хувьсагчид юм.</p>
-<p>Энэ бүлгийн турш <a href="data-hello.html#sec-data-basics" class="quarto-xref"><span>Section 1.2</span></a> хэсэгт танилцуулсан <code>loan50</code>, <code>county</code> өгөгдлийн багцад тоон аргуудыг хэрэглэнэ. Тухайн багцын хувьсагчдыг эргэн харах бол <a href="data-hello.html#tbl-loan-50-variables" class="quarto-xref">Table&nbsp;<span>1.4</span></a> болон <a href="data-hello.html#tbl-county-variables" class="quarto-xref">Table&nbsp;<span>1.6</span></a> хүснэгтийг үзнэ үү.</p>
+<p>Энэ бүлгийн турш <a href="data-hello.html#sec-data-basics" class="quarto-xref"><span>Section 1.2</span></a> хэсэгт танилцуулсан <code>loan50</code>, <code>county</code> өгөгдлийн багцад тоон аргуудыг хэрэглэнэ. Тухайн багцын хувьсагчдыг эргэн харах бол <a href="data-hello.html#tbl-loan-50-variables" class="quarto-xref">Хүснэгт&nbsp;<span>1.4</span></a> болон <a href="data-hello.html#tbl-county-variables" class="quarto-xref">Хүснэгт&nbsp;<span>1.6</span></a> хүснэгтийг үзнэ үү.</p>
 <div class="data">
 <p><a href="http://openintrostat.github.io/usdata/reference/county.html"><code>county</code></a> өгөгдөл R-ийн <a href="http://openintrostat.github.io/usdata"><strong>usdata</strong></a> багцад, <a href="http://openintrostat.github.io/openintro/reference/loan50.html"><code>loan50</code></a> өгөгдөл R-ийн <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> багцад бий.</p>
 </div>
 <section id="sec-scatterplots" class="level2" data-number="5.1"><h2 data-number="5.1" class="anchored" data-anchor-id="sec-scatterplots">
 <span class="header-section-number">5.1</span> Хос өгөгдлийн цэгэн график</h2>
-<p><strong>Цэгэн график</strong> нь хоёр тоон хувьсагчийн өгөгдлийг тохиолдол бүрээр харуулна. <a href="data-hello.html#fig-county-multi-unit-homeownership" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> зурагт <code>county</code> багцын сууц өмчлөлийн түвшин болон олон айлын барилгад (жишээлбэл, орон сууцны барилга) байрлах сууцны эзлэх хувийн хамаарлыг цэгэн графикаар судалсан. <a href="#fig-loan50-amount-income" class="quarto-xref">Figure&nbsp;<span>5.1</span></a> зурагт <code>loan50</code> өгөгдлийн багц дахь зээлдэгчийн нийт орлого <code>total_income</code> болон авсан зээлийн хэмжээ <code>loan_amount</code> хоёрыг харьцуулсан өөр нэг цэгэн график байна. Цэгэн графикийн цэг бүр нэг тохиолдлыг төлөөлнө. <code>loan50</code> багцад 50 тохиолдол байгаа тул <a href="#fig-loan50-amount-income" class="quarto-xref">Figure&nbsp;<span>5.1</span></a> зурагт 50 цэг байна.</p>
+<p><strong>Цэгэн график</strong> нь хоёр тоон хувьсагчийн өгөгдлийг тохиолдол бүрээр харуулна. <a href="data-hello.html#fig-county-multi-unit-homeownership" class="quarto-xref">Зураг&nbsp;<span>1.2</span></a> зурагт <code>county</code> багцын сууц өмчлөлийн түвшин болон олон айлын барилгад (жишээлбэл, орон сууцны барилга) байрлах сууцны эзлэх хувийн хамаарлыг цэгэн графикаар судалсан. <a href="#fig-loan50-amount-income" class="quarto-xref">Зураг&nbsp;<span>5.1</span></a> зурагт <code>loan50</code> өгөгдлийн багц дахь зээлдэгчийн нийт орлого <code>total_income</code> болон авсан зээлийн хэмжээ <code>loan_amount</code> хоёрыг харьцуулсан өөр нэг цэгэн график байна. Цэгэн графикийн цэг бүр нэг тохиолдлыг төлөөлнө. <code>loan50</code> багцад 50 тохиолдол байгаа тул <a href="#fig-loan50-amount-income" class="quarto-xref">Зураг&nbsp;<span>5.1</span></a> зурагт 50 цэг байна.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-loan50-amount-income" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatterplot with total income on the x-axis and loan amount on the y-axis. The relationship is moderately positive. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-loan50-amount-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-loan50-amount-income-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;5.1: A scatterplot of loan amount versus total income for the loan50 dataset."><img src="explore-numerical_files/figure-html/fig-loan50-amount-income-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A scatterplot with total income on the x-axis and loan amount on the y-axis. The relationship is moderately positive. "></a>
+<a href="explore-numerical_files/figure-html/fig-loan50-amount-income-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Зураг&nbsp;5.1: loan50 өгөгдлийн багцын зээлийн хэмжээ ба нийт орлогын сарнилын диаграмм."><img src="explore-numerical_files/figure-html/fig-loan50-amount-income-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A scatterplot with total income on the x-axis and loan amount on the y-axis. The relationship is moderately positive. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-loan50-amount-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.1: A scatterplot of loan amount versus total income for the <code>loan50</code> dataset.
+Зураг&nbsp;5.1: <code>loan50</code> өгөгдлийн багцын зээлийн хэмжээ ба нийт орлогын сарнилын диаграмм.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p><a href="#fig-loan50-amount-income" class="quarto-xref">Figure&nbsp;<span>5.1</span></a> зургийн зүүн талд $100,000-аас бага орлоготой олон зээлдэгч, харин $250,000-аас дээш орлоготой цөөн зээлдэгч байгааг харж болно.</p>
+<p><a href="#fig-loan50-amount-income" class="quarto-xref">Зураг&nbsp;<span>5.1</span></a> зургийн зүүн талд $100,000-аас бага орлоготой олон зээлдэгч, харин $250,000-аас дээш орлоготой цөөн зээлдэгч байгааг харж болно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-median-hh-income-poverty" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatterplot with poverty rate on the x-axis and median household income on the y-axis. The relationship is negative and curvilinear. The bulk of the points fall with a poverty rate of 10% to 20% and a median household income of $25K to $75K. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-median-hh-income-poverty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-median-hh-income-poverty-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;5.2: A scatterplot of the median household income against the poverty rate for the county dataset. Data are from 2017. A statistical model has also been fit to the data and is shown as a dashed line."><img src="explore-numerical_files/figure-html/fig-median-hh-income-poverty-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A scatterplot with poverty rate on the x-axis and median household income on the y-axis. The relationship is negative and curvilinear. The bulk of the points fall with a poverty rate of 10% to 20% and a median household income of $25K to $75K. "></a>
+<a href="explore-numerical_files/figure-html/fig-median-hh-income-poverty-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Зураг&nbsp;5.2: county өгөгдлийн багцын өрхийн орлогын медиан ба ядуурлын түвшний сарнилын диаграмм. Өгөгдөл 2017 оных. Өгөгдөлд статистик загвар тохируулсан бөгөөд тасархай шугамаар харуулсан."><img src="explore-numerical_files/figure-html/fig-median-hh-income-poverty-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A scatterplot with poverty rate on the x-axis and median household income on the y-axis. The relationship is negative and curvilinear. The bulk of the points fall with a poverty rate of 10% to 20% and a median household income of $25K to $75K. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-median-hh-income-poverty-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.2: A scatterplot of the median household income against the poverty rate for the <code>county</code> dataset. Data are from 2017. A statistical model has also been fit to the data and is shown as a dashed line.
+Зураг&nbsp;5.2: <code>county</code> өгөгдлийн багцын өрхийн орлогын медиан ба ядуурлын түвшний сарнилын диаграмм. Өгөгдөл 2017 оных. Өгөгдөлд статистик загвар тохируулсан бөгөөд тасархай шугамаар харуулсан.
 </figcaption></figure>
 </div>
 </div>
 </div>
 <div class="workedexample">
-<p><a href="#fig-median-hh-income-poverty" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> зурагт АНУ-ын 3142 тойргийн өрхийн медиан орлого болон ядуурлын түвшнийг дүрсэлжээ. Эдгээр хувьсагчийн хамаарлын талаар юу хэлж болох вэ?</p>
+<p><a href="#fig-median-hh-income-poverty" class="quarto-xref">Зураг&nbsp;<span>5.2</span></a> зурагт АНУ-ын 3142 тойргийн өрхийн медиан орлого болон ядуурлын түвшнийг дүрсэлжээ. Эдгээр хувьсагчийн хамаарлын талаар юу хэлж болох вэ?</p>
 <hr>
 <p>Тасархай шугамаар тодруулснаар хамаарал нь <strong>шугаман бус</strong> байна. Өмнө үзсэн цэгэн графикт хандлага бараг муруйгаагүй нь үүнээс ялгаатай.</p>
 </div>
@@ -691,21 +691,21 @@ Figure&nbsp;5.2: A scatterplot of the median household income against the povert
 </div>
 </section><section id="sec-dotplots" class="level2" data-number="5.2"><h2 data-number="5.2" class="anchored" data-anchor-id="sec-dotplots">
 <span class="header-section-number">5.2</span> Цэгийн диаграм ба дундаж</h2>
-<p>Заримдаа ганц хувьсагчийн тархалтыг сонирхдог. Ийм тохиолдолд цэгийн диаграм нь хамгийн энгийн дүрслэл юм. <strong>Цэгийн диаграм</strong> гэдэг нь нэг хувьсагчийн цэгэн график юм. 50 зээлийн хүүг ашигласан жишээг <a href="#fig-loan-int-rate-dotplot" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> зурагт үзүүлэв.</p>
+<p>Заримдаа ганц хувьсагчийн тархалтыг сонирхдог. Ийм тохиолдолд цэгийн диаграм нь хамгийн энгийн дүрслэл юм. <strong>Цэгийн диаграм</strong> гэдэг нь нэг хувьсагчийн цэгэн график юм. 50 зээлийн хүүг ашигласан жишээг <a href="#fig-loan-int-rate-dotplot" class="quarto-xref">Зураг&nbsp;<span>5.3</span></a> зурагт үзүүлэв.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-loan-int-rate-dotplot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A dot plot of interest rate (ranging from about 5% to 25%). The distribution is right skewed, and the mean is shown at an interest rate of about 11%. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-loan-int-rate-dotplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-loan-int-rate-dotplot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;5.3: A dot plot of interest rate for the loan50 dataset. The rates have been rounded to the nearest percent in this plot, and the distribution’s mean is shown as a red triangle."><img src="explore-numerical_files/figure-html/fig-loan-int-rate-dotplot-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A dot plot of interest rate (ranging from about 5% to 25%). The distribution is right skewed, and the mean is shown at an interest rate of about 11%. "></a>
+<a href="explore-numerical_files/figure-html/fig-loan-int-rate-dotplot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Зураг&nbsp;5.3: loan50 өгөгдлийн багцын хүүгийн түвшний цэгэн диаграмм. Энэ графикт хүүгийн түвшнийг хамгийн ойр бүхэл хувь хүртэл бөөрөнхийлсөн бөгөөд тархалтын дунджийг улаан гурвалжингаар харуулсан."><img src="explore-numerical_files/figure-html/fig-loan-int-rate-dotplot-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A dot plot of interest rate (ranging from about 5% to 25%). The distribution is right skewed, and the mean is shown at an interest rate of about 11%. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-loan-int-rate-dotplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.3: A dot plot of interest rate for the <code>loan50</code> dataset. The rates have been rounded to the nearest percent in this plot, and the distribution’s mean is shown as a red triangle.
+Зураг&nbsp;5.3: <code>loan50</code> өгөгдлийн багцын хүүгийн түвшний цэгэн диаграмм. Энэ графикт хүүгийн түвшнийг хамгийн ойр бүхэл хувь хүртэл бөөрөнхийлсөн бөгөөд тархалтын дунджийг улаан гурвалжингаар харуулсан.
 </figcaption></figure>
 </div>
 </div>
 </div>
 <p>Өгөгдлийн <strong>тархалтын</strong> төвийг хэмжих түгээмэл арга нь <strong>арифметик дундаж</strong> буюу <strong>дундаж</strong> юм. Зээлийн дундаж хүүг олохын тулд бүх хүүг нэмж, ажиглалтын тоонд хуваана.</p>
-<p>Түүврийн дунджийг ихэвчлэн <span class="math inline">\(\bar{x}.\)</span> гэж тэмдэглэнэ. <span class="math inline">\(x\)</span> үсэг судалж буй хувьсагчийг ерөнхийд нь тэмдэглэж байгаа бөгөөд <span class="math inline">\(x\)</span>-ийн дээрх зураас дундаж хүүг авч үзэж байгааг илэрхийлнэ. Эдгээр 50 зээлийн дундаж хүү 11.57% байна. Дунджийг тархалтын тэнцвэрийн цэг гэж төсөөлөхөд тустай. Үүнийг <a href="#fig-loan-int-rate-dotplot" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> зурагт гурвалжнаар тэмдэглэжээ.</p>
+<p>Түүврийн дунджийг ихэвчлэн <span class="math inline">\(\bar{x}.\)</span> гэж тэмдэглэнэ. <span class="math inline">\(x\)</span> үсэг судалж буй хувьсагчийг ерөнхийд нь тэмдэглэж байгаа бөгөөд <span class="math inline">\(x\)</span>-ийн дээрх зураас дундаж хүүг авч үзэж байгааг илэрхийлнэ. Эдгээр 50 зээлийн дундаж хүү 11.57% байна. Дунджийг тархалтын тэнцвэрийн цэг гэж төсөөлөхөд тустай. Үүнийг <a href="#fig-loan-int-rate-dotplot" class="quarto-xref">Зураг&nbsp;<span>5.3</span></a> зурагт гурвалжнаар тэмдэглэжээ.</p>
 <div class="important">
 <p><strong>Дундаж.</strong></p>
 <p>Ажиглагдсан утгуудын нийлбэрийг ажиглалтын тоонд хувааж түүврийн дунджийг тооцно.</p>
@@ -726,11 +726,11 @@ Figure&nbsp;5.3: A dot plot of interest rate for the <code>loan50</code> dataset
 <hr>
 <p>Түүврийн дундаж 11.57 нь <span class="math inline">\(\mu_x.\)</span>-ийн ойролцоо үнэлгээ юм. Энэ утга нь судалж буй эх олонлогийн бүх зээлийн дундаж хүүг нэг тоогоор илэрхийлсэн бидний хамгийн сайн <strong>цэгэн үнэлгээ</strong> болно. <a href="foundations-randomization.html" class="quarto-xref"><span>Chapter 11</span></a> хэсгээс эхлэн түүврийн дундаж зэрэг цэгэн үнэлгээний нарийвчлалыг тодорхойлох аргыг үзнэ. Том түүвэрт үндэслэсэн цэгэн үнэлгээ жижиг түүврийнхээс илүү нарийвчлалтай байх хандлагатай.</p>
 </div>
-<p>Дундаж нь хэмжигдэхүүнийг тайлбарлах, харьцуулахад хялбар нэгжид шилжүүлэх боломж олгодог. Багтрааны сэдрэлийг эмчлэхэд шинэ эм стандарт эмээс илүү үр нөлөөтэй эсэхийг мэдэхийг хүсэж байна гэж бодъё. Насанд хүрсэн 1,500 хүнийг туршилтад хамруулж, 500 хүнд шинэ эм, хяналтын бүлгийн 1000 хүнд стандарт эм өгчээ. Туршилтын үр дүнг <a href="#tbl-drug-asthma-results" class="quarto-xref">Table&nbsp;<span>5.1</span></a> хүснэгтэд хураангуйлжээ.</p>
+<p>Дундаж нь хэмжигдэхүүнийг тайлбарлах, харьцуулахад хялбар нэгжид шилжүүлэх боломж олгодог. Багтрааны сэдрэлийг эмчлэхэд шинэ эм стандарт эмээс илүү үр нөлөөтэй эсэхийг мэдэхийг хүсэж байна гэж бодъё. Насанд хүрсэн 1,500 хүнийг туршилтад хамруулж, 500 хүнд шинэ эм, хяналтын бүлгийн 1000 хүнд стандарт эм өгчээ. Туршилтын үр дүнг <a href="#tbl-drug-asthma-results" class="quarto-xref">Хүснэгт&nbsp;<span>5.1</span></a> хүснэгтэд хураангуйлжээ.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-drug-asthma-results" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-drug-asthma-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.1: Results of a trial of 1500 adults that suffer from asthma.
+Хүснэгт&nbsp;5.1: Астма өвчтэй 1500 насанд хүрэгчийн туршилтын үр дүн.
 </figcaption><div aria-describedby="tbl-drug-asthma-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -779,11 +779,11 @@ Table&nbsp;5.1: Results of a trial of 1500 adults that suffer from asthma.
 </div>
 </section><section id="sec-histograms" class="level2" data-number="5.3"><h2 data-number="5.3" class="anchored" data-anchor-id="sec-histograms">
 <span class="header-section-number">5.3</span> Гистограмм ба тархалтын хэлбэр</h2>
-<p>Цэгийн диаграм ажиглалт бүрийн яг утгыг харуулдаг. Жижиг өгөгдлийн багцад тустай ч том түүвэрт уншихад бэрх болж болно. Ажиглалт бүрийн утгыг тусад нь харуулахын оронд түүнийг тодорхой <em>интервалд</em> хамааруулна. Жишээлбэл, <code>loan50</code> багцад 5.0%–7.5% хүүтэй зээлийн тоо, дараа нь 7.5%–10.0% хүүтэй зээлийн тоо гэх мэтээр тоолж хүснэгт гаргасан. Интервалын зааг дээрх утгыг (жишээлбэл, 10.00%) доод интервалд оруулна. Тоог <a href="#tbl-binnedIntRateAmountTable" class="quarto-xref">Table&nbsp;<span>5.2</span></a> хүснэгтэд харуулсан. Интервал бүрийн тоог <a href="#fig-loan50IntRateHist" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> зурагт баганаар дүрсэлснийг <strong>гистограмм</strong> гэнэ. Гистограмм нь <a href="#fig-loan-int-rate-dotplot" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> зураг дахь давхарласан цэгийн диаграмыг илүү өргөн интервалаар бүлэглэсэнтэй төстэй.</p>
+<p>Цэгийн диаграм ажиглалт бүрийн яг утгыг харуулдаг. Жижиг өгөгдлийн багцад тустай ч том түүвэрт уншихад бэрх болж болно. Ажиглалт бүрийн утгыг тусад нь харуулахын оронд түүнийг тодорхой <em>интервалд</em> хамааруулна. Жишээлбэл, <code>loan50</code> багцад 5.0%–7.5% хүүтэй зээлийн тоо, дараа нь 7.5%–10.0% хүүтэй зээлийн тоо гэх мэтээр тоолж хүснэгт гаргасан. Интервалын зааг дээрх утгыг (жишээлбэл, 10.00%) доод интервалд оруулна. Тоог <a href="#tbl-binnedIntRateAmountTable" class="quarto-xref">Хүснэгт&nbsp;<span>5.2</span></a> хүснэгтэд харуулсан. Интервал бүрийн тоог <a href="#fig-loan50IntRateHist" class="quarto-xref">Зураг&nbsp;<span>5.4</span></a> зурагт баганаар дүрсэлснийг <strong>гистограмм</strong> гэнэ. Гистограмм нь <a href="#fig-loan-int-rate-dotplot" class="quarto-xref">Зураг&nbsp;<span>5.3</span></a> зураг дахь давхарласан цэгийн диаграмыг илүү өргөн интервалаар бүлэглэсэнтэй төстэй.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-binnedIntRateAmountTable" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-binnedIntRateAmountTable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.2: Counts for the binned interest rate data.
+Хүснэгт&nbsp;5.2: Хүүгийн түвшний бүлэглэсэн өгөгдлийн тоо.
 </figcaption><div aria-describedby="tbl-binnedIntRateAmountTable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -839,53 +839,53 @@ Table&nbsp;5.2: Counts for the binned interest rate data.
 <div class="cell-output-display">
 <div id="fig-loan50IntRateHist" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A histogram of interest rate (ranging from about 5% to 25%). The distribution is right skewed. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-loan50IntRateHist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-loan50IntRateHist-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;5.4: A histogram of interest rate. This distribution is strongly skewed to the right."><img src="explore-numerical_files/figure-html/fig-loan50IntRateHist-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A histogram of interest rate (ranging from about 5% to 25%). The distribution is right skewed. "></a>
+<a href="explore-numerical_files/figure-html/fig-loan50IntRateHist-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Зураг&nbsp;5.4: Хүүгийн түвшний гистограмм. Энэ тархалт баруун тийш хүчтэй гажсан."><img src="explore-numerical_files/figure-html/fig-loan50IntRateHist-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A histogram of interest rate (ranging from about 5% to 25%). The distribution is right skewed. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-loan50IntRateHist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.4: A histogram of interest rate. This distribution is strongly skewed to the right.
+Зураг&nbsp;5.4: Хүүгийн түвшний гистограмм. Энэ тархалт баруун тийш хүчтэй гажсан.
 </figcaption></figure>
 </div>
 </div>
 </div>
 <p>Гистограмм нь <strong>өгөгдлийн нягтыг</strong> харуулна. Өндөр багана нь өгөгдөл харьцангуй олон тохиолдож буй интервалыг тэмдэглэнэ. Жишээлбэл, багцад 5%–10% хүүтэй зээл 20%–25% хүүтэй зээлээс хавьгүй олон байна. Багануудын өндрөөс өгөгдлийн нягт зээлийн хүүний дагуу хэрхэн өөрчлөгдөж байгааг хялбархан харж болно.</p>
-<p>Гистограмм нь өгөгдлийн тархалтын хэлбэрийг ойлгоход онцгой тохиромжтой. <a href="#fig-loan50IntRateHist" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> зургаас ихэнх зээл 15%-иас доош хүүтэй, цөөн хэд нь 20%-иас дээш хүүтэй харагдаж байна. Хувьсагчийн тархалт баруун тийш ингэж сийрэгжин, баруун талдаа урт <strong>сүүлтэй</strong> бол <strong>баруун тийш хазайлттай</strong> гэнэ.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>Гистограмм нь өгөгдлийн тархалтын хэлбэрийг ойлгоход онцгой тохиромжтой. <a href="#fig-loan50IntRateHist" class="quarto-xref">Зураг&nbsp;<span>5.4</span></a> зургаас ихэнх зээл 15%-иас доош хүүтэй, цөөн хэд нь 20%-иас дээш хүүтэй харагдаж байна. Хувьсагчийн тархалт баруун тийш ингэж сийрэгжин, баруун талдаа урт <strong>сүүлтэй</strong> бол <strong>баруун тийш хазайлттай</strong> гэнэ.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-loan50IntRateDensity" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A density plot of interest rate (ranging from about 5% to 25%). The distribution is right skewed. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-loan50IntRateDensity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-loan50IntRateDensity-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5.5: A density plot of interest rate. Again, the distribution is strongly skewed to the right."><img src="explore-numerical_files/figure-html/fig-loan50IntRateDensity-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A density plot of interest rate (ranging from about 5% to 25%). The distribution is right skewed. "></a>
+<a href="explore-numerical_files/figure-html/fig-loan50IntRateDensity-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Зураг&nbsp;5.5: Хүүгийн түвшний нягтын график. Энэ тархалт дахин баруун тийш хүчтэй гажсан."><img src="explore-numerical_files/figure-html/fig-loan50IntRateDensity-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A density plot of interest rate (ranging from about 5% to 25%). The distribution is right skewed. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-loan50IntRateDensity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.5: A density plot of interest rate. Again, the distribution is strongly skewed to the right.
+Зураг&nbsp;5.5: Хүүгийн түвшний нягтын график. Энэ тархалт дахин баруун тийш хүчтэй гажсан.
 </figcaption></figure>
 </div>
 </div>
 </div>
-<p><a href="#fig-loan50IntRateDensity" class="quarto-xref">Figure&nbsp;<span>5.5</span></a> зурагт гистограммыг жигдэлсэн хэлбэр болох <strong>нягтын график</strong>-ийг харуулжээ. Нягтын график зурах техникийн дэлгэрэнгүй (гистограммыг яг хэрхэн жигдлэх) нь энэ номын хамрах хүрээнээс гадуур. Ажиглалтын хэлбэр, масштаб, сарнилтыг гистограмм болон нягтын графикт төстэй дүрсэлснийг ажиглаарай.</p>
+<p><a href="#fig-loan50IntRateDensity" class="quarto-xref">Зураг&nbsp;<span>5.5</span></a> зурагт гистограммыг жигдэлсэн хэлбэр болох <strong>нягтын график</strong>-ийг харуулжээ. Нягтын график зурах техникийн дэлгэрэнгүй (гистограммыг яг хэрхэн жигдлэх) нь энэ номын хамрах хүрээнээс гадуур. Ажиглалтын хэлбэр, масштаб, сарнилтыг гистограмм болон нягтын графикт төстэй дүрсэлснийг ажиглаарай.</p>
 <p>Эсрэг шинжтэй, зүүн тийш урт нарийн сүүлтэй хувьсагчийг <strong>зүүн тийш хазайлттай</strong> гэнэ. Ийм тархалт зүүн талдаа урт сүүлтэй гэж бас хэлнэ. Хоёр чиглэлд ойролцоогоор адил хэмжээгээр сийрэгжих тархалттай хувьсагчийг <strong>тэгш хэмтэй</strong> гэнэ.</p>
 <div class="important">
 <p>Өгөгдөл нэг тийш сийрэгжихэд тархалт <strong>урт сүүлтэй</strong> байна. Тархалт зүүн талдаа урт сүүлтэй бол зүүн тийш хазайлттай. Тархалт баруун талдаа урт сүүлтэй бол баруун тийш хазайлттай.</p>
 </div>
 <div class="guidedpractice">
-<p>Тэмдэглэсэн дундаж утгаас гадна <a href="#fig-loan-int-rate-dotplot" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> зураг дахь цэгийн диаграмаас <a href="#fig-loan50IntRateHist" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> гистограммд харагдахгүй ямар мэдээллийг харж болох вэ?<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>Тэмдэглэсэн дундаж утгаас гадна <a href="#fig-loan-int-rate-dotplot" class="quarto-xref">Зураг&nbsp;<span>5.3</span></a> зураг дахь цэгийн диаграмаас <a href="#fig-loan50IntRateHist" class="quarto-xref">Зураг&nbsp;<span>5.4</span></a> гистограммд харагдахгүй ямар мэдээллийг харж болох вэ?<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
 </div>
 <p>Гистограммаар тархалт хазайлттай эсвэл тэгш хэмтэй эсэхийг харахын зэрэгцээ моодыг тодорхойлж болно. Тархалтын тод оргилыг <strong>моод</strong> гэнэ. <code>interest_rate</code> хувьсагчийн гистограммд ганц тод оргил байна.</p>
 <p>Математикийн хичээлд <em>моодыг</em> заримдаа өгөгдлийн багцад хамгийн олон давтагдсан утга гэж тодорхойлдог. Гэвч бодит өгөгдлийн олон багцад ижил утгатай ажиглалт <em>огт</em> байдаггүй тул ийм тодорхойлолтыг шинжилгээнд хэрэглэхэд тохиромжгүй.</p>
-<p><a href="#fig-singleBiMultiModalPlots" class="quarto-xref">Figure&nbsp;<span>5.6</span></a> зурагт нэг, хоёр, гурван тод оргилтой гистограммуудыг харуулав. Ийм тархалтыг харгалзан <strong>нэг моодтой</strong>, <strong>хоёр моодтой</strong>, <strong>олон моодтой</strong> гэнэ. Хоёроос олон тод оргилтой аливаа тархалтыг олон моодтой гэнэ. Нэг моодтой тархалтад нэг тод оргилын зэрэгцээ арай намхан хоёр дахь оргил байгааг анзаараарай. Хөрш интервалуудтайгаа хэдхэн ажиглалтаар ялгаатай тул түүнийг моодод тооцоогүй.</p>
+<p><a href="#fig-singleBiMultiModalPlots" class="quarto-xref">Зураг&nbsp;<span>5.6</span></a> зурагт нэг, хоёр, гурван тод оргилтой гистограммуудыг харуулав. Ийм тархалтыг харгалзан <strong>нэг моодтой</strong>, <strong>хоёр моодтой</strong>, <strong>олон моодтой</strong> гэнэ. Хоёроос олон тод оргилтой аливаа тархалтыг олон моодтой гэнэ. Нэг моодтой тархалтад нэг тод оргилын зэрэгцээ арай намхан хоёр дахь оргил байгааг анзаараарай. Хөрш интервалуудтайгаа хэдхэн ажиглалтаар ялгаатай тул түүнийг моодод тооцоогүй.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-singleBiMultiModalPlots" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three separate histograms on fabricated data. The first histogram shows a unimodal distribution, the second histogram shows a bimodal distribution, and the third histogram shows a multimodal distribution. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-singleBiMultiModalPlots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-singleBiMultiModalPlots-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;5.6: Counting only prominent peaks, the distributions are (left to right) unimodal, bimodal, and multimodal. Note that the left plot is unimodal because we are counting prominent peaks, not just any peak."><img src="explore-numerical_files/figure-html/fig-singleBiMultiModalPlots-1.png" class="img-fluid figure-img" style="width:95.0%" alt="Three separate histograms on fabricated data. The first histogram shows a unimodal distribution, the second histogram shows a bimodal distribution, and the third histogram shows a multimodal distribution. "></a>
+<a href="explore-numerical_files/figure-html/fig-singleBiMultiModalPlots-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Зураг&nbsp;5.6: Зөвхөн тодорхой оргилуудыг тоолбол тархалтууд (зүүнээс баруун тийш) нэг оройт, хоёр оройт, олон оройт байна. Зүүн талын график нь зөвхөн тодорхой оргилыг тоолдог тул нэг оройт гэдгийг анхаараарай."><img src="explore-numerical_files/figure-html/fig-singleBiMultiModalPlots-1.png" class="img-fluid figure-img" style="width:95.0%" alt="Three separate histograms on fabricated data. The first histogram shows a unimodal distribution, the second histogram shows a bimodal distribution, and the third histogram shows a multimodal distribution. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-singleBiMultiModalPlots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.6: Counting only prominent peaks, the distributions are (left to right) unimodal, bimodal, and multimodal. Note that the left plot is unimodal because we are counting prominent peaks, not just any peak.
+Зураг&nbsp;5.6: Зөвхөн тодорхой оргилуудыг тоолбол тархалтууд (зүүнээс баруун тийш) нэг оройт, хоёр оройт, олон оройт байна. Зүүн талын график нь зөвхөн тодорхой оргилыг тоолдог тул нэг оройт гэдгийг анхаараарай.
 </figcaption></figure>
 </div>
 </div>
 </div>
 <div class="workedexample">
-<p><a href="#fig-loan50IntRateHist" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> зургаас зээлийн хүүний тархалтад ганц тод моод харагдана. Энэ тархалт нэг, хоёр эсвэл олон моодтой юу?</p>
+<p><a href="#fig-loan50IntRateHist" class="quarto-xref">Зураг&nbsp;<span>5.4</span></a> зургаас зээлийн хүүний тархалтад ганц тод моод харагдана. Энэ тархалт нэг, хоёр эсвэл олон моодтой юу?</p>
 <hr>
 <p>Англиар <em>uni</em> нь 1 гэсэн утгатай (<em>uni</em>cycle буюу нэг дугуйт), <em>bi</em> нь 2 гэсэн утгатай (<em>bi</em>cycle буюу хоёр дугуйт) гэдгийг санаарай.</p>
 </div>
@@ -930,13 +930,13 @@ s^2 = \frac{(-0.67)^2 + (-1.65)^2 + (14.73)^2 + \cdots + (-5.49)^2}{50 - 1} = \f
 <p>Грек үсэг <span class="math inline">\(\sigma\)</span>-г <em>сигма</em> гэж дуудна. Дуудлагыг <a href="https://youtu.be/PStgY5AcEIw?t=72">эндээс</a> сонсоорой.</p>
 </div>
 <div class="guidedpractice">
-<p>Тархалтын хэлбэрийг сайн тайлбарлахдаа моодын тоо болон тархалт тэгш хэмтэй эсвэл нэг тийш хазайсан эсэхийг дурдана. <a href="#fig-severalDiffDistWithSdOf1" class="quarto-xref">Figure&nbsp;<span>5.7</span></a> зургийг жишээ болгон ашиглаж, ийм тайлбар яагаад чухал болохыг хэл.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>Тархалтын хэлбэрийг сайн тайлбарлахдаа моодын тоо болон тархалт тэгш хэмтэй эсвэл нэг тийш хазайсан эсэхийг дурдана. <a href="#fig-severalDiffDistWithSdOf1" class="quarto-xref">Зураг&nbsp;<span>5.7</span></a> зургийг жишээ болгон ашиглаж, ийм тайлбар яагаад чухал болохыг хэл.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
 </div>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><a href="explore-numerical_files/figure-html/sdRuleForIntRate-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="For the interest rate variable, 34 of the 50 loans (68%) had interest rates within 1 standard deviation of the mean, and 48 of the 50 loans (96%) had rates within 2 standard deviations. Usually about 68% of the data are within 1 standard deviation of the mean and 95% within 2 standard deviations, though this is far from a hard rule."><img src="explore-numerical_files/figure-html/sdRuleForIntRate-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A histogram of the right-skewed variable, interest rates. Grey shading indicates the empirical rule cutoffs of one and two standard deviations. Because the variable is right-skewed, the empirical rule ranges do not capture the desired amoung of data, 68% and 95% respectively. "></a></p>
-<figcaption>For the interest rate variable, 34 of the 50 loans (68%) had interest rates within 1 standard deviation of the mean, and 48 of the 50 loans (96%) had rates within 2 standard deviations. Usually about 68% of the data are within 1 standard deviation of the mean and 95% within 2 standard deviations, though this is far from a hard rule.</figcaption></figure>
+<figure class="figure"><p><a href="explore-numerical_files/figure-html/sdRuleForIntRate-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Хүүгийн түвшний хувьсагчийн хувьд 50 зээлийн 34 нь (68%) дунджаас 1 стандарт хазайлтын дотор, 50 зээлийн 48 нь (96%) 2 стандарт хазайлтын дотор хүүтэй байсан. Ихэвчлэн өгөгдлийн ойролцоогоор 68% нь дунджаас 1 стандарт хазайлтын дотор, 95% нь 2 стандарт хазайлтын дотор байдаг ч энэ нь хатуу дүрэм биш."><img src="explore-numerical_files/figure-html/sdRuleForIntRate-1.png" class="img-fluid figure-img" style="width:90.0%" alt="A histogram of the right-skewed variable, interest rates. Grey shading indicates the empirical rule cutoffs of one and two standard deviations. Because the variable is right-skewed, the empirical rule ranges do not capture the desired amoung of data, 68% and 95% respectively. "></a></p>
+<figcaption>Хүүгийн түвшний хувьсагчийн хувьд 50 зээлийн 34 нь (68%) дунджаас 1 стандарт хазайлтын дотор, 50 зээлийн 48 нь (96%) 2 стандарт хазайлтын дотор хүүтэй байсан. Ихэвчлэн өгөгдлийн ойролцоогоор 68% нь дунджаас 1 стандарт хазайлтын дотор, 95% нь 2 стандарт хазайлтын дотор байдаг ч энэ нь хатуу дүрэм биш.</figcaption></figure>
 </div>
 </div>
 </div>
@@ -944,57 +944,57 @@ s^2 = \frac{(-0.67)^2 + (-1.65)^2 + (14.73)^2 + \cdots + (-5.49)^2}{50 - 1} = \f
 <div class="cell-output-display">
 <div id="fig-severalDiffDistWithSdOf1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three histograms of fabricated data with empirical rule shading of one and two standard deviations superimposed. The bimodal and right skewed histogram demonstrate that the empirical rule is not a good approximation. The empirical rule fits well to the unimodal bell-shaped distribution. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-severalDiffDistWithSdOf1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-severalDiffDistWithSdOf1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;5.7: Three different population distributions with the same mean (0) and standard deviation (1)."><img src="explore-numerical_files/figure-html/fig-severalDiffDistWithSdOf1-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Three histograms of fabricated data with empirical rule shading of one and two standard deviations superimposed. The bimodal and right skewed histogram demonstrate that the empirical rule is not a good approximation. The empirical rule fits well to the unimodal bell-shaped distribution. "></a>
+<a href="explore-numerical_files/figure-html/fig-severalDiffDistWithSdOf1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Зураг&nbsp;5.7: Ижил дундаж (0) ба стандарт хазайлттай (1) гурван өөр популяцийн тархалт."><img src="explore-numerical_files/figure-html/fig-severalDiffDistWithSdOf1-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Three histograms of fabricated data with empirical rule shading of one and two standard deviations superimposed. The bimodal and right skewed histogram demonstrate that the empirical rule is not a good approximation. The empirical rule fits well to the unimodal bell-shaped distribution. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-severalDiffDistWithSdOf1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.7: Three different population distributions with the same mean (0) and standard deviation (1).
+Зураг&nbsp;5.7: Ижил дундаж (0) ба стандарт хазайлттай (1) гурван өөр популяцийн тархалт.
 </figcaption></figure>
 </div>
 </div>
 </div>
 <div class="workedexample">
-<p><a href="#fig-loan50IntRateHist" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> гистограммыг ашиглан <code>interest_rate</code> хувьсагчийн тархалтыг тайлбарла. Тайлбартаа тархалтын төв, хэлбэлзэл, хэлбэрийг багтааж, судалж буй нөхцөлтэй нь холбоорой. Мөн онцгой содон тохиолдол байвал тэмдэглэ.</p>
+<p><a href="#fig-loan50IntRateHist" class="quarto-xref">Зураг&nbsp;<span>5.4</span></a> гистограммыг ашиглан <code>interest_rate</code> хувьсагчийн тархалтыг тайлбарла. Тайлбартаа тархалтын төв, хэлбэлзэл, хэлбэрийг багтааж, судалж буй нөхцөлтэй нь холбоорой. Мөн онцгой содон тохиолдол байвал тэмдэглэ.</p>
 <hr>
 <p>Зээлийн хүүний тархалт нэг моодтой бөгөөд өндөр утгуудын зүг хазайжээ. Олон зээлийн хүү 11.57%-ийн дундажтай ойролцоо, ихэнх нь дунджаас нэг стандарт хазайлтын (5.05%) дотор байна. Түүвэрт 20%-иас давсан, онцгой өндөр хүүтэй цөөн зээл бий.</p>
 </div>
 <p>Практикт дисперс, стандарт хазайлтыг түүврийн статистик хэмжигдэхүүнтэй холбоотой тодорхой бус байдлыг нарийвчлалтай үнэлэхэд ашигладаг. Жишээлбэл, <a href="foundations-mathematical.html" class="quarto-xref"><span>Chapter 13</span></a> хэсэгт түүврийн дундаж түүврээс түүвэрт хэр их хэлбэлздэгийг ойлгоход стандарт хазайлтыг тооцоонд ашиглана.</p>
 </section><section id="sec-boxplots" class="level2" data-number="5.5"><h2 data-number="5.5" class="anchored" data-anchor-id="sec-boxplots">
 <span class="header-section-number">5.5</span> Хайрцган график, квартил ба медиан</h2>
-<p><strong>Хайрцган график</strong> нь өгөгдлийн багцыг таван статистик хэмжигдэхүүнээр хураангуйлж, ер бусын ажиглалтыг ялган харуулдаг. <a href="#fig-loan-int-rate-boxplot-dotplot" class="quarto-xref">Figure&nbsp;<span>5.8</span></a> зурагт <code>loan50</code> өгөгдлийн багцын <code>interest_rate</code> хувьсагчийн цэгийн диаграм болон хайрцган графикийг харуулжээ.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p><strong>Хайрцган график</strong> нь өгөгдлийн багцыг таван статистик хэмжигдэхүүнээр хураангуйлж, ер бусын ажиглалтыг ялган харуулдаг. <a href="#fig-loan-int-rate-boxplot-dotplot" class="quarto-xref">Зураг&nbsp;<span>5.8</span></a> зурагт <code>loan50</code> өгөгдлийн багцын <code>interest_rate</code> хувьсагчийн цэгийн диаграм болон хайрцган графикийг харуулжээ.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
 <div class="cell">
 <div id="fig-loan-int-rate-boxplot-dotplot" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-loan-int-rate-boxplot-dotplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <div id="fig-loan-int-rate-boxplot-dotplot-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two plots showing the same variable, interests rates. The top image is a dot plot, the bottom image is a box plot. Both images re-establish that the distribution of interest rates are right skewed. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-loan-int-rate-boxplot-dotplot-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-loan-int-rate-boxplot-dotplot-1.png" class="lightbox" data-gallery="fig-loan-int-rate-boxplot-dotplot" title="Figure&nbsp;5.8&nbsp;(a): Dot plot"><img src="explore-numerical_files/figure-html/fig-loan-int-rate-boxplot-dotplot-1.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-loan-int-rate-boxplot-dotplot" alt="Two plots showing the same variable, interests rates. The top image is a dot plot, the bottom image is a box plot. Both images re-establish that the distribution of interest rates are right skewed. "></a>
+<a href="explore-numerical_files/figure-html/fig-loan-int-rate-boxplot-dotplot-1.png" class="lightbox" data-gallery="fig-loan-int-rate-boxplot-dotplot" title="Зураг&nbsp;5.8&nbsp;(a): Цэгэн диаграмм"><img src="explore-numerical_files/figure-html/fig-loan-int-rate-boxplot-dotplot-1.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-loan-int-rate-boxplot-dotplot" alt="Two plots showing the same variable, interests rates. The top image is a dot plot, the bottom image is a box plot. Both images re-establish that the distribution of interest rates are right skewed. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-loan-int-rate-boxplot-dotplot-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Dot plot
+(a) Цэгэн диаграмм
 </figcaption></figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div id="fig-loan-int-rate-boxplot-dotplot-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two plots showing the same variable, interests rates. The top image is a dot plot, the bottom image is a box plot. Both images re-establish that the distribution of interest rates are right skewed. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-loan-int-rate-boxplot-dotplot-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-loan-int-rate-boxplot-dotplot-2.png" class="lightbox" data-gallery="fig-loan-int-rate-boxplot-dotplot" title="Figure&nbsp;5.8&nbsp;(b): Box plot"><img src="explore-numerical_files/figure-html/fig-loan-int-rate-boxplot-dotplot-2.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-loan-int-rate-boxplot-dotplot" alt="Two plots showing the same variable, interests rates. The top image is a dot plot, the bottom image is a box plot. Both images re-establish that the distribution of interest rates are right skewed. "></a>
+<a href="explore-numerical_files/figure-html/fig-loan-int-rate-boxplot-dotplot-2.png" class="lightbox" data-gallery="fig-loan-int-rate-boxplot-dotplot" title="Зураг&nbsp;5.8&nbsp;(b): Хайрцагт диаграмм"><img src="explore-numerical_files/figure-html/fig-loan-int-rate-boxplot-dotplot-2.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-loan-int-rate-boxplot-dotplot" alt="Two plots showing the same variable, interests rates. The top image is a dot plot, the bottom image is a box plot. Both images re-establish that the distribution of interest rates are right skewed. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-loan-int-rate-boxplot-dotplot-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) Box plot
+(b) Хайрцагт диаграмм
 </figcaption></figure>
 </div>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-loan-int-rate-boxplot-dotplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.8: Distribution of interest rates from the <code>loan50</code> dataset.
+Зураг&nbsp;5.8: <code>loan50</code> өгөгдлийн багцын хүүгийн түвшний тархалт.
 </figcaption></figure>
 </div>
 </div>
-<p>Хайрцаг доторх бараан шугам нь өгөгдлийг хоёр тэнцүү хэсэгт хуваадаг <strong>медианыг</strong> төлөөлнө. Өгөгдлийн 50% нь энэ утгаас доош, 50% нь дээш байрлана. <code>loan50</code> өгөгдлийн багц 50 ажиглалттай (тэгш тоо) тул медианыг <span class="math inline">\(50^{th}\)</span> процентилийн ойролцоо орших хоёр ажиглалтын дунджаар тодорхойлно. <a href="#tbl-loan50-int-rate-sorted" class="quarto-xref">Table&nbsp;<span>5.3</span></a> хүснэгтэд бүх зээлийн хүүг өсөх дарааллаар харуулав. <span class="math inline">\(25^{th}\)</span> болон <span class="math inline">\(26^{th}\)</span> утга хоёулаа 9.93 байгааг харж болно. Энэ нь <a href="#fig-loan-int-rate-boxplot-dotplot-2" class="quarto-xref">Figure&nbsp;<span>5.8 (b)</span></a> зураг дахь бүдүүн шугамтай тохирно.</p>
+<p>Хайрцаг доторх бараан шугам нь өгөгдлийг хоёр тэнцүү хэсэгт хуваадаг <strong>медианыг</strong> төлөөлнө. Өгөгдлийн 50% нь энэ утгаас доош, 50% нь дээш байрлана. <code>loan50</code> өгөгдлийн багц 50 ажиглалттай (тэгш тоо) тул медианыг <span class="math inline">\(50^{th}\)</span> процентилийн ойролцоо орших хоёр ажиглалтын дунджаар тодорхойлно. <a href="#tbl-loan50-int-rate-sorted" class="quarto-xref">Хүснэгт&nbsp;<span>5.3</span></a> хүснэгтэд бүх зээлийн хүүг өсөх дарааллаар харуулав. <span class="math inline">\(25^{th}\)</span> болон <span class="math inline">\(26^{th}\)</span> утга хоёулаа 9.93 байгааг харж болно. Энэ нь <a href="#fig-loan-int-rate-boxplot-dotplot-2" class="quarto-xref">Зураг&nbsp;<span>5.8 (b)</span></a> зураг дахь бүдүүн шугамтай тохирно.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-loan50-int-rate-sorted" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-loan50-int-rate-sorted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.3: Interest rates from the <code>loan50</code> dataset, arranged in ascending order.
+Хүснэгт&nbsp;5.3: <code>loan50</code> өгөгдлийн багцын хүүгийн түвшнийг өсөх дарааллаар эрэмбэлсэн.
 </figcaption><div aria-describedby="tbl-loan50-int-rate-sorted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -1110,15 +1110,15 @@ Table&nbsp;5.3: Interest rates from the <code>loan50</code> dataset, arranged in
 <p>Зарим өгөгдлийн багц зүй ёсоор урт сүүлтэй байдаг тул онцгой утга нь өгөгдлийн багцад асуудал байгааг <strong>заавал</strong> илэрхийлэхгүй.</p>
 </div>
 <div class="guidedpractice">
-<p><a href="#fig-loan-int-rate-boxplot-dotplot-2" class="quarto-xref">Figure&nbsp;<span>5.8 (b)</span></a> зураг дахь хайрцган графикаар <code>loan50</code> багцын <code>interest_rate</code> хувьсагчийн <span class="math inline">\(Q_1,\)</span> <span class="math inline">\(Q_3,\)</span> болон IQR-ийн утгыг ойролцоогоор үнэл.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<p><a href="#fig-loan-int-rate-boxplot-dotplot-2" class="quarto-xref">Зураг&nbsp;<span>5.8 (b)</span></a> зураг дахь хайрцган графикаар <code>loan50</code> багцын <code>interest_rate</code> хувьсагчийн <span class="math inline">\(Q_1,\)</span> <span class="math inline">\(Q_3,\)</span> болон IQR-ийн утгыг ойролцоогоор үнэл.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
 </div>
 </section><section id="тэсвэртэй-статистик-хэмжигдэхүүн" class="level2" data-number="5.6"><h2 data-number="5.6" class="anchored" data-anchor-id="тэсвэртэй-статистик-хэмжигдэхүүн">
 <span class="header-section-number">5.6</span> Тэсвэртэй статистик хэмжигдэхүүн</h2>
-<p>26.3%-ийн ажиглалт <code>interest_rate</code> өгөгдлийн <strong>түүврийн статистик хэмжигдэхүүнүүдэд</strong> хэрхэн нөлөөлж байна вэ? Тухайн зээлийн хүү 15% байсан бол юу болох байсан бэ? 26.3%-ийн ажиглалт бүр өндөр, жишээлбэл 35% байсан бол эдгээр хураангуй статистик хэмжигдэхүүн хэрхэн өөрчлөгдөх вэ? Гурван боломжит хувилбарыг анхны өгөгдлийн хамт <a href="#fig-loan-int-rate-robust-ex" class="quarto-xref">Figure&nbsp;<span>5.9</span></a> зурагт дүрсэлж, хувилбар бүрийн түүврийн статистик хэмжигдэхүүнийг <a href="#tbl-robustOrNotTable" class="quarto-xref">Table&nbsp;<span>5.4</span></a> хүснэгтэд тооцжээ.</p>
+<p>26.3%-ийн ажиглалт <code>interest_rate</code> өгөгдлийн <strong>түүврийн статистик хэмжигдэхүүнүүдэд</strong> хэрхэн нөлөөлж байна вэ? Тухайн зээлийн хүү 15% байсан бол юу болох байсан бэ? 26.3%-ийн ажиглалт бүр өндөр, жишээлбэл 35% байсан бол эдгээр хураангуй статистик хэмжигдэхүүн хэрхэн өөрчлөгдөх вэ? Гурван боломжит хувилбарыг анхны өгөгдлийн хамт <a href="#fig-loan-int-rate-robust-ex" class="quarto-xref">Зураг&nbsp;<span>5.9</span></a> зурагт дүрсэлж, хувилбар бүрийн түүврийн статистик хэмжигдэхүүнийг <a href="#tbl-robustOrNotTable" class="quarto-xref">Хүснэгт&nbsp;<span>5.4</span></a> хүснэгтэд тооцжээ.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-robustOrNotTable" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-robustOrNotTable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.4: A comparison of how the median, IQR, mean, and standard deviation change as the value of an extreme observation from the original interest data changes.
+Хүснэгт&nbsp;5.4: Анхны хүүгийн өгөгдлөөс авсан туйлын ажиглалтын утга өөрчлөгдөхөд медиан, IQR, дундаж, стандарт хазайлт хэрхэн өөрчлөгдөхийг харьцуулсан.
 </figcaption><div aria-describedby="tbl-robustOrNotTable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small">
@@ -1182,36 +1182,36 @@ Not robust
 <div class="cell-output-display">
 <div id="fig-loan-int-rate-robust-ex-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three dot plots are displayed where a single point is highlighted. In the top plot is the original data where the highlighted point is the largest value, at 26.3%. The second plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 15%. The third plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 35%. The corresponding change in statistics are given in @tbl--robustOrNotTable. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-loan-int-rate-robust-ex-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-1.png" class="lightbox" data-gallery="fig-loan-int-rate-robust-ex" title="Figure&nbsp;5.9&nbsp;(a): Original data"><img src="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-1.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-loan-int-rate-robust-ex" alt="Three dot plots are displayed where a single point is highlighted. In the top plot is the original data where the highlighted point is the largest value, at 26.3%. The second plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 15%. The third plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 35%. The corresponding change in statistics are given in @tbl--robustOrNotTable. "></a>
+<a href="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-1.png" class="lightbox" data-gallery="fig-loan-int-rate-robust-ex" title="Зураг&nbsp;5.9&nbsp;(a): Анхны өгөгдөл"><img src="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-1.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-loan-int-rate-robust-ex" alt="Three dot plots are displayed where a single point is highlighted. In the top plot is the original data where the highlighted point is the largest value, at 26.3%. The second plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 15%. The third plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 35%. The corresponding change in statistics are given in @tbl--robustOrNotTable. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-loan-int-rate-robust-ex-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Original data
+(a) Анхны өгөгдөл
 </figcaption></figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div id="fig-loan-int-rate-robust-ex-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three dot plots are displayed where a single point is highlighted. In the top plot is the original data where the highlighted point is the largest value, at 26.3%. The second plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 15%. The third plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 35%. The corresponding change in statistics are given in @tbl--robustOrNotTable. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-loan-int-rate-robust-ex-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-2.png" class="lightbox" data-gallery="fig-loan-int-rate-robust-ex" title="Figure&nbsp;5.9&nbsp;(b): Move 26.3% to 15%"><img src="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-2.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-loan-int-rate-robust-ex" alt="Three dot plots are displayed where a single point is highlighted. In the top plot is the original data where the highlighted point is the largest value, at 26.3%. The second plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 15%. The third plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 35%. The corresponding change in statistics are given in @tbl--robustOrNotTable. "></a>
+<a href="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-2.png" class="lightbox" data-gallery="fig-loan-int-rate-robust-ex" title="Зураг&nbsp;5.9&nbsp;(b): 26.3%-ийг 15% болгон шилжүүлсэн"><img src="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-2.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-loan-int-rate-robust-ex" alt="Three dot plots are displayed where a single point is highlighted. In the top plot is the original data where the highlighted point is the largest value, at 26.3%. The second plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 15%. The third plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 35%. The corresponding change in statistics are given in @tbl--robustOrNotTable. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-loan-int-rate-robust-ex-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) Move 26.3% to 15%
+(b) 26.3%-ийг 15% болгон шилжүүлсэн
 </figcaption></figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div id="fig-loan-int-rate-robust-ex-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three dot plots are displayed where a single point is highlighted. In the top plot is the original data where the highlighted point is the largest value, at 26.3%. The second plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 15%. The third plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 35%. The corresponding change in statistics are given in @tbl--robustOrNotTable. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-loan-int-rate-robust-ex-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-3.png" class="lightbox" data-gallery="fig-loan-int-rate-robust-ex" title="Figure&nbsp;5.9&nbsp;(c): Move 26.3% to 35%"><img src="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-3.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-loan-int-rate-robust-ex" alt="Three dot plots are displayed where a single point is highlighted. In the top plot is the original data where the highlighted point is the largest value, at 26.3%. The second plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 15%. The third plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 35%. The corresponding change in statistics are given in @tbl--robustOrNotTable. "></a>
+<a href="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-3.png" class="lightbox" data-gallery="fig-loan-int-rate-robust-ex" title="Зураг&nbsp;5.9&nbsp;(c): 26.3%-ийг 35% болгон шилжүүлсэн"><img src="explore-numerical_files/figure-html/fig-loan-int-rate-robust-ex-3.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-loan-int-rate-robust-ex" alt="Three dot plots are displayed where a single point is highlighted. In the top plot is the original data where the highlighted point is the largest value, at 26.3%. The second plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 15%. The third plot shows the distribution of the interest rate data after moving the highlighted point from 26.3% to 35%. The corresponding change in statistics are given in @tbl--robustOrNotTable. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-loan-int-rate-robust-ex-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(c) Move 26.3% to 35%
+(c) 26.3%-ийг 35% болгон шилжүүлсэн
 </figcaption></figure>
 </div>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-loan-int-rate-robust-ex-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.9: Dot plots of the original interest rate data and two modified datasets.
+Зураг&nbsp;5.9: Анхны хүүгийн өгөгдөл болон хоёр өөрчилсөн өгөгдлийн багцын цэгэн диаграммууд.
 </figcaption></figure>
 </div>
 </div>
@@ -1220,7 +1220,7 @@ Figure&nbsp;5.9: Dot plots of the original interest rate data and two modified d
 </div>
 <p>Туйлын утгатай ажиглалт медиан болон IQR-д бага нөлөөтэй тул тэдгээрийг <strong>тэсвэртэй статистик хэмжигдэхүүн</strong> гэнэ. Хамгийн захын утгыг өөрчлөхөд эдгээр хэмжигдэхүүн ихэвчлэн төдийлөн өөрчлөгддөггүй. Харин туйлын утга өөрчлөгдөхөд дундаж, стандарт хазайлт илүү мэдрэмтгий байдаг нь зарим нөхцөлд чухал.</p>
 <div class="workedexample">
-<p><a href="#tbl-robustOrNotTable" class="quarto-xref">Table&nbsp;<span>5.4</span></a> хүснэгтийн гурван хувилбарт медиан болон IQR өөрчлөгдөөгүй. Яагаад ийм байж болох вэ?</p>
+<p><a href="#tbl-robustOrNotTable" class="quarto-xref">Хүснэгт&nbsp;<span>5.4</span></a> хүснэгтийн гурван хувилбарт медиан болон IQR өөрчлөгдөөгүй. Яагаад ийм байж болох вэ?</p>
 <hr>
 <p>Медиан болон IQR нь <span class="math inline">\(Q_1,\)</span> медиан, <span class="math inline">\(Q_3.\)</span>-ын ойролцоох утгуудад л мэдрэмтгий. Эдгээр орчмын утгууд гурван өгөгдлийн багцад тогтвортой байгаа тул медиан болон IQR-ийн үнэлгээ ч тогтвортой байна.</p>
 </div>
@@ -1246,9 +1246,9 @@ Figure&nbsp;5.9: Dot plots of the original interest rate data and two modified d
 <p>Төвийн хэмжигдэхүүнээр дундаж, медианы алийг нь сонгосноос үл хамааран ихэнх шинжилгээнд төвөөс гаднах шинжийг ч авч үзэх нь чухал. Дээд, доод процентиль, IQR, стандарт хазайлт зэрэг хэмжигдэхүүн ажиглалтын хэлбэлзлийг илэрхийлнэ. График дүрслэл нь судалгааны асуултад хамаарах өгөгдлийг бүхэлд нь ойлгоход хэрэгтэй олон мэдээллийг өгдөг.</p>
 </section><section id="sec-transforming-data" class="level2" data-number="5.7"><h2 data-number="5.7" class="anchored" data-anchor-id="sec-transforming-data">
 <span class="header-section-number">5.7</span> Өгөгдөл хувиргах нь</h2>
-<p>Өгөгдөл аль нэг тийш хүчтэй хазайсан үед загварчлахад хялбар болгохын тулд заримдаа хувиргадаг. <a href="#fig-county-unemployed-pop-transform-1" class="quarto-xref">Figure&nbsp;<span>5.10 (a)</span></a> болон <a href="#fig-county-unemployed-pop-transform-2" class="quarto-xref">Figure&nbsp;<span>5.10 (b)</span></a> зурагт АНУ-ын бүх тойргийн ажилгүй иргэдийн эзлэх хувь, хүн амын тоо гэсэн баруун тийш хазайлттай хоёр тархалтыг харуулжээ. Хүн амын тархалт ажилгүйдлийн хувийн тархалтаас хүчтэй хазайсан тул логарифмын хувиргалт тархалтын хэлбэрийг хавьгүй их өөрчилнө.</p>
+<p>Өгөгдөл аль нэг тийш хүчтэй хазайсан үед загварчлахад хялбар болгохын тулд заримдаа хувиргадаг. <a href="#fig-county-unemployed-pop-transform-1" class="quarto-xref">Зураг&nbsp;<span>5.10 (a)</span></a> болон <a href="#fig-county-unemployed-pop-transform-2" class="quarto-xref">Зураг&nbsp;<span>5.10 (b)</span></a> зурагт АНУ-ын бүх тойргийн ажилгүй иргэдийн эзлэх хувь, хүн амын тоо гэсэн баруун тийш хазайлттай хоёр тархалтыг харуулжээ. Хүн амын тархалт ажилгүйдлийн хувийн тархалтаас хүчтэй хазайсан тул логарифмын хувиргалт тархалтын хэлбэрийг хавьгүй их өөрчилнө.</p>
 <div class="workedexample">
-<p>Хүчтэй хазайлттай тойргийн хүн амын гистограммыг <a href="#fig-county-unemployed-pop-transform-3" class="quarto-xref">Figure&nbsp;<span>5.10 (c)</span></a> зургаас ажигла. Графикийн ямар шинжүүд түүнийг ашиглахад хүндрэлтэй болгож байна вэ?</p>
+<p>Хүчтэй хазайлттай тойргийн хүн амын гистограммыг <a href="#fig-county-unemployed-pop-transform-3" class="quarto-xref">Зураг&nbsp;<span>5.10 (c)</span></a> зургаас ажигла. Графикийн ямар шинжүүд түүнийг ашиглахад хүндрэлтэй болгож байна вэ?</p>
 <hr>
 <p>Бараг бүх өгөгдөл хамгийн зүүн захын интервалд багтсан бөгөөд хүчтэй хазайлт нь бага утгын орчим дахь сонирхолтой байж болох олон нарийн шинжийг далдалжээ.</p>
 </div>
@@ -1258,20 +1258,20 @@ Figure&nbsp;5.9: Dot plots of the original interest rate data and two modified d
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-county-unemployed-pop-transform" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div id="fig-county-unemployed-pop-transform-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-county-unemployed-pop-transform-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-1.png" class="lightbox" data-gallery="fig-county-unemployed-pop-transform" title="Figure&nbsp;5.10&nbsp;(a): Percentage unemployed"><img src="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-1.png" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-county-unemployed-pop-transform" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. "></a>
+<a href="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-1.png" class="lightbox" data-gallery="fig-county-unemployed-pop-transform" title="Зураг&nbsp;5.10&nbsp;(a): Ажилгүйдлийн хувь"><img src="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-1.png" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-county-unemployed-pop-transform" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-county-unemployed-pop-transform-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Percentage unemployed
+(a) Ажилгүйдлийн хувь
 </figcaption></figure>
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-county-unemployed-pop-transform" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div id="fig-county-unemployed-pop-transform-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-county-unemployed-pop-transform-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-2.png" class="lightbox" data-gallery="fig-county-unemployed-pop-transform" title="Figure&nbsp;5.10&nbsp;(b): log_{10}-transformed percentage unemployed"><img src="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-2.png" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-county-unemployed-pop-transform" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. "></a>
+<a href="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-2.png" class="lightbox" data-gallery="fig-county-unemployed-pop-transform" title="Зураг&nbsp;5.10&nbsp;(b): log_{10}-ээр хувиргасан ажилгүйдлийн хувь"><img src="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-2.png" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-county-unemployed-pop-transform" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-county-unemployed-pop-transform-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) log<span class="math inline">\(_{10}\)</span>-transformed percentage unemployed
+(b) log<span class="math inline">\(_{10}\)</span>-ээр хувиргасан ажилгүйдлийн хувь
 </figcaption></figure>
 </div>
 </div>
@@ -1280,72 +1280,72 @@ Figure&nbsp;5.9: Dot plots of the original interest rate data and two modified d
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-county-unemployed-pop-transform" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div id="fig-county-unemployed-pop-transform-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-county-unemployed-pop-transform-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-3.png" class="lightbox" data-gallery="fig-county-unemployed-pop-transform" title="Figure&nbsp;5.10&nbsp;(c): Population"><img src="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-3.png" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-county-unemployed-pop-transform" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. "></a>
+<a href="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-3.png" class="lightbox" data-gallery="fig-county-unemployed-pop-transform" title="Зураг&nbsp;5.10&nbsp;(c): Хүн ам"><img src="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-3.png" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-county-unemployed-pop-transform" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-county-unemployed-pop-transform-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(c) Population
+(c) Хүн ам
 </figcaption></figure>
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-county-unemployed-pop-transform" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div id="fig-county-unemployed-pop-transform-4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-county-unemployed-pop-transform-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-4.png" class="lightbox" data-gallery="fig-county-unemployed-pop-transform" title="Figure&nbsp;5.10&nbsp;(d): log_{10}-transformed populations"><img src="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-4.png" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-county-unemployed-pop-transform" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. "></a>
+<a href="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-4.png" class="lightbox" data-gallery="fig-county-unemployed-pop-transform" title="Зураг&nbsp;5.10&nbsp;(d): log_{10}-ээр хувиргасан хүн ам"><img src="explore-numerical_files/figure-html/fig-county-unemployed-pop-transform-4.png" class="img-fluid figure-img" style="width:100.0%" data-ref-parent="fig-county-unemployed-pop-transform" alt="Two pairs of histograms are shown. In the first pair of histograms, percentage of unemployed in all US counties is shown next to the log-10 transformed percentage of unemployed. The raw percent unemployed shows a right-skewed distribution, and the log-10 transformed data is symmetric and bell-shaped. In the second pair of histograms, population of each US county is shown next to the log-10 transformed population. The raw population is extremely right-skewed, and the log-10 transformed data is reasonably symmetric and bell-shaped. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-county-unemployed-pop-transform-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(d) log<span class="math inline">\(_{10}\)</span>-transformed populations
+(d) log<span class="math inline">\(_{10}\)</span>-ээр хувиргасан хүн ам
 </figcaption></figure>
 </div>
 </div>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-county-unemployed-pop-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.10: Histograms of percentage unenmployed, population, and their log transformed versions in all US counties. For the plots of transformed variables, the x-value corresponds to the power of 10, e.g., 1 on the x-axis corresponds to <span class="math inline">\(10^1 =\)</span> 10 and 5 on the x-axis corresponds to <span class="math inline">\(10^5=\)</span> 100,000. Data are from 2017.
+Зураг&nbsp;5.10: АНУ-ын бүх мужуудын ажилгүйдлийн хувь, хүн ам болон тэдгээрийн логарифмаар хувиргасан хувилбаруудын гистограммууд. Хувиргасан хувьсагчдын графикт x утга нь 10-ын зэрэгт харгалзах бөгөөд жишээ нь x тэнхлэг дээрх 1 нь <span class="math inline">\(10^1 =\)</span> 10, 5 нь <span class="math inline">\(10^5=\)</span> 100,000 юм. Өгөгдөл 2017 оных.
 </figcaption></figure>
 </div>
-<p>Өгөгдлийн ихэнх нь эерэг боловч тэгийн орчим бөөгнөрсөн, баруун тийш хүчтэй хазайлттай үед зарим түгээмэл хувиргалт тустай. <strong>Хувиргалт</strong> гэдэг нь функц ашиглан өгөгдлийн масштабыг өөрчлөхийг хэлнэ. Жишээлбэл, ажилгүйдлийн түвшин болон тойргийн хүн амыг 10 суурьтай логарифмаар хувиргаж дүрслэхэд <a href="#fig-county-unemployed-pop-transform-2" class="quarto-xref">Figure&nbsp;<span>5.10 (b)</span></a> зураг дахь шинэ гистограммууд гарна. Хувиргасан өгөгдөл тэгш хэмтэй бөгөөд боломжит онцгой утгууд анхны багц дахь шиг туйлын харагдахгүй байна. Хувиргалт нь онцгой утга, хүчтэй хазайлтын нөлөөг багасган статистик загвар байгуулахад дөхөм болгодог.</p>
-<p>Цэгэн графикийн нэг эсвэл хоёр хувьсагчид хувиргалт хэрэглэж болно. <a href="#fig-county-pop-change-transform-1" class="quarto-xref">Figure&nbsp;<span>5.11 (a)</span></a> зурагт 2010–2017 оны хүн амын өөрчлөлтийг 2010 оны хүн амтай харьцуулсан цэгэн график байна. Хүн амын хувьсагч хүчтэй хазайсан тул сонирхолтой зүй тогтлыг ялгаж харахад хэцүү. <a href="#fig-county-pop-change-transform-2" class="quarto-xref">Figure&nbsp;<span>5.11 (b)</span></a> зурагт үзүүлсэнчлэн хүн амын хувьсагчид log<span class="math inline">\(_{10}\)</span> хувиргалт хийхэд хувьсагчдын хооронд эерэг хамаарал илэрнэ. <a href="model-slr.html" class="quarto-xref"><span>Chapter 7</span></a> хэсэгт регрессийн шулуун тохируулах аргыг үзэхдээ энэ өгөгдөлд хандлагын шулуун тохируулж болно.</p>
+<p>Өгөгдлийн ихэнх нь эерэг боловч тэгийн орчим бөөгнөрсөн, баруун тийш хүчтэй хазайлттай үед зарим түгээмэл хувиргалт тустай. <strong>Хувиргалт</strong> гэдэг нь функц ашиглан өгөгдлийн масштабыг өөрчлөхийг хэлнэ. Жишээлбэл, ажилгүйдлийн түвшин болон тойргийн хүн амыг 10 суурьтай логарифмаар хувиргаж дүрслэхэд <a href="#fig-county-unemployed-pop-transform-2" class="quarto-xref">Зураг&nbsp;<span>5.10 (b)</span></a> зураг дахь шинэ гистограммууд гарна. Хувиргасан өгөгдөл тэгш хэмтэй бөгөөд боломжит онцгой утгууд анхны багц дахь шиг туйлын харагдахгүй байна. Хувиргалт нь онцгой утга, хүчтэй хазайлтын нөлөөг багасган статистик загвар байгуулахад дөхөм болгодог.</p>
+<p>Цэгэн графикийн нэг эсвэл хоёр хувьсагчид хувиргалт хэрэглэж болно. <a href="#fig-county-pop-change-transform-1" class="quarto-xref">Зураг&nbsp;<span>5.11 (a)</span></a> зурагт 2010–2017 оны хүн амын өөрчлөлтийг 2010 оны хүн амтай харьцуулсан цэгэн график байна. Хүн амын хувьсагч хүчтэй хазайсан тул сонирхолтой зүй тогтлыг ялгаж харахад хэцүү. <a href="#fig-county-pop-change-transform-2" class="quarto-xref">Зураг&nbsp;<span>5.11 (b)</span></a> зурагт үзүүлсэнчлэн хүн амын хувьсагчид log<span class="math inline">\(_{10}\)</span> хувиргалт хийхэд хувьсагчдын хооронд эерэг хамаарал илэрнэ. <a href="model-slr.html" class="quarto-xref"><span>Chapter 7</span></a> хэсэгт регрессийн шулуун тохируулах аргыг үзэхдээ энэ өгөгдөлд хандлагын шулуун тохируулж болно.</p>
 <div id="fig-county-pop-change-transform" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-county-pop-change-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-county-pop-change-transform" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div id="fig-county-pop-change-transform-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A pair of scatterplots is given. In both plots the y-axis is population change. In the first plot, the x-axis is given by the raw variable population before change, and most of the points are quite small, obscuring any  x-y relationship. In the second plot, the x-axis is given by the transformed variable log-10 of the population before change. The relationship between log-10 population before change and population change is seen to be moderately strong, positive, and linear. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-county-pop-change-transform-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-county-pop-change-transform-1.png" class="lightbox" data-gallery="fig-county-pop-change-transform" title="Figure&nbsp;5.11&nbsp;(a): Population change"><img src="explore-numerical_files/figure-html/fig-county-pop-change-transform-1.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-pop-change-transform" alt="A pair of scatterplots is given. In both plots the y-axis is population change. In the first plot, the x-axis is given by the raw variable population before change, and most of the points are quite small, obscuring any  x-y relationship. In the second plot, the x-axis is given by the transformed variable log-10 of the population before change. The relationship between log-10 population before change and population change is seen to be moderately strong, positive, and linear. "></a>
+<a href="explore-numerical_files/figure-html/fig-county-pop-change-transform-1.png" class="lightbox" data-gallery="fig-county-pop-change-transform" title="Зураг&nbsp;5.11&nbsp;(a): Хүн амын өөрчлөлт"><img src="explore-numerical_files/figure-html/fig-county-pop-change-transform-1.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-pop-change-transform" alt="A pair of scatterplots is given. In both plots the y-axis is population change. In the first plot, the x-axis is given by the raw variable population before change, and most of the points are quite small, obscuring any  x-y relationship. In the second plot, the x-axis is given by the transformed variable log-10 of the population before change. The relationship between log-10 population before change and population change is seen to be moderately strong, positive, and linear. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-county-pop-change-transform-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Population change
+(a) Хүн амын өөрчлөлт
 </figcaption></figure>
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-county-pop-change-transform" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div id="fig-county-pop-change-transform-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A pair of scatterplots is given. In both plots the y-axis is population change. In the first plot, the x-axis is given by the raw variable population before change, and most of the points are quite small, obscuring any  x-y relationship. In the second plot, the x-axis is given by the transformed variable log-10 of the population before change. The relationship between log-10 population before change and population change is seen to be moderately strong, positive, and linear. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-county-pop-change-transform-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-county-pop-change-transform-2.png" class="lightbox" data-gallery="fig-county-pop-change-transform" title="Figure&nbsp;5.11&nbsp;(b): log_{10}-transformed population change"><img src="explore-numerical_files/figure-html/fig-county-pop-change-transform-2.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-pop-change-transform" alt="A pair of scatterplots is given. In both plots the y-axis is population change. In the first plot, the x-axis is given by the raw variable population before change, and most of the points are quite small, obscuring any  x-y relationship. In the second plot, the x-axis is given by the transformed variable log-10 of the population before change. The relationship between log-10 population before change and population change is seen to be moderately strong, positive, and linear. "></a>
+<a href="explore-numerical_files/figure-html/fig-county-pop-change-transform-2.png" class="lightbox" data-gallery="fig-county-pop-change-transform" title="Зураг&nbsp;5.11&nbsp;(b): log_{10}-ээр хувиргасан хүн амын өөрчлөлт"><img src="explore-numerical_files/figure-html/fig-county-pop-change-transform-2.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-pop-change-transform" alt="A pair of scatterplots is given. In both plots the y-axis is population change. In the first plot, the x-axis is given by the raw variable population before change, and most of the points are quite small, obscuring any  x-y relationship. In the second plot, the x-axis is given by the transformed variable log-10 of the population before change. The relationship between log-10 population before change and population change is seen to be moderately strong, positive, and linear. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-county-pop-change-transform-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) log<span class="math inline">\(_{10}\)</span>-transformed population change
+(b) log<span class="math inline">\(_{10}\)</span>-ээр хувиргасан хүн амын өөрчлөлт
 </figcaption></figure>
 </div>
 </div>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-county-pop-change-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.11: Scatterplots of population change and log<span class="math inline">\(_{10}\)</span>-transformed population change vs.&nbsp;population before change.
+Зураг&nbsp;5.11: Хүн амын өөрчлөлт болон log<span class="math inline">\(_{10}\)</span>-ээр хувиргасан хүн амын өөрчлөлтийг өөрчлөлтөөс өмнөх хүн амтай харьцуулсан сарнилын диаграммууд.
 </figcaption></figure>
 </div>
 <p>Логарифмаас өөр хувиргалтууд ч тустай байж болно. Жишээлбэл, өгөгдлийн шинжлэх ухаанд квадрат язгуур <span class="math inline">\((\sqrt{\text{original observation}})\)</span> болон урвуу утга <span class="math inline">\(\bigg ( \frac{1}{\text{original observation}} \bigg )\)</span> түгээмэл хэрэглэдэг. Өгөгдлийн бүтцийг өөр өнцгөөс харах, хазайлтыг багасгах, загварчлалыг хялбарчлах, эсвэл цэгэн графикийн шугаман бус хамаарлыг шулуунд ойртуулах зорилгоор өгөгдлийг түгээмэл хувиргадаг.</p>
 </section><section id="өгөгдлийг-газрын-зурагт-дүрслэх-нь" class="level2" data-number="5.8"><h2 data-number="5.8" class="anchored" data-anchor-id="өгөгдлийг-газрын-зурагт-дүрслэх-нь">
 <span class="header-section-number">5.8</span> Өгөгдлийг газрын зурагт дүрслэх нь</h2>
-<p><code>county</code> өгөгдлийн багцын олон тоон хувьсагчийг цэгийн диаграм, цэгэн график, хайрцган графикаар дүрсэлж болно. Гэхдээ ийм дүрслэл өгөгдлийн газар зүйн шинжийг орхигдуулж болзошгүй. Газар зүйн өгөгдлийн хувьсагчийн бага, их утгыг өнгөөр ялгасан <strong>эрчмийн газрын зураг</strong> хийж болно. <a href="#fig-county-intensity-maps" class="quarto-xref">Figure&nbsp;<span>5.12</span></a> зурагт ядуурлын түвшнийг хувиар (<code>poverty</code>), ажилгүйдлийн түвшнийг хувиар (<code>unemployment_rate</code>), сууц өмчлөлийн түвшнийг хувиар (<code>homeownership</code>), өрхийн медиан орлогыг мянган доллараар (<code>median_hh_income</code>) харуулсан эрчмийн газрын зургууд байна. Өнгөний тайлбар нь өнгө бүр ямар утгад харгалзахыг заана. Эрчмийн газрын зургаас тухайн тойргийн яг утгыг олоход ихэвчлэн төвөгтэй ч газар зүйн хандлагыг ажиглах, сонирхолтой судалгааны асуулт эсвэл таамаглал дэвшүүлэхэд их тустай.</p>
+<p><code>county</code> өгөгдлийн багцын олон тоон хувьсагчийг цэгийн диаграм, цэгэн график, хайрцган графикаар дүрсэлж болно. Гэхдээ ийм дүрслэл өгөгдлийн газар зүйн шинжийг орхигдуулж болзошгүй. Газар зүйн өгөгдлийн хувьсагчийн бага, их утгыг өнгөөр ялгасан <strong>эрчмийн газрын зураг</strong> хийж болно. <a href="#fig-county-intensity-maps" class="quarto-xref">Зураг&nbsp;<span>5.12</span></a> зурагт ядуурлын түвшнийг хувиар (<code>poverty</code>), ажилгүйдлийн түвшнийг хувиар (<code>unemployment_rate</code>), сууц өмчлөлийн түвшнийг хувиар (<code>homeownership</code>), өрхийн медиан орлогыг мянган доллараар (<code>median_hh_income</code>) харуулсан эрчмийн газрын зургууд байна. Өнгөний тайлбар нь өнгө бүр ямар утгад харгалзахыг заана. Эрчмийн газрын зургаас тухайн тойргийн яг утгыг олоход ихэвчлэн төвөгтэй ч газар зүйн хандлагыг ажиглах, сонирхолтой судалгааны асуулт эсвэл таамаглал дэвшүүлэхэд их тустай.</p>
 <div class="workedexample">
-<p><a href="#fig-county-intensity-maps-1" class="quarto-xref">Figure&nbsp;<span>5.12 (a)</span></a> болон <a href="#fig-county-intensity-maps-2" class="quarto-xref">Figure&nbsp;<span>5.12 (b)</span></a> зураг дахь ядуурал, ажилгүйдлийн эрчмийн газрын зургаас ямар сонирхолтой шинжүүд харагдаж байна вэ?</p>
+<p><a href="#fig-county-intensity-maps-1" class="quarto-xref">Зураг&nbsp;<span>5.12 (a)</span></a> болон <a href="#fig-county-intensity-maps-2" class="quarto-xref">Зураг&nbsp;<span>5.12 (b)</span></a> зураг дахь ядуурал, ажилгүйдлийн эрчмийн газрын зургаас ямар сонирхолтой шинжүүд харагдаж байна вэ?</p>
 <hr>
 <p>Зарим газарт ядуурлын түвшин илт өндөр байна. Ялангуяа АНУ-ын өмнөд гүн бүс нутаг, мөн Аризона, Нью-Мексико мужийн ихэнх хэсэгт ядуурлын түвшин өндөр байна. Нью-Орлеансаас хойш орших Миссисипи мөрний үерийн татам болон Кентакки мужийн томоохон хэсэгт ядуурлын түвшин өндөр байгаа нь харагдана.</p>
 <p>Ажилгүйдлийн түвшин төстэй хандлагатай бөгөөд хоёр хувьсагчийн нийцлийг харж болно. Ажилгүйдэл өндөр байх нь ядуурлын түвшинтэй нягт холбоотой байх нь зүй ёсны хэрэг. Хоёр газрын зургийг харьцуулахад ядуурлын түвшин ажилгүйдлийн түвшнээс хавьгүй өндөр байгаа нь анхаарал татна. Олон хүн ажилтай байж болох ч орлого нь ядуурлаас гарахад хүрэлцдэггүй гэсэн үг.</p>
 </div>
 <div class="guidedpractice">
-<p><a href="#fig-county-intensity-maps-4" class="quarto-xref">Figure&nbsp;<span>5.12 (d)</span></a> зураг дахь өрхийн медиан орлогын эрчмийн газрын зургаас ямар сонирхолтой шинжүүд харагдаж байна вэ?<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></p>
+<p><a href="#fig-county-intensity-maps-4" class="quarto-xref">Зураг&nbsp;<span>5.12 (d)</span></a> зураг дахь өрхийн медиан орлогын эрчмийн газрын зургаас ямар сонирхолтой шинжүүд харагдаж байна вэ?<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></p>
 </div>
 <div class="cell">
 <div id="fig-county-intensity-maps" class="cell quarto-float quarto-figure quarto-figure-center anchored">
@@ -1353,46 +1353,46 @@ Figure&nbsp;5.11: Scatterplots of population change and log<span class="math inl
 <div class="cell-output-display">
 <div id="fig-county-intensity-maps-1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-county-intensity-maps-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-county-intensity-maps-1.png" class="lightbox" data-gallery="fig-county-intensity-maps" title="Figure&nbsp;5.12&nbsp;(a): Poverty rate"><img src="explore-numerical_files/figure-html/fig-county-intensity-maps-1.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-intensity-maps" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. "></a>
+<a href="explore-numerical_files/figure-html/fig-county-intensity-maps-1.png" class="lightbox" data-gallery="fig-county-intensity-maps" title="Зураг&nbsp;5.12&nbsp;(a): Ядуурлын түвшин"><img src="explore-numerical_files/figure-html/fig-county-intensity-maps-1.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-intensity-maps" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-county-intensity-maps-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(a) Poverty rate
+(a) Ядуурлын түвшин
 </figcaption></figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div id="fig-county-intensity-maps-2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-county-intensity-maps-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-county-intensity-maps-2.png" class="lightbox" data-gallery="fig-county-intensity-maps" title="Figure&nbsp;5.12&nbsp;(b): Unemployment rate"><img src="explore-numerical_files/figure-html/fig-county-intensity-maps-2.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-intensity-maps" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. "></a>
+<a href="explore-numerical_files/figure-html/fig-county-intensity-maps-2.png" class="lightbox" data-gallery="fig-county-intensity-maps" title="Зураг&nbsp;5.12&nbsp;(b): Ажилгүйдлийн түвшин"><img src="explore-numerical_files/figure-html/fig-county-intensity-maps-2.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-intensity-maps" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-county-intensity-maps-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(b) Unemployment rate
+(b) Ажилгүйдлийн түвшин
 </figcaption></figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div id="fig-county-intensity-maps-3" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-county-intensity-maps-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-county-intensity-maps-3.png" class="lightbox" data-gallery="fig-county-intensity-maps" title="Figure&nbsp;5.12&nbsp;(c): Homeownership rate"><img src="explore-numerical_files/figure-html/fig-county-intensity-maps-3.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-intensity-maps" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. "></a>
+<a href="explore-numerical_files/figure-html/fig-county-intensity-maps-3.png" class="lightbox" data-gallery="fig-county-intensity-maps" title="Зураг&nbsp;5.12&nbsp;(c): Өөрийн орон сууцтай байх түвшин"><img src="explore-numerical_files/figure-html/fig-county-intensity-maps-3.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-intensity-maps" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-county-intensity-maps-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(c) Homeownership rate
+(c) Өөрийн орон сууцтай байх түвшин
 </figcaption></figure>
 </div>
 </div>
 <div class="cell-output-display">
 <div id="fig-county-intensity-maps-4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. ">
 <figure class="quarto-float quarto-subfloat-fig figure"><div aria-describedby="fig-county-intensity-maps-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="explore-numerical_files/figure-html/fig-county-intensity-maps-4.png" class="lightbox" data-gallery="fig-county-intensity-maps" title="Figure&nbsp;5.12&nbsp;(d): Median household income, in thousands of USD"><img src="explore-numerical_files/figure-html/fig-county-intensity-maps-4.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-intensity-maps" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. "></a>
+<a href="explore-numerical_files/figure-html/fig-county-intensity-maps-4.png" class="lightbox" data-gallery="fig-county-intensity-maps" title="Зураг&nbsp;5.12&nbsp;(d): Өрхийн орлогын медиан, мянган USD-ээр"><img src="explore-numerical_files/figure-html/fig-county-intensity-maps-4.png" class="img-fluid figure-img" style="width:90.0%" data-ref-parent="fig-county-intensity-maps" alt="Four intensity map (also called heatmaps) of the United States. Each county is colored by the value of a variables. In the first plot, the county is colored by the poverty rate which is higher in the south and parts of the midwest. In the second plot, the county is colored by the unemployment rate which seems higher in the southwest and parts of the post-industrial Midwest. In the third plot, the county is colored by home ownership rate which is lowest on the west coast. In the fourth and last plot, the county is colored by median household income which is highest in the Bay Area and along the New England coast. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-county-intensity-maps-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-(d) Median household income, in thousands of USD
+(d) Өрхийн орлогын медиан, мянган USD-ээр
 </figcaption></figure>
 </div>
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-county-intensity-maps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.12: Intensity maps of US counties
+Зураг&nbsp;5.12: АНУ-ын мужуудын эрчмийн газрын зураг
 </figcaption></figure>
 </div>
 </div>
@@ -1403,71 +1403,71 @@ Figure&nbsp;5.12: Intensity maps of US counties
 <p>Тоон хувьсагчтай чадамгай ажиллах нь өгөгдлийн шинжээчийн чухал ур чадвар юм. Энэ бүлэгт тоон хувьсагчид хэрэглэдэг төрөл бүрийн дүрслэл, тоон хураангуйг танилцууллаа. Хоёр хувьсагчийг зэрэг харуулахад график илүү их мэдээлэл өгдөг. Цэгэн график, цэгийн диаграм, гистограмм, хайрцган графикийг авч үзлээ. Тоон хувьсагчийг дундаж, медиан, квартил, стандарт хазайлт, дисперсээр хураангуйлж болно.</p>
 </section><section id="нэр-томьёо" class="level3" data-number="5.9.2"><h3 data-number="5.9.2" class="anchored" data-anchor-id="нэр-томьёо">
 <span class="header-section-number">5.9.2</span> Нэр томьёо</h3>
-<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-05" class="quarto-xref">Table&nbsp;<span>5.5</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-05" class="quarto-xref">Хүснэгт&nbsp;<span>5.5</span></a> хүснэгтэд жагсаав. Зарим нэр томьёоны утга тодорхойгүй байвал бичвэр дэх тодорхойлолтыг эргэн харахыг зөвлөж байна. Нэр томьёог <strong>тод үсгээр</strong> бичсэн тул олоход хялбар.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-terms-chp-05" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-05-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;5.5: Terms introduced in this chapter.
+Хүснэгт&nbsp;5.5: Энэ бүлэгт танилцуулсан нэр томьёонууд.
 </figcaption><div aria-describedby="tbl-terms-chp-05-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
 <tr class="odd">
+<td style="text-align: left; width: 12em;">average</td>
 <td style="text-align: left; width: 12em;">IQR</td>
-<td style="text-align: left; width: 12em;">interquartile range</td>
 <td style="text-align: left; width: 12em;">standard deviation</td>
 </tr>
 <tr class="even">
-<td style="text-align: left; width: 12em;">average</td>
+<td style="text-align: left; width: 12em;">bimodal</td>
 <td style="text-align: left; width: 12em;">left skewed</td>
 <td style="text-align: left; width: 12em;">symmetric</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left; width: 12em;">bimodal</td>
+<td style="text-align: left; width: 12em;">box plot</td>
 <td style="text-align: left; width: 12em;">mean</td>
 <td style="text-align: left; width: 12em;">tail</td>
 </tr>
 <tr class="even">
-<td style="text-align: left; width: 12em;">box plot</td>
+<td style="text-align: left; width: 12em;">data density</td>
 <td style="text-align: left; width: 12em;">median</td>
 <td style="text-align: left; width: 12em;">third quartile</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left; width: 12em;">data density</td>
+<td style="text-align: left; width: 12em;">density plot</td>
 <td style="text-align: left; width: 12em;">multimodal</td>
 <td style="text-align: left; width: 12em;">transformation</td>
 </tr>
 <tr class="even">
-<td style="text-align: left; width: 12em;">density plot</td>
+<td style="text-align: left; width: 12em;">deviation</td>
 <td style="text-align: left; width: 12em;">nonlinear</td>
 <td style="text-align: left; width: 12em;">unimodal</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left; width: 12em;">deviation</td>
+<td style="text-align: left; width: 12em;">distribution</td>
 <td style="text-align: left; width: 12em;">outlier</td>
 <td style="text-align: left; width: 12em;">variability</td>
 </tr>
 <tr class="even">
-<td style="text-align: left; width: 12em;">distribution</td>
+<td style="text-align: left; width: 12em;">dot plot</td>
 <td style="text-align: left; width: 12em;">percentile</td>
 <td style="text-align: left; width: 12em;">variance</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left; width: 12em;">dot plot</td>
+<td style="text-align: left; width: 12em;">first quartile</td>
 <td style="text-align: left; width: 12em;">point estimate</td>
 <td style="text-align: left; width: 12em;">weighted mean</td>
 </tr>
 <tr class="even">
-<td style="text-align: left; width: 12em;">first quartile</td>
+<td style="text-align: left; width: 12em;">histogram</td>
 <td style="text-align: left; width: 12em;">right skewed</td>
 <td style="text-align: left; width: 12em;">whiskers</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left; width: 12em;">histogram</td>
+<td style="text-align: left; width: 12em;">intensity map</td>
 <td style="text-align: left; width: 12em;">robust statistics</td>
 <td style="text-align: left; width: 12em;"></td>
 </tr>
 <tr class="even">
-<td style="text-align: left; width: 12em;">intensity map</td>
+<td style="text-align: left; width: 12em;">interquartile range</td>
 <td style="text-align: left; width: 12em;">scatterplot</td>
 <td style="text-align: left; width: 12em;"></td>
 </tr>
@@ -1483,7 +1483,7 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 <div class="exercises">
 <ol type="1">
 <li>
-<p><strong>Mammal life spans.</strong> Data were collected on life spans (in years) and gestation lengths (in days) for 62 mammals. A scatterplot of life span versus length of gestation is shown below.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> <span class="citation" data-cites="Allison+Cicchetti:1975">(<a href="references.html#ref-Allison+Cicchetti:1975" role="doc-biblioref">Allison and Cicchetti 1975</a>)</span></p>
+<p><strong>Хөхтөн амьтдын наслалт.</strong> 62 хөхтөн амьтны наслалт (жилээр) болон хээл тээх хугацааны (хоногоор) өгөгдлийг цуглуулжээ. Доорх цэгэн графикт наслалтыг хээл тээх хугацаатай харьцуулжээ.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> <span class="citation" data-cites="Allison+Cicchetti:1975">(<a href="references.html#ref-Allison+Cicchetti:1975" role="doc-biblioref">Allison and Cicchetti 1975</a>)</span></p>
 <div class="quarto-layout-panel" data-layout="[-0.05, 0.5, -0.02, 0.43]">
 <div class="quarto-layout-row">
 <div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 5.0%;justify-content: flex-start;">
@@ -1491,9 +1491,9 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </div>
 <div id="questions" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <ol type="a">
-<li><p>What type of an association is apparent between life span and length of gestation?</p></li>
-<li><p>What type of an association would you expect to see if the axes of the plot were reversed, i.e., if we plotted length of gestation versus life span?</p></li>
-<li><p>Are life span and length of gestation independent? Explain your reasoning.</p></li>
+<li><p>Наслалт ба хээл тээх хугацааны хооронд ямар төрлийн хамаарал ажиглагдаж байна вэ?</p></li>
+<li><p>Графикийн тэнхлэгүүдийг сольж, хээл тээх хугацааг наслалттай харьцуулан дүрсэлбэл ямар төрлийн хамаарал харагдах вэ?</p></li>
+<li><p>Наслалт ба хээл тээх хугацаа үл хамаарах уу? Хариултаа тайлбарла.</p></li>
 </ol>
 </div>
 <div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 2.0%;justify-content: flex-start;">
@@ -1515,7 +1515,7 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </ol>
 <ol start="2" type="1">
 <li>
-<p><strong>Associations.</strong> Indicate which of the plots show (a) a positive association, (b) a negative association, or (c) no association. Also determine if the positive and negative associations are linear or nonlinear. Each part may refer to more than one plot.</p>
+<p><strong>Хамаарал.</strong> Аль графикт (a) эерэг, (b) сөрөг хамаарал, (c) хамааралгүй байдал харагдаж байгааг тэмдэглэ. Эерэг болон сөрөг хамаарал нь шугаман эсвэл шугаман бус аль нь болохыг мөн тодорхойл. Асуулт бүрд нэгээс олон график хамаарч болно.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1528,25 +1528,25 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </ol>
 <ol start="3" type="1">
 <li>
-<strong>Reproducing bacteria.</strong> Suppose that there is only sufficient space and nutrients to support one million bacterial cells in a petri dish. You place a few bacterial cells in this petri dish, allow them to reproduce freely, and record the number of bacterial cells in the dish over time. Sketch a plot representing the relationship between number of bacterial cells and time.</li>
+<strong>Бактерийн үржил.</strong> Петрийн аяганд нэг сая бактерийн эс амьдрахад л хүрэлцэх орон зай, шим тэжээл бий гэж бодъё. Уг аяганд цөөн хэдэн бактерийн эс хийж, чөлөөтэй үржүүлээд, эсийн тоог хугацааны явцад бүртгэнэ. Бактерийн эсийн тоо ба хугацааны хоорондын хамаарлыг харуулах графикийн тойм зур.</li>
 </ol>
 <ol start="4" type="1">
 <li>
-<strong>Office productivity.</strong> Office productivity is relatively low when the employees feel no stress about their work or job security. However, high levels of stress can also lead to reduced employee productivity. Sketch a plot to represent the relationship between stress and productivity.</li>
+<strong>Ажлын бүтээмж.</strong> Ажилтнууд ажил, ажлын байрны тогтвортой байдалдаа огт санаа зовдоггүй үед оффисын бүтээмж харьцангуй бага байдаг. Стресс хэт их байхад ч ажилтнуудын бүтээмж буурч болно. Стресс ба бүтээмжийн хоорондын хамаарлыг харуулах графикийн тойм зур.</li>
 </ol>
 <ol start="5" type="1">
 <li>
-<p><strong>Make-up exam.</strong> In a class of 25 students, 24 of them took an exam in class and 1 student took a make-up exam the following day. The professor graded the first batch of 24 exams and found an average score of 74 points with a standard deviation of 8.9 points. The student who took the make-up the following day scored 64 points on the exam.</p>
+<p><strong>Нөхөж өгсөн шалгалт.</strong> 25 сурагчтай ангийн 24 нь ангидаа шалгалт өгч, нэг сурагч маргааш нь нөхөж өгчээ. Багш эхний 24 шалгалтыг засахад дундаж оноо 74, стандарт хазайлт 8.9 оноо гарчээ. Маргааш нь нөхөж өгсөн сурагч 64 оноо авсан.</p>
 <ol type="a">
-<li><p>Does the new student’s score increase or decrease the average score?</p></li>
-<li><p>What is the new average?</p></li>
-<li><p>Does the new student’s score increase or decrease the standard deviation of the scores?</p></li>
+<li><p>Нэмж оруулсан оноо дунджийг өсгөх үү, бууруулах уу?</p></li>
+<li><p>Шинэ дундаж хэд вэ?</p></li>
+<li><p>Нэмж оруулсан оноо стандарт хазайлтыг өсгөх үү, бууруулах уу?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="6" type="1">
 <li>
-<p><strong>Infant mortality.</strong> The infant mortality rate is defined as the number of infant deaths per 1,000 live births. This rate is often used as an indicator of the level of health in a country. The relative frequency histogram below shows the distribution of estimated infant death rates for 224 countries for which such data were available in 2014.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+<p><strong>Нялхсын эндэгдэл.</strong> Нялхсын эндэгдлийн түвшин гэдэг нь 1,000 амьд төрөлтөд ногдох нэг хүртэлх насны хүүхдийн эндэгдлийн тоо юм. Энэ түвшнийг улсын хүн амын эрүүл мэндийн үзүүлэлт болгон түгээмэл ашигладаг. Доорх харьцангуй давтамжийн гистограммд 2014 онд өгөгдөл нь олдсон 224 улсын нялхсын эндэгдлийн тооцоолсон түвшний тархалтыг харуулав.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
 <div class="quarto-layout-panel" data-layout="[-0.05, 0.5, -0.02, 0.43]">
 <div class="quarto-layout-row">
 <div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 5.0%;justify-content: flex-start;">
@@ -1554,8 +1554,8 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </div>
 <div id="questions" class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <ol type="a">
-<li><p>Estimate Q1, the median, and Q3 from the histogram.</p></li>
-<li><p>Would you expect the mean of this dataset to be smaller or larger than the median? Explain your reasoning.</p></li>
+<li><p>Гистограммаас Q1, медиан, Q3-ыг ойролцоогоор ол.</p></li>
+<li><p>Энэ өгөгдлийн дундаж медианаас бага эсвэл их байх уу? Хариултаа тайлбарла.</p></li>
 </ol>
 </div>
 <div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 2.0%;justify-content: flex-start;">
@@ -1574,9 +1574,9 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </div>
 </div>
 </li>
-<li><p><strong>Days off at a mining plant.</strong> Workers at a particular mining site receive an average of 35 days paid vacation, which is lower than the national average. The manager of this plant is under pressure from a local union to increase the amount of paid time off. However, he does not want to give more days off to the workers because that would be costly. Instead he decides he should fire 10 employees in such a way as to raise the average number of days off that are reported by his employees. In order to achieve this goal, should he fire employees who have the most number of days off, least number of days off, or those who have about the average number of days off?</p></li>
+<li><p><strong>Уурхайн ажилтнуудын амралтын хоног.</strong> Нэг уурхайн ажилтнууд жилд дунджаар 35 хоногийн цалинтай амралт авдаг нь улсын дунджаас бага юм. Орон нутгийн үйлдвэрчний эвлэл цалинтай амралтын хоногийг нэмэхийг уурхайн менежерээс шаардаж байна. Менежер нэмэлт зардал гарах тул амралтын хоногийг нэмэхийг хүсэхгүй байна. Харин ажилтнуудын мэдээлдэг амралтын хоногийн дунджийг өсгөхийн тулд 10 ажилтныг ажлаас чөлөөлөхөөр шийджээ. Энэ зорилгод хүрэхийн тулд хамгийн олон, хамгийн цөөн, эсвэл дундажтай ойролцоо амралтын хоногтой ажилтнуудын алийг нь чөлөөлөх хэрэгтэй вэ?</p></li>
 <li>
-<p><strong>Medians and IQRs.</strong> For each part, compare distributions A and B based on their medians and IQRs. You do not need to calculate these statistics; simply state how the medians and IQRs compare. Make sure to explain your reasoning. <em>Hint:</em> It may be useful to sketch dot plots of the distributions.</p>
+<p><strong>Медиан ба квартил хоорондын далайц.</strong> Хэсэг бүрд A ба B тархалтыг медиан болон квартил хоорондын далайцаар (IQR) харьцуул. Эдгээр статистикийг тооцох шаардлагагүй. Медианууд болон IQR-ууд хэрхэн ялгаатайг л бич. Хариултаа тайлбарла. <em>Санамж:</em> Тархалт тус бүрийн цэгэн диаграммыг тоймлон зурах нь тустай байж болно.</p>
 <ol type="a">
 <li><p><strong>A:</strong> 3, 5, 6, 7, 9; <strong>B:</strong> 3, 5, 6, 7, 20</p></li>
 <li><p><strong>A:</strong> 3, 5, 6, 7, 9; <strong>B:</strong> 3, 5, 7, 8, 9</p></li>
@@ -1585,7 +1585,7 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </ol>
 </li>
 <li>
-<p><strong>Means and SDs.</strong> For each part, compare distributions A and B based on their means and standard deviations. You do not need to calculate these statistics; simply state how the means and the standard deviations compare. Make sure to explain your reasoning. <em>Hint:</em> It may be useful to sketch dot plots of the distributions.</p>
+<p><strong>Дундаж ба стандарт хазайлт.</strong> Хэсэг бүрд A ба B тархалтыг дундаж болон стандарт хазайлтаар нь харьцуул. Эдгээр статистикийг тооцох шаардлагагүй. Дундаж болон стандарт хазайлтууд хэрхэн ялгаатайг л бич. Хариултаа тайлбарла. <em>Санамж:</em> Тархалт тус бүрийн цэгэн диаграммыг тоймлон зурах нь тустай байж болно.</p>
 <ol type="a">
 <li><p><strong>A:</strong> 3, 5, 5, 5, 8, 11, 11, 11, 13; <strong>B:</strong> 3, 5, 5, 5, 8, 11, 11, 11, 20</p></li>
 <li><p><strong>A:</strong> -20, 0, 0, 0, 15, 25, 30, 30; <strong>B:</strong> -40, 0, 0, 0, 15, 25, 30, 30</p></li>
@@ -1594,7 +1594,7 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </ol>
 </li>
 <li>
-<p><strong>Histograms and box plots.</strong> Describe (in words) the distribution in the histograms below and match them to the box plots.</p>
+<p><strong>Гистограмм ба хайрцган диаграмм.</strong> Доорх гистограмм бүрийн тархалтыг үгээр тайлбарлаж, тохирох хайрцган диаграммтай нь хослуул.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1607,7 +1607,7 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </ol>
 <ol start="11" type="1">
 <li>
-<p><strong>Air quality.</strong> Daily air quality is measured by the air quality index (AQI) reported by the Environmental Protection Agency. This index reports the pollution level and what associated health effects might be a concern. The index is calculated for five major air pollutants regulated by the Clean Air Act and takes values from 0 to 300, where a higher value indicates lower air quality. AQI was reported for a 356 days in 2022 in Durham, NC. The histogram below shows the distribution of the AQI values on these days.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<p><strong>Агаарын чанар.</strong> Өдөр тутмын агаарын чанарыг Байгаль орчныг хамгаалах агентлагийн мэдээлдэг агаарын чанарын индексээр (AQI) хэмждэг. Энэ индекс нь бохирдлын түвшин болон түүнтэй холбоотой эрүүл мэндийн эрсдэлийг харуулдаг. Цэвэр агаарын тухай хуулиар зохицуулдаг агаар бохирдуулах үндсэн таван бодисоор индексийг тооцдог. Индекс 0–300 утга авах бөгөөд өндөр утга нь агаарын чанар муу байгааг илэрхийлнэ. 2022 онд Хойд Каролина мужийн Дарем хотод 356 өдрийн AQI-г мэдээлжээ. Доорх гистограмм эдгээр өдрийн индексийн утгын тархалтыг харуулна.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1617,16 +1617,16 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Estimate the median AQI value of this sample.</p></li>
-<li><p>Would you expect the mean AQI value of this sample to be higher or lower than the median? Explain your reasoning.</p></li>
-<li><p>Estimate Q1, Q3, and IQR for the distribution.</p></li>
-<li><p>Would any of the days in this sample be considered to have an unusually low or high AQI? Explain your reasoning.</p></li>
+<li><p>Энэ түүврийн AQI-ийн медианыг ойролцоогоор ол.</p></li>
+<li><p>Түүврийн AQI-ийн дундаж медианаас их эсвэл бага байх уу? Хариултаа тайлбарла.</p></li>
+<li><p>Тархалтын Q1, Q3, IQR-ыг ойролцоогоор ол.</p></li>
+<li><p>Энэ түүвэрт AQI нь ер бусын бага эсвэл их өдөр байна уу? Хариултаа тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="12" type="1">
 <li>
-<p><strong>Median vs.&nbsp;mean.</strong> Estimate the median for the 400 observations shown in the histogram, and note whether you expect the mean to be higher or lower than the median.</p>
+<p><strong>Медиан ба дундаж.</strong> Гистограммд үзүүлсэн 400 ажиглалтын медианыг ойролцоогоор олж, дундаж нь медианаас их эсвэл бага байхыг бич.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1639,7 +1639,7 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </ol>
 <ol start="13" type="1">
 <li>
-<p><strong>Histograms vs.&nbsp;box plots.</strong> Compare the two plots below. What characteristics of the distribution are apparent in the histogram and not in the box plot? What characteristics are apparent in the box plot but not in the histogram?</p>
+<p><strong>Гистограмм ба хайрцган диаграммын харьцуулалт.</strong> Доорх хоёр дүрслэлийг харьцуул. Тархалтын ямар шинж зөвхөн гистограммаас харагдаж байна вэ? Ямар шинж зөвхөн хайрцган диаграммаас харагдаж байна вэ?</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1652,48 +1652,48 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </ol>
 <ol start="14" type="1">
 <li>
-<strong>Facebook friends.</strong> Facebook data indicate that 50% of Facebook users have 100 or more friends, and that the average friend count of users is 190. What do these findings suggest about the shape of the distribution of number of friends of Facebook users? <span class="citation" data-cites="Backstrom:2011">(<a href="references.html#ref-Backstrom:2011" role="doc-biblioref">Backstrom 2011</a>)</span>
+<strong>Facebook-ийн найзууд.</strong> Facebook-ийн өгөгдлөөр хэрэглэгчдийн 50% нь 100 ба түүнээс олон найзтай бөгөөд нэг хэрэглэгч дунджаар 190 найзтай. Эдгээр үр дүн Facebook хэрэглэгчдийн найзын тооны тархалтын хэлбэрийн талаар юу өгүүлж байна вэ? <span class="citation" data-cites="Backstrom:2011">(<a href="references.html#ref-Backstrom:2011" role="doc-biblioref">Backstrom 2011</a>)</span>
 </li>
 </ol>
 <ol start="15" type="1">
 <li>
-<p><strong>Distributions and appropriate statistics.</strong> For each of the following, state whether you expect the distribution to be symmetric, right skewed, or left skewed. Also specify whether the mean or median would best represent a typical observation in the data, and whether the variability of observations would be best represented using the standard deviation or IQR. Explain your reasoning.</p>
+<p><strong>Тархалт ба тохирох статистик.</strong> Дараах нөхцөл бүрийн тархалтыг тэгш хэмтэй, баруун тийш хазайлттай эсвэл зүүн тийш хазайлттай гэж үзэхийн алийг бич. Өгөгдлийн ердийн нэг ажиглалтыг дундаж эсвэл медианы аль нь илүү сайн төлөөлөх, ажиглалтуудын хувьсамтгай чанарыг стандарт хазайлт эсвэл IQR-ын аль нь илүү сайн илэрхийлэхийг мөн бич. Хариултаа тайлбарла.</p>
 <ol type="a">
-<li><p>Number of pets per household.</p></li>
-<li><p>Distance to work, i.e., number of miles between work and home.</p></li>
-<li><p>Heights of adult males.</p></li>
-<li><p>Age at death.</p></li>
-<li><p>Exam grade on an easy test.</p></li>
+<li><p>Нэг өрхөд ногдох тэжээвэр амьтдын тоо.</p></li>
+<li><p>Ажилдаа явах зай буюу ажил, гэр хоёрын хоорондох милийн тоо.</p></li>
+<li><p>Насанд хүрсэн эрэгтэйчүүдийн өндөр.</p></li>
+<li><p>Нас барах үеийн нас.</p></li>
+<li><p>Хялбар шалгалтын оноо.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="16" type="1">
 <li>
-<p><strong>Distributions and appropriate statistics.</strong> For each of the following, state whether you expect the distribution to be symmetric, right skewed, or left skewed. Also specify whether the mean or median would best represent a typical observation in the data, and whether the variability of observations would be best represented using the standard deviation or IQR. Explain your reasoning.</p>
+<p><strong>Тархалт ба тохирох статистик.</strong> Дараах нөхцөл бүрийн тархалтыг тэгш хэмтэй, баруун тийш хазайлттай эсвэл зүүн тийш хазайлттай гэж үзэхийн алийг бич. Өгөгдлийн ердийн нэг ажиглалтыг дундаж эсвэл медианы аль нь илүү сайн төлөөлөх, ажиглалтуудын хувьсамтгай чанарыг стандарт хазайлт эсвэл IQR-ын аль нь илүү сайн илэрхийлэхийг мөн бич. Хариултаа тайлбарла.</p>
 <ol type="a">
-<li><p>Housing prices in a country where 25% of the houses cost below $350,000, 50% of the houses cost below $450,000, 75% of the houses cost below $1,000,000, and there are a meaningful number of houses that cost more than $6,000,000.</p></li>
-<li><p>Housing prices in a country where 25% of the houses cost below $300,000, 50% of the houses cost below $600,000, 75% of the houses cost below $900,000, and very few houses that cost more than $1,200,000.</p></li>
-<li><p>Number of alcoholic drinks consumed by college students in a given week. Assume that most of these students don’t drink since they are under 21 years old, and only a few drink excessively.</p></li>
-<li><p>Annual salaries of the employees at a Fortune 500 company where only a few high level executives earn much higher salaries than all the other employees.</p></li>
-<li><p>Gestation time in humans where 25% of the babies are born by 38 weeks of gestation, 50% of the babies are born by 39 weeks, 75% of the babies are born by 40 weeks, and the maximum gestation length is 46 weeks.</p></li>
+<li><p>Нэг улсын орон сууцны үнэ. Сууцны 25% нь $350,000-аас, 50% нь $450,000-аас, 75% нь $1,000,000-аас хямд бөгөөд $6,000,000-аас үнэтэй сууц нэлээд бий.</p></li>
+<li><p>Нэг улсын орон сууцны үнэ. Сууцны 25% нь $300,000-аас, 50% нь $600,000-аас, 75% нь $900,000-аас хямд бөгөөд $1,200,000-аас үнэтэй сууц маш цөөн.</p></li>
+<li><p>Их сургуулийн оюутнуудын нэг долоо хоногт уусан согтууруулах ундааны тоо. Ихэнх оюутан 21 нас хүрээгүй учраас огт уудаггүй, цөөн хэд нь хэтрүүлж уудаг гэж үз.</p></li>
+<li><p>Fortune 500 жагсаалтад багтсан аж ахуйн нэгжийн ажилтнуудын жилийн цалин. Цөөн тооны дээд шатны удирдах ажилтан бусад бүх ажилтнаас хавьгүй өндөр цалин авдаг.</p></li>
+<li><p>Хүний жирэмсний хугацаа. Хүүхдүүдийн 25% нь 38 долоо хоног гэхэд, 50% нь 39 долоо хоног гэхэд, 75% нь 40 долоо хоног гэхэд төрдөг бөгөөд жирэмсний хамгийн урт хугацаа 46 долоо хоног.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="17" type="1">
 <li>
-<strong>TV watchers.</strong> College students in a statistics class were asked how many hours of television they watch per week, including online streaming services. This sample yielded an average of 8.28 hours, with a standard deviation of 7.18 hours. Is the distribution of number of hours students watch television weekly symmetric? If not, what shape would you expect this distribution to have? Explain your reasoning.</li>
+<strong>Телевиз үзэх хугацаа.</strong> Статистикийн хичээл үзэж буй оюутнуудаас цахим стриминг үйлчилгээг оролцуулан долоо хоногт хэдэн цаг телевиз үздэгийг асуужээ. Энэ түүврийн дундаж 8.28 цаг, стандарт хазайлт 7.18 цаг гарчээ. Оюутнуудын долоо хоногт телевиз үзэх цагийн тархалт тэгш хэмтэй юу? Тэгш хэмгүй бол ямар хэлбэртэй байх вэ? Хариултаа тайлбарла.</li>
 </ol>
 <ol start="18" type="1">
 <li>
-<strong>Exam scores.</strong> The average on a history exam (scored out of 100 points) was 85, with a standard deviation of 15. Is the distribution of the scores on this exam symmetric? If not, what shape would you expect this distribution to have? Explain your reasoning.</li>
+<strong>Шалгалтын оноо.</strong> Түүхийн шалгалтын (100 оноотой) дундаж 85, стандарт хазайлт 15 байв. Энэ шалгалтын онооны тархалт тэгш хэмтэй юу? Тэгш хэмгүй бол ямар хэлбэртэй байх вэ? Хариултаа тайлбарла.</li>
 </ol>
 <ol start="19" type="1">
 <li>
-<strong>Midrange.</strong> The <em>midrange</em> of a distribution is defined as the average of the maximum and the minimum of that distribution. Is this statistic robust to outliers and extreme skew? Explain your reasoning.</li>
+<strong>Хязгаарын дундаж.</strong> Тархалтын хамгийн их ба хамгийн бага утгын дунджийг <em>хязгаарын дундаж</em> гэнэ. Энэ статистик алслагдсан утга болон хүчтэй хазайлттай тархалтын нөлөөнд тэсвэртэй юу? Хариултаа тайлбарла.</li>
 </ol>
 <ol start="20" type="1">
 <li>
-<p><strong>Oscar winners.</strong> The first Oscar awards for best actor and best actress were given out in 1929. The histograms below show the age distribution for all of the best actor and best actress winners from 1929 to 2019. Summary statistics for these distributions are also provided. Compare the distributions of ages of best actor and actress winners.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a></p>
+<p><strong>Оскарын шагналтнууд.</strong> Шилдэг эрэгтэй ба эмэгтэй жүжигчний Оскарын шагналыг анх 1929 онд олгожээ. Доорх гистограммууд 1929–2019 оны шилдэг эрэгтэй, эмэгтэй жүжигчний шагнал авсан бүх хүний насны тархалтыг харуулна. Эдгээр тархалтын хураангуй статистикийг мөн өгсөн. Шилдэг эрэгтэй болон эмэгтэй жүжигчний шагналтнуудын насны тархалтыг харьцуул.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a></p>
 <div class="quarto-layout-panel" data-layout="[-0.05, 0.6, 0.35]">
 <div class="quarto-layout-row">
 <div class="quarto-figure-spacer quarto-layout-cell" style="flex-basis: 5.0%;justify-content: flex-start;">
@@ -1743,11 +1743,11 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </ol>
 <ol start="21" type="1">
 <li>
-<strong>Stats scores.</strong> The final exam scores of twenty introductory statistics students, arranged in ascending order, as as follows: 57, 66, 69, 71, 72, 73, 74, 77, 78, 78, 79, 79, 81, 81, 82, 83, 83, 88, 89, 94. Suppose students who score above the 75th percentile on the final exam get an A in the class. How many students will get an A in this class?</li>
+<strong>Статистикийн шалгалтын оноо.</strong> Статистикийн удиртгал хичээл үзсэн 20 оюутны эцсийн шалгалтын оноог өсөх дарааллаар жагсаав: 57, 66, 69, 71, 72, 73, 74, 77, 78, 78, 79, 79, 81, 81, 82, 83, 83, 88, 89, 94. Эцсийн шалгалтаар 75-р перцентилээс дээш оноо авсан оюутнуудад A дүн тавина гэж үзье. Хэдэн оюутан энэ хичээлд A дүн авах вэ?</li>
 </ol>
 <ol start="22" type="1">
 <li>
-<p><strong>Income at the coffee shop.</strong> The first histogram below shows the distribution of the yearly incomes of 40 patrons at a college coffee shop. Suppose two new people walk into the coffee shop: one making $225,000 and the other $250,000. The second histogram shows the new income distribution. Summary statistics are also provided, rounded to the nearest whole number.</p>
+<p><strong>Кофе шопын үйлчлүүлэгчдийн орлого.</strong> Доорх эхний гистограмм их сургуулийн кофе шопын 40 үйлчлүүлэгчийн жилийн орлогын тархалтыг харуулна. Кофе шопт жилийн $225,000 болон $250,000 орлоготой хоёр хүн шинээр орж ирлээ гэж бодъё. Хоёр дахь гистограмм орлогын шинэ тархалтыг харуулна. Хураангуй статистикуудыг хамгийн ойрын бүхэл тоонд тоймлон өгсөн.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1793,14 +1793,14 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Would the mean or the median best represent what we might think of as a typical income for the 42 patrons at this coffee shop? What does this say about the robustness of the two measures?</p></li>
-<li><p>Would the standard deviation or the IQR best represent the amount of variability in the incomes of the 42 patrons at this coffee shop? What does this say about the robustness of the two measures?</p></li>
+<li><p>Дундаж эсвэл медианы аль нь кофе шопын 42 үйлчлүүлэгчийн ердийн орлогыг илүү сайн төлөөлөх вэ? Энэ нь хоёр хэмжигдэхүүний тэсвэртэй байдлын талаар юу хэлж байна вэ?</p></li>
+<li><p>Стандарт хазайлт эсвэл IQR-ын аль нь кофе шопын 42 үйлчлүүлэгчийн орлогын хувьсамтгай чанарыг илүү сайн илэрхийлэх вэ? Энэ нь хоёр хэмжигдэхүүний тэсвэртэй байдлын талаар юу хэлж байна вэ?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="23" type="1">
 <li>
-<p><strong>A new statistic.</strong> The statistic <span class="math inline">\(\frac{\bar{x}}{median}\)</span> can be used as a measure of skewness. Suppose we have a distribution where all observations are greater than 0, <span class="math inline">\(x_i &gt; 0\)</span>. What is the expected shape of the distribution under the following conditions? Explain your reasoning.</p>
+<p><strong>Шинэ статистик.</strong> <span class="math inline">\(\frac{\bar{x}}{median}\)</span> статистикийг тархалтын хазайлтыг хэмжихэд ашиглаж болно. Бүх ажиглалт нь тэгээс их буюу <span class="math inline">\(x_i &gt; 0\)</span> байх тархалтыг авч үзье. Дараах нөхцөл бүрд тархалт ямар хэлбэртэй байх вэ? Хариултаа тайлбарла.</p>
 <ol type="a">
 <li><p><span class="math inline">\(\frac{\bar{x}}{median} = 1\)</span></p></li>
 <li><p><span class="math inline">\(\frac{\bar{x}}{median} &lt; 1\)</span></p></li>
@@ -1810,7 +1810,7 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </ol>
 <ol start="24" type="1">
 <li>
-<p><strong>Commute times.</strong> The US census collects data on the time it takes Americans to commute to work, among many other variables. The histogram below shows the distribution of mean commute times in 3,142 US counties in 2017. Also shown below is a spatial intensity map of the same data.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a></p>
+<p><strong>Ажилдаа явах хугацаа.</strong> АНУ-ын хүн амын тооллогоор олон хувьсагчийн зэрэгцээ хүмүүс ажилдаа явахад хэр хугацаа зарцуулдгийг бүртгэдэг. Доорх гистограмм 2017 онд АНУ-ын 3,142 тойрогт ажилдаа явах дундаж хугацааны тархалтыг харуулна. Мөн уг өгөгдлийн орон зайн эрчимжилтийн газрын зургийг доор үзүүлэв.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a></p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1820,14 +1820,14 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Describe the numerical distribution and comment on whether a log transformation may be advisable for these data.</p></li>
-<li><p>Describe the spatial distribution of commuting times using the map.</p></li>
+<li><p>Тоон тархалтыг дүрсэлж, эдгээр өгөгдөлд логарифмын хувиргалт хэрэглэх нь тохиромжтой эсэхийг тайлбарла.</p></li>
+<li><p>Газрын зургийг ашиглан ажилдаа явах хугацааны орон зайн тархалтыг дүрсэл.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="25" type="1">
 <li>
-<p><strong>Hispanic population.</strong> The US census collects data on race and ethnicity of Americans, among many other variables. The histogram below shows the distribution of the percentage of the population that is Hispanic in 3,142 counties in the US in 2010. Also shown is a histogram of logs of these values.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></p>
+<p><strong>Испани гаралтай хүн ам.</strong> АНУ-ын хүн амын тооллогоор олон хувьсагчийн зэрэгцээ америкчуудын арьс өнгө, угсаа гарлын мэдээллийг цуглуулдаг. Доорх гистограммд 2010 онд АНУ-ын 3,142 тойрогт испани гаралтай иргэдийн хүн амд эзлэх хувийн тархалтыг харуулав. Мөн эдгээр утгын логарифмын гистограммыг үзүүлэв.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1837,15 +1837,15 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>Describe the numerical distribution and comment on why we might want to use log-transformed values in analyzing or modeling these data.</p></li>
-<li><p>What features of the distribution of the Hispanic population in US counties are apparent in the map but not in the histogram? What features are apparent in the histogram but not the map?</p></li>
-<li><p>Is one visualization more appropriate or helpful than the other? Explain your reasoning.</p></li>
+<li><p>Тоон тархалтыг дүрсэлж, өгөгдлийг шинжлэх эсвэл загварчлахдаа логарифмаар хувиргасан утгыг яагаад ашиглаж болохыг тайлбарла.</p></li>
+<li><p>АНУ-ын тойргууд дахь испани гаралтай хүн амын тархалтын ямар шинж зөвхөн газрын зургаас харагдаж байна вэ? Ямар шинж зөвхөн гистограммаас харагдаж байна вэ?</p></li>
+<li><p>Аль нэг дүрслэл нь нөгөөгөөсөө илүү тохиромжтой эсвэл тустай юу? Хариултаа тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="26" type="1">
 <li>
-<p><strong>NYC marathon winners.</strong> The histogram and box plots below show the distribution of finishing times for male and female (combined) winners of the New York City Marathon between 1970 and 2023.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a></p>
+<p><strong>Нью-Йорк хотын марафоны ялагчид.</strong> Доорх гистограмм болон хайрцган диаграммууд 1970–2023 оны Нью-Йорк хотын марафонд түрүүлсэн эрэгтэй, эмэгтэй тамирчдын барианд орсон хугацааны нэгтгэсэн тархалтыг харуулна.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a></p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1855,9 +1855,9 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </div>
 </div>
 <ol type="a">
-<li><p>What features of the distribution are apparent in the histogram and not the box plot? What features are apparent in the box plot but not in the histogram?</p></li>
-<li><p>What may be the reason for the bimodal distribution? Explain.</p></li>
-<li><p>Compare the distribution of marathon times for men and women based on the box plot shown below.</p></li>
+<li><p>Тархалтын ямар шинж зөвхөн гистограммаас харагдаж байна вэ? Ямар шинж зөвхөн хайрцган диаграммаас харагдаж байна вэ?</p></li>
+<li><p>Тархалт хоёр оргилтой байгаагийн шалтгаан юу байж болох вэ? Хариултаа тайлбарла.</p></li>
+<li><p>Доорх хайрцган диаграммд тулгуурлан эрэгтэй, эмэгтэй тамирчдын марафоны хугацааны тархалтыг харьцуул.</p></li>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
@@ -1868,7 +1868,7 @@ Table&nbsp;5.5: Terms introduced in this chapter.
 </div>
 </div>
 <ol start="4" type="a">
-<li>The time series plot shown below is another way to look at these data. Describe what is visible in this plot but not in the others.</li>
+<li>Доорх хугацааны цувааны график нь эдгээр өгөгдлийг харах өөр нэг арга юм. Энэ графикаас харагдах ч бусад дүрслэлээс харагдахгүй зүйлийг тайлбарла.</li>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
@@ -1903,20 +1903,20 @@ Spear, M. E. 1952. <em>Charting Statistics</em>. McGraw Hill Book Compay, Inc.
 <li id="fn5"><p>Баруун тийш хазайсан өгөгдлийг өндөр утгын зүг эсвэл эерэг чиглэлд хазайсан гэж бас тайлбарладаг.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn6"><p>Зээл тус бүрийн хүүг харж болно.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn7"><p>Өгөгдлөөс хүүхэд (сурагчид), насанд хүрэгчид (багш нар) гэсэн өндрийн хоёр бүлэг ялгарч магадгүй. Өөрөөр хэлбэл, өгөгдөл хоёр моодтой байх магадлалтай.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p><a href="#fig-severalDiffDistWithSdOf1" class="quarto-xref">Figure&nbsp;<span>5.7</span></a> зурагт харагдах байдлаараа нэлээд ялгаатай боловч дундаж, дисперс, стандарт хазайлт нь ижил гурван тархалт байна. Моодын тоогоор эхний графикийг (хоёр моодтой) сүүлийн хоёроос (нэг моодтой) ялгаж болно. Хазайлтын чиглэлээр сүүлийн графикийг (баруун тийш хазайлттай) эхний хоёроос ялгаж болно. Гистограмм зэрэг дүрслэл тархалтыг илүү бүрэн харуулдаг. Моодын тоо, хэлбэрээр (тэгш хэм эсвэл хазайлт) тархалтын үндсэн шинжийг тодорхойлж болно.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><a href="#fig-severalDiffDistWithSdOf1" class="quarto-xref">Зураг&nbsp;<span>5.7</span></a> зурагт харагдах байдлаараа нэлээд ялгаатай боловч дундаж, дисперс, стандарт хазайлт нь ижил гурван тархалт байна. Моодын тоогоор эхний графикийг (хоёр моодтой) сүүлийн хоёроос (нэг моодтой) ялгаж болно. Хазайлтын чиглэлээр сүүлийн графикийг (баруун тийш хазайлттай) эхний хоёроос ялгаж болно. Гистограмм зэрэг дүрслэл тархалтыг илүү бүрэн харуулдаг. Моодын тоо, хэлбэрээр (тэгш хэм эсвэл хазайлт) тархалтын үндсэн шинжийг тодорхойлж болно.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn9"><p>Хайрцган графикийг Мэри Элеонор Спир танилцуулж, баганан графикийн нэг төрөл гэж үзжээ. <span class="citation" data-cites="Spear1952">Spear (<a href="references.html#ref-Spear1952" role="doc-biblioref">1952</a>)</span> бүтээлийн 166-р хуудсыг үзнэ үү. Хайрцган графикийг Жон Тьюки зохиосон гэж түгээмэл андуурдаг. Тэр анх “хайрцаг ба сахлын график” гэж нэрлэсэн юм.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn10"><p><span class="math inline">\(Q_1\)</span> болон <span class="math inline">\(Q_3\)</span> нь өгөгдлийн голын 50%-ийг хамрах бөгөөд медиан түүнийг дундуур нь хуваана. Иймээс өгөгдлийн 25% нь <span class="math inline">\(Q_1\)</span> болон медианы хооронд, өөр 25% нь медиан болон <span class="math inline">\(Q_3.\)</span>-ын хооронд орно.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn11"><p>Графикаас баримжаалсан үнэлгээ хүн бүрд бага зэрэг ялгаатай гарна. <span class="math inline">\(Q_1 \approx\)</span> 8%, <span class="math inline">\(Q_3 \approx\)</span> 14%, IQR <span class="math inline">\(\approx\)</span> 14 - 8 = 6%.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn12"><p>Дундаж нь медианаас илүү өөрчлөгдөнө. Стандарт хазайлт нь IQR-ээс илүү өөрчлөгдөнө.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn13"><p>Ердийн нэг зээл ямар хэмжээтэй байдгийг ойлгох бол медиан илүү хэрэгтэй байх. Харин 1,000 зээл олгоход нийт хэчнээн мөнгө бэлэн байлгах хэрэгтэй гэх мэт хэмжээг өсгөн тооцох зорилготой бол дундаж илүү хэрэгтэй.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn14"><p>Хариулт янз бүр байж болно. Томоохон хотын бүсэд бараан толбо (өрхийн медиан орлого өндөр) ажиглагдаж, өндөр орлого болон томоохон хотын бүс хоорондоо тодорхой хэмжээнд давхцаж байна. Үүнд хэд хэдэн үл хамаарах тохиолдол бий. Өөрийн мэддэг том хотуудыг газрын зураг дээрх бараан толбуудаас хайж үзээрэй.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn15"><p>The <a href="http://openintrostat.github.io/openintro/reference/mammals.html"><code>mammals</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn16"><p>The <a href="http://openintrostat.github.io/openintro/reference/cia_factbook.html"><code>cia_factbook</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn17"><p>The <a href="http://openintrostat.github.io/openintro/reference/pm25_2022_durham.html"><code>pm25_2022_durham</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn18"><p>The <a href="http://openintrostat.github.io/openintro/reference/oscars.html"><code>oscars</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn19"><p>The <a href="http://openintrostat.github.io/openintro/reference/county_complete.html"><code>county_complete</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/usdata"><strong>usdata</strong></a> R package.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn20"><p>The <a href="http://openintrostat.github.io/openintro/reference/county_complete.html"><code>county_complete</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/usdata"><strong>usdata</strong></a> R package.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn21"><p>The <a href="http://openintrostat.github.io/openintro/reference/nyc_marathon.html"><code>nyc_marathon</code></a> data used in this exercise can be found in the <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R package.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>Энэ дасгалд ашигласан <a href="http://openintrostat.github.io/openintro/reference/mammals.html"><code>mammals</code></a> өгөгдөл <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцад бий.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Энэ дасгалд ашигласан <a href="http://openintrostat.github.io/openintro/reference/cia_factbook.html"><code>cia_factbook</code></a> өгөгдөл <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцад бий.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>Энэ дасгалд ашигласан <a href="http://openintrostat.github.io/openintro/reference/pm25_2022_durham.html"><code>pm25_2022_durham</code></a> өгөгдөл <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцад бий.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>Энэ дасгалд ашигласан <a href="http://openintrostat.github.io/openintro/reference/oscars.html"><code>oscars</code></a> өгөгдөл <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцад бий.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>Энэ дасгалд ашигласан <a href="http://openintrostat.github.io/openintro/reference/county_complete.html"><code>county_complete</code></a> өгөгдөл <a href="http://openintrostat.github.io/usdata"><strong>usdata</strong></a> R багцад бий.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>Энэ дасгалд ашигласан <a href="http://openintrostat.github.io/openintro/reference/county_complete.html"><code>county_complete</code></a> өгөгдөл <a href="http://openintrostat.github.io/usdata"><strong>usdata</strong></a> R багцад бий.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>Энэ дасгалд ашигласан <a href="http://openintrostat.github.io/openintro/reference/nyc_marathon.html"><code>nyc_marathon</code></a> өгөгдөл <a href="http://openintrostat.github.io/openintro"><strong>openintro</strong></a> R багцад бий.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

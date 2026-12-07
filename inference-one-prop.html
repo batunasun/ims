@@ -691,17 +691,17 @@ window.Quarto = {
 </section><section id="ажиглагдсан-статистик-ба-тэг-статистикууд" class="level3" data-number="16.1.3"><h3 data-number="16.1.3" class="anchored" data-anchor-id="ажиглагдсан-статистик-ба-тэг-статистикууд">
 <span class="header-section-number">16.1.3</span> Ажиглагдсан статистик ба тэг статистикууд</h3>
 <p>Нэг симуляц нь тэг тархалтын талаар ойлголт өгөхөд хүрэлцэхгүй; олон симуляцийн судалгаа хэрэгтэй. Ойролцоогоор 10,000 хангалттай юм шиг санагддаг. Гэхдээ 10,000 судалгааг гараар симуляцлуулахаар хүн хөлслөх нь цаг хугацаа, мөнгийг дэмий үрэх явдал юм. Үүний оронд симуляцийг ихэвчлэн компьютерт програмчилдаг бөгөөд энэ нь хамаагүй үр ашигтай.</p>
-<p><a href="#fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful" class="quarto-xref">Figure&nbsp;<span>16.1</span></a> нь 10,000 симуляцлагдсан судалгааны үр дүнг харуулна. <span class="math inline">\(\hat{p} = 0.0484\)</span>-тэй тэнцүү эсвэл түүнээс бага пропорцуудыг сүүдэрлэсэн. Сүүдэрлэсэн хэсгүүд нь тэг тархалтын доорх, <span class="math inline">\(\hat{p}\)</span>-тэй дор хаяж адил хэмжээгээр өөр таамаглалыг дэмжих нотолгоо болох түүврийн пропорцуудыг илэрхийлнэ. <span class="math inline">\(\hat{p}_{sim} \leq 0.0484\)</span> байсан симуляцлагдсан түүврийн пропорц 1170 байлаа. Эдгээрийг ашиглан тэг тархалтын зүүн сүүлийн талбайг байгуулж, p-утгыг олно:</p>
+<p><a href="#fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful" class="quarto-xref">Зураг&nbsp;<span>16.1</span></a> нь 10,000 симуляцлагдсан судалгааны үр дүнг харуулна. <span class="math inline">\(\hat{p} = 0.0484\)</span>-тэй тэнцүү эсвэл түүнээс бага пропорцуудыг сүүдэрлэсэн. Сүүдэрлэсэн хэсгүүд нь тэг тархалтын доорх, <span class="math inline">\(\hat{p}\)</span>-тэй дор хаяж адил хэмжээгээр өөр таамаглалыг дэмжих нотолгоо болох түүврийн пропорцуудыг илэрхийлнэ. <span class="math inline">\(\hat{p}_{sim} \leq 0.0484\)</span> байсан симуляцлагдсан түүврийн пропорц 1170 байлаа. Эдгээрийг ашиглан тэг тархалтын зүүн сүүлийн талбайг байгуулж, p-утгыг олно:</p>
 <p><span class="math display">\[\text{left tail area} = \frac{\text{Number of observed simulations with }\hat{p}_{sim} \leq \text{ 0.0484}}{10000}\]</span></p>
 <p>Симуляцлагдсан 10,000 <span class="math inline">\(\hat{p}_{sim}\)</span>-ийн 1170 нь <span class="math inline">\(\hat{p}\)</span>-тэй тэнцүү эсвэл түүнээс бага байлаа. Таамаглал шалгалт нэг талт тул p-утгын үнэлгээ энэ сүүлийн талбайтай тэнцүү байна: 0.117.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Жинхэнэ пропорц нь 0.1 байх тэг тархалтаас авсан 10,000 симуляцлагдсан түүврийн пропорцын гистограмм. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="inference-one-prop_files/figure-html/fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;16.1: 10,000 симуляцлагдсан судалгаанаас үүсгэсэн \hat{p}-ийн тэг тархалт. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан."><img src="inference-one-prop_files/figure-html/fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Жинхэнэ пропорц нь 0.1 байх тэг тархалтаас авсан 10,000 симуляцлагдсан түүврийн пропорцын гистограмм. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан. "></a>
+<a href="inference-one-prop_files/figure-html/fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Зураг&nbsp;16.1: 10,000 симуляцлагдсан судалгаанаас үүсгэсэн \hat{p}-ийн тэг тархалт. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан."><img src="inference-one-prop_files/figure-html/fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Жинхэнэ пропорц нь 0.1 байх тэг тархалтаас авсан 10,000 симуляцлагдсан түүврийн пропорцын гистограмм. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nullDistForPHatIfLiverTransplantConsultantIsNotHelpful-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;16.1: 10,000 симуляцлагдсан судалгаанаас үүсгэсэн <span class="math inline">\(\hat{p}\)</span>-ийн тэг тархалт. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан.
+Зураг&nbsp;16.1: 10,000 симуляцлагдсан судалгаанаас үүсгэсэн <span class="math inline">\(\hat{p}\)</span>-ийн тэг тархалт. Таамаглал шалгалтын p-утгыг илэрхийлэх зүүн сүүлийг цэнхэр өнгөөр харуулсан.
 </figcaption></figure>
 </div>
 </div>
@@ -827,10 +827,10 @@ SE(\hat{p}) \approx \sqrt{\frac{(\mbox{best guess of }p)(1 - \mbox{best guess of
 <div class="cell-output-display">
 <div id="fig-choosingZForCI" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Талбайн 99% нь сөрөг z од ба эерэг z одны хооронд байх хэвийн муруй. Сөрөг z од ба эерэг z одны хоорондох талбай $| z од нэмэгдэх тусам өснө. Итгэх түвшин 99 хувь бол хэвийн муруйн 99 хувь нь сөрөг z од ба эерэг z одны хооронд байхаар z одыг сонгоно, энэ нь доод сүүлд 0.5 хувь, дээд сүүлд 0.5 хувь харгалзана.  z одны утга нь 2.58. ">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-choosingZForCI-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="inference-one-prop_files/figure-html/fig-choosingZForCI-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;16.2: -z^{\star} ба z^{\star}-ийн хоорондох талбай |z^{\star}| нэмэгдэх тусам өснө. Итгэх түвшин 99% бол хэвийн муруйн 99% нь -z^{\star} ба z^{\star}-ийн хооронд байхаар z^{\star}-ийг сонгоно, энэ нь доод сүүлд 0.5%, дээд сүүлд 0.5% харгалзана: z^{\star}=2.58."><img src="inference-one-prop_files/figure-html/fig-choosingZForCI-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Талбайн 99% нь сөрөг z од ба эерэг z одны хооронд байх хэвийн муруй. Сөрөг z од ба эерэг z одны хоорондох талбай $| z од нэмэгдэх тусам өснө. Итгэх түвшин 99 хувь бол хэвийн муруйн 99 хувь нь сөрөг z од ба эерэг z одны хооронд байхаар z одыг сонгоно, энэ нь доод сүүлд 0.5 хувь, дээд сүүлд 0.5 хувь харгалзана.  z одны утга нь 2.58. "></a>
+<a href="inference-one-prop_files/figure-html/fig-choosingZForCI-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Зураг&nbsp;16.2: -z^{\star} ба z^{\star}-ийн хоорондох талбай |z^{\star}| нэмэгдэх тусам өснө. Итгэх түвшин 99% бол хэвийн муруйн 99% нь -z^{\star} ба z^{\star}-ийн хооронд байхаар z^{\star}-ийг сонгоно, энэ нь доод сүүлд 0.5%, дээд сүүлд 0.5% харгалзана: z^{\star}=2.58."><img src="inference-one-prop_files/figure-html/fig-choosingZForCI-1.png" class="img-fluid figure-img" style="width:90.0%" alt="Талбайн 99% нь сөрөг z од ба эерэг z одны хооронд байх хэвийн муруй. Сөрөг z од ба эерэг z одны хоорондох талбай $| z од нэмэгдэх тусам өснө. Итгэх түвшин 99 хувь бол хэвийн муруйн 99 хувь нь сөрөг z од ба эерэг z одны хооронд байхаар z одыг сонгоно, энэ нь доод сүүлд 0.5 хувь, дээд сүүлд 0.5 хувь харгалзана.  z одны утга нь 2.58. "></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-choosingZForCI-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;16.2: -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хоорондох талбай <span class="math inline">\(|z^{\star}|\)</span> нэмэгдэх тусам өснө. Итгэх түвшин 99% бол хэвийн муруйн 99% нь -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хооронд байхаар <span class="math inline">\(z^{\star}\)</span>-ийг сонгоно, энэ нь доод сүүлд 0.5%, дээд сүүлд 0.5% харгалзана: <span class="math inline">\(z^{\star}=2.58.\)</span>
+Зураг&nbsp;16.2: -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хоорондох талбай <span class="math inline">\(|z^{\star}|\)</span> нэмэгдэх тусам өснө. Итгэх түвшин 99% бол хэвийн муруйн 99% нь -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хооронд байхаар <span class="math inline">\(z^{\star}\)</span>-ийг сонгоно, энэ нь доод сүүлд 0.5%, дээд сүүлд 0.5% харгалзана: <span class="math inline">\(z^{\star}=2.58.\)</span>
 </figcaption></figure>
 </div>
 </div>
@@ -852,7 +852,7 @@ Figure&nbsp;16.2: -<span class="math inline">\(z^{\star}\)</span> ба <span cla
 \]</span></p>
 <p>байна, энд <span class="math inline">\(z^{\star}\)</span> нь сонгосон итгэх түвшинд харгалзана.</p>
 </div>
-<p><a href="#fig-choosingZForCI" class="quarto-xref">Figure&nbsp;<span>16.2</span></a> нь итгэх түвшинд үндэслэн <span class="math inline">\(z^{\star}\)</span>-ийг хэрхэн тодорхойлохыг зургаар үзүүлнэ. Хэвийн загварт -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хоорондох талбай нь итгэх түвшинтэй тэнцэхээр <span class="math inline">\(z^{\star}\)</span>-ийг сонгоно.</p>
+<p><a href="#fig-choosingZForCI" class="quarto-xref">Зураг&nbsp;<span>16.2</span></a> нь итгэх түвшинд үндэслэн <span class="math inline">\(z^{\star}\)</span>-ийг хэрхэн тодорхойлохыг зургаар үзүүлнэ. Хэвийн загварт -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хоорондох талбай нь итгэх түвшинтэй тэнцэхээр <span class="math inline">\(z^{\star}\)</span>-ийг сонгоно.</p>
 <div class="guidedpractice">
 <p>Өмнө нь бид харвах эрсдэлтэй өвчтөний тархинд стент суулгах нь харвах эрсдэлийг <em>нэмэгдүүлсэн</em> болохыг олсон. Судалгаагаар харвасан өвчтөнүүдийн тоо 9%-иар өссөн гэж үнэлсэн бөгөөд энэ үнэлгээний стандарт алдаа ойролцоогоор <span class="math inline">\(SE = 2.8%\)</span> байсан. Нөлөөний 90%-ийн итгэх завсрыг тооцоол.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
 </div>
@@ -921,22 +921,22 @@ Z = \frac{\text{point estimate} - \text{null value}}{SE} = \frac{0.51 - 0.50}{0.
 <p>Өмнөх хэдэн бүлгийн суурь санаануудад тулгуурлан энэ бүлэг нь нийтлэгийн ганц пропорцийг сонирхож буй параметр болгон онцгойлон авч үзсэн. Зөвхөн нэг хувьсагчтай үед рандомчлолын шалгалт хийх боломжгүй тул тооцооллын таамаглал шалгалтыг хийхдээ бид бутстрэпийн тогтолцоог хэрэглэсэн гэдгийг анхаарна уу. Бутстрэп итгэх завсар, мөн таамаглал шалгалт болон итгэх завсар хоёрын математик тогтолцоо нь бусад өгөгдлийн бүтэц, параметрүүдэд хэрэглэсэнтэй төстэй. Математик загварыг хэрэглэхдээ амжилт-бүтэлгүйтлийн нөхцлүүдийг санаарай. Мөн бутстрэп нь түүврийн хэмжээ том байх тусам үргэлж илүү нарийвчлалтай байдгийг мэдэж аваарай.</p>
 </section><section id="нэр-томьёо" class="level3" data-number="16.3.2"><h3 data-number="16.3.2" class="anchored" data-anchor-id="нэр-томьёо">
 <span class="header-section-number">16.3.2</span> Нэр томьёо</h3>
-<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-16" class="quarto-xref">Table&nbsp;<span>16.1</span></a>-д үзүүлсэн. Эдгээр нэр томьёоны зарим нь юу гэсэн утгатай болох нь тодорхойгүй байвал текст рүү буцаж тодорхойлолтуудыг нь дахин хянахыг зөвлөж байна. Тэдгээрийг <strong>тод бичвэр</strong> хэлбэрээр хялбархан олж харах боломжтой.</p>
+<p>Энэ бүлэгт танилцуулсан нэр томьёог <a href="#tbl-terms-chp-16" class="quarto-xref">Хүснэгт&nbsp;<span>16.1</span></a>-д үзүүлсэн. Эдгээр нэр томьёоны зарим нь юу гэсэн утгатай болох нь тодорхойгүй байвал текст рүү буцаж тодорхойлолтуудыг нь дахин хянахыг зөвлөж байна. Тэдгээрийг <strong>тод бичвэр</strong> хэлбэрээр хялбархан олж харах боломжтой.</p>
 <div class="cell" data-tbl-pos="H">
 <div id="tbl-terms-chp-16" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-tbl-pos="H">
 <figure class="quarto-float quarto-float-tbl figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-terms-chp-16-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+04AF&gt;&lt;U+043B&gt;&lt;U+044D&gt;&lt;U+0433&gt;&lt;U+0442&gt; &lt;U+0442&gt;&lt;U+0430&gt;&lt;U+043D&gt;&lt;U+0438&gt;&lt;U+043B&gt;&lt;U+0446&gt;&lt;U+0443&gt;&lt;U+0443&gt;&lt;U+043B&gt;&lt;U+0441&gt;&lt;U+0430&gt;&lt;U+043D&gt; &lt;U+043D&gt;&lt;U+044D&gt;&lt;U+0440&gt; &lt;U+0442&gt;&lt;U+043E&gt;&lt;U+043C&gt;&lt;U+044C&gt;&lt;U+0451&gt;&lt;U+043E&gt;.
+Хүснэгт&nbsp;16.1: Энэ бүлэгт танилцуулсан нэр томьёо.
 </figcaption><div aria-describedby="tbl-terms-chp-16-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="table table-striped table-condensed cell caption-top table-sm small"><tbody>
 <tr class="odd">
-<td style="text-align: left; width: 12em;">SE single proportion</td>
 <td style="text-align: left; width: 12em;">parametric bootstrap</td>
+<td style="text-align: left; width: 12em;">success-failure condition</td>
 <td style="text-align: left; width: 12em;"></td>
 </tr>
 <tr class="even">
+<td style="text-align: left; width: 12em;">SE single proportion</td>
 <td style="text-align: left; width: 12em;">Z score</td>
-<td style="text-align: left; width: 12em;">success-failure condition</td>
 <td style="text-align: left; width: 12em;"></td>
 </tr>
 </tbody></table>
@@ -951,24 +951,24 @@ Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+
 <div class="exercises">
 <ol type="1">
 <li>
-<p><strong>Do aliens exist?</strong> In May 2021, YouGov asked 4,839 adult Great Britain residents whether they think aliens exist, and if so, if they have or have not visited Earth. You want to evaluate if more than a quarter (25%) of Great Britain adults think aliens don’t exist. In the survey 22% responded “I think they exist, and have visited Earth”, 28% responded “I think they exist, but have not visited Earth”, 29% responded “I don’t think they exist”, and 22% responded “Don’t know”. A friend of yours offers to help you with setting up the hypothesis test and comes up with the following hypotheses. Indicate any errors you see.</p>
+<p><strong>Харь гарагийнхан байдаг уу?</strong> 2021 оны 5-р сард YouGov Их Британийн 4,839 насанд хүрсэн оршин суугчаас харь гарагийнхан байдаг гэж боддог эсэх, хэрэв байдаг бол дэлхийд зочилсон эсэхийг асуусан. Та Их Британийн насанд хүрэгчдийн дөрөвний нэгээс (25%) илүү нь харь гарагийнхан байдаггүй гэж боддог эсэхийг үнэлэхийг хүсэж байна. Судалгаанд 22% нь “Тэд байдаг, дэлхийд зочилсон гэж боддог”, 28% нь “Тэд байдаг, гэхдээ дэлхийд зочлоогүй гэж боддог”, 29% нь “Тэд байдаггүй гэж боддог”, 22% нь “Мэдэхгүй” гэж хариулсан. Таамаглал шалгалтыг зохион байгуулахад тусалъя гэсэн найз тань дараах таамаглалуудыг дэвшүүлжээ. Таны харж буй алдаануудыг заа.</p>
 <p><span class="math inline">\(H_0: \hat{p} = 0.29 \quad \quad H_A: \hat{p} &gt; 0.29\)</span></p>
 </li>
 </ol>
 <ol start="2" type="1">
 <li>
-<p><strong>Married at 25.</strong> A study suggests that the 25% of 25 year-olds have gotten married. You believe that this is incorrect and decide to collect your own sample for a hypothesis test. From a random sample of 776 25 year-olds, you find that 24% of them are married. A friend of yours offers to help you with setting up the hypothesis test and comes up with the following hypotheses. Indicate any errors you see.</p>
+<p><strong>25 насандаа гэрлэсэн.</strong> Нэг судалгаа 25 настнуудын 25% нь гэрлэсэн гэж үздэг. Та үүнийг буруу гэж үзэж, таамаглал шалгахын тулд өөрийн түүврийг цуглуулахаар шийдсэн. 25 настнуудын 776 хүний санамсаргүй түүврээс тэдний 24% нь гэрлэсэн болохыг та олсон. Таамаглал шалгалтыг зохион байгуулахад тусалъя гэсэн найз тань дараах таамаглалуудыг дэвшүүлжээ. Таны харж буй алдаануудыг заа.</p>
 <p><span class="math inline">\(H_0: \hat{p} = 0.24 \quad \quad H_A: \hat{p} \neq 0.24\)</span></p>
 </li>
 </ol>
 <ol start="3" type="1">
 <li>
-<p><strong>Defund the police.</strong> A Survey USA poll conducted in Seattle, WA in May 2021 reports that of the 650 respondents (adults living in this area), 159 support proposals to defund police departments. <span class="citation" data-cites="data:defundpolice">(<a href="references.html#ref-data:defundpolice" role="doc-biblioref">Survey USA 2021</a>)</span></p>
+<p><strong>Цагдаагийн санхүүжилтийг цуцлах.</strong> 2021 оны 5-р сард Вашингтоны Сиэтл хотод явуулсан Survey USA-ийн санал асуулгад хариулсан 650 хүний (энэ бүс нутгийн насанд хүрэгч оршин суугчид) 159 нь цагдаагийн хэлтсүүдийн санхүүжилтийг цуцлах саналыг дэмждэг гэж тайлагнасан. <span class="citation" data-cites="data:defundpolice">(<a href="references.html#ref-data:defundpolice" role="doc-biblioref">Survey USA 2021</a>)</span></p>
 <ol type="a">
-<li><p>A journalist writing a news story on the poll results wants to use the headline “More than 1 in 5 adults living in Seattle support proposals to defund police departments.” You caution the journalist that they should first conduct a hypothesis test to see if the poll data provide convincing evidence for this claim Write the hypotheses for this test.</p></li>
-<li><p>Calculate the proportion of Seattle adults in the sample who support proposals to defund police departments.</p></li>
-<li><p>Describe a setup for a simulation that would be appropriate in this situation and how the p-value can be calculated using the simulation results.</p></li>
-<li><p>The histogram below shows the distribution of 1,000 <span class="math inline">\(\hat{p}_{sim}\)</span>s under the null hypothesis. Estimate the p-value using the plot and use it to evaluate the hypotheses.</p></li>
+<li><p>Санал асуулгын дүнгийн тухай мэдээ бичиж буй сэтгүүлч “Сиэтлийн насанд хүрэгчдийн 5-аас 1-ээс илүү нь цагдаагийн хэлтсүүдийн санхүүжилтийг цуцлах саналыг дэмждэг” гэсэн гарчиг хэрэглэхийг хүсэж байна. Санал асуулгын өгөгдөл энэ мэдэгдлийг батлах итгэл үүсгэхүйц нотолгоо өгч байгаа эсэхийг эхлээд таамаглал шалгалтаар шалгахыг та сэтгүүлчид анхааруулна. Энэ шалгалтын таамаглалуудыг бич.</p></li>
+<li><p>Түүвэрт цагдаагийн хэлтсүүдийн санхүүжилтийг цуцлах саналыг дэмжиж буй Сиэтлийн насанд хүрэгчдийн харьцааг тооцоол.</p></li>
+<li><p>Энэ нөхцөлд тохирох симуляцийн зохион байгуулалтыг, мөн p-утгыг симуляцийн үр дүнгээс хэрхэн тооцоолж болохыг тайлбарла.</p></li>
+<li><p>Доорх гистограмм нь тэг таамаглалын дор 1,000 <span class="math inline">\(\hat{p}_{sim}\)</span>-ийн тархалтыг харуулж байна. График ашиглан p-утгыг тооцоолж, түүгээр таамаглалуудыг үнэл.</p></li>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
@@ -982,11 +982,11 @@ Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+
 </ol>
 <ol start="4" type="1">
 <li>
-<p><strong>Assisted reproduction.</strong> Assisted Reproductive Technology (ART) is a collection of techniques that help facilitate pregnancy (e.g., in vitro fertilization). The 2018 ART Fertility Clinic Success Rates Report published by the Centers for Disease Control and Prevention reports that ART has been successful in leading to a live birth in 48.8% of cases where the patient is under 35 years old. <span class="citation" data-cites="web:art2018">(<a href="references.html#ref-web:art2018" role="doc-biblioref">CDC 2018</a>)</span> A new fertility clinic claims that their success rate is higher than average for this age group. A random sample of 30 of their patients yielded a success rate of 60%. A consumer watchdog group would like to determine if the data provides strong evidence to support the company’s claim.</p>
+<p><strong>Тусламжит нөхөн үржихүй.</strong> Тусламжит нөхөн үржихүйн технологи (ART) нь жирэмслэлтэд туслах аргуудын цогц юм (жишээлбэл, in vitro бордуулалт). Өвчний хяналт, урьдчилан сэргийлэлтийн төвүүдээс (CDC) нийтэлсэн 2018 оны ART үржил шимийн клиникийн амжилтын түвшний тайланд өвчтөн 35 нас хүрээгүй тохиолдлуудын 48.8%-д ART амьд төрөлтөд хүргэхэд амжилттай байсан гэж тайлагнасан. <span class="citation" data-cites="web:art2018">(<a href="references.html#ref-web:art2018" role="doc-biblioref">CDC 2018</a>)</span> Шинэ үржил шимийн клиник амжилтын түвшин нь энэ насны бүлгийн дунджаас өндөр гэж мэдэгдэж байна. Тэдний өвчтөнүүдийн 30-ын санамсаргүй түүврээс 60%-ийн амжилтын түвшин гарсан. Хэрэглэгчийн эрх ашгийг хамгаалах бүлэг өгөгдөл нь компанийн мэдэгдлийг батлах хүчтэй нотолгоо өгч байгаа эсэхийг тодорхойлохыг хүсэж байна.</p>
 <ol type="a">
-<li><p>Write the hypotheses to test if the success rate for ART at this clinic is discernibly higher than the success rate reported by the CDC.</p></li>
-<li><p>Describe a setup for a simulation that would be appropriate in this situation and how the p-value can be calculated using the simulation results.</p></li>
-<li><p>The histogram below shows the distribution of 1,000 <span class="math inline">\(\hat{p}_{sim}\)</span>s under the null hypothesis. Estimate the p-value using the plot and use it to evaluate the hypotheses.</p></li>
+<li><p>Энэ клиникийн ART-ийн амжилтын түвшин CDC-ээс тайлагнасан амжилтын түвшнээс статистикийн хувьд ялгарахаар өндөр эсэхийг шалгах таамаглалуудыг бич.</p></li>
+<li><p>Энэ нөхцөлд тохирох симуляцийн зохион байгуулалтыг, мөн p-утгыг симуляцийн үр дүнгээс хэрхэн тооцоолж болохыг тайлбарла.</p></li>
+<li><p>Доорх гистограмм нь тэг таамаглалын дор 1,000 <span class="math inline">\(\hat{p}_{sim}\)</span>-ийн тархалтыг харуулж байна. График ашиглан p-утгыг тооцоолж, түүгээр таамаглалуудыг үнэл.</p></li>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
@@ -997,16 +997,16 @@ Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+
 </div>
 </div>
 <ol start="4" type="a">
-<li>After performing this analysis, the consumer group releases the following news headline: “Infertility clinic falsely advertises better success rates”. Comment on the appropriateness of this statement.</li>
+<li>Энэ шинжилгээг хийсний дараа хэрэглэгчийн бүлэг “Үргүйдлийн клиник илүү сайн амжилтын түвшнийг худал сурталчилж байна” гэсэн мэдээний гарчиг гаргажээ. Энэ мэдэгдлийн зохимжтой байдлын талаар сэтгэгдэл бич.</li>
 </ol>
 </li>
 </ol>
 <ol start="5" type="1">
 <li>
-<p><strong>If I fits, I sits, simulated null hypothesis.</strong> A citizen science project on which type of enclosed spaces cats are most likely to sit in compared (among other options) two different spaces taped to the ground. The first was a square, and the second was a shape known as <a href="https://en.wikipedia.org/wiki/Illusory_contours#Kanizsa_figures">Kanizsa square illusion</a>. When comparing the two options given to 7 cats, 5 chose the square, and 2 chose the Kanizsa square illusion. We are interested to know whether these data provide convincing evidence that cats prefer one of the shapes over the other. <span class="citation" data-cites="Smith:2021">(<a href="references.html#ref-Smith:2021" role="doc-biblioref">Smith et al. 2021</a>)</span></p>
+<p><strong>Хэрэв багтвал, суудаг, симуляцитай тэг таамаглал.</strong> Муурнууд ямар төрлийн хаалттай орон зайд хамгийн их суудаг талаарх иргэний шинжлэх ухааны төсөл (бусад сонголтуудын дотор) шалан дээр соронзон тууз ашиглан тэмдэглэсэн хоёр өөр орон зайг харьцуулсан. Эхнийх нь дөрвөлжин, хоёр дахь нь <a href="https://en.wikipedia.org/wiki/Illusory_contours#Kanizsa_figures">Каницагийн дөрвөлжин хуурмаг</a> гэгддэг дүрс байв. 7 муурнд өгсөн хоёр сонголтыг харьцуулахад 5 нь дөрвөлжинг, 2 нь Каницагийн дөрвөлжин хуурмагийг сонгосон. Эдгээр өгөгдөл нь муурнууд нэг дүрсийг нөгөөгөөс илүүд үздэг гэсэн итгэл үүсгэхүйц нотолгоо өгч байгаа эсэхийг бид мэдэхийг хүсэж байна. <span class="citation" data-cites="Smith:2021">(<a href="references.html#ref-Smith:2021" role="doc-biblioref">Smith et al. 2021</a>)</span></p>
 <ol type="a">
-<li><p>What are the null and alternative hypotheses for evaluating whether these data provide convincing evidence that cats have preference for one of the shapes</p></li>
-<li><p>A null hypothesis simulation (with 1,000 draws) was run, and the resulting null distribution is displayed in the histogram below. Find the p-value using this distribution and conclude the hypothesis test in the context of the problem.</p></li>
+<li><p>Эдгээр өгөгдөл нь муурнууд аль нэг дүрсийг илүүд үздэг гэсэн итгэл үүсгэхүйц нотолгоо өгч байгаа эсэхийг үнэлэх тэг ба өөр таамаглалууд юу вэ</p></li>
+<li><p>Тэг таамаглалын симуляци (1,000 таталттай) явуулсан бөгөөд гарсан тэг тархалтыг доорх гистограммд харуулав. Энэ тархалтыг ашиглан p-утгыг ол, мөн бодлогын контекстэд таамаглал шалгалтын дүгнэлтийг гарга.</p></li>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
@@ -1020,10 +1020,10 @@ Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+
 </ol>
 <ol start="6" type="1">
 <li>
-<p><strong>Legalization of marijuana, simulated null hypothesis.</strong> The 2022 General Social Survey asked a random sample of 1,207 US adults: “Do you think the use of marijuana should be made legal, or not?” 65.3% of the respondents said it should be made legal. <span class="citation" data-cites="data:gssgrass">(<a href="references.html#ref-data:gssgrass" role="doc-biblioref">NORC 2022</a>)</span> Consider a scenario where, in order to become legal, 55% (or more) of voters must approve.</p>
+<p><strong>Марихуаныг хуульчлах нь, симуляцитай тэг таамаглал.</strong> 2022 оны Нийгмийн ерөнхий судалгаа АНУ-ын 1,207 насанд хүрэгчийн санамсаргүй түүврээс “Марихуаныг хэрэглэхийг хууль ёсных болгох ёстой гэж та бодож байна уу, үгүй юу?” гэж асуусан. Хариулагчдын 65.3% нь хууль ёсных болгох ёстой гэж хариулсан. <span class="citation" data-cites="data:gssgrass">(<a href="references.html#ref-data:gssgrass" role="doc-biblioref">NORC 2022</a>)</span> Хуульчлагдахын тулд сонгогчдын 55% (буюу түүнээс дээш) нь зөвшөөрөх ёстой нөхцөл байдлыг авч үзье.</p>
 <ol type="a">
-<li><p>What are the null and alternative hypotheses for evaluating whether these data provide convincing evidence that, if voted on, marijuana would be legalized in the US.</p></li>
-<li><p>A null hypothesis simulation (with 1,000 draws) was run, and the resulting null distribution is displayed in the histogram below. Find the p-value using this distribution and conclude the hypothesis test in the context of the problem.</p></li>
+<li><p>Эдгээр өгөгдөл нь санал хураалт явуулбал АНУ-д марихуана хуульчлагдах болно гэсэн итгэл үүсгэхүйц нотолгоо өгч байгаа эсэхийг үнэлэх тэг ба өөр таамаглалууд юу вэ.</p></li>
+<li><p>Тэг таамаглалын симуляци (1,000 таталттай) явуулсан бөгөөд гарсан тэг тархалтыг доорх гистограммд харуулав. Энэ тархалтыг ашиглан p-утгыг ол, мөн бодлогын контекстэд таамаглал шалгалтын дүгнэлтийг гарга.</p></li>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
@@ -1037,10 +1037,10 @@ Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+
 </ol>
 <ol start="7" type="1">
 <li>
-<p><strong>If I fits, I sits, standard errors.</strong> The results of a study on the type of enclosed spaces cats are most likely to sit in show that 5 out of 7 cats chose a square taped to the ground over a shape known as <a href="https://en.wikipedia.org/wiki/Illusory_contours#Kanizsa_figures">Kanizsa square illusion</a>, which was preferred by the remaining 2 cats. To evaluate whether these data provide convincing evidence that cats prefer one of the shapes over the other, we set <span class="math inline">\(H_0: p = 0.5\)</span>, where <span class="math inline">\(p\)</span> is the population proportion of cats who prefer square over the Kanizsa square illusion and <span class="math inline">\(H_A: p \neq 0.5\)</span>, which suggests some preference, without specifying which shape is more preferred. <span class="citation" data-cites="Smith:2021">(<a href="references.html#ref-Smith:2021" role="doc-biblioref">Smith et al. 2021</a>)</span></p>
+<p><strong>Хэрэв багтвал, суудаг, стандарт алдаа.</strong> Муурнууд ямар төрлийн хаалттай орон зайд хамгийн их суудаг талаарх судалгааны үр дүн 7 муурнаас 5 нь шалан дээр соронзон тууз ашиглан тэмдэглэсэн дөрвөлжинг, үлдсэн 2 нь <a href="https://en.wikipedia.org/wiki/Illusory_contours#Kanizsa_figures">Каницагийн дөрвөлжин хуурмаг</a> гэгддэг дүрсийг илүүд үзсэнийг харуулж байна. Эдгээр өгөгдөл нь муурнууд нэг дүрсийг нөгөөгөөс илүүд үздэг гэсэн итгэл үүсгэхүйц нотолгоо өгч байгаа эсэхийг үнэлэхийн тулд бид <span class="math inline">\(H_0: p = 0.5\)</span> гэж тавьсан, энд <span class="math inline">\(p\)</span> нь Каницагийн дөрвөлжин хуурмагаас дөрвөлжинг илүүд үздэг муурнуудын популяцийн харьцаа бөгөөд <span class="math inline">\(H_A: p \neq 0.5\)</span> нь аль дүрсийг илүү илүүд үзэхийг заагаагүйгээр ямар нэг давуу байдал байгааг санал болгож байна. <span class="citation" data-cites="Smith:2021">(<a href="references.html#ref-Smith:2021" role="doc-biblioref">Smith et al. 2021</a>)</span></p>
 <ol type="a">
-<li><p>Using the mathematical model, calculate the standard error of the sample proportion in repeated samples of size 7.</p></li>
-<li><p>A null hypothesis simulation (with 1,000 draws) was run, and the resulting null distribution is displayed in the histogram below. This distribution shows the variability of the sample proportion in samples of size 7 when 50% of cats prefer the square shape over the Kanizsa square illusion. What is the approximate standard error of the sample proportion based on this distribution?</p></li>
+<li><p>Математик загвар ашиглан, хэмжээ нь 7 давтан түүврүүдийн түүврийн харьцааны стандарт алдааг тооцоол.</p></li>
+<li><p>Тэг таамаглалын симуляци (1,000 таталттай) явуулсан бөгөөд гарсан тэг тархалтыг доорх гистограммд харуулав. Энэ тархалт нь муурнуудын 50% нь Каницагийн дөрвөлжин хуурмагаас дөрвөлжин дүрсийг илүүд үздэг үед хэмжээ нь 7 түүврүүдийн түүврийн харьцааны хувьсах чанарыг харуулж байна. Энэ тархалтад үндэслэн түүврийн харьцааны стандарт алдаа ойролцоогоор хэд вэ?</p></li>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
@@ -1051,18 +1051,18 @@ Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+
 </div>
 </div>
 <ol start="3" type="a">
-<li><p>Do the mathematical model and simulated draws yield similar standard errors?</p></li>
-<li><p>In order to approach the problem using the mathematical model, is the success-failure condition met for this study? Explain.</p></li>
-<li><p>What features of the null distribution shown above tells us that the mathematical model should probably not be used?</p></li>
+<li><p>Математик загвар болон симуляцитай таталтууд ижил төстэй стандарт алдаа өгч байна уу?</p></li>
+<li><p>Бодлогод математик загвараар хандахын тулд энэ судалгаанд амжилт-бүтэлгүйтлийн нөхцөл биелж байна уу? Тайлбарла.</p></li>
+<li><p>Дээр үзүүлсэн тэг тархалтын ямар шинж чанарууд математик загварыг магадгүй хэрэглэж болохгүй гэдгийг бидэнд хэлж байна вэ?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="8" type="1">
 <li>
-<p><strong>Legalization of marijuana, standard errors.</strong> According to the 2022 General Social Survey, in a random sample of 1,207 US adults, 65.3% think marijuana should be made legal. <span class="citation" data-cites="data:gssgrass">(<a href="references.html#ref-data:gssgrass" role="doc-biblioref">NORC 2022</a>)</span> Consider a scenario where, in order to become legal, 55% (or more) of voters must approve.</p>
+<p><strong>Марихуаныг хуульчлах нь, стандарт алдаа.</strong> 2022 оны Нийгмийн ерөнхий судалгаагаар АНУ-ын 1,207 насанд хүрэгчийн санамсаргүй түүврээс 65.3% нь марихуаныг хууль ёсных болгох ёстой гэж үздэг. <span class="citation" data-cites="data:gssgrass">(<a href="references.html#ref-data:gssgrass" role="doc-biblioref">NORC 2022</a>)</span> Хуульчлагдахын тулд сонгогчдын 55% (буюу түүнээс дээш) нь зөвшөөрөх ёстой нөхцөл байдлыг авч үзье.</p>
 <ol type="a">
-<li><p>Calculate the standard error of the sample proportion using the mathematical model.</p></li>
-<li><p>1,000 sample proportions from samples of size 1,207 were drawn from a null distribution where 55% of voters approve legalizing marijuana. The distribution of these proportions is shown in the histogram below. Approximate the standard error of the sample proportion based on this distribution.</p></li>
+<li><p>Математик загвар ашиглан түүврийн харьцааны стандарт алдааг тооцоол.</p></li>
+<li><p>Сонгогчдын 55% нь марихуаныг хуульчлахыг зөвшөөрдөг тэг тархалтаас хэмжээ нь 1,207 түүврүүдийн 1,000 түүврийн харьцааг татсан. Эдгээр харьцааны тархалтыг доорх гистограммд харуулав. Энэ тархалтад үндэслэн түүврийн харьцааны стандарт алдааг ойролцоогоор тооцоол.</p></li>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
@@ -1073,15 +1073,15 @@ Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+
 </div>
 </div>
 <ol start="3" type="a">
-<li><p>Do the mathematical model and simulated draws yield similar standard errors?</p></li>
-<li><p>In this setting (to test whether the true underlying population proportion is greater than 0.55), would there be a strong reason to choose the mathematical model over the simulated null hypothesis (or vice versa)?</p></li>
+<li><p>Математик загвар болон симуляцитай таталтууд ижил төстэй стандарт алдаа өгч байна уу?</p></li>
+<li><p>Энэ нөхцөлд (популяцийн жинхэнэ харьцаа 0.55-аас их эсэхийг шалгахад) математик загварыг симуляцитай тэг таамаглалаас (эсвэл эсрэгээр) илүүд үзэх хүчтэй шалтгаан байх уу?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="9" type="1">
 <li>
-<p><strong>Statistics and employment, describe the bootstrap.</strong> A large university knows that about 70% of the full-time students are employed at least 5 hours per week. The members of the Statistics Department wonder if the same proportion of their students work at least 5 hours per week. They randomly sample 25 majors and find that 15 of the students work 5 or more hours each week.</p>
-<p>Two sampling distributions are created to describe the variability in the proportion of statistics majors who work at least 5 hours per week. The null hypothesis simulation imposes a true population proportion of <span class="math inline">\(p = 0.7\)</span> while the data bootstrap resamples from the actual data (which has 60% of the observations who work at least 5 hours per week).</p>
+<p><strong>Статистик ба ажил эрхлэлт, бутстрапыг дүрслэх.</strong> Том их сургууль бүтэн цагийн оюутнуудын ойролцоогоор 70% нь долоо хоногт ядаж 5 цаг ажилладаг гэдгийг мэддэг. Статистикийн тэнхимийн гишүүд өөрсдийн оюутнуудын мөн ижил харьцаа нь долоо хоногт ядаж 5 цаг ажилладаг эсэхийг сонирхож байна. Тэд 25 мэргэжлийн оюутныг санамсаргүй түүвэрлэж, оюутнуудын 15 нь долоо хоногт 5 ба түүнээс олон цаг ажилладгийг олсон.</p>
+<p>Долоо хоногт ядаж 5 цаг ажилладаг статистикийн мэргэжлийн оюутнуудын харьцааны хувьсах чанарыг дүрслэхийн тулд хоёр түүврийн тархалт үүсгэсэн. Тэг таамаглалын симуляци нь популяцийн жинхэнэ харьцаа <span class="math inline">\(p = 0.7\)</span> байхыг тулгадаг бол өгөгдлийн бутстрап нь бодит өгөгдлөөс (ажиглалтуудын 60% нь долоо хоногт ядаж 5 цаг ажилладаг) дахин түүвэрлэдэг.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1091,17 +1091,17 @@ Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+
 </div>
 </div>
 <ol type="a">
-<li><p>The sampling was done under two different settings to generate each of the distributions shown above. Describe the two different settings.</p></li>
-<li><p>Where are each of the two distributions centered? How do their centers compare?</p></li>
-<li><p>Estimate the standard error of the simulated proportions based on each distribution. Are the two standard errors you estimate roughly equal?</p></li>
-<li><p>Describe the shapes of the two distributions. Are they roughly the same?</p></li>
+<li><p>Дээр үзүүлсэн тархалт бүрийг үүсгэхийн тулд түүвэрлэлтийг хоёр өөр нөхцөлд хийсэн. Хоёр өөр нөхцөлийг тайлбарла.</p></li>
+<li><p>Хоёр тархалт тус бүр хаана төвлөрч байна вэ? Тэдгээрийн төвүүд хэрхэн харьцуулагдах вэ?</p></li>
+<li><p>Тархалт бүрт үндэслэн симуляци хийсэн харьцааны стандарт алдааг тооцоол. Таны тооцоолсон хоёр стандарт алдаа ойролцоогоор тэнцүү юу?</p></li>
+<li><p>Хоёр тархалтын хэлбэрийг тайлбарла. Тэд ойролцоогоор ижил байна уу?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="10" type="1">
 <li>
-<p><strong>National Health Plan, simulated null hypothesis.</strong> A Kaiser Family Foundation poll for a random sample of US adults in 2019 found that 79% of Democrats, 55% of Independents, and 24% of Republicans supported a generic “National Health Plan”. There were 347 Democrats, 298 Republicans, and 617 Independents surveyed. <span class="citation" data-cites="data:KFF2019nathealthplan">(<a href="references.html#ref-data:KFF2019nathealthplan" role="doc-biblioref">Kaiser Family Foundation 2019</a>)</span></p>
-<p>A political pundit on TV claims that a majority of Independents support a National Health Plan. Do these data provide strong evidence to support this type of statement? One approach to assessing the question of whether a majority of Independents support a National Health Plan is to simulate 1,000 draws from a null hypothesis with <span class="math inline">\(p = 0.5\)</span> as the proportion of Independents in support.</p>
+<p><strong>Үндэсний эрүүл мэндийн төлөвлөгөө, симуляцитай тэг таамаглал.</strong> 2019 онд АНУ-ын насанд хүрэгчдийн санамсаргүй түүвэрт зориулсан Kaiser Family Foundation-ийн санал асуулгаар Ардчилсан намынхны 79%, бие даагчдын 55%, Бүгд найрамдах намынхны 24% нь ерөнхий “Үндэсний эрүүл мэндийн төлөвлөгөө”-г дэмжсэн. Судалгаанд 347 ардчилсан намын гишүүн, 298 бүгд найрамдах намын гишүүн, 617 бие даагч хамрагдсан. <span class="citation" data-cites="data:KFF2019nathealthplan">(<a href="references.html#ref-data:KFF2019nathealthplan" role="doc-biblioref">Kaiser Family Foundation 2019</a>)</span></p>
+<p>Телевизийн улс төрийн тоймч бие даагчдын дийлэнх нь Үндэсний эрүүл мэндийн төлөвлөгөөг дэмждэг гэж мэдэгдэж байна. Эдгээр өгөгдөл ийм төрлийн мэдэгдлийг батлах хүчтэй нотолгоо өгч байна уу? Бие даагчдын дийлэнх нь Үндэсний эрүүл мэндийн төлөвлөгөөг дэмждэг эсэх асуултыг үнэлэх нэг арга бол дэмжиж буй бие даагчдын харьцаа <span class="math inline">\(p = 0.5\)</span> байх тэг таамаглалаас 1,000 таталтыг симуляци хийх явдал юм.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1111,15 +1111,15 @@ Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+
 </div>
 </div>
 <ol type="a">
-<li><p>The histogram above displays 1000 values of what?</p></li>
-<li><p>Is the observed proportion of Independents consistent with the null hypothesis simulated proportions under the setting where <span class="math inline">\(p=0.5?\)</span></p></li>
-<li><p>In order to test the claim that “a majority of Independents support a National Health Plan” what are the null and alternative hypotheses?</p></li>
-<li><p>Using the simulated null hypothesis distribution, find the p-value and conclude the hypothesis test in the context of the problem.</p></li>
+<li><p>Дээрх гистограмм 1000 юуны утгыг харуулж байна вэ?</p></li>
+<li><p>Бие даагчдын ажиглагдсан харьцаа нь <span class="math inline">\(p=0.5\)</span> байх нөхцөлд симуляци хийсэн тэг таамаглалын харьцаануудтай нийцэж байна уу?</p></li>
+<li><p>“Бие даагчдын дийлэнх нь Үндэсний эрүүл мэндийн төлөвлөгөөг дэмждэг” гэсэн мэдэгдлийг шалгахын тулд тэг ба өөр таамаглалууд юу вэ?</p></li>
+<li><p>Симуляци хийсэн тэг таамаглалын тархалтыг ашиглан p-утгыг ол, мөн бодлогын контекстэд таамаглал шалгалтын дүгнэлтийг гарга.</p></li>
 </ol>
 </li>
 <li>
-<p><strong>Statistics and employment, use the bootstrap.</strong> In a large university where 70% of the full-time students are employed at least 5 hours per week, the members of the Statistics Department wonder if the same proportion of their students work at least 5 hours per week. They randomly sample 25 majors and find that 15 of the students work 5 or more hours each week.</p>
-<p>Two sampling distributions are created to describe the variability in the proportion of statistics majors who work at least 5 hours per week. The null hypothesis distribution imposes a true population proportion of <span class="math inline">\(p=0.7\)</span> while the data bootstrap resamples from the actual data (which has 60% of the observations who work at least 5 hours per week).</p>
+<p><strong>Статистик ба ажил эрхлэлт, бутстрапыг хэрэглэх.</strong> Бүтэн цагийн оюутнуудын 70% нь долоо хоногт ядаж 5 цаг ажилладаг том их сургуульд Статистикийн тэнхимийн гишүүд өөрсдийн оюутнуудын мөн ижил харьцаа нь долоо хоногт ядаж 5 цаг ажилладаг эсэхийг сонирхож байна. Тэд 25 мэргэжлийн оюутныг санамсаргүй түүвэрлэж, оюутнуудын 15 нь долоо хоногт 5 ба түүнээс олон цаг ажилладгийг олсон.</p>
+<p>Долоо хоногт ядаж 5 цаг ажилладаг статистикийн мэргэжлийн оюутнуудын харьцааны хувьсах чанарыг дүрслэхийн тулд хоёр түүврийн тархалт үүсгэсэн. Тэг таамаглалын тархалт нь популяцийн жинхэнэ харьцаа <span class="math inline">\(p=0.7\)</span> байхыг тулгадаг бол өгөгдлийн бутстрап нь бодит өгөгдлөөс (ажиглалтуудын 60% нь долоо хоногт ядаж 5 цаг ажилладаг) дахин түүвэрлэдэг.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1129,190 +1129,192 @@ Table&nbsp;16.1: &lt;U+042D&gt;&lt;U+043D&gt;&lt;U+044D&gt; &lt;U+0431&gt;&lt;U+
 </div>
 </div>
 <ol type="a">
-<li><p>Which distribution should be used to test whether the proportion of all statistics majors who work at least 5 hours per week is 70%? And which distribution should be used to find a confidence interval for the true poportion of statistics majors who work at least 5 hours per week?</p></li>
-<li><p>Using the appropriate histogram, test the claim that 70% of statistics majors, like their peers, work at least 5 hours per week. State the null and alternative hypotheses, find the p-value, and conclude the test in the context of the problem.</p></li>
-<li><p>Using the appropriate histogram, find a 98% bootstrap percentile confidence interval for the true proportion of statistics majors who work at least 5 hours per week. Interpret the confidence interval in the context of the problem.</p></li>
-<li><p>Using the appropriate historgram, find a 98% bootstrap SE confidence interval for the true proportion of statistics majors who work at least 5 hours per week. Interpret the confidence interval in the context of the problem.</p></li>
+<li><p>Долоо хоногт ядаж 5 цаг ажилладаг статистикийн бүх мэргэжлийн оюутнуудын харьцаа 70% эсэхийг шалгахад аль тархалтыг хэрэглэх ёстой вэ? Мөн долоо хоногт ядаж 5 цаг ажилладаг статистикийн мэргэжлийн оюутнуудын жинхэнэ харьцааны итгэх интервалыг олоход аль тархалтыг хэрэглэх ёстой вэ?</p></li>
+<li><p>Тохирох гистограммыг ашиглан статистикийн мэргэжлийн оюутнууд өөрсдийн үе тэнгийнхэн шиг долоо хоногт ядаж 5 цаг ажилладаг гэсэн 70%-ийн мэдэгдлийг шалга. Тэг ба өөр таамаглалуудыг бичиж, p-утгыг олж, бодлогын контекстэд шалгалтын дүгнэлтийг гарга.</p></li>
+<li><p>Тохирох гистограммыг ашиглан долоо хоногт ядаж 5 цаг ажилладаг статистикийн мэргэжлийн оюутнуудын жинхэнэ харьцааны 98%-ийн бутстрап перцентилийн итгэх интервалыг ол. Итгэх интервалыг бодлогын контекстэд тайлбарла.</p></li>
+<li><p>Тохирох гистограммыг ашиглан долоо хоногт ядаж 5 цаг ажилладаг статистикийн мэргэжлийн оюутнуудын жинхэнэ харьцааны 98%-ийн бутстрап SE итгэх интервалыг ол. Итгэх интервалыг бодлогын контекстэд тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="12" type="1">
 <li>
-<strong>CLT for proportions.</strong> Define the term “sampling distribution” of the sample proportion, and describe how the shape, center, and spread of the sampling distribution change as the sample size increases when <span class="math inline">\(p = 0.1\)</span>.</li>
+<strong>Харьцааны ТХТ.</strong> Түүврийн харьцааны “түүврийн тархалт” гэсэн нэр томьёог тодорхойлж, <span class="math inline">\(p = 0.1\)</span> үед түүврийн хэмжээ нэмэгдэх тусам түүврийн тархалтын хэлбэр, төв, сарнилт хэрхэн өөрчлөгдөхийг тайлбарла.</li>
 </ol>
 <ol start="13" type="1">
 <li>
-<p><strong>Vegetarian college students.</strong> Suppose that 8% of college students are vegetarians. Determine if the following statements are true or false, and explain your reasoning.</p>
+<p><strong>Цагаан хоолтон коллежийн оюутнууд.</strong> Коллежийн оюутнуудын 8% нь цагаан хоолтон гэж үзье. Дараах мэдэгдлүүд үнэн эсвэл худал эсэхийг тодорхойлж, үндэслэлээ тайлбарла.</p>
 <ol type="a">
-<li><p>The distribution of the sample proportions of vegetarians in random samples of size 60 is approximately normal since <span class="math inline">\(n \ge 30\)</span>.</p></li>
-<li><p>The distribution of the sample proportions of vegetarian college students in random samples of size 50 is right skewed.</p></li>
-<li><p>A random sample of 125 college students where 12% are vegetarians would be considered unusual.</p></li>
-<li><p>A random sample of 250 college students where 12% are vegetarians would be considered unusual.</p></li>
-<li><p>The standard error would be reduced by one-half if we increased the sample size from 125 to&nbsp;250.</p></li>
+<li><p>Хэмжээ нь 60 санамсаргүй түүврүүдэд цагаан хоолтнуудын түүврийн харьцааны тархалт нь <span class="math inline">\(n \ge 30\)</span> тул ойролцоогоор нормаль байна.</p></li>
+<li><p>Хэмжээ нь 50 санамсаргүй түүврүүдэд цагаан хоолтон коллежийн оюутнуудын түүврийн харьцааны тархалт баруун тийш налуу байна.</p></li>
+<li><p>125 коллежийн оюутны санамсаргүй түүвэрт 12% нь цагаан хоолтон байх нь ер бусын гэж тооцогдоно.</p></li>
+<li><p>250 коллежийн оюутны санамсаргүй түүвэрт 12% нь цагаан хоолтон байх нь ер бусын гэж тооцогдоно.</p></li>
+<li><p>Түүврийн хэмжээг 125-аас 250 болгон нэмэгдүүлбэл стандарт алдаа хоёр дахин багасна.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="14" type="1">
 <li>
-<p><strong>Young Americans, American dream.</strong> About 77% of young adults think they can achieve the American dream. Determine if the following statements are true or false, and explain your reasoning. <span class="citation" data-cites="news:youngAmericans1">(<a href="references.html#ref-news:youngAmericans1" role="doc-biblioref">Vaughn 2011</a>)</span></p>
+<p><strong>Залуу америкчууд, Америкийн мөрөөдөл.</strong> Залуу насанд хүрэгчдийн ойролцоогоор 77% нь Америкийн мөрөөдлөө биелүүлж чадна гэж боддог. Дараах мэдэгдлүүд үнэн эсвэл худал эсэхийг тодорхойлж, үндэслэлээ тайлбарла. <span class="citation" data-cites="news:youngAmericans1">(<a href="references.html#ref-news:youngAmericans1" role="doc-biblioref">Vaughn 2011</a>)</span></p>
 <ol type="a">
-<li><p>The distribution of sample proportions of young Americans who think they can achieve the American dream in random samples of size 20 is left skewed.</p></li>
-<li><p>The distribution of sample proportions of young Americans who think they can achieve the American dream in random samples of size 40 is approximately normal since <span class="math inline">\(n \ge 30\)</span>.</p></li>
-<li><p>A random sample of 60 young Americans where 85% think they can achieve the American dream would be considered unusual.</p></li>
-<li><p>A random sample of 120 young Americans where 85% think they can achieve the American dream would be considered unusual.</p></li>
+<li><p>Хэмжээ нь 20 санамсаргүй түүврүүдэд Америкийн мөрөөдлөө биелүүлж чадна гэж боддог залуу америкчуудын түүврийн харьцааны тархалт зүүн тийш налуу байна.</p></li>
+<li><p>Хэмжээ нь 40 санамсаргүй түүврүүдэд Америкийн мөрөөдлөө биелүүлж чадна гэж боддог залуу америкчуудын түүврийн харьцааны тархалт нь <span class="math inline">\(n \ge 30\)</span> тул ойролцоогоор нормаль байна.</p></li>
+<li><p>60 залуу америкчуудын санамсаргүй түүвэрт 85% нь Америкийн мөрөөдлөө биелүүлж чадна гэж бодох нь ер бусын гэж тооцогдоно.</p></li>
+<li><p>120 залуу америкчуудын санамсаргүй түүвэрт 85% нь Америкийн мөрөөдлөө биелүүлж чадна гэж бодох нь ер бусын гэж тооцогдоно.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="15" type="1">
 <li>
-<p><strong>Orange tabbies.</strong> Suppose that 90% of orange tabby cats are male. Determine if the following statements are true or false, and explain your reasoning.</p>
+<p><strong>Улбар шар муур.</strong> Улбар шар туузан муурнуудын 90% нь эр гэж үзье. Дараах мэдэгдлүүд үнэн эсвэл худал эсэхийг тодорхойлж, үндэслэлээ тайлбарла.</p>
 <ol type="a">
-<li><p>The distribution of sample proportions of random samples of size 30 is left skewed.</p></li>
-<li><p>Using a sample size that is 4 times as large will reduce the standard error of the sample proportion by one-half.</p></li>
-<li><p>The distribution of sample proportions of random samples of size 140 is approximately normal.</p></li>
-<li><p>The distribution of sample proportions of random samples of size 280 is approximately normal.</p></li>
+<li><p>Хэмжээ нь 30 санамсаргүй түүврүүдийн түүврийн харьцааны тархалт зүүн тийш налуу байна.</p></li>
+<li><p>4 дахин том түүврийн хэмжээг хэрэглэвэл түүврийн харьцааны стандарт алдаа хоёр дахин багасна.</p></li>
+<li><p>Хэмжээ нь 140 санамсаргүй түүврүүдийн түүврийн харьцааны тархалт ойролцоогоор нормаль байна.</p></li>
+<li><p>Хэмжээ нь 280 санамсаргүй түүврүүдийн түүврийн харьцааны тархалт ойролцоогоор нормаль байна.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="16" type="1">
 <li>
-<p><strong>Young Americans, starting a family.</strong> About 25% of young Americans have delayed starting a family due to the continued economic slump. Determine if the following statements are true or false, and explain your reasoning. <span class="citation" data-cites="news:youngAmericans2">(<a href="references.html#ref-news:youngAmericans2" role="doc-biblioref">Demos 2011</a>)</span></p>
+<p><strong>Залуу америкчууд, гэр бүл зохиох нь.</strong> Залуу америкчуудын ойролцоогоор 25% нь эдийн засгийн үргэлжилсэн уналтаас болж гэр бүл зохиохоо хойшлуулсан. Дараах мэдэгдлүүд үнэн эсвэл худал эсэхийг тодорхойлж, үндэслэлээ тайлбарла. <span class="citation" data-cites="news:youngAmericans2">(<a href="references.html#ref-news:youngAmericans2" role="doc-biblioref">Demos 2011</a>)</span></p>
 <ol type="a">
-<li><p>The distribution of sample proportions of young Americans who have delayed starting a family due to the continued economic slump in random samples of size 12 is right skewed.</p></li>
-<li><p>In order for the distribution of sample proportions of young Americans who have delayed starting a family due to the continued economic slump to be approximately normal, we need random samples where the sample size is at least 40.</p></li>
-<li><p>A random sample of 50 young Americans where 20% have delayed starting a family due to the continued economic slump would be considered unusual.</p></li>
-<li><p>A random sample of 150 young Americans where 20% have delayed starting a family due to the continued economic slump would be considered unusual.</p></li>
-<li><p>Tripling the sample size will reduce the standard error of the sample proportion by one-third.</p></li>
+<li><p>Хэмжээ нь 12 санамсаргүй түүврүүдэд эдийн засгийн үргэлжилсэн уналтаас болж гэр бүл зохиохоо хойшлуулсан залуу америкчуудын түүврийн харьцааны тархалт баруун тийш налуу байна.</p></li>
+<li><p>Эдийн засгийн үргэлжилсэн уналтаас болж гэр бүл зохиохоо хойшлуулсан залуу америкчуудын түүврийн харьцааны тархалт ойролцоогоор нормаль байхын тулд бидэнд түүврийн хэмжээ ядаж 40 байх санамсаргүй түүвэр хэрэгтэй.</p></li>
+<li><p>50 залуу америкчуудын санамсаргүй түүвэрт 20% нь эдийн засгийн үргэлжилсэн уналтаас болж гэр бүл зохиохоо хойшлуулсан байх нь ер бусын гэж тооцогдоно.</p></li>
+<li><p>150 залуу америкчуудын санамсаргүй түүвэрт 20% нь эдийн засгийн үргэлжилсэн уналтаас болж гэр бүл зохиохоо хойшлуулсан байх нь ер бусын гэж тооцогдоно.</p></li>
+<li><p>Түүврийн хэмжээг гурав дахин нэмэгдүүлбэл түүврийн харьцааны стандарт алдаа гуравны нэгээр багасна.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="17" type="1">
 <li>
-<p><strong>Sex equality.</strong> The General Social Survey asked a random sample of 1,390 Americans the following question: “On the whole, do you think it should or should not be the government’s responsibility to promote equality between men and women?” 82% of the respondents said it “should be”. At a 95% confidence level, this sample has 2% margin of error. Based on this information, determine if the following statements are true or false, and explain your reasoning. <span class="citation" data-cites="data:gsssexeq">(<a href="references.html#ref-data:gsssexeq" role="doc-biblioref">NORC 2016</a>)</span></p>
+<p><strong>Хүйсийн тэгш байдал.</strong> Нийгмийн ерөнхий судалгаа 1,390 америк хүний санамсаргүй түүврээс дараах асуултыг асуусан: “Ерөнхийдөө эрэгтэй, эмэгтэй хүмүүсийн тэгш байдлыг дэмжих нь засгийн газрын хариуцлага байх ёстой гэж та бодож байна уу, үгүй юу?” Хариулагчдын 82% нь “байх ёстой” гэж хариулсан. 95%-ийн итгэлийн түвшинд энэ түүвэр 2%-ийн алдааны хязгаартай. Энэ мэдээлэлд үндэслэн дараах мэдэгдлүүд үнэн эсвэл худал эсэхийг тодорхойлж, үндэслэлээ тайлбарла. <span class="citation" data-cites="data:gsssexeq">(<a href="references.html#ref-data:gsssexeq" role="doc-biblioref">NORC 2016</a>)</span></p>
 <ol type="a">
-<li><p>We are 95% confident that 80% to 84% of Americans in this sample think it’s the government’s responsibility to promote equality between men and women.</p></li>
-<li><p>We are 95% confident that 80% to 84% of all Americans think it’s the government’s responsibility to promote equality between men and women.</p></li>
-<li><p>If we considered many random samples of 1,390 Americans, and we calculated 95% confidence intervals for each, 95% of these intervals would include the true population proportion of Americans who think it’s the government’s responsibility to promote equality between men and women.</p></li>
-<li><p>In order to decrease the margin of error to 1%, we would need to quadruple (multiply by 4) the sample size.</p></li>
-<li><p>Based on this confidence interval, there is sufficient evidence to conclude that a majority of Americans think it’s the government’s responsibility to promote equality between men and women.</p></li>
+<li><p>Энэ түүврийн америкчуудын 80%-иас 84% нь эрэгтэй, эмэгтэй хүмүүсийн тэгш байдлыг дэмжих нь засгийн газрын хариуцлага гэж боддог гэдэгт бид 95% итгэлтэй байна.</p></li>
+<li><p>Бүх америкчуудын 80%-иас 84% нь эрэгтэй, эмэгтэй хүмүүсийн тэгш байдлыг дэмжих нь засгийн газрын хариуцлага гэж боддог гэдэгт бид 95% итгэлтэй байна.</p></li>
+<li><p>Хэрэв бид 1,390 америк хүний олон санамсаргүй түүврийг авч үзээд тус бүрд 95%-ийн итгэх интервал тооцоолбол эдгээр интервалуудын 95% нь эрэгтэй, эмэгтэй хүмүүсийн тэгш байдлыг дэмжих нь засгийн газрын хариуцлага гэж боддог америкчуудын популяцийн жинхэнэ харьцааг агуулна.</p></li>
+<li><p>Алдааны хязгаарыг 1% болгон бууруулахын тулд бид түүврийн хэмжээг дөрөв дахин нэмэгдүүлэх (4-өөр үржүүлэх) хэрэгтэй.</p></li>
+<li><p>Энэ итгэх интервалд үндэслэн америкчуудын дийлэнх нь эрэгтэй, эмэгтэй хүмүүсийн тэгш байдлыг дэмжих нь засгийн газрын хариуцлага гэж боддог гэж дүгнэх хангалттай нотолгоо бий.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="18" type="1">
 <li>
-<p><strong>Elderly drivers.</strong> A Marist Poll report states that 66% of American adults think licensed drivers should be required to retake their road test once they reach 65 years of age, based on a random sample of 1,018 American adults. They also report a margin of error was 3% at the 95% confidence level. <span class="citation" data-cites="data:elderlyDriving">(<a href="references.html#ref-data:elderlyDriving" role="doc-biblioref">Poll 2011</a>)</span></p>
+<p><strong>Өндөр настай жолооч нар.</strong> Marist Poll-ийн тайланд АНУ-ын 1,018 насанд хүрэгчийн санамсаргүй түүвэрт үндэслэн АНУ-ын насанд хүрэгчдийн 66% нь жолооны үнэмлэхтэй жолооч нар 65 нас хүрмэгцээ замын шалгалтаа дахин өгөх шаардлагатай байх ёстой гэж үздэг гэжээ. Мөн тэд 95%-ийн итгэлийн түвшинд алдааны хязгаар 3% байсныг тайлагнасан. <span class="citation" data-cites="data:elderlyDriving">(<a href="references.html#ref-data:elderlyDriving" role="doc-biblioref">Poll 2011</a>)</span></p>
 <ol type="a">
-<li><p>Verify the margin of error reported by The Marist Poll using a mathematical model.</p></li>
-<li><p>Based on a 95% confidence interval, does the poll provide convincing evidence that <em>more than</em> two thirds of the population think that licensed drivers should be required to retake their road test once they turn 65?</p></li>
+<li><p>Математик загвар ашиглан The Marist Poll-ийн тайлагнасан алдааны хязгаарыг баталгаажуул.</p></li>
+<li><p>95%-ийн итгэх интервалд үндэслэн, санал асуулга нь популяцийн гуравны хоёроос <em>илүү</em> нь жолооны үнэмлэхтэй жолооч нар 65 нас хүрмэгцээ замын шалгалтаа дахин өгөх шаардлагатай байх ёстой гэж боддог гэсэн итгэл үүсгэхүйц нотолгоо өгч байна уу?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="19" type="1">
 <li>
-<strong>Fireworks on July 4</strong><span class="math inline">\(^{\text{th}}\)</span>. A local news outlet reported that 56% of 600 randomly sampled Kansas residents planned to set off fireworks on July&nbsp;<span class="math inline">\(4^{th}\)</span>. Determine the margin of error for the 56% point estimate using a 95% confidence level using a mathematical model. <span class="citation" data-cites="data:july4">(<a href="references.html#ref-data:july4" role="doc-biblioref">Survey USA 2012</a>)</span>
+<strong>7-р сарын 4-ний</strong> <span class="math inline">\(^{\text{th}}\)</span> <strong>салют.</strong> Орон нутгийн мэдээллийн байгууллага Канзасын санамсаргүй түүвэрлэсэн 600 оршин суугчийн 56% нь 7-р сарын <span class="math inline">\(4^{th}\)</span>-нд салют буудахаар төлөвлөж байсан гэж мэдээлсэн. Математик загвар ашиглан 95%-ийн итгэлийн түвшинд 56%-ийн цэгэн үнэлгээний алдааны хязгаарыг тодорхойл. <span class="citation" data-cites="data:july4">(<a href="references.html#ref-data:july4" role="doc-biblioref">Survey USA 2012</a>)</span>
 </li>
 </ol>
 <ol start="20" type="1">
 <li>
-<p><strong>Proof of COVID-19 vaccination.</strong> In the US, businesses and schools shut down due to the COVID-19 pandemic in March 2020, and a vaccine became publicly available for the first time in April 2021. That month, a Gallup poll surveyed a random sample of 3,731 US adults, asking how they felt about the COVID-19 vaccine requirement for air travel. The poll found that 57% said they would favor it. <span class="citation" data-cites="data:gallupcovidvaccine">(<a href="references.html#ref-data:gallupcovidvaccine" role="doc-biblioref">Gallup 2021</a>)</span></p>
+<p><strong>COVID-19-ийн вакцинжуулалтын баталгаа.</strong> АНУ-д 2020 оны 3-р сард COVID-19 тахлын улмаас бизнес болон сургуулиуд хаагдаж, 2021 оны 4-р сард вакцин анх удаа олон нийтэд нээлттэй болсон. Тэр сард Gallup-ийн санал асуулга АНУ-ын 3,731 насанд хүрэгчийн санамсаргүй түүврээс агаарын тээврээр аялахад COVID-19-ийн вакцин шаардах талаар тэд хэрхэн боддогийг асуусан. Санал асуулгаас 57% нь үүнийг дэмжинэ гэж хариулсан болохыг тогтоосон. <span class="citation" data-cites="data:gallupcovidvaccine">(<a href="references.html#ref-data:gallupcovidvaccine" role="doc-biblioref">Gallup 2021</a>)</span></p>
 <ol type="a">
-<li><p>Describe the population parameter of interest. What is the value of the point estimate of this parameter?</p></li>
-<li><p>Check if the conditions required for constructing a confidence interval using a mathematical model based on these data are met.</p></li>
-<li><p>Construct a 95% confidence interval for the proportion of US adults who favor requiring proof of COVID-19 vaccination for travel by airplane.</p></li>
-<li><p>Without doing any calculations, describe what would happen to the confidence interval if we decided to use a higher confidence level.</p></li>
-<li><p>Without doing any calculations, describe what would happen to the confidence interval if we used a larger sample.</p></li>
+<li><p>Сонирхож буй популяцийн параметрийг тайлбарла. Энэ параметрийн цэгэн үнэлгээний утга хэд вэ?</p></li>
+<li><p>Эдгээр өгөгдөлд үндэслэн математик загвараар итгэх интервал байгуулахад шаардлагатай нөхцөлүүд биелж байгаа эсэхийг шалга.</p></li>
+<li><p>Нисэх онгоцоор аялахад COVID-19-ийн вакцинжуулалтын баталгаа шаардахыг дэмждэг АНУ-ын насанд хүрэгчдийн харьцааны 95%-ийн итгэх интервалыг байгуул.</p></li>
+<li><p>Ямар ч тооцоолол хийхгүйгээр, хэрэв бид илүү өндөр итгэлийн түвшин хэрэглэхээр шийдвэл итгэх интервалд юу тохиолдохыг тайлбарла.</p></li>
+<li><p>Ямар ч тооцоолол хийхгүйгээр, хэрэв бид илүү том түүвэр хэрэглэвэл итгэх интервалд юу тохиолдохыг тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="21" type="1">
 <li>
-<p><strong>Study abroad.</strong> A survey on 1,509 high school seniors who took the SAT and who completed an optional web survey shows that 55% of high school seniors are fairly certain that they will participate in a study abroad program in college. <span class="citation" data-cites="data:studyAbroad">(<a href="references.html#ref-data:studyAbroad" role="doc-biblioref">American Council on Education 2008</a>)</span></p>
+<p><strong>Гадаадад суралцах.</strong> SAT өгсөн болон сонголтын вэб судалгааг бөглөсөн 1,509 ахлах ангийн сурагчдын судалгаагаар ахлах ангийн сурагчдын 55% нь коллежид гадаадад суралцах хөтөлбөрт оролцохдоо нэлээд эргэлзээгүй байгааг харуулж байна. <span class="citation" data-cites="data:studyAbroad">(<a href="references.html#ref-data:studyAbroad" role="doc-biblioref">American Council on Education 2008</a>)</span></p>
 <ol type="a">
-<li><p>Is this sample a representative sample from the population of all high school seniors in the US? Explain your reasoning.</p></li>
-<li><p>Suppose the conditions for inference are met, regardless of your answer to part (a). Using a mathematical model, construct a 90% confidence interval for the proportion of high school seniors (of those who took the SAT) who are fairly certain they will participate in a study abroad program in college, and interpret this interval in context.</p></li>
-<li><p>What does “90% confidence” mean?</p></li>
-<li><p>Based on this interval, would it be appropriate to claim that the majority of high school seniors are fairly certain that they will participate in a study abroad program in college?</p></li>
+<li><p>Энэ түүвэр нь АНУ-ын бүх ахлах ангийн сурагчдын популяцийг төлөөлөх түүвэр мөн үү? Үндэслэлээ тайлбарла.</p></li>
+<li><ol type="a">
+<li>хэсгийн хариултаас үл хамааран дүгнэлт хийх нөхцөлүүд биелж байна гэе. Математик загвар ашиглан коллежид гадаадад суралцах хөтөлбөрт оролцохдоо нэлээд эргэлзээгүй байгаа ахлах ангийн сурагчдын (SAT өгсөн сурагчдаас) харьцааны 90%-ийн итгэх интервалыг байгуулж, энэ интервалыг контекстэд нь тайлбарла.</li>
+</ol></li>
+<li><p>“90% итгэлтэй” гэдэг нь юу гэсэн үг вэ?</p></li>
+<li><p>Энэ интервалд үндэслэн ахлах ангийн сурагчдын дийлэнх нь коллежид гадаадад суралцах хөтөлбөрт оролцохдоо нэлээд эргэлзээгүй байна гэж мэдэгдэх нь зохимжтой юу?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="22" type="1">
 <li>
-<p><strong>Legalization of marijuana, mathematical interval.</strong> The General Social Survey asked a random sample of 1,563 US adults: “Do you think the use of marijuana should be made legal, or not?” 60% of the respondents said it should be made legal. <span class="citation" data-cites="data:gssgrass">(<a href="references.html#ref-data:gssgrass" role="doc-biblioref">NORC 2022</a>)</span></p>
+<p><strong>Марихуаныг хуульчлах нь, математик интервал.</strong> Нийгмийн ерөнхий судалгаа АНУ-ын 1,563 насанд хүрэгчийн санамсаргүй түүврээс “Марихуаныг хэрэглэхийг хууль ёсных болгох ёстой гэж та бодож байна уу, үгүй юу?” гэж асуусан. Хариулагчдын 60% нь хууль ёсных болгох ёстой гэж хариулсан. <span class="citation" data-cites="data:gssgrass">(<a href="references.html#ref-data:gssgrass" role="doc-biblioref">NORC 2022</a>)</span></p>
 <ol type="a">
-<li><p>Is 60% a sample statistic or a population parameter? Explain.</p></li>
-<li><p>Using a mathematical model, construct a 95% confidence interval for the proportion of US adults who think marijuana should be made legal, and interpret it in the context of the data.</p></li>
-<li><p>A critic points out that this 95% confidence interval is only accurate if the statistic follows a normal distribution, or if the normal model is a good approximation. Do the technical conditions hold for these data? Explain.</p></li>
-<li><p>A news piece on this survey’s findings states, “Majority of US adults think marijuana should be legalized.” Based on your confidence interval, is the news piece’s statement justified?</p></li>
+<li><p>60% нь түүврийн статистик уу, эсвэл популяцийн параметр үү? Тайлбарла.</p></li>
+<li><p>Математик загвар ашиглан марихуаныг хууль ёсных болгох ёстой гэж боддог АНУ-ын насанд хүрэгчдийн харьцааны 95%-ийн итгэх интервалыг байгуулж, өгөгдлийн контекстэд тайлбарла.</p></li>
+<li><p>Шүүмжлэгч энэ 95%-ийн итгэх интервал нь статистик нормаль тархалттай эсвэл нормаль загвар сайн ойролцоолол болох тохиолдолд л үнэн зөв гэдгийг онцолжээ. Эдгээр өгөгдөлд техникийн нөхцөлүүд биелж байна уу? Тайлбарла.</p></li>
+<li><p>Энэ судалгааны дүнгийн тухай мэдээнд “АНУ-ын насанд хүрэгчдийн дийлэнх нь марихуаныг хуульчлах ёстой гэж боддог” гэж бичжээ. Таны итгэх интервалд үндэслэн мэдээний мэдэгдэл үндэслэлтэй юу?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="23" type="1">
 <li>
-<p><strong>National Health Plan, mathematical inference.</strong> A Kaiser Family Foundation poll for a random sample of US adults in 2019 found that 79% of Democrats, 55% of Independents, and 24% of Republicans supported a generic “National Health Plan”. There were 347 Democrats, 298 Republicans, and 617 Independents surveyed. <span class="citation" data-cites="data:KFF2019nathealthplan">(<a href="references.html#ref-data:KFF2019nathealthplan" role="doc-biblioref">Kaiser Family Foundation 2019</a>)</span></p>
+<p><strong>Үндэсний эрүүл мэндийн төлөвлөгөө, математик дүгнэлт.</strong> 2019 онд АНУ-ын насанд хүрэгчдийн санамсаргүй түүвэрт зориулсан Kaiser Family Foundation-ийн санал асуулгаар Ардчилсан намынхны 79%, бие даагчдын 55%, Бүгд найрамдах намынхны 24% нь ерөнхий “Үндэсний эрүүл мэндийн төлөвлөгөө”-г дэмжсэн. Судалгаанд 347 ардчилсан намын гишүүн, 298 бүгд найрамдах намын гишүүн, 617 бие даагч хамрагдсан. <span class="citation" data-cites="data:KFF2019nathealthplan">(<a href="references.html#ref-data:KFF2019nathealthplan" role="doc-biblioref">Kaiser Family Foundation 2019</a>)</span></p>
 <ol type="a">
-<li><p>A political pundit on TV claims that a majority of Independents support a National Health Plan. Do these data provide strong evidence to support this type of statement? Your response should use a mathematical model.</p></li>
-<li><p>Would you expect a confidence interval for the proportion of Independents who oppose the public option plan to include 0.5? Explain.</p></li>
+<li><p>Телевизийн улс төрийн тоймч бие даагчдын дийлэнх нь Үндэсний эрүүл мэндийн төлөвлөгөөг дэмждэг гэж мэдэгдэж байна. Эдгээр өгөгдөл ийм төрлийн мэдэгдлийг батлах хүчтэй нотолгоо өгч байна уу? Таны хариулт математик загвар ашигласан байх ёстой.</p></li>
+<li><p>Нийтийн сонголтын төлөвлөгөөг эсэргүүцдэг бие даагчдын харьцааны итгэх интервал 0.5-ыг агуулна гэж та хүлээх үү? Тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="24" type="1">
 <li>
-<p><strong>Is college worth it?</strong> Among a simple random sample of 331 American adults who do not have a four-year college degree and are not currently enrolled in school, 48% said they decided not to go to college because they could not afford school. <span class="citation" data-cites="data:collegeWorthIt">(<a href="references.html#ref-data:collegeWorthIt" role="doc-biblioref">Pew Research Center 2011</a>)</span></p>
+<p><strong>Коллеж үнэ цэнтэй юу?</strong> Дөрвөн жилийн коллежийн зэрэггүй, одоогоор сургуульд суралцдаггүй америкийн насанд хүрэгчдийн 331-ийн энгийн санамсаргүй түүврийн 48% нь сургуулийн төлбөрийг төлж чадахгүй тул коллежид явахгүй байхаар шийдсэн гэж хэлсэн. <span class="citation" data-cites="data:collegeWorthIt">(<a href="references.html#ref-data:collegeWorthIt" role="doc-biblioref">Pew Research Center 2011</a>)</span></p>
 <ol type="a">
-<li><p>A newspaper article states that only a minority of the Americans who decide not to go to college do so because they cannot afford it and uses the point estimate from this survey as evidence. Conduct a hypothesis test to determine if these data provide strong evidence supporting this statement.</p></li>
-<li><p>Would you expect a confidence interval for the proportion of American adults who decide not to go to college because they cannot afford it to include 0.5? Explain.</p></li>
+<li><p>Сонины нийтлэл коллежид явахгүй байхаар шийддэг америкчуудын цөөнх нь л төлбөр төлж чадахгүйн улмаас ингэдэг гэж бичиж, энэ судалгааны цэгэн үнэлгээг нотолгоо болгон ашигласан. Эдгээр өгөгдөл энэ мэдэгдлийг батлах хүчтэй нотолгоо өгч байгаа эсэхийг тодорхойлохын тулд таамаглал шалгалт хий.</p></li>
+<li><p>Төлбөр төлж чадахгүйн улмаас коллежид явахгүй байхаар шийддэг америкийн насанд хүрэгчдийн харьцааны итгэх интервал 0.5-ыг агуулна гэж та хүлээх үү? Тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="25" type="1">
 <li>
-<p><strong>Taste test.</strong> Some people claim that they can tell the difference between a diet soda and a regular soda in the first sip. A researcher wanting to test this claim randomly sampled 80 such people. He then filled 80 plain white cups with soda, half diet and half regular through random assignment, and asked each person to take one sip from their cup and identify the soda as diet or regular. 53 participants correctly identified the soda.</p>
+<p><strong>Амтны шалгалт.</strong> Зарим хүмүүс анхны балгалтаар диет ундаа болон энгийн ундааны ялгааг мэдэж чадна гэж мэдэгддэг. Энэ мэдэгдлийг шалгахыг хүссэн судлаач ийм 80 хүнийг санамсаргүйгээр түүвэрлэсэн. Дараа нь тэр санамсаргүй оноолтоор тал нь диет, тал нь энгийн ундаагаар 80 энгийн цагаан аяганд ундаа дүүргэж, хүн бүрээс аяганаасаа нэг балгаж, ундааг диет эсвэл энгийн гэж тодорхойлохыг хүссэн. 53 оролцогч ундааг зөв тодорхойлсон.</p>
 <ol type="a">
-<li><p>Do these data provide strong evidence that these people are able to detect the difference between diet and regular soda, in other words, are the results discernibly better than just random guessing? Your response should use a mathematical model.</p></li>
-<li><p>Interpret the p-value in this context.</p></li>
+<li><p>Эдгээр өгөгдөл нь эдгээр хүмүүс диет болон энгийн ундааны ялгааг мэдэрч чадна гэсэн хүчтэй нотолгоо өгч байна уу, өөрөөр хэлбэл үр дүн нь зүгээр л санамсаргүй таамаглахаас статистикийн хувьд ялгарахаар сайн байна уу? Таны хариулт математик загвар ашигласан байх ёстой.</p></li>
+<li><p>Энэ контекстэд p-утгыг тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="26" type="1">
 <li>
-<p><strong>Will the coronavirus bring the world closer together?</strong> In early 2020 the COVID-19 pandemic arrived in the US; by December 2020 the first COVID-19 vaccine was available. An April 2021 YouGov poll asked 4,265 UK adults whether they think the coronavirus bring the world closer together or leave us further apart. 12% of the respondents said it will bring the world closer together. 37% said it would leave us further apart, 39% said it won’t make a difference and the remainder didn’t have an opinion on the matter. <span class="citation" data-cites="data:yougovcovid">(<a href="references.html#ref-data:yougovcovid" role="doc-biblioref">YouGov 2021</a>)</span></p>
+<p><strong>Коронавирус дэлхийг ойртуулах уу?</strong> 2020 оны эхээр COVID-19 тахал АНУ-д хүрч ирсэн; 2020 оны 12-р сар гэхэд COVID-19-ийн анхны вакцин бэлэн болсон. 2021 оны 4-р сарын YouGov-ийн санал асуулга Их Британийн 4,265 насанд хүрэгчээс коронавирус дэлхийг ойртуулах уу, эсвэл биднийг бүр холдуулах уу гэж боддог эсэхийг асуусан. Хариулагчдын 12% нь дэлхийг ойртуулна гэж хариулсан. 37% нь биднийг бүр холдуулна, 39% нь ямар ч ялгаа гаргахгүй гэж хариулсан бөгөөд үлдсэн хэсэг нь энэ асуудлаар үзэл бодолгүй байсан. <span class="citation" data-cites="data:yougovcovid">(<a href="references.html#ref-data:yougovcovid" role="doc-biblioref">YouGov 2021</a>)</span></p>
 <ol type="a">
-<li><p>Calculate, using a mathematical model, a 90% confidence interval for the proportion of UK adults who think the coronavirus will bring the world closer together, and interpret the interval in context.</p></li>
-<li><p>Suppose we wanted the margin of error for the 90% confidence level to be about 0.5%. How large of a sample size would you recommend for the poll?</p></li>
+<li><p>Математик загвар ашиглан коронавирус дэлхийг ойртуулна гэж боддог Их Британийн насанд хүрэгчдийн харьцааны 90%-ийн итгэх интервалыг тооцоолж, интервалыг контекстэд нь тайлбарла.</p></li>
+<li><p>90%-ийн итгэлийн түвшний алдааны хязгаар ойролцоогоор 0.5% байхыг бид хүссэн гэе. Санал асуулгад та ямар том түүврийн хэмжээг санал болгох вэ?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="27" type="1">
 <li>
-<p><strong>Quality control.</strong> As part of a quality control process for computer chips, an engineer at a factory randomly samples 212 chips during a week of production to test the current rate of chips with severe defects. She finds that 27 of the chips are defective.</p>
+<p><strong>Чанарын хяналт.</strong> Компьютерийн чипүүдийн чанарын хяналтын үйл явцын нэг хэсэг болгон үйлдвэрийн инженер нэг долоо хоногийн үйлдвэрлэлийн хугацаанд 212 чипийг санамсаргүй түүвэрлэж, ноцтой гэмтэлтэй чипийн одоогийн түвшинг шалгана. Тэр чипүүдийн 27 нь гэмтэлтэй болохыг олсон.</p>
 <ol type="a">
-<li><p>What population is under consideration in the dataset?</p></li>
-<li><p>What parameter is being estimated?</p></li>
-<li><p>What is the point estimate for the parameter?</p></li>
-<li><p>What is the name of the statistic that can be used to measure the uncertainty of the point estimate?</p></li>
-<li><p>Compute the value of the statistic from part (d) using a mathematical model.</p></li>
-<li><p>The historical rate of defects is 10%. Should the engineer be surprised by the observed rate of defects during the current week?</p></li>
-<li><p>Suppose the true population value was found to be 10%. If we use this proportion to recompute the value in part&nbsp;(d) using <span class="math inline">\(p = 0.1\)</span> instead of <span class="math inline">\(\hat{p}\)</span>, how much does the resulting value of the statistic change?</p></li>
+<li><p>Өгөгдлийн санд ямар популяцийг авч үзэж байна вэ?</p></li>
+<li><p>Ямар параметрийг үнэлж байна вэ?</p></li>
+<li><p>Параметрийн цэгэн үнэлгээ юу вэ?</p></li>
+<li><p>Цэгэн үнэлгээний тодорхойгүй байдлыг хэмжихэд хэрэглэж болох статистикийг юу гэж нэрлэдэг вэ?</p></li>
+<li><p>Математик загвар ашиглан (d) хэсгийн статистикийн утгыг тооцоол.</p></li>
+<li><p>Гэмтлийн түүхэн түвшин 10% байна. Энэ долоо хоногийн ажиглагдсан гэмтлийн түвшинд инженер гайхах ёстой юу?</p></li>
+<li><p>Популяцийн жинхэнэ утга 10% гэж тогтоогдсон гэе. Хэрэв бид <span class="math inline">\(\hat{p}\)</span>-ийн оронд <span class="math inline">\(p = 0.1\)</span>-г хэрэглэн (d) хэсгийн утгыг дахин тооцоолбол статистикийн гарсан утга хэр өөрчлөгдөх вэ?</p></li>
 </ol>
 </li>
 </ol>
 <ol start="28" type="1">
 <li>
-<strong>Nearsighted children.</strong> Nearsightedness (myopia) is a common vision condition in which you can see near objects clearly, but farther away objects blurry. It is believed that nearsightedness affects about 8% of all children. In a random sample of 194 children, 21 are nearsighted. Using a mathematical model, conduct a hypothesis test for the following question: do these data provide evidence that the 8% value is inaccurate?</li>
+<strong>Хараа муутай хүүхдүүд.</strong> Хараа муу байх (миопи) нь ойрын зүйлийг тодорхой харж, алс зүйлийг бүдэг хардаг түгээмэл хараа нөхцөл юм. Хараа муу байх нь бүх хүүхдүүдийн ойролцоогоор 8%-д нөлөөлдөг гэж үздэг. 194 хүүхдийн санамсаргүй түүвэрт 21 нь хараа муутай байна. Математик загвар ашиглан дараах асуултад таамаглал шалгалт хий: эдгээр өгөгдөл 8%-ийн утга буруу гэсэн нотолгоо өгч байна уу?</li>
 </ol>
 <ol start="29" type="1">
 <li>
-<p><strong>Website registration.</strong> A website is trying to increase registration for first-time visitors, exposing 1% of these visitors to a new site design. Of 752 randomly sampled visitors over a month who saw the new design, 64 registered.</p>
+<p><strong>Вэбсайтын бүртгэл.</strong> Вэбсайт анх удаа зочилсон хүмүүсийн бүртгэлийг нэмэгдүүлэхийг оролдож, эдгээр зочдын 1%-ийг шинэ сайтын дизайнд өртүүлж байна. Нэг сарын хугацаанд шинэ дизайныг харсан санамсаргүй түүвэрлэсэн 752 зочноос 64 нь бүртгүүлсэн.</p>
 <ol type="a">
-<li><p>Check the conditions for constructing a confidence interval for the proportion of first-time visitors of the site who would register under the new design using a mathematical model.</p></li>
-<li><p>Compute the standard error which would describe the variability os the point estimate associated with repeated samples of size 752.</p></li>
-<li><p>Construct and interpret a 90% confidence interval for the fraction of first-time visitors of the site who would register under the new design (assuming stable behaviors by new visitors over time).</p></li>
+<li><p>Математик загвар ашиглан шинэ дизайны дор бүртгүүлэх сайтын анх удаа зочлогчдын харьцааны итгэх интервал байгуулах нөхцөлүүдийг шалга.</p></li>
+<li><p>Хэмжээ нь 752 давтан түүврүүдтэй холбоотой цэгэн үнэлгээний хувьсах чанарыг дүрслэх стандарт алдааг тооцоол.</p></li>
+<li><p>Шинэ дизайны дор бүртгүүлэх сайтын анх удаа зочлогчдын хэсгийн 90%-ийн итгэх интервалыг (шинэ зочдын зан үйл цаг хугацаанд тогтвортой гэж үзвэл) байгуулж, тайлбарла.</p></li>
 </ol>
 </li>
 </ol>
 <ol start="30" type="1">
 <li>
-<strong>Coupons driving visits.</strong> A store randomly samples 603 shoppers over the course of a year and finds that 142 of them made their visit because of a coupon they’d received in the mail. Using a mathematical model, construct a 95% confidence interval for the fraction of all shoppers during the year whose visit was because of a coupon they’d received in the mail.</li>
+<strong>Зочлоход түлхэц болох купон.</strong> Дэлгүүр жилийн туршид 603 худалдан авагчийг санамсаргүй түүвэрлэж, тэдний 142 нь шуудангаар ирсэн купоны улмаас зочилсныг олжээ. Математик загвар ашиглан жилийн туршид шуудангаар ирсэн купоны улмаас зочилсон бүх худалдан авагчдын хэсгийн 95%-ийн итгэх интервалыг байгуул.</li>
 </ol>
 </div>
 
@@ -1367,7 +1369,7 @@ YouGov. 2021. <em>Do you think the coronavirus will end up bringing the world cl
 <li id="fn2"><p>Тэг таамаглалыг няцааж, өөр таамаглалыг дэмжихэд хангалттай нотолгоо байхгүй. Зөвлөхийн мэс заслын хүндрэлийн түвшин АНУ-ын стандарт 10%-иас бага гэсэн нотолгоо байна гэж дүгнэх боломжгүй. Гэхдээ мөн зөвлөхийн мэс заслын хүндрэлийн түвшин АНУ-ын стандарт 10%-иас их гэсэн нотолгоо байна гэж дүгнэх боломжгүй. p-утга ялгарах түвшингээс их үед бид судалгааны мэдэгдлийн талаар дүгнэлт хийж чадахгүй.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn3"><p>Заавал биш. Аль ч чиглэлд мэдэгдэл хийх нотолгоо байхгүй тул зөвлөх ажлаа сайн хийдэг эсэхийн талаар ямар ч мэдэгдэл хийж чадахгүй.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p><span class="math inline">\(p\)</span> үл мэдэгдэх боловч ойролцоогоор 2/3 байх төлөвтэй тул стандарт алдааны томьёонд <span class="math inline">\(p\)</span>-ийн оронд 2/3-ийг ашиглана. <span class="math inline">\(SE = \sqrt{\frac{p(1-p)}{n}} \approx \sqrt{\frac{2/3 (1 - 2/3)} {300}} = 0.027.\)</span><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>Энэ нь <span class="math inline">\(Z\)</span> оноо -2.58-аас их, 2.58-аас бага байх давтамжийг асуухтай адил. (Зургийг <a href="#fig-choosingZForCI" class="quarto-xref">Figure&nbsp;<span>16.2</span></a>-аас үзнэ үү.) Энэ магадлалыг тодорхойлохын тулд хэвийн магадлалын хүснэгтээс -2.58 ба 2.58-ыг хайна (0.0049 ба 0.9951). Иймд үл ажиглагдсан санамсаргүй хэмжигдэхүүн <span class="math inline">\(X\)</span> дундажаасаа 2.58 стандарт хазайлтын дотор байх магадлал <span class="math inline">\(0.9951-0.0049 \approx 0.99\)</span> байна.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Энэ нь <span class="math inline">\(Z\)</span> оноо -2.58-аас их, 2.58-аас бага байх давтамжийг асуухтай адил. (Зургийг <a href="#fig-choosingZForCI" class="quarto-xref">Зураг&nbsp;<span>16.2</span></a>-аас үзнэ үү.) Энэ магадлалыг тодорхойлохын тулд хэвийн магадлалын хүснэгтээс -2.58 ба 2.58-ыг хайна (0.0049 ба 0.9951). Иймд үл ажиглагдсан санамсаргүй хэмжигдэхүүн <span class="math inline">\(X\)</span> дундажаасаа 2.58 стандарт хазайлтын дотор байх магадлал <span class="math inline">\(0.9951-0.0049 \approx 0.99\)</span> байна.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn6"><p>Хэвийн загвар хэрэглэх шаардлагатай нөхцлүүдийг бидний өмнөөс аль хэдийн шалгасан тул итгэх завсар байгуулахад шууд орж болно: <span class="math inline">\(\text{point estimate} \pm 2.58 \times SE\)</span> Үүнээс (0.018, 0.162) завсар гарна.$ Харвах эрсдэлтэй өвчтөний тархинд стент суулгах нь 30 хоногийн дотор харвах эрсдэлийг 0.018-аас 0.162 хүртэл хувиар нэмэгдүүлдэг гэдэгт бид 99% итгэлтэй байна (өвчтөнүүд нийтлэгийг төлөөлдөг гэж үзвэл).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn7"><p>Стандарт хэвийн загвар <span class="math inline">\(N(\mu=0, \sigma=1)\)</span>-д тархалтын 90% нь -<span class="math inline">\(z^{\star}\)</span> ба <span class="math inline">\(z^{\star}\)</span>-ийн хооронд байхаар <span class="math inline">\(z^{\star}\)</span>-ийг олох ёстой. Хэвийн магадлалын хүснэгтээс доод сүүл нь 5% байх -<span class="math inline">\(z^{\star}\)</span>-ийг хайна (үлдсэн 5% нь дээд сүүлд), иймд <span class="math inline">\(z^{\star} = 1.65.\)</span> Дараа нь 90%-ийн итгэх завсрыг <span class="math inline">\(\text{point estimate} \pm 1.65 \times SE \to (4.4\%, 13.6\%)\)</span> гэж тооцож болно. (Тэмдэглэл: хэвийн байх нөхцлүүдийг өмнө нь бидний өмнөөс баталгаажуулсан.) Өөрөөр хэлбэл, харвалтын өвчтөний тархинд стент суулгах нь 30 хоногийн дотор харвах эрсдэлийг 4.4%-иас 13.6% хүртэл нэмэгдүүлсэн гэдэгт бид 90% итгэлтэй байна.<br>
 Бодлогыг 90% гэж өндөр итгэх түвшин (95% эсвэл 99% гэх мэт) шаардлагагүй гэдгийг заахын тулд тавьсныг анхаарна уу. Итгэх түвшин бага байх нь алдааны боломжийг нэмэгдүүлдэг ч завсрыг илүү нарийн болгодог.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
